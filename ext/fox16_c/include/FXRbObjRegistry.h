@@ -44,9 +44,6 @@ class FXRbObjRegistry {
   * struct. It identifies the Ruby instance associated with a C++ object.
   * It also indicates whether this is merely a "borrowed" reference to
   * some C++ object (i.e. it's not one we need to destroy later).
-  *
-  * in_gc is set for FXWindows that are in garbage collection and must
-  * not call ruby code anymore.
   */
 
   enum ObjType { own, borrowed, callback };
@@ -54,7 +51,6 @@ class FXRbObjRegistry {
   struct ObjDesc {
     VALUE obj;
     enum ObjType type;
-    bool in_gc;
   };
 
   const char * safe_rb_obj_classname(VALUE obj);
@@ -89,9 +85,6 @@ public:
   * objects, which are not registered and are possibly on the stack.
   */
   bool IsBorrowed(void* ptr);
-
-  bool SetInGC(const void* ptr, bool enabled);
-  bool IsInGC(const void* ptr);
 
   static FXRbObjRegistry main;
 };
