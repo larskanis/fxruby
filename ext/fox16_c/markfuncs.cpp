@@ -1495,18 +1495,42 @@ void FXRbMemoryStream::markfunc(FXMemoryStream *self){
 
 void FXRbDC::markfunc(FXDC *self){
   FXTRACE((100,"FXRbDC::markfunc() %p\n",self));
+  // A borrowed DC is possibly on the stack and no longer valid
+  if(self && !FXRbIsBorrowed(self)){
+    FXRbGcMark(self->FXDC::getApp());
+    FXRbGcMark(self->FXDC::getFont());
+    FXRbGcMark(self->FXDC::getTile());
+    FXRbGcMark(self->FXDC::getStippleBitmap());
+    }
+  }
+
+
+// Destroy DCs created by Ruby code, but not the ones of libfox, which are possibly on the stack
+void FXRbDC::freefunc(FXDC *self){
+  if(self!=0){
+    if(FXRbIsBorrowed(self)) FXRbUnregisterRubyObj(self);
+    else delete self; // also unregisters it
+    }
   }
 
 
 void FXRbDCWindow::markfunc(FXDCWindow *self){
   FXTRACE((100,"FXRbDCWindow::markfunc() %p\n",self));
   FXRbDC::markfunc(self);
+  // Only DCs created by Ruby code know their drawable.
+  // Others are possibly on the stack and no longer valid.
+  if(self && !FXRbIsBorrowed(self)) FXRbGcMark(static_cast<FXRbDCWindow*>(self)->getDrawable());
   }
 
 
 void FXRbDCPrint::markfunc(FXDCPrint *self){
   FXTRACE((100,"FXRbDCPrint::markfunc() %p\n",self));
   FXRbDC::markfunc(self);
+  }
+
+
+void FXRbDCPrint::freefunc(FXDCPrint *self){
+  FXRbDC::freefunc(self);
   }
 
 

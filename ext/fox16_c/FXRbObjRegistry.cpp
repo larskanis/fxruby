@@ -106,6 +106,11 @@ void FXRbObjRegistry::UnregisterRubyObj(const void* foxObj, bool alsoOwned){
     ObjDesc* desc;
     if(st_lookup(FXRuby_Objects,reinterpret_cast<st_data_t>(const_cast<void*>(foxObj)),reinterpret_cast<st_data_t *>(&desc))!=0){
       if( !alsoOwned && desc->type!=borrowed ) return;
+
+      /* Own objects are unregistered by their destructor only.
+       * End all DCs drawing to it, as long as it's still intact. */
+      if( desc->type==own ) FXRbDCWindow::endAllOf(foxObj);
+
       FXTRACE((1,"FXRbUnregisterRubyObj(rubyObj=%p (%s),foxObj=%p)\n",(void *)desc->obj,safe_rb_obj_classname(desc->obj),foxObj));
 
       /* Release unless it's already T_ZOMBIE */

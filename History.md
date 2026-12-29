@@ -1,3 +1,10 @@
+## 1.6.52 / unreleased
+
+* Fix memory and resource leak of FXDCWindow objects without explicit `end` call, introduced in fxruby-1.6.51.
+* Fix invalid memory access and X errors when a drawable or the FXApp is destroyed before a FXDCWindow drawing to it.
+* Prevent drawable, font, tile and stipple from being garbage collected while they are used by a FXDCWindow.
+* Trigger the garbage collector if too many FXDCWindow objects are left open, since they allocate limited system resources.
+
 ## 1.6.51 / 2026-11-12
 
 * Update to swig-4.5 which makes use of TypedData structs which is required for ruby-4.1.

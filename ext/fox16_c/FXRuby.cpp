@@ -1934,6 +1934,13 @@ static int st_cbfunc_dc(st_data_t key,st_data_t,st_data_t arg){
 void FXRbDestroyAppSensitiveObjects(){
   FXTRACE((100,"%s:%d: Begin destroying objects that hold references to the FXApp...\n",__FILE__,__LINE__));
 
+  // Destroy the DCs first, since they refer to drawables and fonts
+  FXArray<FXDC*> dcs;
+  st_foreach(appSensitiveDCs,st_cbfunc_dc,reinterpret_cast<st_data_t>(&dcs));
+  for(FXint j=0;j<dcs.no();j++){
+    delete dcs[j];
+    }
+
   FXObjectListOf<FXObject> objs;
   st_foreach(appSensitiveObjs,st_cbfunc_obj,reinterpret_cast<st_data_t>(&objs));
   for(FXint i=0;i<objs.no();i++){
@@ -1962,12 +1969,6 @@ void FXRbDestroyAppSensitiveObjects(){
 	continue;
       }
     delete objs[i];
-    }
-
-  FXArray<FXDC*> dcs;
-  st_foreach(appSensitiveDCs,st_cbfunc_dc,reinterpret_cast<st_data_t>(&dcs));
-  for(FXint j=0;j<dcs.no();j++){
-    delete dcs[j];
     }
 
   FXTRACE((100,"%s:%d: Finished destroying objects that hold references to the FXApp.\n",__FILE__,__LINE__));

@@ -27,38 +27,59 @@
 #ifndef FXRBDCWINDOW_H
 #define FXRBDCWINDOW_H
 
+/**
+ * An open FXDCWindow holds a raw pointer to its drawable and uses it in end().
+ * So it must be ended before the drawable is destroyed. To ensure this, all DCs
+ * that are created by Ruby code are tracked by their drawable while they're open.
+ */
 class FXRbDCWindow : public FXDCWindow {
 #include "FXRbDCVirtuals.h"
+private:
+  FXDrawable* drawable;  // The drawable we're connected to, or NULL if ended
+
+  void track(FXDrawable* d);
+  void untrack();
 public:
   /// Construct for painting in response to expose;
   /// This sets the clip rectangle to the exposed rectangle
-  FXRbDCWindow(FXDrawable* drawable,FXEvent* event) : FXDCWindow(drawable,event){
+  FXRbDCWindow(FXDrawable* d,FXEvent* event) : FXDCWindow(d,event),drawable(NULL){
     FXRbRegisterAppSensitiveObject(this);
+    track(d);
     }
 
   /// Construct for normal drawing;
   /// This sets clip rectangle to the whole drawable
-  FXRbDCWindow(FXDrawable* drawable) : FXDCWindow(drawable){
+  FXRbDCWindow(FXDrawable* d) : FXDCWindow(d),drawable(NULL){
     FXRbRegisterAppSensitiveObject(this);
+    track(d);
     }
 
+  // Begin and end with tracking of the drawable.
+  // They hide the non-virtual methods of FXDCWindow.
+  void begin(FXDrawable* d);
+  void end();
+
+  // Return the drawable or NULL if this DC is ended
+  FXDrawable* getDrawable() const { return drawable; }
+
+  // Destroy all DCs whose Ruby object has been garbage collected.
+  // Must be called before a new DC is created and not while in GC.
+  static void destroyCollected();
+
+  // End all open DCs that draw to the given object or to a child window of it
+  static void endAllOf(const void* foxObj);
+
   // Helper for FXDCWindow initialization block
-  static VALUE endit(VALUE obj){
-    FXDCWindow* dc=(FXDCWindow*)FXRbConvertPtr(obj, NULL, 0);
-    FXASSERT(dc!=0);
-    dc->end();
-    return Qnil;
-    }
+  static VALUE endit(VALUE obj);
 
   // Mark dependencies for the GC
   static void markfunc(FXDCWindow* self);
 
+  // Called when the Ruby object is garbage collected
+  static void freefunc(FXDCWindow* self);
+
   // Destructor
-  virtual ~FXRbDCWindow(){
-    FXTRACE((100,"FXRbDCWindow::~FXRbDCWindow() %p\n",this));
-    FXRbUnregisterRubyObj(this);
-    FXRbUnregisterAppSensitiveObject(this);
-    }
+  virtual ~FXRbDCWindow();
   };
 
 #endif

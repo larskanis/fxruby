@@ -46,15 +46,17 @@
 %freefunc FXTreeItem "FXRbTreeItem::freefunc";
 %freefunc FXVisual "FXRbVisual::freefunc";
 
+// Device contexts are destroyed if they were created by Ruby code
+%freefunc FXDC "FXRbDC::freefunc";
+%freefunc FXDCPrint "FXRbDCPrint::freefunc";
+%freefunc FXDCWindow "FXRbDCWindow::freefunc";
+
 /**
  * Other structs and classes not derived from FXObject.
  * Just unregister these.
  */
 
 %freefunc FXChore "FXRbUnregisterRubyObj";
-%freefunc FXDC "FXRbUnregisterRubyObj";
-%freefunc FXDCPrint "FXRbUnregisterRubyObj";
-%freefunc FXDCWindow "FXRbUnregisterRubyObj";
 %freefunc FXEvent "FXRbUnregisterRubyObj";
 %freefunc FXExtentd "FXRbUnregisterRubyObj";
 %freefunc FXExtentf "FXRbUnregisterRubyObj";

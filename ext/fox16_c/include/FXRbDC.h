@@ -416,6 +416,9 @@ public:
   // Mark dependencies for the GC
   static void markfunc(FXDC* self);
 
+  // Called when the Ruby object is garbage collected
+  static void freefunc(FXDC* self);
+
   // Destructor
   virtual ~FXRbDC(){
     FXTRACE((100,"FXRbDC::~FXRbDC() %p\n",this));
