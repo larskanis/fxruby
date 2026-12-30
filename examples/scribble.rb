@@ -41,51 +41,45 @@ class ScribbleWindow < FXMainWindow
     @canvas.connect(SEL_MOTION) do |sender, sel, event|
       if @mouseDown
         # Get device context for the canvas
-        dc = FXDCWindow.new(@canvas)
+        FXDCWindow.new(@canvas) do |dc|
+          # Set the foreground color for drawing
+          dc.foreground = @drawColor
 
-        # Set the foreground color for drawing
-        dc.foreground = @drawColor
+          # Draw a line from the previous mouse coordinates to the current ones
+          if @mirrorMode.value
+            cW = @canvas.width
+            cH = @canvas.height
+            dc.drawLine(cW-event.last_x, event.last_y,
+                        cW-event.win_x, event.win_y)
+            dc.drawLine(event.last_x, cH-event.last_y,
+                        event.win_x, cH-event.win_y)
+            dc.drawLine(cW-event.last_x, cH-event.last_y,
+                        cW-event.win_x, cH-event.win_y)
+          end
+          dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
 
-        # Draw a line from the previous mouse coordinates to the current ones
-        if @mirrorMode.value
-          cW = @canvas.width
-          cH = @canvas.height
-          dc.drawLine(cW-event.last_x, event.last_y,
-                      cW-event.win_x, event.win_y)
-          dc.drawLine(event.last_x, cH-event.last_y,
-                      event.win_x, cH-event.win_y)
-          dc.drawLine(cW-event.last_x, cH-event.last_y,
-                      cW-event.win_x, cH-event.win_y)
+          # We have drawn something, so now the canvas is dirty
+          @dirty = true
         end
-        dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
-
-        # We have drawn something, so now the canvas is dirty
-        @dirty = true
-
-        # Release the DC immediately
-        dc.end
       end
     end
     @canvas.connect(SEL_LEFTBUTTONRELEASE) do |sender, sel, event|
       @canvas.ungrab
       if @mouseDown
         # Get device context for the canvas
-        dc = FXDCWindow.new(@canvas)
+        FXDCWindow.new(@canvas) do |dc|
+          # Set the foreground color for drawing
+          dc.foreground = @drawColor
 
-        # Set the foreground color for drawing
-        dc.foreground = @drawColor
+          # Draw a line from the previous mouse coordinates to the current ones
+          dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
 
-        # Draw a line from the previous mouse coordinates to the current ones
-        dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
+          # We have drawn something, so now the canvas is dirty
+          @dirty = true
 
-        # We have drawn something, so now the canvas is dirty
-        @dirty = true
-
-        # Mouse no longer down
-        @mouseDown = false
-
-        # Release this DC immediately
-        dc.end
+          # Mouse no longer down
+          @mouseDown = false
+        end
       end
     end
 

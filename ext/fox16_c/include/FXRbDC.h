@@ -405,6 +405,9 @@ inline void klass ## _clipChildren(klass* self,FXbool yes){ \
     }
 
 
+// Warn about a DC which wasn't ended, but only once per source location
+void FXRbWarnNotEnded(const FXString& srcfile,FXint srcline,const FXchar* message);
+
 class FXRbDC : public FXDC {
 #include "FXRbDCVirtuals.h"
 public:
@@ -415,6 +418,7 @@ public:
 
   // Mark dependencies for the GC
   static void markfunc(FXDC* self);
+  static void freefunc(FXDC* self);
 
   // Destructor
   virtual ~FXRbDC(){

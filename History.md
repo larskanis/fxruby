@@ -7,6 +7,15 @@
   - Add default implementations of `FXCommand#undoName` and `#redoName`.
 * Raise an error if `FXUndoList#add` is called while an undo or redo operation is in progress, equal to libfox.
 * Fix `FXUndoList#trimCount` leaving a `nil` command in the list and `FXUndoList#trimSize` not updating `undoSize`.
+* Print a warning if a FXDCWindow is neither ended by `FXDCWindow#end` nor by the block form of `FXDCWindow.new`.
+  Such an object leaks system resources.
+* Print a warning if a print job of FXDCPrint is neither ended by `FXDCPrint#endPrint` nor by the block form of `FXDCPrint#beginPrint`.
+* Fix process abort when `FXDCPrint#beginPrint` is called with a block, but the printer or file can not be opened.
+  The block is no longer called in this case and `false` is returned.
+* Fix memory leak of ended FXDCWindow, FXDC and FXDCPrint objects.
+* Prevent drawable, font, tile and stipple from being garbage collected while they are used by a FXDCWindow.
+* Use the block form of `FXDCWindow.new` in all examples and in `Canvas::ShapeCanvas`, so that the DC is ended even if an exception is raised.
+* Document how FXDCWindow and FXDCPrint objects must be finished and make printing in `dctest.rb` exception-safe.
 
 ## 1.6.51 / 2026-11-12
 

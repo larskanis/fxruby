@@ -476,8 +476,9 @@ class DCTestWindow < FXMainWindow
     frame.padBottom = 0
     @linesCanvas = FXCanvas.new(frame, nil, 0, LAYOUT_FILL_X|LAYOUT_FILL_Y)
     @linesCanvas.connect(SEL_PAINT) do |canvas, sel, ev|
-      dc = FXDCWindow.new(canvas, ev)
-      drawPage(dc, canvas.width, canvas.height)
+      FXDCWindow.new(canvas, ev) do |dc|
+        drawPage(dc, canvas.width, canvas.height)
+      end
     end
 
     # Second page shows various shapes
@@ -490,23 +491,24 @@ class DCTestWindow < FXMainWindow
     frame.padBottom = 0
     @shapesCanvas = FXCanvas.new(frame, nil, 0, LAYOUT_FILL_X|LAYOUT_FILL_Y)
     @shapesCanvas.connect(SEL_PAINT) do |canvas, sel, ev|
-      dc = FXDCWindow.new(canvas, ev)
-      dc.foreground = @eraseWell.rgba
-      dc.fillRectangle(0, 0, canvas.width, canvas.height)
+      FXDCWindow.new(canvas, ev) do |dc|
+        dc.foreground = @eraseWell.rgba
+        dc.fillRectangle(0, 0, canvas.width, canvas.height)
 
-      dc.foreground = @foreWell.rgba
-      dc.background = @backWell.rgba
-      dc.drawRectangle(5, 5, 50, 50)
-      dc.fillRectangle(60, 5, 50, 50)
+        dc.foreground = @foreWell.rgba
+        dc.background = @backWell.rgba
+        dc.drawRectangle(5, 5, 50, 50)
+        dc.fillRectangle(60, 5, 50, 50)
 
-      dc.foreground = @foreWell.rgba
-      dc.background = @backWell.rgba
-      dc.drawArc(5, 60, 50, 50, 0, 64*90)
-      dc.fillArc(60, 60, 50, 50, 64*90, 64*180)
+        dc.foreground = @foreWell.rgba
+        dc.background = @backWell.rgba
+        dc.drawArc(5, 60, 50, 50, 0, 64*90)
+        dc.fillArc(60, 60, 50, 50, 64*90, 64*180)
 
-      dc.foreground = @foreWell.rgba
-      dc.background = @backWell.rgba
-      dc.drawBitmap(@bitmap, 115, 5)
+        dc.foreground = @foreWell.rgba
+        dc.background = @backWell.rgba
+        dc.drawBitmap(@bitmap, 115, 5)
+      end
     end
 
     # Third page shows images
@@ -519,10 +521,11 @@ class DCTestWindow < FXMainWindow
     frame.padBottom = 0
     @imagesCanvas = FXCanvas.new(frame, nil, 0, LAYOUT_FILL_X|LAYOUT_FILL_Y)
     @imagesCanvas.connect(SEL_PAINT) do |canvas, sel, ev|
-      dc = FXDCWindow.new(canvas, ev)
-      dc.foreground = @eraseWell.rgba
-      dc.fillRectangle(0, 0, canvas.width, canvas.height)
-      dc.drawImage(@birdImage, 0, 0)
+      FXDCWindow.new(canvas, ev) do |dc|
+        dc.foreground = @eraseWell.rgba
+        dc.fillRectangle(0, 0, canvas.width, canvas.height)
+        dc.drawImage(@birdImage, 0, 0)
+      end
     end
 
     # File menu
@@ -660,14 +663,15 @@ class DCTestWindow < FXMainWindow
     if dlg.execute != 0
       p = dlg.printer
       pdc = FXDCPrint.new(getApp())
-      unless pdc.beginPrint(p)
-        FXMessageBox.error(self, MBOX_OK, "Printer Error", "Unable to print")
-        return 1
+      printed = pdc.beginPrint(p) do
+        pdc.beginPage(1) do
+          drawPage(pdc, 500, 500)
+        end
+        true
       end
-      pdc.beginPage(1)
-      drawPage(pdc, 500, 500)
-      pdc.endPage
-      pdc.endPrint
+      unless printed
+        FXMessageBox.error(self, MBOX_OK, "Printer Error", "Unable to print")
+      end
     end
     return 1
   end

@@ -92,19 +92,16 @@ class ScribbleWindow < FXMainWindow
   def onMouseMove(sender, sel, event)
     if @mouseDown
       # Get device context for the canvas
-      dc = FXDCWindow.new(@canvas)
+      FXDCWindow.new(@canvas) do |dc|
+        # Set the foreground color for drawing
+        dc.setForeground(@drawColor)
 
-      # Set the foreground color for drawing
-      dc.setForeground(@drawColor)
+        # Draw a line from the previous mouse coordinates to the current ones
+        dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
 
-      # Draw a line from the previous mouse coordinates to the current ones
-      dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
-
-      # We have drawn something, so now the canvas is dirty
-      @dirty = true
-
-      # Release the DC immediately
-      dc.end
+        # We have drawn something, so now the canvas is dirty
+        @dirty = true
+      end
     end
     return 1
   end
@@ -114,41 +111,38 @@ class ScribbleWindow < FXMainWindow
     @canvas.ungrab
     if @mouseDown
       # Get device context for the canvas
-      dc = FXDCWindow.new(@canvas)
+      FXDCWindow.new(@canvas) do |dc|
+        # Set the foreground color for drawing
+        dc.setForeground(@drawColor)
 
-      # Set the foreground color for drawing
-      dc.setForeground(@drawColor)
+        # Draw a line from the previous mouse coordinates to the current ones
+        dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
 
-      # Draw a line from the previous mouse coordinates to the current ones
-      dc.drawLine(event.last_x, event.last_y, event.win_x, event.win_y)
+        # We have drawn something, so now the canvas is dirty
+        @dirty = true
 
-      # We have drawn something, so now the canvas is dirty
-      @dirty = true
-
-      # Mouse no longer down
-      @mouseDown = false
-
-      # Release the DC immediately
-      dc.end
+        # Mouse no longer down
+        @mouseDown = false
+      end
     end
     return 1
   end
 
   # Paint the canvas
   def onPaint(sender, sel, event)
-    dc = FXDCWindow.new(@canvas, event)
-    dc.setForeground(@canvas.backColor)
-    dc.fillRectangle(event.rect.x, event.rect.y, event.rect.w, event.rect.h)
-    dc.end
+    FXDCWindow.new(@canvas, event) do |dc|
+      dc.setForeground(@canvas.backColor)
+      dc.fillRectangle(event.rect.x, event.rect.y, event.rect.w, event.rect.h)
+    end
   end
 
   # Handle the clear message
   def onCmdClear(sender, sel, ptr)
-    dc = FXDCWindow.new(@canvas)
-    dc.setForeground(@canvas.backColor)
-    dc.fillRectangle(0, 0, @canvas.width, @canvas.height)
-    @dirty = false
-    dc.end
+    FXDCWindow.new(@canvas) do |dc|
+      dc.setForeground(@canvas.backColor)
+      dc.fillRectangle(0, 0, @canvas.width, @canvas.height)
+      @dirty = false
+    end
     return 1
   end
 

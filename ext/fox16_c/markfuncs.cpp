@@ -54,18 +54,6 @@ void FXRbObject::markfunc(FXObject* obj){
   FXTRACE((100,"%s::markfunc(%p)\n",obj?obj->getClassName():"FXRbObject",obj));
   }
 
-static void FXRbSetInGCParentsRecursive(FXWindow *window, bool enabled){
-  FXRbSetInGC( window, true );
-  if(window->getParent()) FXRbSetInGCParentsRecursive( window->getParent(), enabled );
-  }
-
-static void FXRbSetInGCChildrenRecursive(FXWindow *window, bool enabled){
-  FXRbSetInGC( window, true );
-  for(FXWindow* child=window->getFirst(); child; child=child->getNext()){
-    FXRbSetInGCChildrenRecursive( child, enabled );
-    }
-  }
-
 
 void FXRbObject::freefunc(FXObject* self){
   if(self!=0){
@@ -75,21 +63,20 @@ void FXRbObject::freefunc(FXObject* self){
       return;
       }
 
+    // Child windows are destroyed by their parent window, so only unregister them here.
+    // Otherwise the FXWindow destructor would call recalc() and changeFocus() of the
+    // still intact parent, which are routed to Ruby code. This isn't allowed in GC.
+    // It's safe to leave the child to its parent, because all windows and the app mark
+    // each other as used, so that they are always garbage collected together.
+    if(self->isMemberOf(FXMETACLASS(FXWindow)) && static_cast<FXWindow*>(self)->getParent()){
+      FXRbUnregisterRubyObj(self);
+      return;
+      }
+
     const FXchar* classname=self->getClassName();
     FXASSERT(classname!=0);
     FXASSERT(strlen(classname)>3);
     if(classname[0]=='F' && classname[1]=='X' && classname[2]=='R' && classname[3]=='b'){
-      // FXWindow destructor calls recalc() and changeFocus() of it's parent window.
-      // Since these methods are routed back to Ruby code, but calling Ruby code from
-      // GC isn't a good idea, we mark the parent window as "in_gc", so that it will
-      // ignore recalc() and changeFocus() calls completely.
-      // The parent window should also be scheduled to be free'd. In the other case,
-      // the child window would have been marked as used.
-      if(self->isMemberOf(FXMETACLASS(FXWindow))){
-        FXWindow *window = dynamic_cast<FXWindow*>(self);
-        FXRbSetInGCParentsRecursive( window, true );
-        FXRbSetInGCChildrenRecursive( window, true );
-        }
       delete self;
       }
     else{
@@ -1495,18 +1482,66 @@ void FXRbMemoryStream::markfunc(FXMemoryStream *self){
 
 void FXRbDC::markfunc(FXDC *self){
   FXTRACE((100,"FXRbDC::markfunc() %p\n",self));
+  // FXRbIsBorrowed() is also true for unregistered callback objects,
+  // which are possibly on the stack and no longer valid.
+  if(self && !FXRbIsBorrowed(self)){
+    FXRbGcMark(self->FXDC::getApp());
+    FXRbGcMark(self->FXDC::getFont());
+    FXRbGcMark(self->FXDC::getTile());
+    FXRbGcMark(self->FXDC::getStippleBitmap());
+    }
+  }
+
+
+void FXRbDC::freefunc(FXDC *self){
+  if(self && !FXRbIsBorrowed(self)) delete self; // also unregisters it
+  else FXRbUnregisterRubyObj(self);
   }
 
 
 void FXRbDCWindow::markfunc(FXDCWindow *self){
   FXTRACE((100,"FXRbDCWindow::markfunc() %p\n",self));
   FXRbDC::markfunc(self);
+  if(self && !FXRbIsBorrowed(self)) FXRbGcMark(static_cast<FXRbDCWindow*>(self)->surface);
+  }
+
+
+void FXRbDCWindow::freefunc(FXDCWindow *self){
+  // FXRbIsBorrowed() is also true for unregistered callback objects,
+  // which are possibly on the stack of libfox and must not be touched.
+  if(self==0 || FXRbIsBorrowed(self)) FXRbUnregisterRubyObj(self);
+  else if(static_cast<FXRbDCWindow*>(self)->isOpen()) static_cast<FXRbDCWindow*>(self)->leak();
+  else delete self; // also unregisters it
+  }
+
+
+void FXRbWarnNotEnded(const FXString& srcfile,FXint srcline,const FXchar* message){
+  static FXStringDict warned;
+  // Warn only once per source location and respect "ruby -W0".
+  // This is called in GC, so that rb_warn() can't be used.
+  FXString location=srcfile+":"+FXStringVal(srcline);
+  if(!NIL_P(ruby_verbose) && !warned.find(location.text())){
+    warned.insert(location.text(),"");
+    fprintf(stderr,"%s: warning: %s\n",location.text(),message);
+    }
+  }
+
+
+void FXRbDCWindow::leak(){
+  FXRbUnregisterRubyObj(this);
+  FXRbUnregisterAppSensitiveObject(this);
+  FXRbWarnNotEnded(srcfile,srcline,"FXDCWindow was not ended and leaks system resources. Call FXDCWindow#end or use the block form of FXDCWindow.new");
   }
 
 
 void FXRbDCPrint::markfunc(FXDCPrint *self){
   FXTRACE((100,"FXRbDCPrint::markfunc() %p\n",self));
   FXRbDC::markfunc(self);
+  }
+
+
+void FXRbDCPrint::freefunc(FXDCPrint *self){
+  FXRbDC::freefunc(self);
   }
 
 

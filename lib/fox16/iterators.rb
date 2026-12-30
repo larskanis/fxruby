@@ -382,11 +382,14 @@ module Fox
     #
     # Begin print session described by _job_ (an FXPrinter instance).
     # If an optional code block is provided, #endPrint is automatically
-    # called after the block terminates.
+    # called after the block terminates and the result of the block is returned.
+    #
+    # Returns +false+ if the printer or file can not be opened.
+    # The code block is not called and #endPrint must not be called in this case.
     #
     def beginPrint(job) # :yields: theDC
       result = beginPrint0(job)
-      if block_given?
+      if result && block_given?
         begin
       	  yield self
       	ensure

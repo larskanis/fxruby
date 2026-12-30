@@ -80,19 +80,19 @@ VALUE FXRbNewPointerObjCb(void *ptr,swig_type_info* ty){
 
 /**
  * FXRbIsBorrowed() returns true if the specified C++ object is one that
- * FOX owns (i.e. it's borrowed).
+ * FOX owns. This is the case for borrowed objects, but also for callback
+ * objects, which are not registered and are possibly on the stack.
  */
 
 bool FXRbIsBorrowed(void* ptr){
   return FXRbObjRegistry::main.IsBorrowed(ptr);
 }
 
-bool FXRbSetInGC(const void* ptr, bool enabled){
-  return FXRbObjRegistry::main.SetInGC(ptr, enabled);
-}
-
 bool FXRbIsInGC(const void* ptr){
-  return FXRbObjRegistry::main.IsInGC(ptr);
+  if( rb_during_gc() ){
+    return true;
+  }
+  return false;
 }
 
 
@@ -1616,11 +1616,9 @@ void* FXRbConvertPtr(VALUE obj,swig_type_info* ty, int flags){
   void *ptr;
   int res = SWIG_ConvertPtr(obj,&ptr,ty,flags);
   if( res == SWIG_OK ) return ptr;
-#ifdef HAVE_RB_DURING_GC
   if( rb_during_gc() || fxrb_vm_exiting ){
     rb_bug( "FXRbConvertPtr got wrong argument type rubyObj=%p err: %d", (void*)obj, res);
   }
-#endif
   if( res == SWIG_ERROR_RELEASE_NOT_OWNED ){
     rb_raise( rb_eTypeError, "clean and disown of non-owned object is not allowed: %" PRIsVALUE, obj);
   }
@@ -1967,7 +1965,9 @@ void FXRbDestroyAppSensitiveObjects(){
   FXArray<FXDC*> dcs;
   st_foreach(appSensitiveDCs,st_cbfunc_dc,reinterpret_cast<st_data_t>(&dcs));
   for(FXint j=0;j<dcs.no();j++){
-    delete dcs[j];
+    FXRbDCWindow* dc=dynamic_cast<FXRbDCWindow*>(dcs[j]);
+    if(dc && dc->isOpen()) dc->leak();
+    else delete dcs[j];
     }
 
   FXTRACE((100,"%s:%d: Finished destroying objects that hold references to the FXApp.\n",__FILE__,__LINE__));
