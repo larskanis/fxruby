@@ -1,3 +1,13 @@
+## 1.6.52 / unreleased
+
+* Add missing functions of libfox-1.6 to the Ruby implementation of FXUndoList:
+  - Add class `FXCommandGroup` and `FXUndoList#begin`, `#end` and `#abort` to undo/redo several commands as a unit.
+  - Add merging of commands per `FXCommand#canMerge?`, `FXCommand#mergeWith` and the third parameter of `FXUndoList#add`.
+  - Add `FXUndoList#busy?`, `#redoCount`, `#size`, `ID_UNDO_COUNT` and `ID_REDO_COUNT`.
+  - Add default implementations of `FXCommand#undoName` and `#redoName`.
+* Raise an error if `FXUndoList#add` is called while an undo or redo operation is in progress, equal to libfox.
+* Fix `FXUndoList#trimCount` leaving a `nil` command in the list and `FXUndoList#trimSize` not updating `undoSize`.
+
 ## 1.6.51 / 2026-11-12
 
 * Update to swig-4.5 which makes use of TypedData structs which is required for ruby-4.1.
