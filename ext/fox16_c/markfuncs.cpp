@@ -63,6 +63,16 @@ void FXRbObject::freefunc(FXObject* self){
       return;
       }
 
+    // Child windows are destroyed by their parent window, so only unregister them here.
+    // Otherwise the FXWindow destructor would call recalc() and changeFocus() of the
+    // still intact parent, which are routed to Ruby code. This isn't allowed in GC.
+    // It's safe to leave the child to its parent, because all windows and the app mark
+    // each other as used, so that they are always garbage collected together.
+    if(self->isMemberOf(FXMETACLASS(FXWindow)) && static_cast<FXWindow*>(self)->getParent()){
+      FXRbUnregisterRubyObj(self);
+      return;
+      }
+
     const FXchar* classname=self->getClassName();
     FXASSERT(classname!=0);
     FXASSERT(strlen(classname)>3);
