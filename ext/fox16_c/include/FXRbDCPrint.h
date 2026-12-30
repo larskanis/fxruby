@@ -29,18 +29,38 @@
 
 class FXRbDCPrint : public FXDCPrint {
 #include "FXRbDCVirtuals.h"
+private:
+  // Ruby source location where this DC was created
+  FXString srcfile;
+  FXint    srcline;
+  // Is endPrint() still to be called?
+  bool     printing;
 public:
   // Constructor
-  FXRbDCPrint(FXApp* app) : FXDCPrint(app){
+  FXRbDCPrint(FXApp* app) : FXDCPrint(app),srcfile(rb_sourcefile()),srcline(rb_sourceline()),printing(false){
     FXRbRegisterAppSensitiveObject(this);
+    }
+
+  // Track whether a print job is open, since FXDCPrint doesn't reset psout in endPrint().
+  // These functions are not virtual in libfox, so that FXDCPrint.i has to call them explicitly.
+  FXbool beginPrint(FXPrinter& job){
+    FXbool ok=FXDCPrint::beginPrint(job);
+    if(ok) printing=true;
+    return ok;
+    }
+  FXbool endPrint(){
+    printing=false;
+    return FXDCPrint::endPrint();
     }
 
   // Mark dependencies for the GC
   static void markfunc(FXDCPrint* self);
+  static void freefunc(FXDCPrint* self);
 
   // Destructor
   virtual ~FXRbDCPrint(){
     FXTRACE((100,"FXRbDCPrint::~FXRbDCPrint() %p\n",this));
+    if(printing) FXRbWarnNotEnded(srcfile,srcline,"FXDCPrint was not ended, so that the output is incomplete and not closed. Call FXDCPrint#endPrint or use the block form of FXDCPrint#beginPrint");
     FXRbUnregisterRubyObj(this);
     FXRbUnregisterAppSensitiveObject(this);
     }

@@ -503,13 +503,13 @@ module Fox
 
       # Paint
       def onPaint(sender, sel, evt)
-        dc = FXDCWindow.new(self, evt)
-        dc.foreground = backColor
-        dc.fillRectangle(evt.rect.x, evt.rect.y, evt.rect.w, evt.rect.h)
-        @scene.each do |shape|
-          shape.draw(dc)
+        FXDCWindow.new(self, evt) do |dc|
+          dc.foreground = backColor
+          dc.fillRectangle(evt.rect.x, evt.rect.y, evt.rect.w, evt.rect.h)
+          @scene.each do |shape|
+            shape.draw(dc)
+          end
         end
-        dc.end
         return 1
       end
 

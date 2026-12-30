@@ -170,80 +170,68 @@ class ImageWindow < FXMainWindow
 
   def onCanvasRepaint(sender, sel, event)
     if event.synthetic?
-      dc = FXDCWindow.new(@picture)
+      FXDCWindow.new(@picture) do |dc|
+        # Erase the canvas, color comes from well
+        dc.foreground = @backwell.rgba
 
-      # Erase the canvas, color comes from well
-      dc.foreground = @backwell.rgba
+        dc.fillRectangle(0, 0, @picture.width, @picture.height)
 
-      dc.fillRectangle(0, 0, @picture.width, @picture.height)
+        # Draw images
+        dc.drawImage(@grey, 10, 10)
+        dc.drawImage(@grey_nodither, 10, 60)
+        dc.drawImage(@red, 10, 130)
+        dc.drawImage(@red_nodither, 10, 180)
+        dc.drawImage(@green, 10, 250)
+        dc.drawImage(@green_nodither, 10, 300)
+        dc.drawImage(@blue, 10, 370)
+        dc.drawImage(@blue_nodither, 10, 420)
 
-      # Draw images
-      dc.drawImage(@grey, 10, 10)
-      dc.drawImage(@grey_nodither, 10, 60)
-      dc.drawImage(@red, 10, 130)
-      dc.drawImage(@red_nodither, 10, 180)
-      dc.drawImage(@green, 10, 250)
-      dc.drawImage(@green_nodither, 10, 300)
-      dc.drawImage(@blue, 10, 370)
-      dc.drawImage(@blue_nodither, 10, 420)
+        # Draw patterns
+        dc.fillStyle = FILL_OPAQUESTIPPLED
+        dc.foreground = FXColor::Black
+        dc.background = FXColor::White
+        (STIPPLE_0..STIPPLE_16).each do |pat|
+          dc.stipple = pat
+          dc.fillRectangle(10 + (512*pat)/17, 490, 31, 50)
+        end
+        dc.fillStyle = FILL_SOLID
 
-      # Draw patterns
-      dc.fillStyle = FILL_OPAQUESTIPPLED
-      dc.foreground = FXColor::Black
-      dc.background = FXColor::White
-      (STIPPLE_0..STIPPLE_16).each do |pat|
-        dc.stipple = pat
-        dc.fillRectangle(10 + (512*pat)/17, 490, 31, 50)
+        # Draw borders
+        dc.foreground = @borderwell.rgba
+        dc.drawRectangle(10, 10, 512, 50)
+        dc.drawRectangle(10, 60, 512, 50)
+
+        dc.drawRectangle(10, 130, 512, 50)
+        dc.drawRectangle(10, 180, 512, 50)
+
+        dc.drawRectangle(10, 250, 512, 50)
+        dc.drawRectangle(10, 300, 512, 50)
+
+        dc.drawRectangle(10, 370, 512, 50)
+        dc.drawRectangle(10, 420, 512, 50)
+
+        dc.drawRectangle(10, 490, 512, 50)
+
+        # Draw text
+        dc.font = @font
+        dc.foreground = @textwell.rgba
+        dc.drawText(540,  60, "Grey")
+        dc.drawText(540, 180, "Red")
+        dc.drawText(540, 300, "Green")
+        dc.drawText(540, 420, "Blue")
+        dc.drawText(540, 540, "Patterns")
       end
-      dc.fillStyle = FILL_SOLID
-
-      # Draw borders
-      dc.foreground = @borderwell.rgba
-      dc.drawRectangle(10, 10, 512, 50)
-      dc.drawRectangle(10, 60, 512, 50)
-
-      dc.drawRectangle(10, 130, 512, 50)
-      dc.drawRectangle(10, 180, 512, 50)
-
-      dc.drawRectangle(10, 250, 512, 50)
-      dc.drawRectangle(10, 300, 512, 50)
-
-      dc.drawRectangle(10, 370, 512, 50)
-      dc.drawRectangle(10, 420, 512, 50)
-
-      dc.drawRectangle(10, 490, 512, 50)
-
-      # Draw text
-      dc.font = @font
-      dc.foreground = @textwell.rgba
-      dc.drawText(540,  60, "Grey")
-      dc.drawText(540, 180, "Red")
-      dc.drawText(540, 300, "Green")
-      dc.drawText(540, 420, "Blue")
-      dc.drawText(540, 540, "Patterns")
-
-      #
-      # Call end() to unlock the drawing surface and flush out
-      # the pending drawing commands.
-      #
-      dc.end
     end
 
     # Now repaint the screen
-    sdc = FXDCWindow.new(@canvas, event)
+    FXDCWindow.new(@canvas, event) do |sdc|
+      # Clear whole thing
+      sdc.foreground = @backwell.rgba
+      sdc.fillRectangle(0, 0, @canvas.width, @canvas.height)
 
-    # Clear whole thing
-    sdc.foreground = @backwell.rgba
-    sdc.fillRectangle(0, 0, @canvas.width, @canvas.height)
-
-    # Paint image
-    sdc.drawImage(@picture, 0, 0)
-
-    #
-    # Call end() to unlock the drawing surface and flush out
-    # the pending drawing commands.
-    #
-    sdc.end
+      # Paint image
+      sdc.drawImage(@picture, 0, 0)
+    end
   end
 
   # Color well got changed

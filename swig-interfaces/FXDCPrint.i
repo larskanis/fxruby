@@ -97,13 +97,25 @@ public:
     FXDCPrint(FXApp* a){
       return new FXRbDCPrint(a);
       }
+
+    // beginPrint() and endPrint() are not virtual in libfox. A plain declaration would
+    // therefore always call the functions of FXDCPrint and bypass those of FXRbDCPrint,
+    // which track whether the print job is still open. This is needed to warn about a
+    // missing endPrint(). So cast to FXRbDCPrint, but fall back to the functions of
+    // libfox, if the object wasn't created by FXRuby.
+
+    /// Generate print job prolog
+    FXbool beginPrint(FXPrinter& job){
+      FXRbDCPrint* dc=dynamic_cast<FXRbDCPrint*>(self);
+      return dc ? dc->beginPrint(job) : self->beginPrint(job);
+      }
+
+    /// Generate print job epilog
+    FXbool endPrint(){
+      FXRbDCPrint* dc=dynamic_cast<FXRbDCPrint*>(self);
+      return dc ? dc->endPrint() : self->endPrint();
+      }
     }
-
-  /// Generate print job prolog
-  FXbool beginPrint(FXPrinter& job);
-
-  /// Generate print job epilog
-  FXbool endPrint();
 
   /// Generate begin of page
   FXbool beginPage(FXuint page=1);

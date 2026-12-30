@@ -80,7 +80,8 @@ VALUE FXRbNewPointerObjCb(void *ptr,swig_type_info* ty){
 
 /**
  * FXRbIsBorrowed() returns true if the specified C++ object is one that
- * FOX owns (i.e. it's borrowed).
+ * FOX owns. This is the case for borrowed objects, but also for callback
+ * objects, which are not registered and are possibly on the stack.
  */
 
 bool FXRbIsBorrowed(void* ptr){
@@ -1967,7 +1968,9 @@ void FXRbDestroyAppSensitiveObjects(){
   FXArray<FXDC*> dcs;
   st_foreach(appSensitiveDCs,st_cbfunc_dc,reinterpret_cast<st_data_t>(&dcs));
   for(FXint j=0;j<dcs.no();j++){
-    delete dcs[j];
+    FXRbDCWindow* dc=dynamic_cast<FXRbDCWindow*>(dcs[j]);
+    if(dc && dc->isOpen()) dc->leak();
+    else delete dcs[j];
     }
 
   FXTRACE((100,"%s:%d: Finished destroying objects that hold references to the FXApp.\n",__FILE__,__LINE__));

@@ -29,18 +29,29 @@
 
 class FXRbDCWindow : public FXDCWindow {
 #include "FXRbDCVirtuals.h"
+private:
+  // Ruby source location where this DC was created
+  FXString srcfile;
+  FXint    srcline;
 public:
   /// Construct for painting in response to expose;
   /// This sets the clip rectangle to the exposed rectangle
-  FXRbDCWindow(FXDrawable* drawable,FXEvent* event) : FXDCWindow(drawable,event){
+  FXRbDCWindow(FXDrawable* drawable,FXEvent* event) : FXDCWindow(drawable,event),srcfile(rb_sourcefile()),srcline(rb_sourceline()){
     FXRbRegisterAppSensitiveObject(this);
     }
 
   /// Construct for normal drawing;
   /// This sets clip rectangle to the whole drawable
-  FXRbDCWindow(FXDrawable* drawable) : FXDCWindow(drawable){
+  FXRbDCWindow(FXDrawable* drawable) : FXDCWindow(drawable),srcfile(rb_sourcefile()),srcline(rb_sourceline()){
     FXRbRegisterAppSensitiveObject(this);
     }
+
+  // Is end() still to be called?
+  bool isOpen() const { return surface!=NULL; }
+
+  // Unregister a DC which wasn't ended and warn about it, but don't destroy it.
+  // The destructor calls end(), but the drawable is possibly already destroyed.
+  void leak();
 
   // Helper for FXDCWindow initialization block
   static VALUE endit(VALUE obj){
@@ -52,6 +63,7 @@ public:
 
   // Mark dependencies for the GC
   static void markfunc(FXDCWindow* self);
+  static void freefunc(FXDCWindow* self);
 
   // Destructor
   virtual ~FXRbDCWindow(){

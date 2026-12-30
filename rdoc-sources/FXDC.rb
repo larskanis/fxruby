@@ -47,6 +47,12 @@ module Fox
   # WYSYWYG may be obtained by using the same identical drawing code in your
   # application regardless of the actual device surface being utilized.
   #
+  # A device context which draws to a real surface must be finished explicitly and must not be
+  # left to the garbage collector.
+  # Use the block form of FXDCWindow.new or call FXDCWindow#end for windows and images.
+  # Use the block form of FXDCPrint#beginPrint or call FXDCPrint#endPrint for print jobs.
+  # FXDC itself has nothing to be finished.
+  #
   # === Drawing (BITBLT) functions
   #
   # +BLT_CLR+::                        D := 0
