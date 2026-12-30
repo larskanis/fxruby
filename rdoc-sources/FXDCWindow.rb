@@ -6,6 +6,10 @@ module Fox
   # Because certain hardware resources are locked down, only one FXDCWindow may be
   # locked on a drawable at any one time.
   #
+  # Each device context must be ended before its drawable is destroyed, either by using the
+  # block form of {#initialize FXDCWindow.new} or by calling {#end}.
+  # Otherwise its system resources are leaked and a warning is printed.
+  #
   class FXDCWindow < FXDC
     #
     # Construct a device context for drawing into a window (specified by _drawable_).

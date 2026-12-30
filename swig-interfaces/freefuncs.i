@@ -52,9 +52,9 @@
  */
 
 %freefunc FXChore "FXRbUnregisterRubyObj";
-%freefunc FXDC "FXRbUnregisterRubyObj";
-%freefunc FXDCPrint "FXRbUnregisterRubyObj";
-%freefunc FXDCWindow "FXRbUnregisterRubyObj";
+%freefunc FXDC "FXRbDC::freefunc";
+%freefunc FXDCPrint "FXRbDCPrint::freefunc";
+%freefunc FXDCWindow "FXRbDCWindow::freefunc";
 %freefunc FXEvent "FXRbUnregisterRubyObj";
 %freefunc FXExtentd "FXRbUnregisterRubyObj";
 %freefunc FXExtentf "FXRbUnregisterRubyObj";

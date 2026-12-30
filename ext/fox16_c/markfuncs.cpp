@@ -1495,18 +1495,66 @@ void FXRbMemoryStream::markfunc(FXMemoryStream *self){
 
 void FXRbDC::markfunc(FXDC *self){
   FXTRACE((100,"FXRbDC::markfunc() %p\n",self));
+  // FXRbIsBorrowed() is also true for unregistered callback objects,
+  // which are possibly on the stack and no longer valid.
+  if(self && !FXRbIsBorrowed(self)){
+    FXRbGcMark(self->FXDC::getApp());
+    FXRbGcMark(self->FXDC::getFont());
+    FXRbGcMark(self->FXDC::getTile());
+    FXRbGcMark(self->FXDC::getStippleBitmap());
+    }
+  }
+
+
+void FXRbDC::freefunc(FXDC *self){
+  if(self && !FXRbIsBorrowed(self)) delete self; // also unregisters it
+  else FXRbUnregisterRubyObj(self);
   }
 
 
 void FXRbDCWindow::markfunc(FXDCWindow *self){
   FXTRACE((100,"FXRbDCWindow::markfunc() %p\n",self));
   FXRbDC::markfunc(self);
+  if(self && !FXRbIsBorrowed(self)) FXRbGcMark(static_cast<FXRbDCWindow*>(self)->surface);
+  }
+
+
+void FXRbDCWindow::freefunc(FXDCWindow *self){
+  // FXRbIsBorrowed() is also true for unregistered callback objects,
+  // which are possibly on the stack of libfox and must not be touched.
+  if(self==0 || FXRbIsBorrowed(self)) FXRbUnregisterRubyObj(self);
+  else if(static_cast<FXRbDCWindow*>(self)->isOpen()) static_cast<FXRbDCWindow*>(self)->leak();
+  else delete self; // also unregisters it
+  }
+
+
+void FXRbWarnNotEnded(const FXString& srcfile,FXint srcline,const FXchar* message){
+  static FXStringDict warned;
+  // Warn only once per source location and respect "ruby -W0".
+  // This is called in GC, so that rb_warn() can't be used.
+  FXString location=srcfile+":"+FXStringVal(srcline);
+  if(!NIL_P(ruby_verbose) && !warned.find(location.text())){
+    warned.insert(location.text(),"");
+    fprintf(stderr,"%s: warning: %s\n",location.text(),message);
+    }
+  }
+
+
+void FXRbDCWindow::leak(){
+  FXRbUnregisterRubyObj(this);
+  FXRbUnregisterAppSensitiveObject(this);
+  FXRbWarnNotEnded(srcfile,srcline,"FXDCWindow was not ended and leaks system resources. Call FXDCWindow#end or use the block form of FXDCWindow.new");
   }
 
 
 void FXRbDCPrint::markfunc(FXDCPrint *self){
   FXTRACE((100,"FXRbDCPrint::markfunc() %p\n",self));
   FXRbDC::markfunc(self);
+  }
+
+
+void FXRbDCPrint::freefunc(FXDCPrint *self){
+  FXRbDC::freefunc(self);
   }
 
 

@@ -1,5 +1,7 @@
 require 'test/unit'
 require 'fox16'
+require 'open3'
+require 'rbconfig'
 
 module Fox
   class TestCase < Test::Unit::TestCase
@@ -28,6 +30,27 @@ module Fox
     # Return a reference to the main window
     def mainWindow
       @theMainWindow
+    end
+
+    # Run the given code in a dedicated process, make sure that it exits cleanly
+    # and return its output.
+    # This is useful since memory errors often show up when the process exits.
+    def assert_clean_exit(code)
+      script = <<~EOT
+        require 'fox16'
+        include Fox
+        app = FXApp.new('#{self.class.name}', 'FXRuby')
+        win = FXMainWindow.new(app, '#{self.class.name}', width: 100, height: 100)
+        app.create
+        #{code}
+        puts "finished"
+      EOT
+      libs = $LOAD_PATH.flat_map { |path| ["-I", path] }
+      out, status = Open3.capture2e(RbConfig.ruby, *libs, "-e", script)
+      assert(status.success?, "process failed with #{status}:\n#{out}")
+      assert_match(/^finished$/, out)
+      assert_no_match(/X Error|\[BUG\]|FXASSERT/, out)
+      out
     end
 
     # Override the base class version of default_test() so that
