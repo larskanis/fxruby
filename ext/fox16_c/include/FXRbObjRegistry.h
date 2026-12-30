@@ -84,8 +84,9 @@ public:
   VALUE GetRubyObj(const void *foxObj,bool alsoBorrowed, bool in_gc_mark=false);
 
   /**
-  * FXRbIsBorrowed() returns true if the specified C++ object is one that
-  * FOX owns (i.e. it's borrowed).
+  * IsBorrowed() returns true if the specified C++ object is one that
+  * FOX owns. This is the case for borrowed objects, but also for callback
+  * objects, which are not registered and are possibly on the stack.
   */
   bool IsBorrowed(void* ptr);
 

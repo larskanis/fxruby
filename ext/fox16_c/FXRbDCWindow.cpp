@@ -118,7 +118,8 @@ VALUE FXRbDCWindow::endit(VALUE obj){
 
 void FXRbDCWindow::freefunc(FXDCWindow* self){
   if(self!=0){
-    // DCs created by libfox are possibly on the stack and must not be touched
+    // FXRbIsBorrowed() is also true for unregistered callback objects,
+    // which are possibly on the stack of libfox and must not be touched.
     if(FXRbIsBorrowed(self)){
       FXRbUnregisterRubyObj(self);
       return;

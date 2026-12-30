@@ -80,7 +80,8 @@ VALUE FXRbNewPointerObjCb(void *ptr,swig_type_info* ty){
 
 /**
  * FXRbIsBorrowed() returns true if the specified C++ object is one that
- * FOX owns (i.e. it's borrowed).
+ * FOX owns. This is the case for borrowed objects, but also for callback
+ * objects, which are not registered and are possibly on the stack.
  */
 
 bool FXRbIsBorrowed(void* ptr){
