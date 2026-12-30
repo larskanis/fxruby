@@ -23,4 +23,42 @@ class TC_FXWindow < Fox::TestCase
   def test_width_invalid
     assert_raise(TypeError){ @window.width = nil }
   end
+
+  # Child windows must not call methods of their parents, when they are garbage collected
+  def test_exit_with_nested_windows
+    assert_clean_exit(<<~EOT)
+      class MyFrame < FXVerticalFrame
+        def recalc; super; end
+        def changeFocus(child); super; end
+      end
+      pane = FXMenuPane.new(win)
+      20.times do |i|
+        FXMenuCommand.new(pane, "command\tCtl-\#{(65+i).chr}")
+        FXMenuCheck.new(pane, "check\tAlt-\#{(65+i).chr}")
+        FXMenuRadio.new(pane, "radio\tCtl-Alt-\#{(65+i).chr}")
+      end
+      fields = 40.times.flat_map do
+        frame = MyFrame.new(MyFrame.new(win))
+        10.times.map { FXTextField.new(frame, 5) }
+      end
+      win.create
+      fields.each(&:setFocus)
+      GC.start
+    EOT
+  end
+
+  def test_remove_child_calls_recalc
+    parent = Class.new(FXVerticalFrame) do
+      attr_reader :recalcs
+      def recalc
+        @recalcs = @recalcs.to_i + 1
+        super
+      end
+    end.new(mainWindow)
+    child = FXFrame.new(parent)
+    before = parent.recalcs.to_i
+    assert_equal(true, parent.removeChild(child))
+    assert_operator(parent.recalcs.to_i, :>, before)
+    assert_equal(0, parent.numChildren)
+  end
 end
