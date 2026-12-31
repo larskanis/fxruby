@@ -158,6 +158,9 @@ extern void* FXRbGetExpectedData(VALUE recv,FXSelector key,VALUE data);
 // Returns the name of the message handler function (or NULL)
 ID FXRbLookupHandler_gvlcb(FXObject* recv,FXSelector key);
 
+// Returned by FXRbLookupHandler() if the message must be ignored
+const ID FXRbIgnoreMessage=~static_cast<ID>(0);
+
 // Handle this message
 long FXRbHandleMessage_gvlcb(FXObject* recv,ID func,FXObject* sender,FXSelector key,void* data);
 
@@ -756,6 +759,7 @@ void FXRbCallDCDrawMethod_gvlcb(FXDC* recv, const char * func, FXint x,FXint y,c
   const FX::FXMetaClass classname::metaClass(#classname,classname::manufacture,&baseclassname::metaClass,mapping,nmappings,sizeof(classname::FXMapEntry)); \
   long classname::handle(FXObject* sender,FXSelector key,void* ptr){ \
     ID func=FXRbLookupHandler(this,key); \
+    if(func==FXRbIgnoreMessage) return 0; \
     if(func!=0){ \
       return FXRbHandleMessage(this,func,sender,key,ptr); \
       } \

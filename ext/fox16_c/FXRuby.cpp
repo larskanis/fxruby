@@ -1102,8 +1102,16 @@ static ID id_assocs;
  * receiver and message (type, id) combination and return it;
  * or return zero if the designated receiver doesn't handle this
  * message.
+ *
+ * Return FXRbIgnoreMessage while objects are freed by the GC. On Windows destroying
+ * a window also destroys the windows owned by it (like menu panes), which receive
+ * SEL_DESTROY immediately. Their Ruby objects are possibly already freed and neither
+ * Ruby code nor overloaded functions may be called in GC.
+ * This is checked here and not in handle(), since the GVL is required. Otherwise
+ * messages would get lost, if another thread runs the GC at the same time.
  */
 ID FXRbLookupHandler_gvlcb(FXObject* recv,FXSelector key){
+  if(rb_during_gc()) return FXRbIgnoreMessage;
   FXTRACE((100,"FXRbLookupHandler(recv=%p(%s),FXSEL(%d,%d))\n",recv,recv->getClassName(),FXSELTYPE(key),FXSELID(key)));
   ID id=0;
   VALUE rubyObj=to_ruby(recv);
