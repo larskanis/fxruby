@@ -88,11 +88,16 @@ bool FXRbIsBorrowed(void* ptr){
   return FXRbObjRegistry::main.IsBorrowed(ptr);
 }
 
+int FXRbFreeGuard::depth = 0;
+
+/**
+ * Returns true while objects are freed by the GC, so that no Ruby code may be called.
+ *
+ * Ruby < 3.3 frees the remaining objects at process exit after the GC phase is finished,
+ * so that rb_during_gc() is false in this case. Therefore FXRbFreeGuard is checked as well.
+ */
 bool FXRbIsInGC(const void* ptr){
-  if( rb_during_gc() ){
-    return true;
-  }
-  return false;
+  return rb_during_gc() || FXRbFreeGuard::depth>0;
 }
 
 
@@ -1111,7 +1116,7 @@ static ID id_assocs;
  * messages would get lost, if another thread runs the GC at the same time.
  */
 ID FXRbLookupHandler_gvlcb(FXObject* recv,FXSelector key){
-  if(rb_during_gc()) return FXRbIgnoreMessage;
+  if(FXRbIsInGC(recv)) return FXRbIgnoreMessage;
   FXTRACE((100,"FXRbLookupHandler(recv=%p(%s),FXSEL(%d,%d))\n",recv,recv->getClassName(),FXSELTYPE(key),FXSELID(key)));
   ID id=0;
   VALUE rubyObj=to_ruby(recv);

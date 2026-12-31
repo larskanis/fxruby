@@ -68,6 +68,13 @@ VALUE FXRbNewPointerObjCb(void *ptr, swig_type_info *typeinfo);
 bool FXRbIsBorrowed(void* ptr);
 bool FXRbIsInGC(const void* ptr);
 
+// Marks the time while the destructor of a garbage collected object runs, see FXRbIsInGC()
+struct FXRbFreeGuard {
+  static int depth;
+  FXRbFreeGuard(){ depth++; }
+  ~FXRbFreeGuard(){ depth--; }
+  };
+
 // Wrapper around SWIG_TypeQuery()
 swig_type_info *FXRbTypeQuery(const char *name);
 
