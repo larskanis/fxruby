@@ -21,7 +21,7 @@ jobs:
           - os: ubuntu
             ruby: "head"
           - os: ubuntu
-            ruby: "4.0"
+            ruby: "4.1"
           - os: ubuntu
             ruby: "3.0"
           - os: macos
@@ -42,9 +42,9 @@ jobs:
       - name: install latest swig
         if: matrix.os != 'windows'
         run: |
-          wget http://prdownloads.sourceforge.net/swig/swig-4.5.0.tar.gz
-          tar xf swig-4.5.0.tar.gz
-          cd swig-4.5.0
+          wget http://prdownloads.sourceforge.net/swig/swig-4.5.1.tar.gz
+          tar xf swig-4.5.1.tar.gz
+          cd swig-4.5.1
           ./configure -without-alllang --with-ruby
           make -j`nproc`
           sudo make install

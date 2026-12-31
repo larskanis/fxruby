@@ -24,13 +24,13 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
 
       - name: install latest swig
         run: |
-          wget http://prdownloads.sourceforge.net/swig/swig-4.5.0.tar.gz
-          tar xf swig-4.5.0.tar.gz
-          cd swig-4.5.0
+          wget http://prdownloads.sourceforge.net/swig/swig-4.5.1.tar.gz
+          tar xf swig-4.5.1.tar.gz
+          cd swig-4.5.1
           ./configure -without-alllang --with-ruby
           make -j`nproc`
           sudo make install
@@ -61,10 +61,10 @@ jobs:
       matrix:
         include:
           - os: windows-11-arm
-            ruby: "4.0"
+            ruby: "4.1"
             platform: "aarch64-mingw-ucrt"
           - os: windows-latest
-            ruby: "4.0"
+            ruby: "4.1"
             platform: "x64-mingw-ucrt"
           - os: windows-latest
             ruby: "3.1.7-1"
