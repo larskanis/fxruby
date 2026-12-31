@@ -116,4 +116,9 @@ class TC_FXApp2 < Fox::TestCase
 
     assert_equal 10, count
   end
+
+  # The registry is owned by the app and must be released properly, when the app is freed at exit
+  def test_exit_with_registry_used
+    assert_clean_exit("app.reg")
+  end
 end
