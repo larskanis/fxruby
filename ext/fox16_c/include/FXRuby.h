@@ -161,6 +161,48 @@ ID FXRbLookupHandler_gvlcb(FXObject* recv,FXSelector key);
 // Returned by FXRbLookupHandler() if the message must be ignored
 const ID FXRbIgnoreMessage=~static_cast<ID>(0);
 
+/**
+ * Guard for static functions like FXMessageBox::question(), which run a modal dialog
+ * located on the C stack.
+ *
+ * A Ruby exception raised in a message handler must not jump over these functions, since
+ * the dialog would remain in the window tree without being destructed. Therefore the
+ * exception is caught, the modal loop is terminated, so that the function returns
+ * regularly, and the exception is raised again afterwards.
+ *
+ * Limitation: If a message handler starts another event loop while the dialog is open,
+ * for instance per FXDialogBox#execute in a timeout, then an exception raised in there
+ * jumps over this inner loop. FXApp still refers to it afterwards, which can crash.
+ */
+class FXRbStaticDialogGuard : public FXObject {
+  FXDECLARE(FXRbStaticDialogGuard)
+private:
+  FXRbStaticDialogGuard *upper;       // Guard which was active before
+  VALUE                  error;       // Exception to raise after the dialog is closed
+  int                    state;       // State of rb_protect() or 0 if nothing was raised
+  static FXRbStaticDialogGuard *current;
+private:
+  FXRbStaticDialogGuard(const FXRbStaticDialogGuard&);
+  FXRbStaticDialogGuard &operator=(const FXRbStaticDialogGuard&);
+public:
+  enum { ID_STOP=1 };
+  long onStop(FXObject*,FXSelector,void*);
+public:
+  FXRbStaticDialogGuard();
+
+  // The guard of the innermost dialog or NULL, if the running event loop isn't guarded
+  static FXRbStaticDialogGuard* active(){ return current; }
+
+  // Has an exception been caught, so that the dialog is about to be closed?
+  bool isStopping() const { return state!=0; }
+
+  // Call func and catch any exceptions
+  VALUE protect(VALUE (*func)(VALUE),VALUE args);
+
+  // End of the guarded function. Returns the state to be passed to rb_jump_tag() or 0.
+  int leave();
+  };
+
 // Handle this message
 long FXRbHandleMessage_gvlcb(FXObject* recv,ID func,FXObject* sender,FXSelector key,void* data);
 

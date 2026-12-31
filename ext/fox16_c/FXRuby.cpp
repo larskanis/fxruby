@@ -1178,8 +1178,67 @@ static VALUE handle_rescue(VALUE args,VALUE error){
 FXbool FXRbCatchExceptions=FALSE;
 
 
+FXDEFMAP(FXRbStaticDialogGuard) FXRbStaticDialogGuardMap[]={
+  FXMAPFUNC(SEL_TIMEOUT,FXRbStaticDialogGuard::ID_STOP,FXRbStaticDialogGuard::onStop)
+  };
+
+FXIMPLEMENT(FXRbStaticDialogGuard,FXObject,FXRbStaticDialogGuardMap,ARRAYNUMBER(FXRbStaticDialogGuardMap))
+
+FXRbStaticDialogGuard* FXRbStaticDialogGuard::current=0;
+
+
+FXRbStaticDialogGuard::FXRbStaticDialogGuard():upper(current),error(Qnil),state(0){
+  current=this;
+  }
+
+
+// This is called by the event loop of the dialog, so that no other loop is stopped.
+// The dialog can run several nested loops, so repeat until the function returns.
+long FXRbStaticDialogGuard::onStop(FXObject*,FXSelector,void*){
+  FXApp* app=FXApp::instance();
+  app->stopModal();
+  app->addTimeout(this,ID_STOP,0);
+  return 1;
+  }
+
+
+VALUE FXRbStaticDialogGuard::protect(VALUE (*func)(VALUE),VALUE args){
+  // Event loops started by Ruby code in func are not guarded, so that exceptions pass them
+  current=0;
+  int st=0;
+  VALUE retval=rb_protect(func,args,&st);
+  current=this;
+  if(st){
+    state=st;
+    error=rb_errinfo();
+    FXApp::instance()->addTimeout(this,ID_STOP,0);
+    return Qnil;
+    }
+  return retval;
+  }
+
+
+int FXRbStaticDialogGuard::leave(){
+  current=upper;
+  if(state){
+    FXApp::instance()->removeTimeout(this,ID_STOP);
+    // It's an internal object in case of throw
+    if(!SPECIAL_CONST_P(error) && BUILTIN_TYPE(error)!=T_IMEMO) rb_set_errinfo(error);
+    }
+  return state;
+  }
+
+
+static VALUE handle_body_rescue(VALUE args){
+  return rb_rescue2(handle_body, args, handle_rescue, Qnil, rb_eStandardError, rb_eNameError, 0);
+  }
+
+
 // Call the designated function and return its result (which should be a long).
 long FXRbHandleMessage_gvlcb(FXObject* recv,ID func,FXObject* sender,FXSelector key,void* ptr){
+  FXRbStaticDialogGuard* guard=FXRbStaticDialogGuard::active();
+  if(guard && guard->isStopping()) return 0;
+
   FXRbHandleArgs hArgs;
   hArgs.recv=to_ruby_cb(recv);
   hArgs.sender=to_ruby_cb(sender);
@@ -1191,13 +1250,12 @@ long FXRbHandleMessage_gvlcb(FXObject* recv,ID func,FXObject* sender,FXSelector 
 
   FXTRACE((100,"FXRbHandleMessage(recv=%p(%s),FXSEL(%s,%d)\n",recv,recv->getClassName(),FXDebugTarget::messageTypeName[FXSELTYPE(key)],FXSELID(key)));
 
-  if(FXRbCatchExceptions){
-    retval=rb_rescue2(handle_body, reinterpret_cast<VALUE>(&hArgs),
-                      handle_rescue, Qnil,
-                      rb_eStandardError, rb_eNameError, 0);
+  VALUE (*body)(VALUE)=FXRbCatchExceptions ? handle_body_rescue : handle_body;
+  if(guard){
+    retval=guard->protect(body,reinterpret_cast<VALUE>(&hArgs));
     }
   else{
-    retval=handle_body(reinterpret_cast<VALUE>(&hArgs));
+    retval=body(reinterpret_cast<VALUE>(&hArgs));
     }
 
   /**

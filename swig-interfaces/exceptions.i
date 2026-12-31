@@ -247,3 +247,32 @@ DO_CLASS_SETUP(FXXBMImage)
 DO_CLASS_SETUP(FXXPMIcon)
 DO_CLASS_SETUP(FXXPMImage)
 
+/**
+ * These functions run a modal dialog located on the C stack, so that exceptions
+ * must not jump over them (see FXRbStaticDialogGuard).
+ */
+%define STATIC_DIALOG(func)
+%exception func {
+  int state;
+  {
+    FXRbStaticDialogGuard guard;
+    $action
+    state=guard.leave();
+  }
+  if(state) rb_jump_tag(state);
+}
+%enddef
+
+STATIC_DIALOG(FXChoiceBox::ask)
+STATIC_DIALOG(FXDirDialog::getOpenDirectory)
+STATIC_DIALOG(FXFileDialog::getOpenDirectory)
+STATIC_DIALOG(FXFileDialog::getOpenFilename)
+STATIC_DIALOG(FXFileDialog::getOpenFilenames)
+STATIC_DIALOG(FXFileDialog::getSaveFilename)
+STATIC_DIALOG(FXInputDialog::getInteger)
+STATIC_DIALOG(FXInputDialog::getReal)
+STATIC_DIALOG(FXInputDialog::getString)
+STATIC_DIALOG(FXMessageBox::error)
+STATIC_DIALOG(FXMessageBox::information)
+STATIC_DIALOG(FXMessageBox::question)
+STATIC_DIALOG(FXMessageBox::warning)
