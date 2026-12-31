@@ -172,7 +172,7 @@ FXRbApp::~FXRbApp(){
   FXRbDestroyAppSensitiveObjects();
   myRegistry=FXRbGetRubyObj(&(reg()),true);
   if(!NIL_P(myRegistry)){
-    FXRbConvertPtr(myRegistry, FXRbTypeQuery("FXApp *"), SWIG_POINTER_RELEASE);
+    FXRbUnregisterRubyObj(&(reg()));
     }
   FXRbUnregisterRubyObj(this);
   }
