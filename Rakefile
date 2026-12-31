@@ -185,7 +185,9 @@ namespace :gem do
       debug = "FXRUBY_MINGW_DEBUG=#{ENV['FXRUBY_MINGW_DEBUG'].inspect}" if ENV['FXRUBY_MINGW_DEBUG']
       RakeCompilerDock.sh <<-EOT, platform: plat
         sudo mkdir -p /__w/mingw-w64-gcc-xpack/mingw-w64-gcc-xpack/build/linux-arm64/application/x86_64-w64-mingw32/lib/../lib/ &&
+        sudo mkdir -p /__w/mingw-w64-gcc-xpack/mingw-w64-gcc-xpack/build/linux-x64/application/x86_64-w64-mingw32/lib/../lib/ &&
         (sudo ln /xpack-mingw/x86_64-w64-mingw32/lib/libstdc++.la /__w/mingw-w64-gcc-xpack/mingw-w64-gcc-xpack/build/linux-arm64/application/x86_64-w64-mingw32/lib/../lib/libstdc++.la || true) &&
+        (sudo ln /xpack-mingw/x86_64-w64-mingw32/lib/libstdc++.la /__w/mingw-w64-gcc-xpack/mingw-w64-gcc-xpack/build/linux-x64/application/x86_64-w64-mingw32/lib/../lib/libstdc++.la || true) &&
         sudo apt-get update &&
         sudo apt-get install -y yasm libtool m4 automake &&
         bundle config set without test &&
