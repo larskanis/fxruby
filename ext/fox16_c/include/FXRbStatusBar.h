@@ -41,6 +41,9 @@ public:
 
   // Destructor
   virtual ~FXRbStatusBar(){
+    // These children are created by libfox, so that they don't unregister themselves
+    FXRbUnregisterRubyObj(getStatusLine());
+    FXRbUnregisterRubyObj(getDragCorner());
     FXRbUnregisterRubyObj(this);
     }
 
