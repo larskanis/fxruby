@@ -1269,9 +1269,20 @@ void FXRbOptionMenu::markfunc(FXOptionMenu *self){
   }
 
 
+// The icon of a message box is shown by a label, which is created by libfox.
+// There is no Ruby object for this label, so that nobody else marks the icon.
+static void markLabelIcons(FXWindow* window){
+  for(FXWindow* child=window->getFirst(); child; child=child->getNext()){
+    if(child->isMemberOf(FXMETACLASS(FXLabel))) FXRbGcMark(static_cast<FXLabel*>(child)->FXLabel::getIcon());
+    markLabelIcons(child);
+    }
+  }
+
+
 void FXRbMessageBox::markfunc(FXMessageBox *self){
   FXTRACE((100,"FXRbMessageBox::markfunc() %p\n",self));
   FXRbDialogBox::markfunc(self);
+  if(self) markLabelIcons(self);
   }
 
 
