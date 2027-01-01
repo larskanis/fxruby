@@ -61,4 +61,27 @@ class TC_FXWindow < Fox::TestCase
     assert_operator(parent.recalcs.to_i, :>, before)
     assert_equal(0, parent.numChildren)
   end
+
+  # On Windows menu panes are destroyed together with their owner window and receive SEL_DESTROY.
+  # This must not call Ruby code, if the Ruby objects of the panes are freed before the app.
+  def test_exit_with_menu_panes_freed_before_app
+    # The final GC frees objects in memory order, so place the app behind the panes
+    script = <<~EOT
+      require 'fox16'
+      include Fox
+      junk = Array.new(20000){ FXPoint.new }
+      app = FXApp.new('#{self.class.name}', 'FXRuby')
+      junk = nil
+      GC.start
+      win = FXMainWindow.new(app, '#{self.class.name}')
+      filler = []
+      50.times do
+        FXMenuCommand.new(FXMenuPane.new(win), "command")
+        filler.concat(Array.new(400){ FXPoint.new })
+      end
+      app.create
+      puts "finished"
+    EOT
+    assert_script_exits_cleanly(script)
+  end
 end
