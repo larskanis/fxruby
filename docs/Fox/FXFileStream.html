@@ -161,6 +161,38 @@
 
   
     <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#open-class_method" title="open (class method)">.<strong>open</strong>(filename, save_or_load, size = 8192, container = nil)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Construct a new FXFileStream object with the specified data flow direction (<em>save_or_load</em>) and <em>container</em> object.</p></div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -318,6 +350,89 @@
   </div>
 
 
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="open-class_method">
+  
+    .<strong>open</strong>(filename, save_or_load, size = 8192, container = nil)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Construct a new FXFileStream object with the specified data flow
+direction (<em>save_or_load</em>) and <em>container</em> object.
+If an optional code block is given, it will be passed this file
+stream as an argument, and the file stream will automatically be
+closed when the block terminates.
+If no code block is provided, this method just returns the
+new file stream in an opened state.</p>
+<p>Raises <span class='object_link'><a href="FXStreamNoWriteError.html" title="Fox::FXStreamNoWriteError (class)">Fox::FXStreamNoWriteError</a></span> if <em>save_or_load</em> is <code>FXStreamSave</code>
+but the file cannot be opened for writing. Raises <span class='object_link'><a href="FXStreamNoReadError.html" title="Fox::FXStreamNoReadError (class)">Fox::FXStreamNoReadError</a></span>
+if <em>save_or_load</em> is <code>FXStreamLoad</code> but the file cannot be opened
+for reading.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/fox16/iterators.rb', line 283</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='comma'>,</span> <span class='id identifier rubyid_save_or_load'>save_or_load</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='op'>=</span><span class='int'>8192</span><span class='comma'>,</span> <span class='id identifier rubyid_container'>container</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span> <span class='comment'># :yields: theFileStream
+</span>  <span class='id identifier rubyid_fstream'>fstream</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileStream (class)">FXFileStream</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Fox::FXFileStream#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_container'>container</span><span class='rparen'>)</span>
+  <span class='kw'>if</span> <span class='id identifier rubyid_fstream'>fstream</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='comma'>,</span> <span class='id identifier rubyid_save_or_load'>save_or_load</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='rparen'>)</span>
+  	<span class='kw'>if</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
+  	  <span class='kw'>begin</span>
+  	    <span class='kw'>yield</span> <span class='id identifier rubyid_fstream'>fstream</span>
+  	  <span class='kw'>ensure</span>
+  	    <span class='id identifier rubyid_fstream'>fstream</span><span class='period'>.</span><span class='id identifier rubyid_close'>close</span>
+  	  <span class='kw'>end</span>
+  	<span class='kw'>else</span>
+  	  <span class='id identifier rubyid_fstream'>fstream</span>
+  	<span class='kw'>end</span>
+  <span class='kw'>else</span>
+    <span class='comment'># FXFileStream#open returned false, so report error
+</span>  	<span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="FXStreamError.html" title="Fox::FXStreamError (class)">FXStreamError</a></span></span><span class='period'>.</span><span class='id identifier rubyid_makeStreamError'><span class='object_link'><a href="FXStreamError.html#makeStreamError-class_method" title="Fox::FXStreamError.makeStreamError (method)">makeStreamError</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_fstream'>fstream</span><span class='period'>.</span><span class='id identifier rubyid_status'>status</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -373,9 +488,9 @@ for the file I/O; the buffer must be at least 16 bytes. Returns
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:44 2027 by
+  Generated on Fri Jan  1 20:50:07 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

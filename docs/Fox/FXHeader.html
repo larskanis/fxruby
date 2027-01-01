@@ -138,6 +138,7 @@ A single click on a split causes a message of type SEL_CLICKED to be sent to the
 target; a typical response to this message would be to adjust the size of
 the split to fit the contents displayed underneath it.
 The contents may be scrolled by calling setPosition().</p>
+<p><img src="../images/FXHeader.png" alt="FXHeader" /></p>
 <h3 id="Events">Events</h3>
 <p>The following messages are sent by FXHeader to its target:</p>
 <dl>
@@ -153,9 +154,9 @@ indicating the index of the current item.</p></dd>
 <dd><p>sent when a header item is clicked; the message data is an integer
 indicating the index of the current item.</p></dd>
 <dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dd><p>sent when the left mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
 <dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dd><p>sent when the left mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
 <dt><code>SEL_REPLACED</code></dt>
 <dd><p>sent when a header item is about to be replaced; the message data is an Integer indicating the index of the item to be replaced.</p></dd>
 <dt><code>SEL_INSERTED</code></dt>
@@ -411,7 +412,7 @@ indicating the index of the current item.</p></dd>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#appendItem-instance_method" title="#appendItem (instance method)">#<strong>appendItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; Object </a>
+      <a href="#appendItem-instance_method" title="#appendItem (instance method)">#<strong>appendItem</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -425,7 +426,7 @@ indicating the index of the current item.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Append a new item with the specified text, icon, size and user data object, and return the index of the appended item.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -601,7 +602,7 @@ indicating the index of the current item.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Override Enumerable#first with <span class='object_link'><a href="FXWindow.html#first-instance_method" title="Fox::FXWindow#first (method)">Fox::FXWindow#first</a></span> for backwards compatibility.</p></div></span>
   
 </li>
 
@@ -645,7 +646,7 @@ indicating the index of the current item.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return the item (a FXHeaderItem instance) at the given index.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the item (a <span class='object_link'><a href="FXHeaderItem.html" title="Fox::FXHeaderItem (class)">FXHeaderItem</a></span> instance) at the given index.</p></div></span>
   
 </li>
 
@@ -755,7 +756,7 @@ indicating the index of the current item.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return item justification for the item at <em>index</em>, one of <code>LEFT</code>, <code>RIGHT</code>, <code>CENTER_X</code>, <code>TOP</code>, <code>BOTTOM</code> or <code>CENTER_Y</code>.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Return item justification for the item at <em>index</em>, one of FXHeaderItem::LEFT, FXHeaderItem::RIGHT, FXHeaderItem::CENTER_X, FXHeaderItem::TOP, FXHeaderItem::BOTTOM or FXHeaderItem::CENTER_Y.</p></div></span>
   
 </li>
 
@@ -853,7 +854,7 @@ indicating the index of the current item.</p></dd>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#insertItem-instance_method" title="#insertItem (instance method)">#<strong>insertItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; Object </a>
+      <a href="#insertItem-instance_method" title="#insertItem (instance method)">#<strong>insertItem</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -867,7 +868,7 @@ indicating the index of the current item.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Insert a new item at the specified <em>index</em> with the specified text, icon, size and user data object, and return the index of the inserted item.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -919,7 +920,7 @@ indicating the index of the current item.</p></dd>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#prependItem-instance_method" title="#prependItem (instance method)">#<strong>prependItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; Object </a>
+      <a href="#prependItem-instance_method" title="#prependItem (instance method)">#<strong>prependItem</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -933,7 +934,7 @@ indicating the index of the current item.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Prepend a new item with the specified text, icon, size and user data object, and return the index of the appended item.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -985,7 +986,7 @@ indicating the index of the current item.</p></dd>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#setItem-instance_method" title="#setItem (instance method)">#<strong>setItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; Object </a>
+      <a href="#setItem-instance_method" title="#setItem (instance method)">#<strong>setItem</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -999,7 +1000,7 @@ indicating the index of the current item.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Replace the item at <em>index</em> with a new item with the specified text, icon, size and user data object, and return the index of the replaced item.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -1203,7 +1204,7 @@ indicating the index of the current item.</p></dd>
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
   
   
@@ -1279,11 +1280,11 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-164
-165</pre>
+166
+167</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 164</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 166</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='id identifier rubyid_target'>target</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_selector'>selector</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='op'>=</span><span class='const'>HEADER_NORMAL</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_padLeft'>padLeft</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='comma'>,</span> <span class='id identifier rubyid_padRight'>padRight</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='comma'>,</span> <span class='id identifier rubyid_padTop'>padTop</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='comma'>,</span> <span class='id identifier rubyid_padBottom'>padBottom</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='rparen'>)</span> <span class='comment'># :yields: theHeader
 </span><span class='kw'>end</span></pre>
@@ -1323,12 +1324,12 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-150
-151
-152</pre>
+152
+153
+154</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 150</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 152</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
   <span class='ivar'>@font</span>
@@ -1364,12 +1365,12 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-156
-157
-158</pre>
+158
+159
+160</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 156</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 158</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_headerStyle'>headerStyle</span>
   <span class='ivar'>@headerStyle</span>
@@ -1405,12 +1406,12 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-159
-160
-161</pre>
+161
+162
+163</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 159</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 161</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_helpText'>helpText</span>
   <span class='ivar'>@helpText</span>
@@ -1446,12 +1447,12 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-141
-142
-143</pre>
+143
+144
+145</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 141</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 143</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numItems'>numItems</span>
   <span class='ivar'>@numItems</span>
@@ -1487,12 +1488,12 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-147
-148
-149</pre>
+149
+150
+151</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 147</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 149</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_position'>position</span>
   <span class='ivar'>@position</span>
@@ -1528,12 +1529,12 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-153
-154
-155</pre>
+155
+156
+157</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 153</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 155</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_textColor'>textColor</span>
   <span class='ivar'>@textColor</span>
@@ -1569,12 +1570,12 @@ indicating the index of the current item.</p></dd>
       <pre class="lines">
 
 
-144
-145
-146</pre>
+146
+147
+148</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 144</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 146</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_totalSize'>totalSize</span>
   <span class='ivar'>@totalSize</span>
@@ -1594,13 +1595,49 @@ indicating the index of the current item.</p></dd>
       <div class="method_details first">
   <h3 class="signature first" id="appendItem-instance_method">
   
-    #<strong>appendItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>appendItem</strong>(item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>appendItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>appendItem</strong>(item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Append a (possibly subclassed) item to the list and return the index
+of the appended item.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the header's
+message target after the item is appended.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>appendItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Append a new item with the specified text, icon, size and user data object,
 and return the index of the appended item.
@@ -1612,18 +1649,24 @@ message target after the item is appended.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-230</pre>
+231</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 230</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 231</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_appendItem'>appendItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_appendItem'>appendItem</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -1838,10 +1881,10 @@ before each item is removed.</p>
       <pre class="lines">
 
 
-277</pre>
+267</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 277</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 267</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearItems'>clearItems</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1922,10 +1965,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-262</pre>
+252</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 262</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 252</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_extractItem'>extractItem</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1958,10 +2001,10 @@ Returns the number of items appended.</p>
       <pre class="lines">
 
 
-204</pre>
+203</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 204</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 203</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillItems'>fillItems</span><span class='lparen'>(</span><span class='id identifier rubyid_strings'>strings</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1980,7 +2023,7 @@ Returns the number of items appended.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
+    <p>Override Enumerable#first with <span class='object_link'><a href="FXWindow.html#first-instance_method" title="Fox::FXWindow#first (method)">Fox::FXWindow#first</a></span> for backwards compatibility.</p>
 
   </div>
 </div>
@@ -2036,10 +2079,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-350</pre>
+340</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 350</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 340</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getArrowDir'>getArrowDir</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2058,7 +2101,7 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Return the item (a FXHeaderItem instance) at the given index.
+    <p>Return the item (a <span class='object_link'><a href="FXHeaderItem.html" title="Fox::FXHeaderItem (class)">Fox::FXHeaderItem</a></span> instance) at the given index.
 Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
@@ -2072,10 +2115,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-171</pre>
+173</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 171</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 173</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItem'>getItem</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2110,10 +2153,10 @@ header.</p>
       <pre class="lines">
 
 
-179</pre>
+181</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 179</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 181</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemAt'>getItemAt</span><span class='lparen'>(</span><span class='id identifier rubyid_coord'>coord</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2146,10 +2189,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-332</pre>
+322</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 332</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 322</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemData'>getItemData</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2182,10 +2225,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-301</pre>
+291</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 301</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 291</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemIcon'>getItemIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2219,10 +2262,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-384</pre>
+375</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 384</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 375</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemIconPosition'>getItemIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2242,7 +2285,8 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
 </h3><div class="docstring">
   <div class="discussion">
     <p>Return item justification for the item at <em>index</em>, one of
-<code>LEFT</code>, <code>RIGHT</code>, <code>CENTER_X</code>, <code>TOP</code>, <code>BOTTOM</code> or <code>CENTER_Y</code>.
+FXHeaderItem::LEFT, FXHeaderItem::RIGHT, FXHeaderItem::CENTER_X, FXHeaderItem::TOP,
+FXHeaderItem::BOTTOM or FXHeaderItem::CENTER_Y.
 Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
@@ -2256,10 +2300,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-367</pre>
+358</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 367</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 358</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemJustify'>getItemJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2293,10 +2337,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-320</pre>
+310</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 320</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 310</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemOffset'>getItemOffset</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2329,10 +2373,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-313</pre>
+303</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 313</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 303</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemSize'>getItemSize</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2365,10 +2409,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-289</pre>
+279</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 289</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 279</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemText'>getItemText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2379,13 +2423,50 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <div class="method_details ">
   <h3 class="signature " id="insertItem-instance_method">
   
-    #<strong>insertItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>insertItem</strong>(index, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>insertItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>insertItem</strong>(index, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Insert a new (possibly subclassed) item at the specified <em>index</em> and return the
+index of the inserted item.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the header's
+message target after the item is inserted.
+Raises IndexError if <em>index</em> is out of bounds.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>insertItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Insert a new item at the specified <em>index</em> with the specified text, icon, size
 and user data object, and return the index of the inserted item.
@@ -2398,18 +2479,24 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-213</pre>
+218</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 213</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 218</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_insertItem'>insertItem</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_insertItem'>insertItem</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -2440,10 +2527,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-396</pre>
+387</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 396</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 387</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_isItemPressed'>isItemPressed</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2475,10 +2562,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-399</pre>
+390</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 399</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 390</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_makeItemVisible'>makeItemVisible</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2489,13 +2576,49 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <div class="method_details ">
   <h3 class="signature " id="prependItem-instance_method">
   
-    #<strong>prependItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>prependItem</strong>(item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>prependItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>prependItem</strong>(item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Prepend a (possibly subclassed) item to the list and return the index
+of the prepended item.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the header's
+message target after the item is appended.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>prependItem</strong>(text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Prepend a new item with the specified text, icon, size and user data object,
 and return the index of the appended item.
@@ -2507,18 +2630,24 @@ message target after the item is appended.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-246</pre>
+244</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 246</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 244</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_prependItem'>prependItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_prependItem'>prependItem</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -2551,10 +2680,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-270</pre>
+260</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 270</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 260</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeItem'>removeItem</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2590,10 +2719,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-341</pre>
+331</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 341</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 331</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setArrowDir'>setArrowDir</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_dir'>dir</span><span class='op'>=</span><span class='const'>MAYBE</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2604,13 +2733,50 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <div class="method_details ">
   <h3 class="signature " id="setItem-instance_method">
   
-    #<strong>setItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>setItem</strong>(index, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>setItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>setItem</strong>(index, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Replace the item at <em>index</em> with a (possibly subclassed) item and return the index
+of the replaced item.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the header's
+message target before the item is replaced.
+Raises IndexError if <em>index</em> is out of bounds.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>setItem</strong>(index, text, icon = nil, size = 0, data = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Replace the item at <em>index</em> with a new item with the specified
 text, icon, size and user data object, and return the index of the replaced
@@ -2624,18 +2790,24 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-188</pre>
+197</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 188</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 197</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_setItem'>setItem</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_setItem'>setItem</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -2666,10 +2838,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-326</pre>
+316</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 326</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 316</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemData'>setItemData</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_ptr'>ptr</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2702,10 +2874,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-295</pre>
+285</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 295</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 285</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemIcon'>setItemIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2742,10 +2914,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-377</pre>
+368</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 377</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 368</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemIconPosition'>setItemIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_mode'>mode</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2782,10 +2954,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-360</pre>
+350</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 360</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 350</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemJustify'>setItemJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_justify'>justify</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2818,10 +2990,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-390</pre>
+381</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 390</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 381</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemPressed'>setItemPressed</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_pressed'>pressed</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2854,10 +3026,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-307</pre>
+297</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 307</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 297</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemSize'>setItemSize</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2890,10 +3062,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-283</pre>
+273</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 283</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 273</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemText'>setItemText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2926,10 +3098,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-405</pre>
+396</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 405</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXHeader.rb', line 396</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_updateItem'>updateItem</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2942,9 +3114,9 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:25 2027 by
+  Generated on Fri Jan  1 20:49:52 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

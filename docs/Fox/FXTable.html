@@ -123,162 +123,7 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p>The FXTable widget displays a table of items, each with some text and optional
-icon.  A column Header control provide captions for each column, and a row
-Header control provides captions for each row.  Columns are resizable by
-means of the column Header control if the TABLE_COL_SIZABLE option is passed.
-Likewise, rows in the table are resizable if the TABLE_ROW_SIZABLE option is
-specified.  An entire row (column) can be selected by clicking on the a button
-in the row (column) Header control.  Passing TABLE_NO_COLSELECT disables column
-selection, and passing TABLE_NO_ROWSELECT disables column selection.
-When TABLE_COL_RENUMBER is specified, columns are automatically renumbered when
-columns are added or removed.  Similarly, TABLE_ROW_RENUMBER will cause row numbers
-to be recalculated automatically when rows are added or removed.
-To disable editing of cells in the table, the TABLE_READONLY can be specified.
-Cells in the table may or may not have items in them.  When populating a cell
-for the first time, an item will be automatically created if necessary.  Thus,
-a cell in the table takes no space unless it has actual contents.
-Moreover, a contiguous, rectangular region of cells in the table may refer to
-one single item; in that case, the item will be stretched to cover all the
-cells in the region, and no grid lines will be drawn interior to the spanning
-item.</p>
-<p>The Table widget issues SEL_SELECTED or SEL_DESELECTED when cells are selected
-or deselected, respectively.  The table position affected is passed along as the
-3rd parameter of these messages.
-Whenever the current (focus) item is changed, a SEL_CHANGED message is sent with
-the new table position as a parameter.
-When items are added to the table, a SEL_INSERTED message is sent, with the table
-range of the newly added cells as the parameter in the message.
-When items are removed from the table, a SEL_DELETED message is sent prior to the
-removal of the items, and the table range of the removed cells is passed as a parameter.
-A SEL_REPLACED message is sent when the contents of a cell are changed, either through
-editing or by other means; the parameter is the range of affected cells.  This message
-is sent prior to the change.
-SEL_CLICKED, SEL_DOUBLECLICKED, and SEL_TRIPLECLICKED messages are sent when a cell
-is clicked, double-clicked, or triple-clicked, respectively.
-A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
-<h3 id="Events">Events</h3>
-<p>The following messages are sent by FXTable to its target:</p>
-<dl>
-<dt><code>SEL_COMMAND</code></dt>
-<dd><p>sent when a new item is clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
-<dt><code>SEL_KEYPRESS</code></dt>
-<dd><p>sent when a key goes down; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_KEYRELEASE</code></dt>
-<dd><p>sent when a key goes up; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
-<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
-<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_SELECTED</code></dt>
-<dd><p>sent when a cell is selected; the message data is an FXTablePos instance indicating the position of the selected cell.</p></dd>
-<dt><code>SEL_DESELECTED</code></dt>
-<dd><p>sent when a cell is deselected; the message data is an FXTablePos instance indicating the position of the deselected cell.</p></dd>
-<dt><code>SEL_CHANGED</code></dt>
-<dd><p>sent when the current cell changes; the message data is an FXTablePos instance indicating the current cell.</p></dd>
-<dt><code>SEL_CLICKED</code></dt>
-<dd><p>sent when a cell is single-clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
-<dt><code>SEL_DOUBLECLICKED</code></dt>
-<dd><p>sent when a cell is double-clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
-<dt><code>SEL_TRIPLECLICKED</code></dt>
-<dd><p>sent when a cell is triple-clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
-<dt><code>SEL_DELETED</code></dt>
-<dd><p>sent when a range of cells is about to be removed; the message data is an FXTableRange instance indicating the cells to be removed.</p></dd>
-<dt><code>SEL_INSERTED</code></dt>
-<dd><p>sent when a range of cells has been inserted; the message data is an FXTableRange instance indicating the cells inserted.</p></dd>
-<dt><code>SEL_REPLACED</code></dt>
-<dd><p>sent when a range of cells has been replaced; the message data is an FXTableRange instance indicating the cells replaced.</p></dd>
-</dl>
-<h3 id="Table_options">Table options</h3>
-<dl>
-<dt><code>TABLE_COL_SIZABLE</code></dt>
-<dd><p>Columns are resizable</p></dd>
-<dt><code>TABLE_ROW_SIZABLE</code></dt>
-<dd><p>Rows are resizable</p></dd>
-<dt><code>TABLE_NO_COLSELECT</code></dt>
-<dd><p>Disallow column selections</p></dd>
-<dt><code>TABLE_NO_ROWSELECT</code></dt>
-<dd><p>Disallow row selections</p></dd>
-<dt><code>TABLE_READONLY</code></dt>
-<dd><p>Table is not editable</p></dd>
-<dt><code>TABLE_COL_RENUMBER</code></dt>
-<dd><p>Renumber columns</p></dd>
-<dt><code>TABLE_ROW_RENUMBER</code></dt>
-<dd><p>Renumber rows</p></dd>
-</dl>
-<h3 id="Message_identifiers">Message identifiers</h3>
-<dl>
-<dt><code>ID_HORZ_GRID</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_VERT_GRID</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_TOGGLE_EDITABLE</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_DELETE_COLUMN</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_DELETE_ROW</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_INSERT_COLUMN</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_INSERT_ROW</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_SELECT_COLUMN_INDEX</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_SELECT_ROW_INDEX</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_SELECT_COLUMN</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_SELECT_ROW</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_SELECT_CELL</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_SELECT_ALL</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_DESELECT_ALL</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_LEFT</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_RIGHT</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_UP</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_DOWN</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_HOME</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_END</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_TOP</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_BOTTOM</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_PAGEDOWN</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MOVE_PAGEUP</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_START_INPUT</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_CANCEL_INPUT</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_ACCEPT_INPUT</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_MARK</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_EXTEND</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_CUT_SEL</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_COPY_SEL</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_PASTE_SEL</code></dt>
-<dd><p>x</p></dd>
-<dt><code>ID_DELETE_SEL</code></dt>
-<dd><p>x</p></dd>
-</dl>
+    <p><img src="../images/FXTable.png" alt="FXTable" /></p>
 
   </div>
 </div>
@@ -1370,6 +1215,60 @@ A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
 
   
     <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#csvType-class_method" title="csvType (class method)">.<strong>csvType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the drag type for CSV data.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#csvTypeName-class_method" title="csvTypeName (class method)">.<strong>csvTypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the drag type name for CSV data.</p></div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -1665,7 +1564,7 @@ A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#drawCell-instance_method" title="#drawCell (instance method)">#<strong>drawCell</strong>(dc, xlo, xhi, ylo, yhi, xoff, yoff, startRow, endRow, startCol, endCol)  &#x21d2; Object </a>
+      <a href="#drawCell-instance_method" title="#drawCell (instance method)">#<strong>drawCell</strong>(dc, startRow, endRow, startCol, endCol)  &#x21d2; Object </a>
     
 
     
@@ -1687,7 +1586,7 @@ A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#drawRange-instance_method" title="#drawRange (instance method)">#<strong>drawRange</strong>(dc, xlo, xhi, ylo, yhi, xoff, yoff, rlo, rhi, clo, chi)  &#x21d2; Object </a>
+      <a href="#drawRange-instance_method" title="#drawRange (instance method)">#<strong>drawRange</strong>(dc, rlo, rhi, clo, chi)  &#x21d2; Object </a>
     
 
     
@@ -1901,7 +1800,7 @@ A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Override Enumerable#first with <span class='object_link'><a href="FXWindow.html#first-instance_method" title="Fox::FXWindow#first (method)">Fox::FXWindow#first</a></span> for backwards compatibility.</p></div></span>
   
 </li>
 
@@ -2121,7 +2020,7 @@ A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return the item (a reference to an FXTableItem) at the given <em>row</em> and <em>column</em>.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the item (a reference to an <span class='object_link'><a href="FXTableItem.html" title="Fox::FXTableItem (class)">FXTableItem</a></span>) at the given <em>row</em> and <em>column</em>.</p></div></span>
   
 </li>
 
@@ -3187,7 +3086,7 @@ A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#setItem-instance_method" title="#setItem (instance method)">#<strong>setItem</strong>(row, column, item)  &#x21d2; Object </a>
+      <a href="#setItem-instance_method" title="#setItem (instance method)">#<strong>setItem</strong>(row, column, item, notify = false)  &#x21d2; Object </a>
     
 
     
@@ -3686,7 +3585,7 @@ A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
   
   
@@ -3791,11 +3690,11 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-419
-420</pre>
+420
+421</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 419</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 420</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='id identifier rubyid_target'>target</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_selector'>selector</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_padLeft'>padLeft</span><span class='op'>=</span><span class='const'>DEFAULT_MARGIN</span><span class='comma'>,</span> <span class='id identifier rubyid_padRight'>padRight</span><span class='op'>=</span><span class='const'>DEFAULT_MARGIN</span><span class='comma'>,</span> <span class='id identifier rubyid_padTop'>padTop</span><span class='op'>=</span><span class='const'>DEFAULT_MARGIN</span><span class='comma'>,</span> <span class='id identifier rubyid_padBottom'>padBottom</span><span class='op'>=</span><span class='const'>DEFAULT_MARGIN</span><span class='rparen'>)</span> <span class='comment'># :yields: theTable
 </span><span class='kw'>end</span></pre>
@@ -3835,12 +3734,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-340
 341
-342</pre>
+342
+343</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 340</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 341</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_anchorColumn'>anchorColumn</span>
   <span class='ivar'>@anchorColumn</span>
@@ -3876,12 +3775,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-337
 338
-339</pre>
+339
+340</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 337</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 338</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_anchorRow'>anchorRow</span>
   <span class='ivar'>@anchorRow</span>
@@ -3917,12 +3816,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-361
 362
-363</pre>
+363
+364</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 361</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 362</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_baseColor'>baseColor</span>
   <span class='ivar'>@baseColor</span>
@@ -3958,12 +3857,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-370
 371
-372</pre>
+372
+373</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 370</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 371</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_borderColor'>borderColor</span>
   <span class='ivar'>@borderColor</span>
@@ -3999,12 +3898,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-385
 386
-387</pre>
+387
+388</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 385</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 386</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cellBorderColor'>cellBorderColor</span>
   <span class='ivar'>@cellBorderColor</span>
@@ -4040,12 +3939,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-388
 389
-390</pre>
+390
+391</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 388</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 389</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cellBorderWidth'>cellBorderWidth</span>
   <span class='ivar'>@cellBorderWidth</span>
@@ -4081,12 +3980,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-268
 269
-270</pre>
+270
+271</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 268</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 269</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_columnHeader'>columnHeader</span>
   <span class='ivar'>@columnHeader</span>
@@ -4122,12 +4021,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-316
 317
-318</pre>
+318
+319</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 316</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 317</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_columnHeaderFont'>columnHeaderFont</span>
   <span class='ivar'>@columnHeaderFont</span>
@@ -4163,12 +4062,12 @@ the scroll areas's scrollbar placement policy.</p>
       <pre class="lines">
 
 
-319
 320
-321</pre>
+321
+322</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 319</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 320</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_columnHeaderHeight'>columnHeaderHeight</span>
   <span class='ivar'>@columnHeaderHeight</span>
@@ -4207,12 +4106,12 @@ attribute.</p>
       <pre class="lines">
 
 
-304
 305
-306</pre>
+306
+307</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 304</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 305</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_columnHeaderMode'>columnHeaderMode</span>
   <span class='ivar'>@columnHeaderMode</span>
@@ -4248,12 +4147,12 @@ attribute.</p>
       <pre class="lines">
 
 
-265
 266
-267</pre>
+267
+268</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 265</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 266</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cornerButton'>cornerButton</span>
   <span class='ivar'>@cornerButton</span>
@@ -4289,12 +4188,12 @@ attribute.</p>
       <pre class="lines">
 
 
-334
 335
-336</pre>
+336
+337</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 334</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 335</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_currentColumn'>currentColumn</span>
   <span class='ivar'>@currentColumn</span>
@@ -4330,12 +4229,12 @@ attribute.</p>
       <pre class="lines">
 
 
-331
 332
-333</pre>
+333
+334</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 331</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 332</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_currentRow'>currentRow</span>
   <span class='ivar'>@currentRow</span>
@@ -4371,12 +4270,12 @@ attribute.</p>
       <pre class="lines">
 
 
-325
 326
-327</pre>
+327
+328</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 325</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 326</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_defColumnWidth'>defColumnWidth</span>
   <span class='ivar'>@defColumnWidth</span>
@@ -4412,12 +4311,12 @@ attribute.</p>
       <pre class="lines">
 
 
-328
 329
-330</pre>
+330
+331</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 328</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 329</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_defRowHeight'>defRowHeight</span>
   <span class='ivar'>@defRowHeight</span>
@@ -4453,12 +4352,12 @@ attribute.</p>
       <pre class="lines">
 
 
-355
 356
-357</pre>
+357
+358</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 355</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 356</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
   <span class='ivar'>@font</span>
@@ -4494,12 +4393,12 @@ attribute.</p>
       <pre class="lines">
 
 
-379
 380
-381</pre>
+381
+382</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 379</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 380</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_gridColor'>gridColor</span>
   <span class='ivar'>@gridColor</span>
@@ -4535,12 +4434,12 @@ attribute.</p>
       <pre class="lines">
 
 
-391
 392
-393</pre>
+393
+394</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 391</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 392</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_helpText'>helpText</span>
   <span class='ivar'>@helpText</span>
@@ -4576,12 +4475,12 @@ attribute.</p>
       <pre class="lines">
 
 
-364
 365
-366</pre>
+366
+367</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 364</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 365</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hiliteColor'>hiliteColor</span>
   <span class='ivar'>@hiliteColor</span>
@@ -4617,12 +4516,12 @@ attribute.</p>
       <pre class="lines">
 
 
-289
 290
-291</pre>
+291
+292</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 289</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 290</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_marginBottom'>marginBottom</span>
   <span class='ivar'>@marginBottom</span>
@@ -4658,12 +4557,12 @@ attribute.</p>
       <pre class="lines">
 
 
-292
 293
-294</pre>
+294
+295</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 292</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 293</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_marginLeft'>marginLeft</span>
   <span class='ivar'>@marginLeft</span>
@@ -4699,12 +4598,12 @@ attribute.</p>
       <pre class="lines">
 
 
-295
 296
-297</pre>
+297
+298</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 295</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 296</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_marginRight'>marginRight</span>
   <span class='ivar'>@marginRight</span>
@@ -4740,12 +4639,12 @@ attribute.</p>
       <pre class="lines">
 
 
-286
 287
-288</pre>
+288
+289</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 286</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 287</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_marginTop'>marginTop</span>
   <span class='ivar'>@marginTop</span>
@@ -4781,12 +4680,12 @@ attribute.</p>
       <pre class="lines">
 
 
-283
 284
-285</pre>
+285
+286</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 283</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 284</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numColumns'>numColumns</span>
   <span class='ivar'>@numColumns</span>
@@ -4822,12 +4721,12 @@ attribute.</p>
       <pre class="lines">
 
 
-280
 281
-282</pre>
+282
+283</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 280</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 281</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numRows'>numRows</span>
   <span class='ivar'>@numRows</span>
@@ -4863,12 +4762,12 @@ attribute.</p>
       <pre class="lines">
 
 
-271
 272
-273</pre>
+273
+274</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 271</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 272</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowHeader'>rowHeader</span>
   <span class='ivar'>@rowHeader</span>
@@ -4904,12 +4803,12 @@ attribute.</p>
       <pre class="lines">
 
 
-313
 314
-315</pre>
+315
+316</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 313</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 314</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowHeaderFont'>rowHeaderFont</span>
   <span class='ivar'>@rowHeaderFont</span>
@@ -4948,12 +4847,12 @@ attribute.</p>
       <pre class="lines">
 
 
-310
 311
-312</pre>
+312
+313</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 310</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 311</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowHeaderMode'>rowHeaderMode</span>
   <span class='ivar'>@rowHeaderMode</span>
@@ -4989,12 +4888,12 @@ attribute.</p>
       <pre class="lines">
 
 
-322
 323
-324</pre>
+324
+325</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 322</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 323</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowHeaderWidth'>rowHeaderWidth</span>
   <span class='ivar'>@rowHeaderWidth</span>
@@ -5030,12 +4929,12 @@ attribute.</p>
       <pre class="lines">
 
 
-373
 374
-375</pre>
+375
+376</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 373</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 374</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selBackColor'>selBackColor</span>
   <span class='ivar'>@selBackColor</span>
@@ -5071,12 +4970,12 @@ attribute.</p>
       <pre class="lines">
 
 
-352
 353
-354</pre>
+354
+355</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 352</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 353</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selEndColumn'>selEndColumn</span>
   <span class='ivar'>@selEndColumn</span>
@@ -5112,12 +5011,12 @@ attribute.</p>
       <pre class="lines">
 
 
-349
 350
-351</pre>
+351
+352</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 349</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 350</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selEndRow'>selEndRow</span>
   <span class='ivar'>@selEndRow</span>
@@ -5153,12 +5052,12 @@ attribute.</p>
       <pre class="lines">
 
 
-346
 347
-348</pre>
+348
+349</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 346</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 347</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selStartColumn'>selStartColumn</span>
   <span class='ivar'>@selStartColumn</span>
@@ -5194,12 +5093,12 @@ attribute.</p>
       <pre class="lines">
 
 
-343
 344
-345</pre>
+345
+346</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 343</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 344</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selStartRow'>selStartRow</span>
   <span class='ivar'>@selStartRow</span>
@@ -5235,12 +5134,12 @@ attribute.</p>
       <pre class="lines">
 
 
-376
 377
-378</pre>
+378
+379</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 376</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 377</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selTextColor'>selTextColor</span>
   <span class='ivar'>@selTextColor</span>
@@ -5276,12 +5175,12 @@ attribute.</p>
       <pre class="lines">
 
 
-367
 368
-369</pre>
+369
+370</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 367</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 368</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shadowColor'>shadowColor</span>
   <span class='ivar'>@shadowColor</span>
@@ -5317,12 +5216,12 @@ attribute.</p>
       <pre class="lines">
 
 
-382
 383
-384</pre>
+384
+385</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 382</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 383</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_stippleColor'>stippleColor</span>
   <span class='ivar'>@stippleColor</span>
@@ -5358,12 +5257,12 @@ attribute.</p>
       <pre class="lines">
 
 
-298
 299
-300</pre>
+300
+301</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 298</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 299</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tableStyle'>tableStyle</span>
   <span class='ivar'>@tableStyle</span>
@@ -5399,12 +5298,12 @@ attribute.</p>
       <pre class="lines">
 
 
-358
 359
-360</pre>
+360
+361</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 358</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 359</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_textColor'>textColor</span>
   <span class='ivar'>@textColor</span>
@@ -5440,12 +5339,12 @@ attribute.</p>
       <pre class="lines">
 
 
-277
 278
-279</pre>
+279
+280</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 277</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 278</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_visibleColumns'>visibleColumns</span>
   <span class='ivar'>@visibleColumns</span>
@@ -5481,12 +5380,12 @@ attribute.</p>
       <pre class="lines">
 
 
-274
 275
-276</pre>
+276
+277</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 274</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 275</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_visibleRows'>visibleRows</span>
   <span class='ivar'>@visibleRows</span>
@@ -5498,6 +5397,82 @@ attribute.</p>
     
   </div>
 
+
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="csvType-class_method">
+  
+    .<strong>csvType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the drag type for CSV data</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+395</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 395</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_csvType'>csvType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="csvTypeName-class_method">
+  
+    .<strong>csvTypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the drag type name for CSV data</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+398</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 398</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_csvTypeName'>csvTypeName</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
 
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
@@ -5532,10 +5507,10 @@ an <tt>ID_ACCEPT_INPUT</tt> message.</p>
       <pre class="lines">
 
 
-476</pre>
+477</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 476</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 477</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acceptInput'>acceptInput</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5580,10 +5555,10 @@ an <tt>ID_ACCEPT_INPUT</tt> message.</p>
       <pre class="lines">
 
 
-896</pre>
+899</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 896</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 899</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_anythingSelected?'>anythingSelected?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5699,10 +5674,10 @@ input mode by sending the table an <tt>ID_CANCEL_INPUT</tt> message.</p>
       <pre class="lines">
 
 
-466</pre>
+467</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 466</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 467</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cancelInput'>cancelInput</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5736,10 +5711,10 @@ message target before the cells are removed.</p>
       <pre class="lines">
 
 
-585</pre>
+588</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 585</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 588</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearItems'>clearItems</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5774,10 +5749,10 @@ containing <em>x</em>.</p>
       <pre class="lines">
 
 
-491</pre>
+492</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 491</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 492</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_colAtX'>colAtX</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5809,10 +5784,10 @@ containing <em>x</em>.</p>
       <pre class="lines">
 
 
-963</pre>
+966</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 963</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 966</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_columnRenumbering='>columnRenumbering=</span><span class='lparen'>(</span><span class='id identifier rubyid_renumber'>renumber</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5857,10 +5832,10 @@ containing <em>x</em>.</p>
       <pre class="lines">
 
 
-966</pre>
+969</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 966</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 969</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_columnRenumbering?'>columnRenumbering?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5906,10 +5881,10 @@ Raises IndexError if <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-893</pre>
+896</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 893</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 896</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_columnSelected?'>columnSelected?</span><span class='lparen'>(</span><span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5945,10 +5920,10 @@ columns, respectively.</p>
       <pre class="lines">
 
 
-787</pre>
+790</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 787</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 790</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_countText'>countText</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_cs'>cs</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\t,</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_rs'>rs</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5980,10 +5955,10 @@ columns, respectively.</p>
       <pre class="lines">
 
 
-954</pre>
+957</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 954</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 957</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createItem'>createItem</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6016,10 +5991,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-810</pre>
+813</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 810</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 813</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_disableItem'>disableItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6030,7 +6005,7 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <div class="method_details ">
   <h3 class="signature " id="drawCell-instance_method">
   
-    #<strong>drawCell</strong>(dc, xlo, xhi, ylo, yhi, xoff, yoff, startRow, endRow, startCol, endCol)  &#x21d2; <tt>Object</tt> 
+    #<strong>drawCell</strong>(dc, startRow, endRow, startCol, endCol)  &#x21d2; <tt>Object</tt> 
   
 
   
@@ -6051,12 +6026,12 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-957</pre>
+960</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 957</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 960</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_drawCell'>drawCell</span><span class='lparen'>(</span><span class='id identifier rubyid_dc'>dc</span><span class='comma'>,</span> <span class='id identifier rubyid_xlo'>xlo</span><span class='comma'>,</span> <span class='id identifier rubyid_xhi'>xhi</span><span class='comma'>,</span> <span class='id identifier rubyid_ylo'>ylo</span><span class='comma'>,</span> <span class='id identifier rubyid_yhi'>yhi</span><span class='comma'>,</span> <span class='id identifier rubyid_xoff'>xoff</span><span class='comma'>,</span> <span class='id identifier rubyid_yoff'>yoff</span><span class='comma'>,</span> <span class='id identifier rubyid_startRow'>startRow</span><span class='comma'>,</span> <span class='id identifier rubyid_endRow'>endRow</span><span class='comma'>,</span> <span class='id identifier rubyid_startCol'>startCol</span><span class='comma'>,</span> <span class='id identifier rubyid_endCol'>endCol</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_drawCell'>drawCell</span><span class='lparen'>(</span><span class='id identifier rubyid_dc'>dc</span><span class='comma'>,</span> <span class='id identifier rubyid_startRow'>startRow</span><span class='comma'>,</span> <span class='id identifier rubyid_endRow'>endRow</span><span class='comma'>,</span> <span class='id identifier rubyid_startCol'>startCol</span><span class='comma'>,</span> <span class='id identifier rubyid_endCol'>endCol</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -6065,7 +6040,7 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <div class="method_details ">
   <h3 class="signature " id="drawRange-instance_method">
   
-    #<strong>drawRange</strong>(dc, xlo, xhi, ylo, yhi, xoff, yoff, rlo, rhi, clo, chi)  &#x21d2; <tt>Object</tt> 
+    #<strong>drawRange</strong>(dc, rlo, rhi, clo, chi)  &#x21d2; <tt>Object</tt> 
   
 
   
@@ -6086,12 +6061,12 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-960</pre>
+963</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 960</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 963</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_drawRange'>drawRange</span><span class='lparen'>(</span><span class='id identifier rubyid_dc'>dc</span><span class='comma'>,</span> <span class='id identifier rubyid_xlo'>xlo</span><span class='comma'>,</span> <span class='id identifier rubyid_xhi'>xhi</span><span class='comma'>,</span> <span class='id identifier rubyid_ylo'>ylo</span><span class='comma'>,</span> <span class='id identifier rubyid_yhi'>yhi</span><span class='comma'>,</span> <span class='id identifier rubyid_xoff'>xoff</span><span class='comma'>,</span> <span class='id identifier rubyid_yoff'>yoff</span><span class='comma'>,</span> <span class='id identifier rubyid_rlo'>rlo</span><span class='comma'>,</span> <span class='id identifier rubyid_rhi'>rhi</span><span class='comma'>,</span> <span class='id identifier rubyid_clo'>clo</span><span class='comma'>,</span> <span class='id identifier rubyid_chi'>chi</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_drawRange'>drawRange</span><span class='lparen'>(</span><span class='id identifier rubyid_dc'>dc</span><span class='comma'>,</span> <span class='id identifier rubyid_rlo'>rlo</span><span class='comma'>,</span> <span class='id identifier rubyid_rhi'>rhi</span><span class='comma'>,</span> <span class='id identifier rubyid_clo'>clo</span><span class='comma'>,</span> <span class='id identifier rubyid_chi'>chi</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -6233,10 +6208,10 @@ references (one element per column) as a parameter.</p>
       <pre class="lines">
 
 
-447</pre>
+448</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 447</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 448</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_editable='>editable=</span><span class='lparen'>(</span><span class='id identifier rubyid_edit'>edit</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6281,10 +6256,10 @@ references (one element per column) as a parameter.</p>
       <pre class="lines">
 
 
-450</pre>
+451</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 450</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 451</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_editable?'>editable?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6317,10 +6292,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-806</pre>
+809</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 806</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 809</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_enableItem'>enableItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6355,10 +6330,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-926</pre>
+929</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 926</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 929</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_extendSelection'>extendSelection</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6393,10 +6368,10 @@ Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
       <pre class="lines">
 
 
-561</pre>
+564</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 561</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 564</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_extractItem'>extractItem</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6451,10 +6426,10 @@ or <em>endcol</em> is out of bounds.</p>
       <pre class="lines">
 
 
-755</pre>
+758</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 755</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 758</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_extractText'>extractText</span><span class='lparen'>(</span><span class='id identifier rubyid_startrow'>startrow</span><span class='comma'>,</span> <span class='id identifier rubyid_endrow'>endrow</span><span class='comma'>,</span> <span class='id identifier rubyid_startcol'>startcol</span><span class='comma'>,</span> <span class='id identifier rubyid_endcol'>endcol</span><span class='comma'>,</span> <span class='id identifier rubyid_cs'>cs</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\t</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_rs'>rs</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6473,7 +6448,7 @@ or <em>endcol</em> is out of bounds.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
+    <p>Override Enumerable#first with <span class='object_link'><a href="FXWindow.html#first-instance_method" title="Fox::FXWindow#first (method)">Fox::FXWindow#first</a></span> for backwards compatibility.</p>
 
   </div>
 </div>
@@ -6526,10 +6501,10 @@ column index <em>col</em>.</p>
       <pre class="lines">
 
 
-637</pre>
+640</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 637</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 640</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fitColumnsToContents'>fitColumnsToContents</span><span class='lparen'>(</span><span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_nc'>nc</span><span class='op'>=</span><span class='int'>1</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6562,10 +6537,10 @@ column index <em>col</em>.</p>
       <pre class="lines">
 
 
-631</pre>
+634</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 631</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 634</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fitRowsToContents'>fitRowsToContents</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_nr'>nr</span><span class='op'>=</span><span class='int'>1</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6602,10 +6577,10 @@ See also <span class='object_link'><a href="#setCellColor-instance_method" title
       <pre class="lines">
 
 
-951</pre>
+954</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 951</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 954</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getCellColor'>getCellColor</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6638,10 +6613,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-661</pre>
+664</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 661</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 664</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getColumnIcon'>getColumnIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6674,10 +6649,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-677</pre>
+680</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 677</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 680</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getColumnIconPosition'>getColumnIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6710,10 +6685,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-693</pre>
+696</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 693</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 696</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getColumnJustify'>getColumnJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6746,10 +6721,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-645</pre>
+648</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 645</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 648</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getColumnText'>getColumnText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6782,10 +6757,10 @@ Raises IndexError if <em>column</em> is out of bounds.</p>
       <pre class="lines">
 
 
-601</pre>
+604</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 601</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 604</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getColumnWidth'>getColumnWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6818,10 +6793,10 @@ Raises IndexError if <em>column</em> is out of bounds.</p>
       <pre class="lines">
 
 
-613</pre>
+616</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 613</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 616</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getColumnX'>getColumnX</span><span class='lparen'>(</span><span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6840,7 +6815,7 @@ Raises IndexError if <em>column</em> is out of bounds.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Return the item (a reference to an FXTableItem) at the given <em>row</em> and <em>column</em>.
+    <p>Return the item (a reference to an <span class='object_link'><a href="FXTableItem.html" title="Fox::FXTableItem (class)">Fox::FXTableItem</a></span>) at the given <em>row</em> and <em>column</em>.
 Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
@@ -6854,10 +6829,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-495</pre>
+496</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 495</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 496</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItem'>getItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6890,10 +6865,10 @@ Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-859</pre>
+862</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 859</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 862</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemBorders'>getItemBorders</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6926,10 +6901,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-733</pre>
+736</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 733</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 736</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemData'>getItemData</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6962,10 +6937,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-725</pre>
+728</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 725</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 728</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemIcon'>getItemIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6998,10 +6973,10 @@ Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-845</pre>
+848</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 845</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 848</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemIconPosition'>getItemIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7034,10 +7009,10 @@ Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-830</pre>
+833</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 830</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 833</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemJustify'>getItemJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7070,10 +7045,10 @@ Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-867</pre>
+870</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 867</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 870</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemStipple'>getItemStipple</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7106,10 +7081,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-713</pre>
+716</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 713</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 716</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemText'>getItemText</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7142,10 +7117,10 @@ Raises IndexError if <em>row</em> is out of bounds.</p>
       <pre class="lines">
 
 
-609</pre>
+612</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 609</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 612</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getRowHeight'>getRowHeight</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7178,10 +7153,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-669</pre>
+672</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 669</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 672</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getRowIcon'>getRowIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7214,10 +7189,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-685</pre>
+688</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 685</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 688</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getRowIconPosition'>getRowIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7250,10 +7225,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-701</pre>
+704</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 701</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 704</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getRowJustify'>getRowJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7286,10 +7261,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-653</pre>
+656</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 653</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 656</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getRowText'>getRowText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7322,10 +7297,10 @@ Raises IndexError if <em>row</em> is out of bounds.</p>
       <pre class="lines">
 
 
-617</pre>
+620</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 617</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 620</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getRowY'>getRowY</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7357,10 +7332,10 @@ Raises IndexError if <em>row</em> is out of bounds.</p>
       <pre class="lines">
 
 
-423</pre>
+424</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 423</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 424</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_horizontalGridShown='>horizontalGridShown=</span><span class='lparen'>(</span><span class='id identifier rubyid_vis'>vis</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7405,10 +7380,10 @@ Raises IndexError if <em>row</em> is out of bounds.</p>
       <pre class="lines">
 
 
-426</pre>
+427</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 426</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 427</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_horizontalGridShown?'>horizontalGridShown?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7445,10 +7420,10 @@ Raises IndexError if <em>column</em> is out of bounds.</p>
       <pre class="lines">
 
 
-535</pre>
+538</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 535</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 538</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_insertColumns'>insertColumns</span><span class='lparen'>(</span><span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_numColumns'>numColumns</span><span class='op'>=</span><span class='int'>1</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7485,10 +7460,10 @@ Raises IndexError if <em>row</em> is out of bounds.</p>
       <pre class="lines">
 
 
-525</pre>
+528</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 525</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 528</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_insertRows'>insertRows</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_numRows'>numRows</span><span class='op'>=</span><span class='int'>1</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7534,10 +7509,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-877</pre>
+880</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 877</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 880</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemCurrent?'>itemCurrent?</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7583,10 +7558,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-814</pre>
+817</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 814</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 817</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemEnabled?'>itemEnabled?</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7632,10 +7607,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-885</pre>
+888</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 885</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 888</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemSelected?'>itemSelected?</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7681,10 +7656,10 @@ Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-791</pre>
+794</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 791</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 794</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemSpanning?'>itemSpanning?</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7730,10 +7705,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-593</pre>
+596</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 593</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 596</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemVisible?'>itemVisible?</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7767,10 +7742,10 @@ message target for each cell that was previously selected.</p>
       <pre class="lines">
 
 
-931</pre>
+934</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 931</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 934</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_killSelection'>killSelection</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7803,10 +7778,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-589</pre>
+592</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 589</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 592</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_makePositionVisible'>makePositionVisible</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7839,10 +7814,10 @@ Raises IndexError if <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-625</pre>
+628</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 625</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 628</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_minColumnWidth'>minColumnWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7875,10 +7850,10 @@ Raises IndexError if <em>r</em> is out of bounds.</p>
       <pre class="lines">
 
 
-621</pre>
+624</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 621</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 624</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_minRowHeight'>minRowHeight</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7935,10 +7910,10 @@ or <em>endcol</em> is out of bounds.</p>
       <pre class="lines">
 
 
-778</pre>
+781</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 778</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 781</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_overlayText'>overlayText</span><span class='lparen'>(</span><span class='id identifier rubyid_startrow'>startrow</span><span class='comma'>,</span> <span class='id identifier rubyid_endrow'>endrow</span><span class='comma'>,</span> <span class='id identifier rubyid_startcol'>startcol</span><span class='comma'>,</span> <span class='id identifier rubyid_endcol'>endcol</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_cs'>cs</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\t</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_rs'>rs</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7974,10 +7949,10 @@ Raises IndexError if <em>column</em> is less than zero, or if
       <pre class="lines">
 
 
-553</pre>
+556</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 553</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 556</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeColumns'>removeColumns</span><span class='lparen'>(</span><span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_nc'>nc</span><span class='op'>=</span><span class='int'>1</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8012,10 +7987,10 @@ Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
       <pre class="lines">
 
 
-569</pre>
+572</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 569</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 572</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeItem'>removeItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8051,10 +8026,10 @@ Raises IndexError if <em>startrow</em>, <em>endrow</em>, <em>startcol</em> or
       <pre class="lines">
 
 
-578</pre>
+581</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 578</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 581</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeRange'>removeRange</span><span class='lparen'>(</span><span class='id identifier rubyid_startrow'>startrow</span><span class='comma'>,</span> <span class='id identifier rubyid_endrow'>endrow</span><span class='comma'>,</span> <span class='id identifier rubyid_startcol'>startcol</span><span class='comma'>,</span> <span class='id identifier rubyid_endcol'>endcol</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8090,10 +8065,10 @@ is greater than the current number of table rows.</p>
       <pre class="lines">
 
 
-544</pre>
+547</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 544</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 547</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeRows'>removeRows</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_nr'>nr</span><span class='op'>=</span><span class='int'>1</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8127,10 +8102,10 @@ Otherwise, returns the row in the table containing <em>y</em>.</p>
       <pre class="lines">
 
 
-483</pre>
+484</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 483</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 484</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowAtY'>rowAtY</span><span class='lparen'>(</span><span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8162,10 +8137,10 @@ Otherwise, returns the row in the table containing <em>y</em>.</p>
       <pre class="lines">
 
 
-969</pre>
+972</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 969</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 972</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowRenumbering='>rowRenumbering=</span><span class='lparen'>(</span><span class='id identifier rubyid_renumber'>renumber</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8210,10 +8185,10 @@ Otherwise, returns the row in the table containing <em>y</em>.</p>
       <pre class="lines">
 
 
-972</pre>
+975</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 972</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 975</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowRenumbering?'>rowRenumbering?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8259,10 +8234,10 @@ Raises IndexError if <em>r</em> is out of bounds.</p>
       <pre class="lines">
 
 
-889</pre>
+892</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 889</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 892</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rowSelected?'>rowSelected?</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8299,10 +8274,10 @@ Raises IndexError if <em>col</em> is out of bounds.</p>
       <pre class="lines">
 
 
-912</pre>
+915</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 912</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 915</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selectColumn'>selectColumn</span><span class='lparen'>(</span><span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8381,10 +8356,10 @@ Raises IndexError if <em>startRow</em>, <em>endRow</em>, <em>startColumn</em> or
       <pre class="lines">
 
 
-920</pre>
+923</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 920</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 923</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selectRange'>selectRange</span><span class='lparen'>(</span><span class='id identifier rubyid_startRow'>startRow</span><span class='comma'>,</span> <span class='id identifier rubyid_endRow'>endRow</span><span class='comma'>,</span> <span class='id identifier rubyid_startColumn'>startColumn</span><span class='comma'>,</span> <span class='id identifier rubyid_endColumn'>endColumn</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8421,10 +8396,10 @@ Raises IndexError if <em>row</em> is out of bounds.</p>
       <pre class="lines">
 
 
-904</pre>
+907</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 904</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 907</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selectRow'>selectRow</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8457,10 +8432,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-881</pre>
+884</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 881</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 884</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setAnchorItem'>setAnchorItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8497,10 +8472,10 @@ See also <span class='object_link'><a href="#getCellColor-instance_method" title
       <pre class="lines">
 
 
-941</pre>
+944</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 941</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 944</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setCellColor'>setCellColor</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8533,10 +8508,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-657</pre>
+660</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 657</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 660</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setColumnIcon'>setColumnIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8569,10 +8544,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-673</pre>
+676</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 673</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 676</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setColumnIconPosition'>setColumnIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_mode'>mode</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8605,10 +8580,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-689</pre>
+692</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 689</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 692</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setColumnJustify'>setColumnJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_justify'>justify</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8641,10 +8616,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-641</pre>
+644</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 641</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 644</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setColumnText'>setColumnText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8677,10 +8652,10 @@ Raises IndexError if <em>column</em> is out of bounds.</p>
       <pre class="lines">
 
 
-597</pre>
+600</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 597</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 600</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setColumnWidth'>setColumnWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_columnWidth'>columnWidth</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8715,10 +8690,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-873</pre>
+876</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 873</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 876</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setCurrentItem'>setCurrentItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8729,7 +8704,7 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <div class="method_details ">
   <h3 class="signature " id="setItem-instance_method">
   
-    #<strong>setItem</strong>(row, column, item)  &#x21d2; <tt>Object</tt> 
+    #<strong>setItem</strong>(row, column, item, notify = false)  &#x21d2; <tt>Object</tt> 
   
 
   
@@ -8738,6 +8713,8 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
 </h3><div class="docstring">
   <div class="discussion">
     <p>Replace the item at the given <em>row</em> and <em>column</em> with a (possibly subclassed) <em>item</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table's message target
+before the item is replaced.
 Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
@@ -8751,12 +8728,12 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-499</pre>
+502</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 499</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 502</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_setItem'>setItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_setItem'>setItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -8790,10 +8767,10 @@ FXTableItem::TBORDER and FXTableItem::BBORDER.</p>
       <pre class="lines">
 
 
-855</pre>
+858</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 855</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 858</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemBorders'>setItemBorders</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_borders'>borders</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8826,10 +8803,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-729</pre>
+732</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 729</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 732</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemData'>setItemData</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8864,10 +8841,10 @@ Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
       <pre class="lines">
 
 
-721</pre>
+724</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 721</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 724</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemIcon'>setItemIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8904,10 +8881,10 @@ The default is 0 which places the text on top of the icon.</p>
       <pre class="lines">
 
 
-841</pre>
+844</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 841</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 844</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemIconPosition'>setItemIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_mode'>mode</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8945,10 +8922,10 @@ The default is a combination of FXTableItem::RIGHT and FXTableItem::CENTER_Y.</p
       <pre class="lines">
 
 
-826</pre>
+829</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 826</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 829</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemJustify'>setItemJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_justify'>justify</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8981,10 +8958,10 @@ Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
       <pre class="lines">
 
 
-863</pre>
+866</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 863</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 866</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemStipple'>setItemStipple</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='comma'>,</span> <span class='id identifier rubyid_pat'>pat</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9019,10 +8996,10 @@ Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
       <pre class="lines">
 
 
-709</pre>
+712</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 709</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 712</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemText'>setItemText</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9055,10 +9032,10 @@ Raises IndexError if <em>row</em> is out of bounds.</p>
       <pre class="lines">
 
 
-605</pre>
+608</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 605</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 608</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setRowHeight'>setRowHeight</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_rowHeight'>rowHeight</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9091,10 +9068,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-665</pre>
+668</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 665</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 668</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setRowIcon'>setRowIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9127,10 +9104,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-681</pre>
+684</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 681</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 684</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setRowIconPosition'>setRowIconPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_mode'>mode</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9163,10 +9140,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-697</pre>
+700</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 697</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 700</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setRowJustify'>setRowJustify</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_justify'>justify</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9199,10 +9176,10 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
       <pre class="lines">
 
 
-649</pre>
+652</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 649</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 652</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setRowText'>setRowText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9246,10 +9223,10 @@ indicating the new current cell.</li>
       <pre class="lines">
 
 
-515</pre>
+518</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 515</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 518</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setTableSize'>setTableSize</span><span class='lparen'>(</span><span class='id identifier rubyid_numRows'>numRows</span><span class='comma'>,</span> <span class='id identifier rubyid_numCols'>numCols</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9282,10 +9259,10 @@ Note that this is equivalent to the <span class='object_link'><a href="#horizont
       <pre class="lines">
 
 
-438</pre>
+439</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 438</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 439</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_showHorzGrid'>showHorzGrid</span><span class='lparen'>(</span><span class='id identifier rubyid_on'>on</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9318,10 +9295,10 @@ Note that this is equivalent to the <span class='object_link'><a href="#vertical
       <pre class="lines">
 
 
-444</pre>
+445</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 444</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 445</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_showVertGrid'>showVertGrid</span><span class='lparen'>(</span><span class='id identifier rubyid_on'>on</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9357,10 +9334,10 @@ an item.  You can enter input mode also by sending the table an
       <pre class="lines">
 
 
-459</pre>
+460</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 459</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 460</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_startInput'>startInput</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_col'>col</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9393,10 +9370,10 @@ Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p
       <pre class="lines">
 
 
-802</pre>
+805</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 802</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 805</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_updateItem'>updateItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_column'>column</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9430,10 +9407,10 @@ Raises IndexError if any of the starting or ending grid lines is out of bounds.<
       <pre class="lines">
 
 
-798</pre>
+801</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 798</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 801</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_updateRange'>updateRange</span><span class='lparen'>(</span><span class='id identifier rubyid_startRow'>startRow</span><span class='comma'>,</span> <span class='id identifier rubyid_endRow'>endRow</span><span class='comma'>,</span> <span class='id identifier rubyid_startCol'>startCol</span><span class='comma'>,</span> <span class='id identifier rubyid_endCol'>endCol</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9465,10 +9442,10 @@ Raises IndexError if any of the starting or ending grid lines is out of bounds.<
       <pre class="lines">
 
 
-429</pre>
+430</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 429</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 430</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_verticalGridShown='>verticalGridShown=</span><span class='lparen'>(</span><span class='id identifier rubyid_vis'>vis</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9513,10 +9490,10 @@ Raises IndexError if any of the starting or ending grid lines is out of bounds.<
       <pre class="lines">
 
 
-432</pre>
+433</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 432</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 433</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_verticalGridShown?'>verticalGridShown?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9529,9 +9506,9 @@ Raises IndexError if any of the starting or ending grid lines is out of bounds.<
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:24 2027 by
+  Generated on Fri Jan  1 20:49:52 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

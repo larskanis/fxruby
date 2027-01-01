@@ -164,6 +164,38 @@ is closed.</p>
 
   
     <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#open-class_method" title="open (class method)">.<strong>open</strong>(save_or_load, data, cont = nil)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Construct a new FXMemoryStream object with the specified data flow direction, data and container object.</p></div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -373,6 +405,96 @@ by other objects. These references will be properly saved and restored.</p>
   </div>
 
 
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="open-class_method">
+  
+    .<strong>open</strong>(save_or_load, data, cont = nil)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Construct a new FXMemoryStream object with the specified data flow
+direction, data and container object.
+If an optional code block is given, it will be passed this memory
+stream as an argument, and the memory stream will automatically be
+closed when the block terminates.
+If no code block is provided, this method just returns the
+new memory stream in an opened state.</p>
+<p>Raises <span class='object_link'><a href="FXStreamAllocError.html" title="Fox::FXStreamAllocError (class)">Fox::FXStreamAllocError</a></span> if some kind of memory allocation failed
+while initializing the stream.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>save_or_load</code></dt>
+<dd><p>access mode, either <code>FXStreamSave</code> or <code>FXStreamLoad</code> [Integer]</p></dd>
+<dt><code>data</code></dt>
+<dd><p>memory buffer used for the stream, or <code>nil</code> if the buffer is to be initially empty [String].</p></dd>
+<dt><code>cont</code></dt>
+<dd><p>the container object, or <code>nil</code> if there is none <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/fox16/iterators.rb', line 321</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_save_or_load'>save_or_load</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_cont'>cont</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span> <span class='comment'># :yields: theMemoryStream
+</span>  <span class='id identifier rubyid_stream'>stream</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXMemoryStream (class)">FXMemoryStream</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Fox::FXMemoryStream#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_cont'>cont</span><span class='rparen'>)</span>
+  <span class='kw'>if</span> <span class='id identifier rubyid_stream'>stream</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_save_or_load'>save_or_load</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
+  	<span class='kw'>if</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
+  	  <span class='kw'>begin</span>
+  	    <span class='kw'>yield</span> <span class='id identifier rubyid_stream'>stream</span>
+  	  <span class='kw'>ensure</span>
+  	    <span class='id identifier rubyid_stream'>stream</span><span class='period'>.</span><span class='id identifier rubyid_close'>close</span>
+  	  <span class='kw'>end</span>
+  	<span class='kw'>else</span>
+  	  <span class='id identifier rubyid_stream'>stream</span>
+  	<span class='kw'>end</span>
+  <span class='kw'>else</span>
+    <span class='comment'># FXFileStream#open returned false, so report error
+</span>  	<span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="FXStreamError.html" title="Fox::FXStreamError (class)">FXStreamError</a></span></span><span class='period'>.</span><span class='id identifier rubyid_makeStreamError'><span class='object_link'><a href="FXStreamError.html#makeStreamError-class_method" title="Fox::FXStreamError.makeStreamError (method)">makeStreamError</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_stream'>stream</span><span class='period'>.</span><span class='id identifier rubyid_status'>status</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -498,9 +620,9 @@ Returns a string containing the buffer contents.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:53 2027 by
+  Generated on Fri Jan  1 20:50:12 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

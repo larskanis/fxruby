@@ -234,7 +234,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(r)  &#x21d2; Boolean </a>
+      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(*args)  &#x21d2; Boolean </a>
     
 
     
@@ -248,7 +248,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return true if <em>r</em> (another FXRectangle instance) is properly contained within this rectangle.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -256,7 +256,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#grow!-instance_method" title="#grow! (instance method)">#<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; Object </a>
+      <a href="#grow!-instance_method" title="#grow! (instance method)">#<strong>grow!</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -270,7 +270,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Grow the rectangle by some amount and return a reference to the rectangle.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -278,7 +278,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(topleft, bottomright)  &#x21d2; FXRectangle </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXRectangle </a>
     
 
     
@@ -294,7 +294,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return an initialized FXRectangle instance.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXRectangle.</p></div></span>
   
 </li>
 
@@ -302,7 +302,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#move!-instance_method" title="#move! (instance method)">#<strong>move!</strong>(dx, dy)  &#x21d2; Object </a>
+      <a href="#move!-instance_method" title="#move! (instance method)">#<strong>move!</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -316,7 +316,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Shift each of the rectangle's corners by the amount (<em>dx</em>, <em>dy</em>) and return a reference to the rectangle.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -324,7 +324,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#shrink!-instance_method" title="#shrink! (instance method)">#<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; Object </a>
+      <a href="#shrink!-instance_method" title="#shrink! (instance method)">#<strong>shrink!</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -338,7 +338,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -353,7 +353,15 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(topleft, bottomright)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(xx, yy, ww, hh)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(p, s)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(topleft, bottomright)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+    
   
 
   
@@ -361,13 +369,46 @@
   
 </h3><div class="docstring">
   <div class="discussion">
+    <p>Returns a new instance of FXRectangle.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an uninitialized FXRectangle instance.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(xx, yy, ww, hh)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
     <p>Return an initialized FXRectangle instance.</p>
 <h4 id="Parameters_">Parameters:</h4>
 <dl>
-<dt><code>topleft</code></dt>
-<dd><p>upper left corner's initial position FXPoint</p></dd>
-<dt><code>bottomright</code></dt>
-<dd><p>bottom right corner's initial position FXPoint</p></dd>
+<dt><code>xx</code></dt>
+<dd><p>upper left corner's initial x-coordinate [Integer]</p></dd>
+<dt><code>yy</code></dt>
+<dd><p>upper left corner's initial y-coordinate [Integer]</p></dd>
+<dt><code>ww</code></dt>
+<dd><p>initial width [Integer]</p></dd>
+<dt><code>hh</code></dt>
+<dd><p>initial height [Integer]</p></dd>
 </dl>
 
   </div>
@@ -375,18 +416,68 @@
 <div class="tags">
   
 
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(p, s)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an initialized FXRectangle instance.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>p</code></dt>
+<dd><p>upper left corner's initial position [FXPoint]</p></dd>
+<dt><code>s</code></dt>
+<dd><p>initial size <span class='object_link'><a href="FXSize.html" title="Fox::FXSize (class)">Fox::FXSize</a></span></p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(topleft, bottomright)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRectangle (class)">FXRectangle</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an initialized FXRectangle instance.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>topleft</code></dt>
+<dd><p>upper left corner's initial position [FXPoint]</p></dd>
+<dt><code>bottomright</code></dt>
+<dd><p>bottom right corner's initial position [FXPoint]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-24</pre>
+49</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 24</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 49</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -571,13 +662,63 @@
       <div class="method_details first">
   <h3 class="signature first" id="contains?-instance_method">
   
-    #<strong>contains?</strong>(r)  &#x21d2; <tt>Boolean</tt> 
+    
+      <span class="overload">#<strong>contains?</strong>(p)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(xx, yy)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(r)  &#x21d2; <tt>Boolean</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(p)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return true if <em>p</em> (an FXPoint instance) is contained within this rectangle.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(xx, yy)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return true if the point at (<em>xx</em>, <em>yy</em>) is contained within this rectangle.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(r)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Return true if <em>r</em> (another FXRectangle instance) is properly contained within
 this rectangle.</p>
@@ -586,6 +727,12 @@ this rectangle.</p>
 </div>
 <div class="tags">
   
+
+</div>
+      </li>
+    
+  </ul>
+
 <p class="tag_title">Returns:</p>
 <ul class="return">
   
@@ -606,12 +753,12 @@ this rectangle.</p>
       <pre class="lines">
 
 
-61</pre>
+60</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 61</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 60</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -620,13 +767,75 @@ this rectangle.</p>
       <div class="method_details ">
   <h3 class="signature " id="grow!-instance_method">
   
-    #<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>grow!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>grow!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>grow!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>margin</code></dt>
+<dd><p>number of units to grow on each side [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>grow!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>hormargin</code></dt>
+<dd><p>number of units to grow on the left and right sides [Integer]</p></dd>
+<dt><code>vermargin</code></dt>
+<dd><p>number of units to grow on the top and bottom sides [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
 <h4 id="Parameters_">Parameters:</h4>
@@ -646,18 +855,24 @@ this rectangle.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-93</pre>
+95</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 93</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 95</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_grow!'>grow!</span><span class='lparen'>(</span><span class='id identifier rubyid_margin'>margin</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_grow!'>grow!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -666,13 +881,47 @@ this rectangle.</p>
       <div class="method_details ">
   <h3 class="signature " id="move!-instance_method">
   
-    #<strong>move!</strong>(dx, dy)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>move!</strong>(p)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>move!</strong>(dx, dy)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>move!</strong>(p)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Shift each of the rectangle's corners by the amount <em>p</em> (an FXPoint
+instance) and return a reference to the rectangle.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>move!</strong>(dx, dy)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Shift each of the rectangle's corners by the amount (<em>dx</em>, <em>dy</em>)
 and return a reference to the rectangle.</p>
@@ -682,18 +931,24 @@ and return a reference to the rectangle.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-78</pre>
+69</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 78</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 69</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_move!'>move!</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_move!'>move!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -702,13 +957,75 @@ and return a reference to the rectangle.</p>
       <div class="method_details ">
   <h3 class="signature " id="shrink!-instance_method">
   
-    #<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>shrink!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>shrink!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>shrink!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Shrink the rectangle by <em>margin</em> units, and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>margin</code></dt>
+<dd><p>number of units to shrink on each side [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>shrink!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>hormargin</code></dt>
+<dd><p>number of units to shrink on the left and right sides [Integer]</p></dd>
+<dt><code>vermargin</code></dt>
+<dd><p>number of units to shrink on the top and bottom sides [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p>
 <h4 id="Parameters_">Parameters:</h4>
@@ -728,18 +1045,24 @@ and return a reference to the rectangle.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-124</pre>
+121</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 124</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRectangle.rb', line 121</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_shrink!'>shrink!</span><span class='lparen'>(</span><span class='id identifier rubyid_margin'>margin</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_shrink!'>shrink!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -750,9 +1073,9 @@ and return a reference to the rectangle.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:38 2027 by
+  Generated on Fri Jan  1 20:50:03 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

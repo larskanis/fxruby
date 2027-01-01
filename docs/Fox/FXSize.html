@@ -206,7 +206,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#grow!-instance_method" title="#grow! (instance method)">#<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; Object </a>
+      <a href="#grow!-instance_method" title="#grow! (instance method)">#<strong>grow!</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -220,7 +220,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Grow the rectangle by some amount and return a reference to the rectangle.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -228,7 +228,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(ww, hh)  &#x21d2; FXSize </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXSize </a>
     
 
     
@@ -244,7 +244,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return an initialized FXSize instance, where <em>ww</em> and <em>hh</em> are the initial width and height.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXSize.</p></div></span>
   
 </li>
 
@@ -252,7 +252,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#shrink!-instance_method" title="#shrink! (instance method)">#<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; Object </a>
+      <a href="#shrink!-instance_method" title="#shrink! (instance method)">#<strong>shrink!</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -266,7 +266,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -281,13 +281,64 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(ww, hh)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSize (class)">FXSize</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSize (class)">FXSize</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(s)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSize (class)">FXSize</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(ww, hh)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSize (class)">FXSize</a></span></tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns a new instance of FXSize.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSize (class)">FXSize</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an uninitialized FXSize instance.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(s)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSize (class)">FXSize</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an initialized FXSize instance which is a copy
+of the input size <em>s</em> (an FXSize instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(ww, hh)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSize (class)">FXSize</a></span></tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Return an initialized FXSize instance, where <em>ww</em> and
 <em>hh</em> are the initial width and height.</p>
@@ -297,18 +348,24 @@
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-15</pre>
+22</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 15</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 22</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -445,10 +502,10 @@
       <pre class="lines">
 
 
-30</pre>
+25</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 30</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 25</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_empty?'>empty?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -459,13 +516,75 @@
       <div class="method_details ">
   <h3 class="signature " id="grow!-instance_method">
   
-    #<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>grow!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>grow!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>grow!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>margin</code></dt>
+<dd><p>number of units to grow on each side [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>grow!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>hormargin</code></dt>
+<dd><p>number of units to grow on the left and right sides [Integer]</p></dd>
+<dt><code>vermargin</code></dt>
+<dd><p>number of units to grow on the top and bottom sides [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>grow!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
 <h4 id="Parameters_">Parameters:</h4>
@@ -485,18 +604,24 @@
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-39</pre>
+51</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 39</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 51</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_grow!'>grow!</span><span class='lparen'>(</span><span class='id identifier rubyid_margin'>margin</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_grow!'>grow!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -505,13 +630,75 @@
       <div class="method_details ">
   <h3 class="signature " id="shrink!-instance_method">
   
-    #<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>shrink!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>shrink!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>shrink!</strong>(margin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Shrink the rectangle by <em>margin</em> units, and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>margin</code></dt>
+<dd><p>number of units to shrink on each side [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>shrink!</strong>(hormargin, vermargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>hormargin</code></dt>
+<dd><p>number of units to shrink on the left and right sides [Integer]</p></dd>
+<dt><code>vermargin</code></dt>
+<dd><p>number of units to shrink on the top and bottom sides [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>shrink!</strong>(leftmargin, rightmargin, topmargin, bottommargin)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p>
 <h4 id="Parameters_">Parameters:</h4>
@@ -531,18 +718,24 @@
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-70</pre>
+77</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 70</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSize.rb', line 77</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_shrink!'>shrink!</span><span class='lparen'>(</span><span class='id identifier rubyid_margin'>margin</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_shrink!'>shrink!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -553,9 +746,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:22 2027 by
+  Generated on Fri Jan  1 20:49:50 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -599,6 +599,31 @@
       <li class="public ">
   <span class="summary_signature">
     
+      <a href="#font-instance_method" title="#font (instance method)">#<strong>font</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Font description as a string suitable for parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span> [String].</p></div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#fontAscent-instance_method" title="#fontAscent (instance method)">#<strong>fontAscent</strong>  &#x21d2; Object </a>
     
 
@@ -867,6 +892,33 @@
       <li class="public ">
   <span class="summary_signature">
     
+      <a href="#minChar-instance_method" title="#minChar (instance method)">#<strong>minChar</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>First character glyph in font [Integer].</p></div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#name-instance_method" title="#name (instance method)">#<strong>name</strong>  &#x21d2; Object </a>
     
 
@@ -1011,6 +1063,38 @@
 
   
     <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#listFonts-class_method" title="listFonts (class method)">.<strong>listFonts</strong>(face, weight = 0, slant = 0, setWidth = 0, encoding = 0, hints = 0)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>List all fonts matching hints.</p></div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -1057,28 +1141,6 @@
 
   
     <span class="summary_desc"><div class='inline'><p>Calculate width of single wide character <em>ch</em> in this font.</p></div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#getFont-instance_method" title="#getFont (instance method)">#<strong>getFont</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'><p>Return the font description as a string suitable for parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span>, see above.</p></div></span>
   
 </li>
 
@@ -1152,7 +1214,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(a, string)  &#x21d2; FXFont </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXFont </a>
     
 
     
@@ -1168,7 +1230,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Construct a font with given font description of the form:.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Note: use of the raw X11 fonts is stronly discouraged.</p></div></span>
   
 </li>
 
@@ -1273,7 +1335,13 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(a, string)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>(a, fontDesc) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, face, size, weight = FXFont::Normal, slant = FXFont::Straight, encoding = FONTENCODING_DEFAULT, setWidth = FXFont::NonExpanded, hints = 0) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, string)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+    
   
 
   
@@ -1281,23 +1349,127 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Construct a font with given font description of the form:</p>
-<pre class="code ruby"><code class="ruby"> fontname [ &quot;[&quot; foundry &quot;]&quot; ] [&quot;,&quot; size [&quot;,&quot; weight [&quot;,&quot; slant [&quot;,&quot; setwidth [&quot;,&quot; encoding [&quot;,&quot; hints]]]]]]
-</code></pre>
-<p>For example:</p>
-<pre class="code ruby"><code class="ruby"> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>helvetica [bitstream],120,bold,italic,normal,iso8859-1,0</span><span class='tstring_end'>&quot;</span></span>
-</code></pre>
-<p>Typically, at least the font name, and size must be given for
-normal font matching.  As a special case, raw X11 fonts can also be
-passed, for example:</p>
-<pre class="code ruby"><code class="ruby"> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>9x15bold</span><span class='tstring_end'>&quot;</span></span>
-</code></pre>
-<p>Note: use of the raw X11 fonts is stronly discouraged.</p>
+    <p>Note: use of the raw X11 fonts is stronly discouraged.
+@yield [theFont]</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, fontDesc) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an FXFont instance, initialized from a font description.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>fontDesc</code></dt>
+<dd><p>a font description <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">Fox::FXFontDesc</a></span></p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theFont</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, face, size, weight = FXFont::Normal, slant = FXFont::Straight, encoding = FONTENCODING_DEFAULT, setWidth = FXFont::NonExpanded, hints = 0) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an FXFont instance initialized with the given face name, size in
+points (pixels), weight, slant, character set encoding, set width, and hints.
+The font name may be comprised of a family name and optional foundry name enclosed in
+square brackets, for example, &quot;helvetica [bitstream]&quot;.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>face</code></dt>
+<dd><p>font face name [String]</p></dd>
+<dt><code>size</code></dt>
+<dd><p>requested font size, in points [Integer]</p></dd>
+<dt><code>weight</code></dt>
+<dd><p>requested font weight [Integer]</p></dd>
+<dt><code>slant</code></dt>
+<dd><p>requested font slant [Integer]</p></dd>
+<dt><code>encoding</code></dt>
+<dd><p>requested font encoding [Integer]</p></dd>
+<dt><code>setWidth</code></dt>
+<dd><p>requested font set width [Integer]</p></dd>
+<dt><code>hints</code></dt>
+<dd><p>font construction hints for font matching algorithm [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theFont</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, string)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct a font with given font description of the form:</p>
+<pre class="code ruby"><code class="ruby">fontname [ &quot;[&quot; foundry &quot;]&quot; ] [&quot;,&quot; size [&quot;,&quot; weight [&quot;,&quot; slant [&quot;,&quot; setwidth [&quot;,&quot; encoding [&quot;,&quot; hints]]]]]]
+</code></pre>
+<p>For example:</p>
+<pre class="code ruby"><code class="ruby"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>helvetica [bitstream],120,bold,italic,normal,iso8859-1,0</span><span class='tstring_end'>&quot;</span></span>
+</code></pre>
+<p>Typically, at least the font name, and size must be given for
+normal font matching.  As a special case, raw X11 fonts can also be
+passed, for example:</p>
+<pre class="code ruby"><code class="ruby"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>9x15bold</span><span class='tstring_end'>&quot;</span></span></code></pre>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -1305,13 +1477,13 @@ passed, for example:</p>
       <pre class="lines">
 
 
-260
-261</pre>
+296
+297</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 260</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 296</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_fontDesc'>fontDesc</span><span class='rparen'>)</span> <span class='comment'># :yields: theFont
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='comment'># :yields: theFont
 </span><span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1687,6 +1859,47 @@ passed, for example:</p>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_family'>family</span>
   <span class='ivar'>@family</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id="font=-instance_method"></span>
+      <div class="method_details ">
+  <h3 class="signature " id="font-instance_method">
+  
+    #<strong>font</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Font description as a string suitable for parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span> [String]</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+226
+227
+228</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 226</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
+  <span class='ivar'>@font</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -2106,6 +2319,47 @@ passed, for example:</p>
       
       <span id=""></span>
       <div class="method_details ">
+  <h3 class="signature " id="minChar-instance_method">
+  
+    #<strong>minChar</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>First character glyph in font [Integer]</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+229
+230
+231</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 229</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_minChar'>minChar</span>
+  <span class='ivar'>@minChar</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id=""></span>
+      <div class="method_details ">
   <h3 class="signature " id="name-instance_method">
   
     #<strong>name</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
@@ -2311,6 +2565,49 @@ passed, for example:</p>
   </div>
 
 
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="listFonts-class_method">
+  
+    .<strong>listFonts</strong>(face, weight = 0, slant = 0, setWidth = 0, encoding = 0, hints = 0)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>List all fonts matching hints. Returns an array of <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">Fox::FXFontDesc</a></span> objects.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+349
+350</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 349</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_listFonts'>listFonts</span><span class='lparen'>(</span><span class='id identifier rubyid_face'>face</span><span class='comma'>,</span> <span class='id identifier rubyid_weight'>weight</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_slant'>slant</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_setWidth'>setWidth</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_encoding'>encoding</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_hints'>hints</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -2352,10 +2649,10 @@ passed, for example:</p>
       <pre class="lines">
 
 
-317</pre>
+307</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 317</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 307</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fontMono?'>fontMono?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2387,48 +2684,12 @@ passed, for example:</p>
       <pre class="lines">
 
 
-344</pre>
+334</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 344</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 334</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getCharWidth'>getCharWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="getFont-instance_method">
-  
-    #<strong>getFont</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    <p>Return the font description as a string suitable for
-parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span>, see above.</p>
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-312</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 312</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_getFont'>getFont</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -2458,10 +2719,10 @@ parsing with <span class='object_link'><a href="#setFont-instance_method" title=
       <pre class="lines">
 
 
-354</pre>
+344</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 354</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 344</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getTextHeight'>getTextHeight</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2493,10 +2754,10 @@ parsing with <span class='object_link'><a href="#setFont-instance_method" title=
       <pre class="lines">
 
 
-349</pre>
+339</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 349</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 339</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getTextWidth'>getTextWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2546,10 +2807,10 @@ ordinal value, e.g.</p>
       <pre class="lines">
 
 
-329</pre>
+319</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 329</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 319</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasChar?'>hasChar?</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2581,10 +2842,10 @@ ordinal value, e.g.</p>
       <pre class="lines">
 
 
-334</pre>
+324</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 334</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 324</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_leftBearing'>leftBearing</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2616,10 +2877,10 @@ ordinal value, e.g.</p>
       <pre class="lines">
 
 
-339</pre>
+329</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 339</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 329</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rightBearing'>rightBearing</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2638,8 +2899,7 @@ ordinal value, e.g.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Change the font to the specified font description string.
-Returns <code>true</code> on success.</p>
+    <p>Change the font to the specified font description string.</p>
 
   </div>
 </div>
@@ -2652,10 +2912,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-306</pre>
+302</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 306</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 302</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setFont'>setFont</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2668,9 +2928,9 @@ Returns <code>true</code> on success.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:21 2027 by
+  Generated on Fri Jan  1 20:49:50 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -373,13 +373,13 @@ message data <em>ptr</em>.</p>
   <span class='kw'>case</span> <span class='id identifier rubyid_message_type'>message_type</span>
   <span class='kw'>when</span> <span class='const'>SEL_TIMEOUT</span>
     <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:repeat</span><span class='rbracket'>]</span>
-      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'>instance</span><span class='period'>.</span><span class='id identifier rubyid_addTimeout'>addTimeout</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:delay</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
+      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'><span class='object_link'><a href="FXApp.html#instance-class_method" title="Fox::FXApp.instance (method)">instance</a></span></span><span class='period'>.</span><span class='id identifier rubyid_addTimeout'>addTimeout</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:delay</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
     <span class='kw'>else</span>
       <span class='cvar'>@@targets_of_pending_timers</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='kw'>self</span><span class='rparen'>)</span>
     <span class='kw'>end</span>
   <span class='kw'>when</span> <span class='const'>SEL_CHORE</span>
     <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:repeat</span><span class='rbracket'>]</span>
-      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'>instance</span><span class='period'>.</span><span class='id identifier rubyid_addChore'>addChore</span><span class='lparen'>(</span><span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
+      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'><span class='object_link'><a href="FXApp.html#instance-class_method" title="Fox::FXApp.instance (method)">instance</a></span></span><span class='period'>.</span><span class='id identifier rubyid_addChore'>addChore</span><span class='lparen'>(</span><span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
     <span class='kw'>else</span>
       <span class='cvar'>@@targets_of_pending_chores</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='kw'>self</span><span class='rparen'>)</span>
     <span class='kw'>end</span>
@@ -458,9 +458,9 @@ message data <em>ptr</em>.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:59 2027 by
+  Generated on Fri Jan  1 20:50:15 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

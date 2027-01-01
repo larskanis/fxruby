@@ -114,7 +114,7 @@
   <div class="discussion">
     <p>An Image is a rectangular array of pixels.  It supports two representations
 of these pixels: a client-side pixel buffer which is stored as an array of
-FXColor, and a server-side pixmap which is stored in an organization directly
+<span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>, and a server-side pixmap which is stored in an organization directly
 compatible with the screen, for fast drawing onto the device.
 The server-side representation is not directly accessible from the current
 process as it lives in the process of the X Server or GDI.</p>
@@ -868,7 +868,7 @@ with the server.</p>
 <dt><code>a</code></dt>
 <dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
 <dt><code>pixels</code></dt>
-<dd><p>pixels [Array of FXColor values or string of raw [RGBA] values]</p></dd>
+<dd><p>pixels [Array of <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span> values or string of raw [RGBA] values]</p></dd>
 <dt><code>opts</code></dt>
 <dd><p>image options [Integer]</p></dd>
 <dt><code>width</code></dt>
@@ -1445,7 +1445,7 @@ of zero indicates that the image is completely faded to the fade <em>color</em>.
 you have a 1024x768 image without an alpha channel (and thus only the
 red, green and blue channels), <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> will attempt to read a total
 of 1024<em>768</em>3*8 bytes from the stream. The behavior of <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> is
-different for subclasses such as FXPNGImage, where <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> will instead
+different for subclasses such as <span class='object_link'><a href="FXPNGImage.html" title="Fox::FXPNGImage (class)">Fox::FXPNGImage</a></span>, where <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> will instead
 expects to read the image data in a specific image file format (i.e. the
 PNG file format).</p>
 <h4 id="Parameters_">Parameters:</h4>
@@ -1729,7 +1729,7 @@ specific information. For example, if you have a 1024x768 image
 without an alpha channel (and thus only the red, green and blue
 channels) the total number of bytes written to the stream will be
 1024<em>768</em>3*8. The behavior of <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> is different for subclasses
-such as FXPNGImage, where <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> will instead save the image
+such as <span class='object_link'><a href="FXPNGImage.html" title="Fox::FXPNGImage (class)">Fox::FXPNGImage</a></span>, where <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> will instead save the image
 data in a specific image file format (i.e. the PNG file format).</p>
 <h4 id="Parameters_">Parameters:</h4>
 <dl>
@@ -1876,7 +1876,7 @@ This can be done by calling render().</p>
 <h4 id="Parameters_">Parameters:</h4>
 <dl>
 <dt><code>pixels</code></dt>
-<dd><p>pixels [Array of FXColor values or string of raw [RGBA] values]</p></dd>
+<dd><p>pixels [Array of <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span> values or string of raw [RGBA] values]</p></dd>
 <dt><code>opts</code></dt>
 <dd><p>image options [Integer]</p></dd>
 <dt><code>width</code></dt>
@@ -2046,9 +2046,9 @@ with transparent black, unless another <em>color</em> is specified.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:23 2027 by
+  Generated on Fri Jan  1 20:49:51 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>
