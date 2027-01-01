@@ -42,6 +42,7 @@
 * Fix `FXRuler` and `FXRulerView` raising an ArgumentError when they are laid out.
 * Fix process abort when a `FXColorRing` is shown.
 * Add constants `FXGradientBar::GRIP_*`.
+* Fix package requirement names in the gemspec. #101
 
 ## 1.6.51 / 2026-11-12
 
