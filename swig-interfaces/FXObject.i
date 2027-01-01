@@ -167,3 +167,15 @@ static swig_type_info *FXObject_dynamic_cast(void **ptr) {
 
 DYNAMIC_CAST(SWIGTYPE_p_FXObject, FXObject_dynamic_cast);
 
+// This must work with deleted objects, so that the usual conversion of self can not be used.
+%{
+static VALUE FXObject_deleted_p(VALUE self){
+  void *ptr=0;
+  return (SWIG_IsOK(SWIG_ConvertPtr(self,&ptr,0,0)) && ptr!=0) ? Qfalse : Qtrue;
+  }
+%}
+
+%init %{
+rb_define_method(SwigClassFXObject.klass,"deleted?",VALUEFUNC(FXObject_deleted_p),0);
+%}
+

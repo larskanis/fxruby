@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXRegion";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,7 +96,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXRegion.rb</dd>
+    <dd>rdoc-sources/FXRegion.rb
+</dd>
   </dl>
   
 </div>
@@ -131,9 +134,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the intersection of this region and <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the intersection of this region and <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -155,9 +156,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the union of this region and <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the union of this region and <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -179,9 +178,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the difference of this region and <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the difference of this region and <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -203,9 +200,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -227,9 +222,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the exclusive-or (XOR) of this region with <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the exclusive-or (XOR) of this region with <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -251,9 +244,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the bounding box (an FXRectangle instance) for this region.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the bounding box (an FXRectangle instance) for this region.</p></div></span>
   
 </li>
 
@@ -275,9 +266,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this region contains the rectangle whose upper left corner is at (<em>x</em>, <em>y</em>) and whose width and height are (<em>w</em>, <em>h</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this region contains the rectangle whose upper left corner is at (<em>x</em>, <em>y</em>) and whose width and height are (<em>w</em>, <em>h</em>).</p></div></span>
   
 </li>
 
@@ -299,9 +288,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this region is empty.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this region is empty.</p></div></span>
   
 </li>
 
@@ -325,9 +312,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct polygon region from an array of points.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct polygon region from an array of points.</p></div></span>
   
 </li>
 
@@ -349,9 +334,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to this region.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to this region.</p></div></span>
   
 </li>
 
@@ -373,14 +356,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Reset this region to empty.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Reset this region to empty.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -397,9 +379,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct polygon region from an array of points. Here, <em>points</em> is an array of FXPoint instances.</p>
-
+    <p>Construct polygon region from an array of points. Here, <em>points</em> is
+an array of FXPoint instances.</p>
 
   </div>
 </div>
@@ -441,9 +422,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the intersection of this region and <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the intersection of this region and
+<em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -478,9 +458,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the union of this region and <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the union of this region and <em>other</em>
+(another FXRegion instance).</p>
 
   </div>
 </div>
@@ -515,9 +494,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the difference of this region and <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the difference of this region and
+<em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -552,9 +530,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -589,9 +565,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the exclusive-or (XOR) of this region with <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the exclusive-or (XOR) of this region
+with <em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -626,9 +601,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the bounding box (an FXRectangle instance) for this region.</p>
-
+    <p>Return the bounding box (an FXRectangle instance) for this region.</p>
 
   </div>
 </div>
@@ -663,9 +636,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this region contains the rectangle whose upper left corner is at (<em>x</em>, <em>y</em>) and whose width and height are (<em>w</em>, <em>h</em>).</p>
-
+    <p>Return <code>true</code> if this region contains the rectangle whose upper left
+corner is at (<em>x</em>, <em>y</em>) and whose width and height are (<em>w</em>, <em>h</em>).</p>
 
   </div>
 </div>
@@ -713,9 +685,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this region is empty</p>
-
+    <p>Return <code>true</code> if this region is empty</p>
 
   </div>
 </div>
@@ -763,9 +733,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to this region.</p>
-
+    <p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to
+this region.</p>
 
   </div>
 </div>
@@ -800,9 +769,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Reset this region to empty.</p>
-
+    <p>Reset this region to empty.</p>
 
   </div>
 </div>
@@ -831,9 +798,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:33 2026 by
+  Generated on Fri Jan  1 17:49:26 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

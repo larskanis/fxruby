@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXFileDict";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -98,26 +100,39 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXFileDict.rb</dd>
+    <dd>rdoc-sources/FXFileDict.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>The File Association dictionary associates a file extension with a File Association record which contains command name, mime type, icons, and other information about the file type.  The icons referenced by the file association are managed by the Icon Dictionary; this guarantees that each icon is loaded only once into memory. The associations are determined by the information by the FOX Registry settings; each entry under the FILETYPES registry section comprises the command line, extension name, large icon, small icon, and mime type:</p>
-
+    <p>The File Association dictionary associates a file extension with a File
+Association record which contains command name, mime type, icons, and other
+information about the file type.  The icons referenced by the file association
+are managed by the Icon Dictionary; this guarantees that each icon is loaded
+only once into memory.
+The associations are determined by the information by the FOX Registry settings;
+each entry under the FILETYPES registry section comprises the command line,
+extension name, large icon, small icon, and mime type:</p>
 <pre class="code ruby"><code class="ruby">command &#39;;&#39; extension &#39;;&#39; bigicon [ &#39;:&#39; bigiconopen ] &#39;;&#39; icon [ &#39;:&#39; iconopen ] &#39;;&#39; mime
 </code></pre>
-
-<p>For example, the binding for “jpg” could be:</p>
-
+<p>For example, the binding for &quot;jpg&quot; could be:</p>
 <pre class="code ruby"><code class="ruby">xv %s &amp;;JPEG Image;bigimage.xpm;miniimage.xpm;image/jpeg
 </code></pre>
-
-<p>The association for a file name is determined by first looking at the entire file name, then at the whole extension, and then at sub-extensions. For example, “name.tar.gz”, “tar.gz”, and “gz” can each be given a different file association.  Directory names may also be given associations; there is no command-line association for a directory, however.  The association for a directory is found by first checking the whole pathname, then checking the pathname less the first component, and so on.  So, “/usr/local/include”, “/local/include”, and “/include” can each be given their own file associations. If the above lookup procedure has not found a file association, the system uses a fallback associations: for files, the fallback association is determined by the binding “defaultfilebinding”.  For directories, the “defaultdirbinding” is used, and for executables the “defaultexecbinding” is used.</p>
-
+<p>The association for a file name is determined by first looking at the entire
+file name, then at the whole extension, and then at sub-extensions.
+For example, &quot;name.tar.gz&quot;, &quot;tar.gz&quot;, and &quot;gz&quot; can each be given a different
+file association.  Directory names may also be given associations; there is
+no command-line association for a directory, however.  The association for a
+directory is found by first checking the whole pathname, then checking the
+pathname less the first component, and so on.  So, &quot;/usr/local/include&quot;,
+&quot;/local/include&quot;, and &quot;/include&quot; can each be given their own file associations.
+If the above lookup procedure has not found a file association, the system
+uses a fallback associations: for files, the fallback association is determined
+by the binding &quot;defaultfilebinding&quot;.  For directories, the &quot;defaultdirbinding&quot;
+is used, and for executables the &quot;defaultexecbinding&quot; is used.</p>
 
   </div>
 </div>
@@ -151,9 +166,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Current icon search path <span class='object_link'><a href="FXIconDict.html" title="Fox::FXIconDict (class)">FXIconDict</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Current icon search path <span class='object_link'><a href="FXIconDict.html" title="Fox::FXIconDict (class)">FXIconDict</a></span>.</p></div></span>
   
 </li>
 
@@ -178,9 +191,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Current icon search path [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Current icon search path [String].</p></div></span>
   
 </li>
 
@@ -205,9 +216,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Settings database <span class='object_link'><a href="FXSettings.html" title="Fox::FXSettings (class)">FXSettings</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Settings database <span class='object_link'><a href="FXSettings.html" title="Fox::FXSettings (class)">FXSettings</a></span>.</p></div></span>
   
 </li>
 
@@ -222,87 +231,6 @@
   <p class="inherited"><span class='object_link'><a href="FXDict.html#first-instance_method" title="Fox::FXDict#first (method)">#first</a></span>, <span class='object_link'><a href="FXDict.html#last-instance_method" title="Fox::FXDict#last (method)">#last</a></span>, <span class='object_link'><a href="FXDict.html#length-instance_method" title="Fox::FXDict#length (method)">#length</a></span></p>
 
 
-  
-    <h2>
-      Class Method Summary
-      <small><a href="#" class="summary_toggle">collapse</a></small>
-    </h2>
-
-    <ul class="summary">
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#defaultDirBinding-class_method" title="defaultDirBinding (class method)">.<strong>defaultDirBinding</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return the registry key used to find fallback directory icons.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#defaultExecBinding-class_method" title="defaultExecBinding (class method)">.<strong>defaultExecBinding</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return the registry key used to find fallback executable icons.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#defaultFileBinding-class_method" title="defaultFileBinding (class method)">.<strong>defaultFileBinding</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return the registry key used to find fallback document icons.</p>
-</div></span>
-  
-</li>
-
-      
-    </ul>
   
     <h2>
       Instance Method Summary
@@ -328,9 +256,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Find file association from registry for the specified key.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Find file association from registry for the specified key.</p></div></span>
   
 </li>
 
@@ -352,9 +278,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a reference to the FXFileAssoc instance…</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a reference to the FXFileAssoc instance...</p></div></span>
   
 </li>
 
@@ -376,9 +300,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a reference to the FXFileAssoc instance…</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a reference to the FXFileAssoc instance...</p></div></span>
   
 </li>
 
@@ -400,9 +322,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a reference to the FXFileAssoc instance…</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a reference to the FXFileAssoc instance...</p></div></span>
   
 </li>
 
@@ -426,9 +346,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a dictionary that maps file extensions to file associations.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct a dictionary that maps file extensions to file associations.</p></div></span>
   
 </li>
 
@@ -450,9 +368,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove file association for the specified extension and return a reference to it.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove file association for the specified extension and return a reference to it.</p></div></span>
   
 </li>
 
@@ -474,17 +390,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Replace file association for the specified extension; returns a reference to the file association.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Replace file association for the specified extension; returns a reference to the file association.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -504,8 +420,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -520,17 +437,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a dictionary that maps file extensions to file associations. If <em>db</em> is not <code>nil</code>, the specified settings database is used as a source for the bindings. Otherwise, the application registry settings are used.</p>
-
-<h4 id="parameters">Parameters:</h4>
-
+    <p>Construct a dictionary that maps file extensions to file associations.
+If <em>db</em> is not <code>nil</code>, the specified settings database is used as a
+source for the bindings.
+Otherwise, the application registry settings are used.</p>
+<h4 id="Parameters_">Parameters:</h4>
 <p><code>app</code>: Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
-<dl class="rdoc-list note-list"><dt><code>db</code></dt>
-<dd>
-<p>Settings database <span class='object_link'><a href="FXSettings.html" title="Fox::FXSettings (class)">Fox::FXSettings</a></span></p>
-</dd></dl>
-
+<dl>
+<dt><code>db</code></dt>
+<dd><p>Settings database <span class='object_link'><a href="FXSettings.html" title="Fox::FXSettings (class)">Fox::FXSettings</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -572,9 +488,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Current icon search path <span class='object_link'><a href="FXIconDict.html" title="Fox::FXIconDict (class)">Fox::FXIconDict</a></span></p>
-
+    <p>Current icon search path <span class='object_link'><a href="FXIconDict.html" title="Fox::FXIconDict (class)">Fox::FXIconDict</a></span></p>
 
   </div>
 </div>
@@ -615,9 +529,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Current icon search path [String]</p>
-
+    <p>Current icon search path [String]</p>
 
   </div>
 </div>
@@ -658,9 +570,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Settings database <span class='object_link'><a href="FXSettings.html" title="Fox::FXSettings (class)">Fox::FXSettings</a></span></p>
-
+    <p>Settings database <span class='object_link'><a href="FXSettings.html" title="Fox::FXSettings (class)">Fox::FXSettings</a></span></p>
 
   </div>
 </div>
@@ -691,123 +601,6 @@
   </div>
 
 
-  <div id="class_method_details" class="method_details_list">
-    <h2>Class Method Details</h2>
-
-    
-      <div class="method_details first">
-  <h3 class="signature first" id="defaultDirBinding-class_method">
-  
-    .<strong>defaultDirBinding</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Return the registry key used to find fallback directory icons.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-81</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileDict.rb', line 81</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileDict (class)">FXFileDict</a></span></span><span class='period'>.</span><span class='id identifier rubyid_defaultDirBinding'>defaultDirBinding</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="defaultExecBinding-class_method">
-  
-    .<strong>defaultExecBinding</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Return the registry key used to find fallback executable icons.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-78</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileDict.rb', line 78</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileDict (class)">FXFileDict</a></span></span><span class='period'>.</span><span class='id identifier rubyid_defaultExecBinding'>defaultExecBinding</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="defaultFileBinding-class_method">
-  
-    .<strong>defaultFileBinding</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Return the registry key used to find fallback document icons.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-84</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileDict.rb', line 84</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileDict (class)">FXFileDict</a></span></span><span class='period'>.</span><span class='id identifier rubyid_defaultFileBinding'>defaultFileBinding</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-  </div>
-
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -823,9 +616,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Find file association from registry for the specified key.</p>
-
+    <p>Find file association from registry for the specified key.</p>
 
   </div>
 </div>
@@ -860,9 +651,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a reference to the FXFileAssoc instance…</p>
-
+    <p>Returns a reference to the FXFileAssoc instance...</p>
 
   </div>
 </div>
@@ -897,9 +686,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a reference to the FXFileAssoc instance…</p>
-
+    <p>Returns a reference to the FXFileAssoc instance...</p>
 
   </div>
 </div>
@@ -934,9 +721,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a reference to the FXFileAssoc instance…</p>
-
+    <p>Returns a reference to the FXFileAssoc instance...</p>
 
   </div>
 </div>
@@ -971,9 +756,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove file association for the specified extension and return a reference to it.</p>
-
+    <p>Remove file association for the specified extension
+and return a reference to it.</p>
 
   </div>
 </div>
@@ -1008,18 +792,15 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Replace file association for the specified extension; returns a reference to the file association.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>ext</code></dt>
-<dd>
-<p>Extension [String]</p>
-</dd><dt><code>str</code></dt>
-<dd>
-<p>String [String]</p>
-</dd></dl>
-
+    <p>Replace file association for the specified extension;
+returns a reference to the file association.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>ext</code></dt>
+<dd><p>Extension [String]</p></dd>
+<dt><code>str</code></dt>
+<dd><p>String [String]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1048,9 +829,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:43 2026 by
+  Generated on Fri Jan  1 17:49:32 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXMDIChild";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -104,75 +106,79 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXMDIChild.rb</dd>
+    <dd>rdoc-sources/FXMDIChild.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>The MDI child window contains the application work area in a Multiple Document Interface application.  GUI Controls are connected to the MDI child via delegation through the MDI client, which forwards messages it receives to the active MDI child. The MDI child itself tries to further delegate messages to its single content window, and if not handled there, to its target object. When the MDI child is maximized, it sends a SEL_MAXIMIZE message; when the MDI child is minimized, it sends a SEL_MINIMIZE message.  When it is restored, it sends a SEL_RESTORE message to its target.  The MDI child also notifies its target when it becomes the active MDI child, via the SEL_SELECTED message. The void* in the SEL_SELECTED message refers to the previously active MDI child, if any.  When an MDI child ceases to be the active one, a SEL_DESELECTED message is sent.  The void* in the SEL_DESELECTED message refers to the newly activated MDI child, if any.  Thus, interception of SEL_SELECTED and SEL_DESELECTED allows the target object to determine whether the user switched between MDI windows of the same document (target) or between MDI windows belonging to the same document. When the MDI child is closed, it sends a SEL_CLOSE message to its target. The target has an opportunity to object to the closing; if the MDI child should not be closed, it should return 1 (objection). If the MDI child should be closed, the target can either just return 0 or simply not handle the SEL_CLOSE message. The SEL_UPDATE message can be used to modify the MDI child’s title (via ID_SETSTRINGVALUE), and window icon (via ID_SETICONVALUE).</p>
-
-<h3 id="events">Events</h3>
-
+    <p>The MDI child window contains the application work area in a Multiple Document
+Interface application.  GUI Controls are connected to the MDI child via delegation
+through the MDI client, which forwards messages it receives to the active MDI child.
+The MDI child itself tries to further delegate messages to its single content window,
+and if not handled there, to its target object.
+When the MDI child is maximized, it sends a SEL_MAXIMIZE message; when the MDI
+child is minimized, it sends a SEL_MINIMIZE message.  When it is restored, it
+sends a SEL_RESTORE message to its target.  The MDI child also notifies its
+target when it becomes the active MDI child, via the SEL_SELECTED message.
+The void* in the SEL_SELECTED message refers to the previously active MDI child,
+if any.  When an MDI child ceases to be the active one, a SEL_DESELECTED message
+is sent.  The void* in the SEL_DESELECTED message refers to the newly activated
+MDI child, if any.  Thus, interception of SEL_SELECTED and SEL_DESELECTED allows
+the target object to determine whether the user switched between MDI windows of
+the same document (target) or between MDI windows belonging to the same document.
+When the MDI child is closed, it sends a SEL_CLOSE message to its target.
+The target has an opportunity to object to the closing; if the MDI child should
+not be closed, it should return 1 (objection). If the MDI child should be closed,
+the target can either just return 0 or simply not handle the SEL_CLOSE message.
+The SEL_UPDATE message can be used to modify the MDI child's title (via
+ID_SETSTRINGVALUE), and window icon (via ID_SETICONVALUE).</p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXMDIChild to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_MIDDLEBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the middle mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_MIDDLEBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the middle mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the right mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the right mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_SELECTED</code></dt>
-<dd>
-<p>sent when the window is selected; the message data is a reference to the MDI client’s previous active child window, or <code>nil</code> if there was no active child window.</p>
-</dd><dt><code>SEL_DESELECTED</code></dt>
-<dd>
-<p>sent when the window is deselected; the message data is a reference to the MDI client’s new active child window, or <code>nil</code> if there is no active child window.</p>
-</dd><dt><code>SEL_MAXIMIZE</code></dt>
-<dd>
-<p>sent when the window is maximized</p>
-</dd><dt><code>SEL_MINIMIZE</code></dt>
-<dd>
-<p>sent when the window is minimized</p>
-</dd><dt><code>SEL_RESTORE</code></dt>
-<dd>
-<p>sent when the window is restored to its normal size and position</p>
-</dd><dt><code>SEL_CLOSE</code></dt>
-<dd>
-<p>sent when the user is trying to close this window. The message handler for this message should return 1 (or true) if the target objects to closing the window; otherwise it should just return false (or zero).</p>
-</dd><dt><code>SEL_DELETE</code></dt>
-<dd>
-<p>sent immediately before this window is destroyed</p>
-</dd></dl>
-
-<h3 id="mdi-child-window-styles">MDI Child Window styles</h3>
-<dl class="rdoc-list note-list"><dt><code>MDI_NORMAL</code></dt>
-<dd>
-<p>Normal display mode</p>
-</dd><dt><code>MDI_MAXIMIZED</code></dt>
-<dd>
-<p>Window appears maximized</p>
-</dd><dt><code>MDI_MINIMIZED</code></dt>
-<dd>
-<p>Window is iconified or minimized</p>
-</dd><dt><code>MDI_TRACKING</code></dt>
-<dd>
-<p>Track continuously during dragging</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_MIDDLEBUTTONPRESS</code></dt>
+<dd><p>sent when the middle mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_MIDDLEBUTTONRELEASE</code></dt>
+<dd><p>sent when the middle mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
+<dd><p>sent when the right mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
+<dd><p>sent when the right mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_SELECTED</code></dt>
+<dd><p>sent when the window is selected; the message data is a reference to the MDI client's previous active
+child window, or <code>nil</code> if there was no active child window.</p></dd>
+<dt><code>SEL_DESELECTED</code></dt>
+<dd><p>sent when the window is deselected; the message data is a reference to the MDI client's new active child window,
+or <code>nil</code> if there is no active child window.</p></dd>
+<dt><code>SEL_MAXIMIZE</code></dt>
+<dd><p>sent when the window is maximized</p></dd>
+<dt><code>SEL_MINIMIZE</code></dt>
+<dd><p>sent when the window is minimized</p></dd>
+<dt><code>SEL_RESTORE</code></dt>
+<dd><p>sent when the window is restored to its normal size and position</p></dd>
+<dt><code>SEL_CLOSE</code></dt>
+<dd><p>sent when the user is trying to close this window. The message handler for this message should
+return 1 (or true) if the target objects to closing the window; otherwise it should just return false (or zero).</p></dd>
+<dt><code>SEL_DELETE</code></dt>
+<dd><p>sent immediately before this window is destroyed</p></dd>
+</dl>
+<h3 id="MDI_Child_Window_styles">MDI Child Window styles</h3>
+<dl>
+<dt><code>MDI_NORMAL</code></dt>
+<dd><p>Normal display mode</p></dd>
+<dt><code>MDI_MAXIMIZED</code></dt>
+<dd><p>Window appears maximized</p></dd>
+<dt><code>MDI_MINIMIZED</code></dt>
+<dd><p>Window is iconified or minimized</p></dd>
+<dt><code>MDI_TRACKING</code></dt>
+<dd><p>Track continuously during dragging</p></dd>
+</dl>
 
   </div>
 </div>
@@ -206,9 +212,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Base color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Base color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -233,9 +237,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -262,9 +264,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Content window <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Content window <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -289,9 +289,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Title font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Title font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -316,9 +314,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -343,9 +339,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Window icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Window icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p></div></span>
   
 </li>
 
@@ -370,9 +364,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Iconified height [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Iconified height [Integer].</p></div></span>
   
 </li>
 
@@ -397,9 +389,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Iconified width [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Iconified width [Integer].</p></div></span>
   
 </li>
 
@@ -424,9 +414,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Iconified position x-coordinate [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Iconified position x-coordinate [Integer].</p></div></span>
   
 </li>
 
@@ -451,9 +439,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Iconified position y-coordinate [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Iconified position y-coordinate [Integer].</p></div></span>
   
 </li>
 
@@ -478,9 +464,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Window menu <span class='object_link'><a href="FXPopup.html" title="Fox::FXPopup (class)">FXPopup</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Window menu <span class='object_link'><a href="FXPopup.html" title="Fox::FXPopup (class)">FXPopup</a></span>.</p></div></span>
   
 </li>
 
@@ -505,9 +489,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Normal (restored) height [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Normal (restored) height [Integer].</p></div></span>
   
 </li>
 
@@ -532,9 +514,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Normal (restored) width [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Normal (restored) width [Integer].</p></div></span>
   
 </li>
 
@@ -559,9 +539,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Normal (restored) position x-coordinate [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Normal (restored) position x-coordinate [Integer].</p></div></span>
   
 </li>
 
@@ -586,9 +564,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Normal (restored) position y-coordinate [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Normal (restored) position y-coordinate [Integer].</p></div></span>
   
 </li>
 
@@ -613,9 +589,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -640,9 +614,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Window title [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Window title [String].</p></div></span>
   
 </li>
 
@@ -667,9 +639,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Title background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Title background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -694,9 +664,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Title color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Title color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -748,9 +716,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if tracking, <code>false</code> otherwise.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if tracking, <code>false</code> otherwise.</p></div></span>
   
 </li>
 
@@ -774,9 +740,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct MDI Child window with given name and icon.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct MDI Child window with given name and icon.</p></div></span>
   
 </li>
 
@@ -798,9 +762,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Maximize this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Maximize this window.</p></div></span>
   
 </li>
 
@@ -822,9 +784,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if maximized.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if maximized.</p></div></span>
   
 </li>
 
@@ -846,9 +806,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Minimize this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Minimize this window.</p></div></span>
   
 </li>
 
@@ -870,9 +828,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if minimized.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if minimized.</p></div></span>
   
 </li>
 
@@ -894,9 +850,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Restore this window to its normal position and size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Restore this window to its normal position and size.</p></div></span>
   
 </li>
 
@@ -920,17 +874,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set tracking instead of just outline.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set tracking instead of just outline.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -950,9 +904,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
+  
   
   
   
@@ -972,9 +928,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">FXDrawable</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXDrawable.html#resize-instance_method" title="Fox::FXDrawable#resize (method)">#resize</a></span></p>
 
+  
   
   
   
@@ -994,8 +952,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -1010,9 +969,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct MDI Child window with given name and icon</p>
-
+    <p>Construct MDI Child window with given name and icon</p>
 
   </div>
 </div>
@@ -1056,9 +1013,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Base color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Base color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1099,9 +1054,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1142,9 +1095,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Content window <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>Content window <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -1185,9 +1136,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Title font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Title font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -1228,9 +1177,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1271,9 +1218,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Window icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
-
+    <p>Window icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
 
   </div>
 </div>
@@ -1314,9 +1259,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Iconified height [Integer]</p>
-
+    <p>Iconified height [Integer]</p>
 
   </div>
 </div>
@@ -1357,9 +1300,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Iconified width [Integer]</p>
-
+    <p>Iconified width [Integer]</p>
 
   </div>
 </div>
@@ -1400,9 +1341,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Iconified position x-coordinate [Integer]</p>
-
+    <p>Iconified position x-coordinate [Integer]</p>
 
   </div>
 </div>
@@ -1443,9 +1382,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Iconified position y-coordinate [Integer]</p>
-
+    <p>Iconified position y-coordinate [Integer]</p>
 
   </div>
 </div>
@@ -1486,9 +1423,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Window menu <span class='object_link'><a href="FXPopup.html" title="Fox::FXPopup (class)">Fox::FXPopup</a></span></p>
-
+    <p>Window menu <span class='object_link'><a href="FXPopup.html" title="Fox::FXPopup (class)">Fox::FXPopup</a></span></p>
 
   </div>
 </div>
@@ -1529,9 +1464,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Normal (restored) height [Integer]</p>
-
+    <p>Normal (restored) height [Integer]</p>
 
   </div>
 </div>
@@ -1572,9 +1505,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Normal (restored) width [Integer]</p>
-
+    <p>Normal (restored) width [Integer]</p>
 
   </div>
 </div>
@@ -1615,9 +1546,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Normal (restored) position x-coordinate [Integer]</p>
-
+    <p>Normal (restored) position x-coordinate [Integer]</p>
 
   </div>
 </div>
@@ -1658,9 +1587,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Normal (restored) position y-coordinate [Integer]</p>
-
+    <p>Normal (restored) position y-coordinate [Integer]</p>
 
   </div>
 </div>
@@ -1701,9 +1628,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1744,9 +1669,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Window title [String]</p>
-
+    <p>Window title [String]</p>
 
   </div>
 </div>
@@ -1787,9 +1710,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Title background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Title background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1830,9 +1751,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Title color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Title color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1882,9 +1801,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if tracking, <code>false</code> otherwise.</p>
-
+    <p>Return <code>true</code> if tracking, <code>false</code> otherwise.</p>
 
   </div>
 </div>
@@ -1919,9 +1836,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Maximize this window. If <em>notify</em> is <code>true</code>, …</p>
-
+    <p>Maximize this window.
+If <em>notify</em> is <code>true</code>, ...</p>
 
   </div>
 </div>
@@ -1956,9 +1872,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if maximized</p>
-
+    <p>Return <code>true</code> if maximized</p>
 
   </div>
 </div>
@@ -2006,9 +1920,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Minimize this window. If <em>notify</em> is <code>true</code>, …</p>
-
+    <p>Minimize this window.
+If <em>notify</em> is <code>true</code>, ...</p>
 
   </div>
 </div>
@@ -2043,9 +1956,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if minimized</p>
-
+    <p>Return <code>true</code> if minimized</p>
 
   </div>
 </div>
@@ -2093,9 +2004,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Restore this window to its normal position and size. If <em>notify</em> is <code>true</code>, …</p>
-
+    <p>Restore this window to its normal position and size.
+If <em>notify</em> is <code>true</code>, ...</p>
 
   </div>
 </div>
@@ -2134,9 +2044,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set tracking instead of just outline</p>
-
+    <p>Set tracking instead of just outline</p>
 
   </div>
 </div>
@@ -2165,9 +2073,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:47 2026 by
+  Generated on Fri Jan  1 17:49:34 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

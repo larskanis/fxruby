@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXWindow";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -105,8 +107,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXWindow.rb<span class="defines">,<br />
-  lib/fox16/core.rb,<br /> lib/fox16/responder2.rb</span>
+    <dd>rdoc-sources/FXWindow.rb<span class="defines">,<br>
+  lib/fox16/core.rb,<br> lib/fox16/responder2.rb</span>
+
 </dd>
   </dl>
   
@@ -114,389 +117,270 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Base class for all windows</p>
-
-<h3 id="events">Events</h3>
-
+    <p>Base class for all windows</p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXWindow to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_MAP</code></dt>
-<dd>
-<p>sent when the window is mapped to the screen; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_UNMAP</code></dt>
-<dd>
-<p>sent when the window is unmapped; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_CONFIGURE</code></dt>
-<dd>
-<p>sent when the window’s size changes; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_ENTER</code></dt>
-<dd>
-<p>sent when the mouse cursor enters this window</p>
-</dd><dt><code>SEL_LEAVE</code></dt>
-<dd>
-<p>sent when the mouse cursor leaves this window</p>
-</dd><dt><code>SEL_FOCUSIN</code></dt>
-<dd>
-<p>sent when this window gains the focus</p>
-</dd><dt><code>SEL_FOCUSOUT</code></dt>
-<dd>
-<p>sent when this window loses the focus</p>
-</dd><dt><code>SEL_UPDATE</code></dt>
-<dd>
-<p>sent when this window needs an update</p>
-</dd><dt><code>SEL_UNGRABBED</code></dt>
-<dd>
-<p>sent when this window loses the mouse grab (or capture)</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_MAP</code></dt>
+<dd><p>sent when the window is mapped to the screen; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_UNMAP</code></dt>
+<dd><p>sent when the window is unmapped; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_CONFIGURE</code></dt>
+<dd><p>sent when the window's size changes; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_ENTER</code></dt>
+<dd><p>sent when the mouse cursor enters this window</p></dd>
+<dt><code>SEL_LEAVE</code></dt>
+<dd><p>sent when the mouse cursor leaves this window</p></dd>
+<dt><code>SEL_FOCUSIN</code></dt>
+<dd><p>sent when this window gains the focus</p></dd>
+<dt><code>SEL_FOCUSOUT</code></dt>
+<dd><p>sent when this window loses the focus</p></dd>
+<dt><code>SEL_UPDATE</code></dt>
+<dd><p>sent when this window needs an update</p></dd>
+<dt><code>SEL_UNGRABBED</code></dt>
+<dd><p>sent when this window loses the mouse grab (or capture)</p></dd>
+</dl>
 <p>For each of the following keyboard-related events, the message data is an FXEvent instance:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_KEYPRESS</code></dt>
-<dd>
-<p>sent when a key is pressed</p>
-</dd><dt><code>SEL_KEYRELEASE</code></dt>
-<dd>
-<p>sent when a key is released</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key is pressed</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key is released</p></dd>
+</dl>
 <p>For each of the following mouse-related events, the message data is an FXEvent instance:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_MOTION</code></dt>
-<dd>
-<p>sent when the mouse moves</p>
-</dd><dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the left mouse button goes down</p>
-</dd><dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the left mouse button goes up</p>
-</dd><dt><code>SEL_MIDDLEBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the middle mouse button goes down</p>
-</dd><dt><code>SEL_MIDDLEBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the middle mouse button goes up</p>
-</dd><dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the right mouse button goes down</p>
-</dd><dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the right mouse button goes up</p>
-</dd><dt><code>SEL_MOUSEWHEEL</code></dt>
-<dd>
-<p>sent when the mouse wheel is scrolled</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_MOTION</code></dt>
+<dd><p>sent when the mouse moves</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up</p></dd>
+<dt><code>SEL_MIDDLEBUTTONPRESS</code></dt>
+<dd><p>sent when the middle mouse button goes down</p></dd>
+<dt><code>SEL_MIDDLEBUTTONRELEASE</code></dt>
+<dd><p>sent when the middle mouse button goes up</p></dd>
+<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
+<dd><p>sent when the right mouse button goes down</p></dd>
+<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
+<dd><p>sent when the right mouse button goes up</p></dd>
+<dt><code>SEL_MOUSEWHEEL</code></dt>
+<dd><p>sent when the mouse wheel is scrolled</p></dd>
+</dl>
 <p>For each of the following selection-related events, the message data is an FXEvent instance:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_SELECTION_GAINED</code></dt>
-<dd>
-<p>sent when this window acquires the selection</p>
-</dd><dt><code>SEL_SELECTION_LOST</code></dt>
-<dd>
-<p>sent when this window loses the selection</p>
-</dd><dt><code>SEL_SELECTION_REQUEST</code></dt>
-<dd>
-<p>sent when this window’s selection is requested</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_SELECTION_GAINED</code></dt>
+<dd><p>sent when this window acquires the selection</p></dd>
+<dt><code>SEL_SELECTION_LOST</code></dt>
+<dd><p>sent when this window loses the selection</p></dd>
+<dt><code>SEL_SELECTION_REQUEST</code></dt>
+<dd><p>sent when this window's selection is requested</p></dd>
+</dl>
 <p>For each of the following clipboard-related events, the message data is an FXEvent instance:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_CLIPBOARD_GAINED</code></dt>
-<dd>
-<p>sent when this window acquires the clipboard</p>
-</dd><dt><code>SEL_CLIPBOARD_LOST</code></dt>
-<dd>
-<p>sent when this window loses the clipboard</p>
-</dd><dt><code>SEL_CLIPBOARD_REQUEST</code></dt>
-<dd>
-<p>sent when this window’s clipboard data is requested</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_CLIPBOARD_GAINED</code></dt>
+<dd><p>sent when this window acquires the clipboard</p></dd>
+<dt><code>SEL_CLIPBOARD_LOST</code></dt>
+<dd><p>sent when this window loses the clipboard</p></dd>
+<dt><code>SEL_CLIPBOARD_REQUEST</code></dt>
+<dd><p>sent when this window's clipboard data is requested</p></dd>
+</dl>
 <p>For each of the following drag-and-drop events, the message data is an FXEvent instance:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_BEGINDRAG</code></dt>
-<dd>
-<p>sent at the beginning of a drag operation</p>
-</dd><dt><code>SEL_DRAGGED</code></dt>
-<dd>
-<p>sent while stuff is being dragged around</p>
-</dd><dt><code>SEL_ENDDRAG</code></dt>
-<dd>
-<p>sent at the end of a drag operation</p>
-</dd><dt><code>SEL_DND_ENTER</code></dt>
-<dd>
-<p>drag-and-drop enter</p>
-</dd><dt><code>SEL_DND_LEAVE</code></dt>
-<dd>
-<p>drag-and-drop leave</p>
-</dd><dt><code>SEL_DND_MOTION</code></dt>
-<dd>
-<p>drag-and-drop motion</p>
-</dd><dt><code>SEL_DND_DROP</code></dt>
-<dd>
-<p>drag-and-drop motion</p>
-</dd><dt><code>SEL_DND_REQUEST</code></dt>
-<dd>
-<p>drag-and-drop request</p>
-</dd></dl>
-
-<h3 id="layout-hints-for-child-widgets">Layout hints for child widgets</h3>
-<dl class="rdoc-list note-list"><dt><code>LAYOUT_NORMAL</code></dt>
-<dd>
-<p>Default layout mode</p>
-</dd><dt><code>LAYOUT_SIDE_TOP</code></dt>
-<dd>
-<p>Pack on top side (default)</p>
-</dd><dt><code>LAYOUT_SIDE_BOTTOM</code></dt>
-<dd>
-<p>Pack on bottom side</p>
-</dd><dt><code>LAYOUT_SIDE_LEFT</code></dt>
-<dd>
-<p>Pack on left side</p>
-</dd><dt><code>LAYOUT_SIDE_RIGHT</code></dt>
-<dd>
-<p>Pack on right side</p>
-</dd><dt><code>LAYOUT_FILL_COLUMN</code></dt>
-<dd>
-<p>Matrix column is stretchable</p>
-</dd><dt><code>LAYOUT_FILL_ROW</code></dt>
-<dd>
-<p>Matrix row is stretchable</p>
-</dd><dt><code>LAYOUT_LEFT</code></dt>
-<dd>
-<p>Stick on left (default)</p>
-</dd><dt><code>LAYOUT_RIGHT</code></dt>
-<dd>
-<p>Stick on right</p>
-</dd><dt><code>LAYOUT_CENTER_X</code></dt>
-<dd>
-<p>Center horizontally</p>
-</dd><dt><code>LAYOUT_FIX_X</code></dt>
-<dd>
-<p>X fixed</p>
-</dd><dt><code>LAYOUT_TOP</code></dt>
-<dd>
-<p>Stick on top (default)</p>
-</dd><dt><code>LAYOUT_BOTTOM</code></dt>
-<dd>
-<p>Stick on bottom</p>
-</dd><dt><code>LAYOUT_CENTER_Y</code></dt>
-<dd>
-<p>Center vertically</p>
-</dd><dt><code>LAYOUT_FIX_Y</code></dt>
-<dd>
-<p>Y fixed</p>
-</dd><dt><code>LAYOUT_FIX_WIDTH</code></dt>
-<dd>
-<p>Width fixed</p>
-</dd><dt><code>LAYOUT_FIX_HEIGHT</code></dt>
-<dd>
-<p>Height fixed</p>
-</dd><dt><code>LAYOUT_MIN_WIDTH</code></dt>
-<dd>
-<p>Minimum width is the default</p>
-</dd><dt><code>LAYOUT_MIN_HEIGHT</code></dt>
-<dd>
-<p>Minimum height is the default</p>
-</dd><dt><code>LAYOUT_FILL_X</code></dt>
-<dd>
-<p>Stretch or shrink horizontally</p>
-</dd><dt><code>LAYOUT_FILL_Y</code></dt>
-<dd>
-<p>Stretch or shrink vertically</p>
-</dd><dt><code>LAYOUT_FILL</code></dt>
-<dd>
-<p>Stretch or shrink in both directions</p>
-</dd><dt><code>LAYOUT_EXPLICIT</code></dt>
-<dd>
-<p>Explicit placement</p>
-</dd><dt><code>LAYOUT_DOCK_SAME</code></dt>
-<dd>
-<p>Dock on same galley, if it fits</p>
-</dd><dt><code>LAYOUT_DOCK_NEXT</code></dt>
-<dd>
-<p>Dock on next galley</p>
-</dd></dl>
-
-<h3 id="frame-border-appearance-styles-for-subclasses">Frame border appearance styles (for subclasses)</h3>
-<dl class="rdoc-list note-list"><dt><code>FRAME_NONE</code></dt>
-<dd>
-<p>Default is no frame</p>
-</dd><dt><code>FRAME_SUNKEN</code></dt>
-<dd>
-<p>Sunken border</p>
-</dd><dt><code>FRAME_RAISED</code></dt>
-<dd>
-<p>Raised border</p>
-</dd><dt><code>FRAME_THICK</code></dt>
-<dd>
-<p>Thick border</p>
-</dd><dt><code>FRAME_GROOVE</code></dt>
-<dd>
-<p>A groove or etched-in border</p>
-</dd><dt><code>FRAME_RIDGE</code></dt>
-<dd>
-<p>A ridge or embossed border</p>
-</dd><dt><code>FRAME_LINE</code></dt>
-<dd>
-<p>Simple line border</p>
-</dd><dt><code>FRAME_NORMAL</code></dt>
-<dd>
-<p>Regular raised/thick border</p>
-</dd></dl>
-
-<h3 id="packing-style-for-packers">Packing style (for packers)</h3>
-<dl class="rdoc-list note-list"><dt><code>PACK_NORMAL</code></dt>
-<dd>
-<p>Default is each its own size</p>
-</dd><dt><code>PACK_UNIFORM_HEIGHT</code></dt>
-<dd>
-<p>Uniform height</p>
-</dd><dt><code>PACK_UNIFORM_WIDTH</code></dt>
-<dd>
-<p>Uniform width</p>
-</dd></dl>
-
-<h3 id="message-ids-common-to-most-windows">Message IDs common to most windows</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_NONE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_HIDE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SHOW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TOGGLESHOWN</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LOWER</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_RAISE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DELETE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DISABLE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ENABLE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TOGGLEENABLED</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_UNCHECK</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_CHECK</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_UNKNOWN</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_UPDATE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_AUTOSCROLL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_HSCROLLED</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_VSCROLLED</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SETVALUE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SETINTVALUE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SETREALVALUE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SETSTRINGVALUE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SETINTRANGE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SETREALRANGE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_GETINTVALUE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_GETREALVALUE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_GETSTRINGVALUE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_GETINTRANGE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_GETREALRANGE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_QUERY_MENU</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_HOTKEY</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ACCEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_UNPOST</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_POST</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_TILEHORIZONTAL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_TILEVERTICAL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_CASCADE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_MAXIMIZE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_MINIMIZE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_RESTORE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_CLOSE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_WINDOW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_MENUWINDOW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_MENUMINIMIZE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_MENURESTORE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_MENUCLOSE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_NEXT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MDI_PREV</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_BEGINDRAG</code></dt>
+<dd><p>sent at the beginning of a drag operation</p></dd>
+<dt><code>SEL_DRAGGED</code></dt>
+<dd><p>sent while stuff is being dragged around</p></dd>
+<dt><code>SEL_ENDDRAG</code></dt>
+<dd><p>sent at the end of a drag operation</p></dd>
+<dt><code>SEL_DND_ENTER</code></dt>
+<dd><p>drag-and-drop enter</p></dd>
+<dt><code>SEL_DND_LEAVE</code></dt>
+<dd><p>drag-and-drop leave</p></dd>
+<dt><code>SEL_DND_MOTION</code></dt>
+<dd><p>drag-and-drop motion</p></dd>
+<dt><code>SEL_DND_DROP</code></dt>
+<dd><p>drag-and-drop motion</p></dd>
+<dt><code>SEL_DND_REQUEST</code></dt>
+<dd><p>drag-and-drop request</p></dd>
+</dl>
+<h3 id="Layout_hints_for_child_widgets">Layout hints for child widgets</h3>
+<dl>
+<dt><code>LAYOUT_NORMAL</code></dt>
+<dd><p>Default layout mode</p></dd>
+<dt><code>LAYOUT_SIDE_TOP</code></dt>
+<dd><p>Pack on top side (default)</p></dd>
+<dt><code>LAYOUT_SIDE_BOTTOM</code></dt>
+<dd><p>Pack on bottom side</p></dd>
+<dt><code>LAYOUT_SIDE_LEFT</code></dt>
+<dd><p>Pack on left side</p></dd>
+<dt><code>LAYOUT_SIDE_RIGHT</code></dt>
+<dd><p>Pack on right side</p></dd>
+<dt><code>LAYOUT_FILL_COLUMN</code></dt>
+<dd><p>Matrix column is stretchable</p></dd>
+<dt><code>LAYOUT_FILL_ROW</code></dt>
+<dd><p>Matrix row is stretchable</p></dd>
+<dt><code>LAYOUT_LEFT</code></dt>
+<dd><p>Stick on left (default)</p></dd>
+<dt><code>LAYOUT_RIGHT</code></dt>
+<dd><p>Stick on right</p></dd>
+<dt><code>LAYOUT_CENTER_X</code></dt>
+<dd><p>Center horizontally</p></dd>
+<dt><code>LAYOUT_FIX_X</code></dt>
+<dd><p>X fixed</p></dd>
+<dt><code>LAYOUT_TOP</code></dt>
+<dd><p>Stick on top (default)</p></dd>
+<dt><code>LAYOUT_BOTTOM</code></dt>
+<dd><p>Stick on bottom</p></dd>
+<dt><code>LAYOUT_CENTER_Y</code></dt>
+<dd><p>Center vertically</p></dd>
+<dt><code>LAYOUT_FIX_Y</code></dt>
+<dd><p>Y fixed</p></dd>
+<dt><code>LAYOUT_FIX_WIDTH</code></dt>
+<dd><p>Width fixed</p></dd>
+<dt><code>LAYOUT_FIX_HEIGHT</code></dt>
+<dd><p>Height fixed</p></dd>
+<dt><code>LAYOUT_MIN_WIDTH</code></dt>
+<dd><p>Minimum width is the default</p></dd>
+<dt><code>LAYOUT_MIN_HEIGHT</code></dt>
+<dd><p>Minimum height is the default</p></dd>
+<dt><code>LAYOUT_FILL_X</code></dt>
+<dd><p>Stretch or shrink horizontally</p></dd>
+<dt><code>LAYOUT_FILL_Y</code></dt>
+<dd><p>Stretch or shrink vertically</p></dd>
+<dt><code>LAYOUT_FILL</code></dt>
+<dd><p>Stretch or shrink in both directions</p></dd>
+<dt><code>LAYOUT_EXPLICIT</code></dt>
+<dd><p>Explicit placement</p></dd>
+<dt><code>LAYOUT_DOCK_SAME</code></dt>
+<dd><p>Dock on same galley, if it fits</p></dd>
+<dt><code>LAYOUT_DOCK_NEXT</code></dt>
+<dd><p>Dock on next galley</p></dd>
+</dl>
+<h3 id="Frame_border_appearance_styles__for_subclasses_">Frame border appearance styles (for subclasses)</h3>
+<dl>
+<dt><code>FRAME_NONE</code></dt>
+<dd><p>Default is no frame</p></dd>
+<dt><code>FRAME_SUNKEN</code></dt>
+<dd><p>Sunken border</p></dd>
+<dt><code>FRAME_RAISED</code></dt>
+<dd><p>Raised border</p></dd>
+<dt><code>FRAME_THICK</code></dt>
+<dd><p>Thick border</p></dd>
+<dt><code>FRAME_GROOVE</code></dt>
+<dd><p>A groove or etched-in border</p></dd>
+<dt><code>FRAME_RIDGE</code></dt>
+<dd><p>A ridge or embossed border</p></dd>
+<dt><code>FRAME_LINE</code></dt>
+<dd><p>Simple line border</p></dd>
+<dt><code>FRAME_NORMAL</code></dt>
+<dd><p>Regular raised/thick border</p></dd>
+</dl>
+<h3 id="Packing_style__for_packers_">Packing style (for packers)</h3>
+<dl>
+<dt><code>PACK_NORMAL</code></dt>
+<dd><p>Default is each its own size</p></dd>
+<dt><code>PACK_UNIFORM_HEIGHT</code></dt>
+<dd><p>Uniform height</p></dd>
+<dt><code>PACK_UNIFORM_WIDTH</code></dt>
+<dd><p>Uniform width</p></dd>
+</dl>
+<h3 id="Message_IDs_common_to_most_windows">Message IDs common to most windows</h3>
+<dl>
+<dt><code>ID_NONE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_HIDE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SHOW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TOGGLESHOWN</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LOWER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_RAISE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DELETE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DISABLE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ENABLE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TOGGLEENABLED</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_UNCHECK</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_CHECK</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_UNKNOWN</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_UPDATE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_AUTOSCROLL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_HSCROLLED</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_VSCROLLED</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SETVALUE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SETINTVALUE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SETREALVALUE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SETSTRINGVALUE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SETINTRANGE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SETREALRANGE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_GETINTVALUE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_GETREALVALUE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_GETSTRINGVALUE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_GETINTRANGE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_GETREALRANGE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_QUERY_MENU</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_HOTKEY</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ACCEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_UNPOST</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_POST</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_TILEHORIZONTAL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_TILEVERTICAL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_CASCADE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_MAXIMIZE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_MINIMIZE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_RESTORE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_CLOSE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_WINDOW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_MENUWINDOW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_MENUMINIMIZE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_MENURESTORE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_MENUCLOSE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_NEXT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MDI_PREV</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -534,9 +418,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The accelerator table for this window <span class='object_link'><a href="FXAccelTable.html" title="Fox::FXAccelTable (class)">FXAccelTable</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The accelerator table for this window <span class='object_link'><a href="FXAccelTable.html" title="Fox::FXAccelTable (class)">FXAccelTable</a></span>.</p></div></span>
   
 </li>
 
@@ -561,9 +443,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -588,9 +468,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">FXCursor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">FXCursor</a></span>.</p></div></span>
   
 </li>
 
@@ -615,9 +493,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Drag cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">FXCursor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Drag cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">FXCursor</a></span>.</p></div></span>
   
 </li>
 
@@ -644,9 +520,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This window’s first child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This window's first child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -673,9 +547,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Currently focused child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Currently focused child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -700,9 +572,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Window key [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Window key [Integer].</p></div></span>
   
 </li>
 
@@ -729,9 +599,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This window’s last child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This window's last child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -756,9 +624,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Layout hints for this window [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Layout hints for this window [Integer].</p></div></span>
   
 </li>
 
@@ -785,9 +651,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Next (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Next (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -814,9 +678,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of child windows for this window [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of child windows for this window [Integer].</p></div></span>
   
 </li>
 
@@ -843,9 +705,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This window’s owner window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This window's owner window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -872,9 +732,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This window’s parent window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This window's parent window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -901,9 +759,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Previous (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Previous (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -930,9 +786,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Root window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Root window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -957,9 +811,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Message identifier for this window [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Message identifier for this window [Integer].</p></div></span>
   
 </li>
 
@@ -986,9 +838,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The shell window for this window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The shell window for this window <span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -1013,9 +863,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Message target object for this window <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Message target object for this window <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p></div></span>
   
 </li>
 
@@ -1040,9 +888,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This window’s x-coordinate, in the parent’s coordinate system [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This window's x-coordinate, in the parent's coordinate system [Integer].</p></div></span>
   
 </li>
 
@@ -1067,9 +913,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This window’s y-coordinate, in the parent’s coordinate system [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This window's y-coordinate, in the parent's coordinate system [Integer].</p></div></span>
   
 </li>
 
@@ -1089,471 +933,6 @@
   <p class="inherited"><span class='object_link'><a href="FXId.html#app-instance_method" title="Fox::FXId#app (method)">#app</a></span>, <span class='object_link'><a href="FXId.html#userData-instance_method" title="Fox::FXId#userData (method)">#userData</a></span>, <span class='object_link'><a href="FXId.html#xid-instance_method" title="Fox::FXId#xid (method)">#xid</a></span></p>
 
 
-  
-    <h2>
-      Class Method Summary
-      <small><a href="#" class="summary_toggle">collapse</a></small>
-    </h2>
-
-    <ul class="summary">
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#after%3F-class_method" title="after? (class method)">.<strong>after?</strong>(a, b)  &#x21d2; Boolean </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if sibling <em>a</em> comes after sibling <em>b</em>.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#before%3F-class_method" title="before? (class method)">.<strong>before?</strong>(a, b)  &#x21d2; Boolean </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if sibling <em>a</em> comes before sibling <em>b</em>.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#colorType-class_method" title="colorType (class method)">.<strong>colorType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: Color.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#colorTypeName-class_method" title="colorTypeName (class method)">.<strong>colorTypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type name: Color.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#commonAncestor-class_method" title="commonAncestor (class method)">.<strong>commonAncestor</strong>(a, b)  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return the common ancestor of window <em>a</em> and window <em>b</em>.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#deleteType-class_method" title="deleteType (class method)">.<strong>deleteType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: Delete request.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#deleteTypeName-class_method" title="deleteTypeName (class method)">.<strong>deleteTypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type name: Delete request.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#imageType-class_method" title="imageType (class method)">.<strong>imageType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: Clipboard image type (pre-registered).</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#octetType-class_method" title="octetType (class method)">.<strong>octetType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: Raw octet stream.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#octetTypeName-class_method" title="octetTypeName (class method)">.<strong>octetTypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type name: Raw octet stream.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#stringType-class_method" title="stringType (class method)">.<strong>stringType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: Clipboard text type (pre-registered).</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#textType-class_method" title="textType (class method)">.<strong>textType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: ASCII text request.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#textTypeName-class_method" title="textTypeName (class method)">.<strong>textTypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type name: ASCII text.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#urilistType-class_method" title="urilistType (class method)">.<strong>urilistType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: URI List.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#urilistTypeName-class_method" title="urilistTypeName (class method)">.<strong>urilistTypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type name: URI List.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#utf16Type-class_method" title="utf16Type (class method)">.<strong>utf16Type</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: UTF-16 text request.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#utf16TypeName-class_method" title="utf16TypeName (class method)">.<strong>utf16TypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type name: UTF-16 text request.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#utf8Type-class_method" title="utf8Type (class method)">.<strong>utf8Type</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type: UTF-8 text request.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#utf8TypeName-class_method" title="utf8TypeName (class method)">.<strong>utf8TypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Common DND type name: UTF-8 text request.</p>
-</div></span>
-  
-</li>
-
-      
-    </ul>
   
     <h2>
       Instance Method Summary
@@ -1579,9 +958,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When being dragged over, indicate acceptance or rejection of the dragged data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When being dragged over, indicate acceptance or rejection of the dragged data.</p></div></span>
   
 </li>
 
@@ -1603,9 +980,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Try to acquire the clipboard, given an array of drag types.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Try to acquire the clipboard, given an array of drag types.</p></div></span>
   
 </li>
 
@@ -1627,9 +1002,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Try to acquire the primary selection, given an array of drag types.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Try to acquire the primary selection, given an array of drag types.</p></div></span>
   
 </li>
 
@@ -1651,9 +1024,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is active.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is active.</p></div></span>
   
 </li>
 
@@ -1675,9 +1046,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Add this hot key to the closest ancestor’s accelerator table.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Add this hot key to the closest ancestor's accelerator table.</p></div></span>
   
 </li>
 
@@ -1699,9 +1068,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window (<em>self</em>) comes after sibling window <em>other</em>,.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window (<em>self</em>) comes after sibling window <em>other</em>,.</p></div></span>
   
 </li>
 
@@ -1723,9 +1090,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window (self) comes before sibling window <em>other</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window (self) comes before sibling window <em>other</em>.</p></div></span>
   
 </li>
 
@@ -1747,9 +1112,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Initiate a drag operation with an array of previously registered drag types.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Initiate a drag operation with an array of previously registered drag types.</p></div></span>
   
 </li>
 
@@ -1771,9 +1134,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is a control capable of receiving the focus.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is a control capable of receiving the focus.</p></div></span>
   
 </li>
 
@@ -1795,9 +1156,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Notification that focus moved to a new child window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Notification that focus moved to a new child window.</p></div></span>
   
 </li>
 
@@ -1819,9 +1178,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the child window at specified index.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the child window at specified index.</p></div></span>
   
 </li>
 
@@ -1843,9 +1200,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if specified <em>window</em> is ancestor of this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if specified <em>window</em> is ancestor of this window.</p></div></span>
   
 </li>
 
@@ -1867,9 +1222,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns an array containing all child windows of this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns an array containing all child windows of this window.</p></div></span>
   
 </li>
 
@@ -1891,9 +1244,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When being dragged over, indicate we want to receive <code>SEL_DND_MOTION</code> messages every time the cursor moves.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When being dragged over, indicate we want to receive <code>SEL_DND_MOTION</code> messages every time the cursor moves.</p></div></span>
   
 </li>
 
@@ -1915,9 +1266,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clear window shape.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clear window shape.</p></div></span>
   
 </li>
 
@@ -1939,9 +1288,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return compose context (an FXComposeContext).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return compose context (an FXComposeContext).</p></div></span>
   
 </li>
 
@@ -1963,9 +1310,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is a composite.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is a composite.</p></div></span>
   
 </li>
 
@@ -1987,9 +1332,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window logically contains the given point (<em>parentX</em>, <em>parentY</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window logically contains the given point (<em>parentX</em>, <em>parentY</em>).</p></div></span>
   
 </li>
 
@@ -2011,9 +1354,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window contains <em>child</em> in its subtree.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window contains <em>child</em> in its subtree.</p></div></span>
   
 </li>
 
@@ -2035,9 +1376,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create all of the server-side resources for this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create all of the server-side resources for this window.</p></div></span>
   
 </li>
 
@@ -2059,9 +1398,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create compose context.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create compose context.</p></div></span>
   
 </li>
 
@@ -2083,9 +1420,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the cursor position and mouse button-state as a three-element array.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the cursor position and mouse button-state as a three-element array.</p></div></span>
   
 </li>
 
@@ -2107,9 +1442,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this is the default window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this is the default window.</p></div></span>
   
 </li>
 
@@ -2131,9 +1464,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the default height of this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the default height of this window.</p></div></span>
   
 </li>
 
@@ -2155,9 +1486,29 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the default width of this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the default width of this window.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#delete-instance_method" title="#delete (instance method)">#<strong>delete</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Delete this window and all its child windows immediately.</p></div></span>
   
 </li>
 
@@ -2179,9 +1530,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Destroy the server-side resources for this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Destroy the server-side resources for this window.</p></div></span>
   
 </li>
 
@@ -2203,9 +1552,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Destroy compose context.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Destroy compose context.</p></div></span>
   
 </li>
 
@@ -2227,9 +1574,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Detach the server-side resources for this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Detach the server-side resources for this window.</p></div></span>
   
 </li>
 
@@ -2251,9 +1596,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>DRAG_REJECT</code> when the drop target would not accept the drop; otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>, <code>DRAG_COPY</code>, <code>DRAG_MOVE</code> or <code>DRAG_LINK</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>DRAG_REJECT</code> when the drop target would not accept the drop; otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>, <code>DRAG_COPY</code>, <code>DRAG_MOVE</code> or <code>DRAG_LINK</code>.</p></div></span>
   
 </li>
 
@@ -2275,9 +1618,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Disable the window from receiving mouse and keyboard events.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Disable the window from receiving mouse and keyboard events.</p></div></span>
   
 </li>
 
@@ -2299,9 +1640,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window does save-unders.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window does save-unders.</p></div></span>
   
 </li>
 
@@ -2323,9 +1662,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if a drag operation has been initiated from this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if a drag operation has been initiated from this window.</p></div></span>
   
 </li>
 
@@ -2347,9 +1684,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Disable this window from receiving drops.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Disable this window from receiving drops.</p></div></span>
   
 </li>
 
@@ -2371,9 +1706,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Enable this window to receive drops.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Enable this window to receive drops.</p></div></span>
   
 </li>
 
@@ -2395,9 +1728,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is able to receive drops.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is able to receive drops.</p></div></span>
   
 </li>
 
@@ -2419,9 +1750,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sent by the drop target in response to <code>SEL_DND_DROP</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sent by the drop target in response to <code>SEL_DND_DROP</code>.</p></div></span>
   
 </li>
 
@@ -2443,9 +1772,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is the target of a drop.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is the target of a drop.</p></div></span>
   
 </li>
 
@@ -2467,9 +1794,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Iterate over the child windows for this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Iterate over the child windows for this window.</p></div></span>
   
 </li>
 
@@ -2491,9 +1816,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Traverse the widget tree starting from this window using depth-first traversal.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Traverse the widget tree starting from this window using depth-first traversal.</p></div></span>
   
 </li>
 
@@ -2515,9 +1838,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Enable the window to receive mouse and keyboard events.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Enable the window to receive mouse and keyboard events.</p></div></span>
   
 </li>
 
@@ -2539,9 +1860,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is able to receive mouse and keyboard events.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is able to receive mouse and keyboard events.</p></div></span>
   
 </li>
 
@@ -2563,9 +1882,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Terminate the drag operation with or without actually dropping the data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Terminate the drag operation with or without actually dropping the data.</p></div></span>
   
 </li>
 
@@ -2587,9 +1904,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Generate a SEL_UPDATE message for the window and its children.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Generate a SEL_UPDATE message for the window and its children.</p></div></span>
   
 </li>
 
@@ -2611,9 +1926,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the child window at specified coordinates (<em>x</em>, <em>y</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the child window at specified coordinates (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -2635,9 +1948,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get DND data; the caller becomes the owner of the array.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get DND data; the caller becomes the owner of the array.</p></div></span>
   
 </li>
 
@@ -2659,9 +1970,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return height for given width.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return height for given width.</p></div></span>
   
 </li>
 
@@ -2683,9 +1992,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return width for given height.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return width for given height.</p></div></span>
   
 </li>
 
@@ -2707,9 +2014,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Grab the mouse to this window; future mouse events will be reported to this window even while the cursor goes outside of this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Grab the mouse to this window; future mouse events will be reported to this window even while the cursor goes outside of this window.</p></div></span>
   
 </li>
 
@@ -2731,9 +2036,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the window has been grabbed.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the window has been grabbed.</p></div></span>
   
 </li>
 
@@ -2755,9 +2058,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if active grab is in effect.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if active grab is in effect.</p></div></span>
   
 </li>
 
@@ -2779,9 +2080,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Grab keyboard device.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Grab keyboard device.</p></div></span>
   
 </li>
 
@@ -2803,9 +2102,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When dragging, inform the drop target of the new position and the drag action.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When dragging, inform the drop target of the new position and the drag action.</p></div></span>
   
 </li>
 
@@ -2827,9 +2124,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window owns the clipboard.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window owns the clipboard.</p></div></span>
   
 </li>
 
@@ -2851,9 +2146,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window has the focus.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window has the focus.</p></div></span>
   
 </li>
 
@@ -2875,9 +2168,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window owns the primary selection.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window owns the primary selection.</p></div></span>
   
 </li>
 
@@ -2899,9 +2190,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the window height (in pixels).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the window height (in pixels).</p></div></span>
   
 </li>
 
@@ -2923,9 +2212,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the window height; and flag the widget as being in need of layout by its parent.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the window height; and flag the widget as being in need of layout by its parent.</p></div></span>
   
 </li>
 
@@ -2947,9 +2234,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Hide this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Hide this window.</p></div></span>
   
 </li>
 
@@ -2971,9 +2256,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the index (starting from zero) of the specified child <em>window</em>, or -1 if the window is not a child of this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the index (starting from zero) of the specified child <em>window</em>, or -1 if the window is not a child of this window.</p></div></span>
   
 </li>
 
@@ -2995,9 +2278,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is in the focus chain.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is in the focus chain.</p></div></span>
   
 </li>
 
@@ -3019,9 +2300,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this is the initial default window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this is the initial default window.</p></div></span>
   
 </li>
 
@@ -3045,9 +2324,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXWindow instance, for an owned window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXWindow instance, for an owned window.</p></div></span>
   
 </li>
 
@@ -3069,9 +2346,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When being dragged over, return the drag action.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When being dragged over, return the drag action.</p></div></span>
   
 </li>
 
@@ -3093,9 +2368,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When being dragged over, inquire the drag types being offered.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When being dragged over, inquire the drag types being offered.</p></div></span>
   
 </li>
 
@@ -3117,9 +2390,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove the focus from this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove the focus from this window.</p></div></span>
   
 </li>
 
@@ -3141,9 +2412,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Perform layout immediately.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Perform layout immediately.</p></div></span>
   
 </li>
 
@@ -3165,9 +2434,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Relink this window after sibling window <em>other</em>, in the parent’s window list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Relink this window after sibling window <em>other</em>, in the parent's window list.</p></div></span>
   
 </li>
 
@@ -3189,9 +2456,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Relink this window before sibling window <em>other</em>, in the parent’s window list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Relink this window before sibling window <em>other</em>, in the parent's window list.</p></div></span>
   
 </li>
 
@@ -3213,9 +2478,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Lower this window to the bottom of the stacking order.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Lower this window to the bottom of the stacking order.</p></div></span>
   
 </li>
 
@@ -3237,9 +2500,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Move the window immediately, in the parent’s coordinate system.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Move the window immediately, in the parent's coordinate system.</p></div></span>
   
 </li>
 
@@ -3261,9 +2522,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When being dragged over, return <code>true</code> if we are offered the given drag type.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When being dragged over, return <code>true</code> if we are offered the given drag type.</p></div></span>
   
 </li>
 
@@ -3285,9 +2544,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Move and resize the window immediately, in the parent’s coordinate system.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Move and resize the window immediately, in the parent's coordinate system.</p></div></span>
   
 </li>
 
@@ -3309,9 +2566,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Raise this window to the top of the stacking order.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Raise this window to the top of the stacking order.</p></div></span>
   
 </li>
 
@@ -3333,9 +2588,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Mark this window’s layout as dirty.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Mark this window's layout as dirty.</p></div></span>
   
 </li>
 
@@ -3357,9 +2610,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Release the clipboard.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Release the clipboard.</p></div></span>
   
 </li>
 
@@ -3381,9 +2632,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Release the primary selection.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Release the primary selection.</p></div></span>
   
 </li>
 
@@ -3405,9 +2654,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove this hot key from the closest ancestor’s accelerator table.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove this hot key from the closest ancestor's accelerator table.</p></div></span>
   
 </li>
 
@@ -3429,9 +2676,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove specified child window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Delete the specified <em>child</em> window, if it is part of the subtree of this window.</p></div></span>
   
 </li>
 
@@ -3453,9 +2698,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>If marked but not yet painted, paint the entire window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>If marked but not yet painted, paint the entire window.</p></div></span>
   
 </li>
 
@@ -3477,9 +2720,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Reparent this window under new <em>father</em> window, before <em>other</em> sibling..</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Reparent this window under new <em>father</em> window, before <em>other</em> sibling..</p></div></span>
   
 </li>
 
@@ -3501,9 +2742,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Resize the window to the specified width and height immediately, updating the server representation as well, if the window was realized.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Resize the window to the specified width and height immediately, updating the server representation as well, if the window was realized.</p></div></span>
   
 </li>
 
@@ -3525,9 +2764,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Scroll rectangle (<em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>) by a shift of (<em>dx</em>, <em>dy</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Scroll rectangle (<em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>) by a shift of (<em>dx</em>, <em>dy</em>).</p></div></span>
   
 </li>
 
@@ -3549,9 +2786,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Warp the cursor to the new position (<em>x</em>, <em>y</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Warp the cursor to the new position (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -3573,9 +2808,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This changes the default window which responds to the <strong>Enter</strong> key in a dialog.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This changes the default window which responds to the <em>Enter</em> key in a dialog.</p></div></span>
   
 </li>
 
@@ -3597,9 +2830,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set DND data; ownership is transferred to the system.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set DND data; ownership is transferred to the system.</p></div></span>
   
 </li>
 
@@ -3621,9 +2852,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When being dragged over, indicate that no further <code>SEL_DND_MOTION</code> messages are required while the cursor is inside the given rectangle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When being dragged over, indicate that no further <code>SEL_DND_MOTION</code> messages are required while the cursor is inside the given rectangle.</p></div></span>
   
 </li>
 
@@ -3645,9 +2874,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Move the focus to this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Move the focus to this window.</p></div></span>
   
 </li>
 
@@ -3669,9 +2896,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Make this window the initial default window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Make this window the initial default window.</p></div></span>
   
 </li>
 
@@ -3693,9 +2918,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set window shape, where <em>shape</em> is either an FXRegion, FXBitmap or FXIcon instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set window shape, where <em>shape</em> is either an FXRegion, FXBitmap or FXIcon instance.</p></div></span>
   
 </li>
 
@@ -3717,9 +2940,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is a shell window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is a shell window.</p></div></span>
   
 </li>
 
@@ -3741,9 +2962,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Show this window.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Show this window.</p></div></span>
   
 </li>
 
@@ -3767,9 +2986,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is shown.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is shown.</p></div></span>
   
 </li>
 
@@ -3791,9 +3008,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate message for localization; using the current FXTranslator, an attempt is made to translate the given message into the current language.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate message for localization; using the current FXTranslator, an attempt is made to translate the given message into the current language.</p></div></span>
   
 </li>
 
@@ -3815,9 +3030,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from <em>fromWindow</em>’s coordinate system to this window’s coordinate system.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from <em>fromWindow</em>'s coordinate system to this window's coordinate system.</p></div></span>
   
 </li>
 
@@ -3839,9 +3052,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from this window’s coordinate system to <em>toWindow</em>’s coordinate system.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from this window's coordinate system to <em>toWindow</em>'s coordinate system.</p></div></span>
   
 </li>
 
@@ -3863,9 +3074,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this window is under the cursor.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this window is under the cursor.</p></div></span>
   
 </li>
 
@@ -3887,9 +3096,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Release the mouse grab.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Release the mouse grab.</p></div></span>
   
 </li>
 
@@ -3911,9 +3118,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Ungrab keyboard device.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Ungrab keyboard device.</p></div></span>
   
 </li>
 
@@ -3935,9 +3140,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Mark the specified rectangle dirty.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Mark the specified rectangle dirty.</p></div></span>
   
 </li>
 
@@ -3959,9 +3162,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Setting visible to <code>true</code> calls #show, setting it to <code>false</code> calls #hide.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Setting visible to <code>true</code> calls #show, setting it to <code>false</code> calls #hide.</p></div></span>
   
 </li>
 
@@ -3983,9 +3184,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the window width (in pixels).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the window width (in pixels).</p></div></span>
   
 </li>
 
@@ -4007,17 +3206,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the window width; and flag the widget as being in need of layout by its parent.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the window width; and flag the widget as being in need of layout by its parent.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -4043,6 +3242,8 @@
   
   
   
+  
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXId.html" title="Fox::FXId (class)">FXId</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXId.html#created%3F-instance_method" title="Fox::FXId#created? (method)">#created?</a></span>, <span class='object_link'><a href="FXId.html#runOnUiThread-instance_method" title="Fox::FXId#runOnUiThread (method)">#runOnUiThread</a></span></p>
 
@@ -4054,8 +3255,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -4070,33 +3272,24 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXWindow instance, for an owned window.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>a</code></dt>
-<dd>
-<p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
-</dd><dt><code>own</code></dt>
-<dd>
-<p>the owner window for this window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-</dd><dt><code>opts</code></dt>
-<dd>
-<p>window options [Integer]</p>
-</dd><dt><code>x</code></dt>
-<dd>
-<p>initial x-position [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>initial y-position [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>initial width [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>initial height [Integer]</p>
-</dd></dl>
-
+    <p>Return an initialized FXWindow instance, for an owned window.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>own</code></dt>
+<dd><p>the owner window for this window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p></dd>
+<dt><code>opts</code></dt>
+<dd><p>window options [Integer]</p></dd>
+<dt><code>x</code></dt>
+<dd><p>initial x-position [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>initial y-position [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>initial width [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>initial height [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4140,9 +3333,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The accelerator table for this window <span class='object_link'><a href="FXAccelTable.html" title="Fox::FXAccelTable (class)">Fox::FXAccelTable</a></span></p>
-
+    <p>The accelerator table for this window <span class='object_link'><a href="FXAccelTable.html" title="Fox::FXAccelTable (class)">Fox::FXAccelTable</a></span></p>
 
   </div>
 </div>
@@ -4183,9 +3374,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4226,9 +3415,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">Fox::FXCursor</a></span></p>
-
+    <p>Default cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">Fox::FXCursor</a></span></p>
 
   </div>
 </div>
@@ -4269,9 +3456,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Drag cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">Fox::FXCursor</a></span></p>
-
+    <p>Drag cursor for this window <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">Fox::FXCursor</a></span></p>
 
   </div>
 </div>
@@ -4312,9 +3497,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This window’s first child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>This window's first child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4355,9 +3538,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Currently focused child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>Currently focused child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4398,9 +3579,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Window key [Integer]</p>
-
+    <p>Window key [Integer]</p>
 
   </div>
 </div>
@@ -4441,9 +3620,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This window’s last child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>This window's last child window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4484,9 +3661,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Layout hints for this window [Integer]</p>
-
+    <p>Layout hints for this window [Integer]</p>
 
   </div>
 </div>
@@ -4527,9 +3702,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Next (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>Next (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4570,9 +3743,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of child windows for this window [Integer]</p>
-
+    <p>Number of child windows for this window [Integer]</p>
 
   </div>
 </div>
@@ -4613,9 +3784,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This window’s owner window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>This window's owner window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4656,9 +3825,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This window’s parent window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>This window's parent window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4699,9 +3866,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Previous (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>Previous (sibling) window, if any <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4742,9 +3907,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Root window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>Root window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4785,9 +3948,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Message identifier for this window [Integer]</p>
-
+    <p>Message identifier for this window [Integer]</p>
 
   </div>
 </div>
@@ -4828,9 +3989,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The shell window for this window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>The shell window for this window <span class='object_link'><a href="" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4871,9 +4030,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Message target object for this window <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-
+    <p>Message target object for this window <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
 
   </div>
 </div>
@@ -4914,9 +4071,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This window’s x-coordinate, in the parent’s coordinate system [Integer]</p>
-
+    <p>This window's x-coordinate, in the parent's coordinate system [Integer]</p>
 
   </div>
 </div>
@@ -4957,9 +4112,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This window’s y-coordinate, in the parent’s coordinate system [Integer]</p>
-
+    <p>This window's y-coordinate, in the parent's coordinate system [Integer]</p>
 
   </div>
 </div>
@@ -4990,741 +4143,6 @@
   </div>
 
 
-  <div id="class_method_details" class="method_details_list">
-    <h2>Class Method Details</h2>
-
-    
-      <div class="method_details first">
-  <h3 class="signature first" id="after?-class_method">
-  
-    .<strong>after?</strong>(a, b)  &#x21d2; <tt>Boolean</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Return <code>true</code> if sibling <em>a</em> comes after sibling <em>b</em>.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>Boolean</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-399</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 399</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_after?'>after?</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="before?-class_method">
-  
-    .<strong>before?</strong>(a, b)  &#x21d2; <tt>Boolean</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Return <code>true</code> if sibling <em>a</em> comes before sibling <em>b</em>.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>Boolean</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-396</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 396</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_before?'>before?</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="colorType-class_method">
-  
-    .<strong>colorType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: Color</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-231</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 231</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_colorType'>colorType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="colorTypeName-class_method">
-  
-    .<strong>colorTypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type name: Color</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-252</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 252</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_colorTypeName'>colorTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="commonAncestor-class_method">
-  
-    .<strong>commonAncestor</strong>(a, b)  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Return the common ancestor of window <em>a</em> and window <em>b</em>.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-393</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 393</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_commonAncestor'>commonAncestor</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="deleteType-class_method">
-  
-    .<strong>deleteType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: Delete request</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-219</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 219</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_deleteType'>deleteType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="deleteTypeName-class_method">
-  
-    .<strong>deleteTypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type name: Delete request</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-246</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 246</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_deleteTypeName'>deleteTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="imageType-class_method">
-  
-    .<strong>imageType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: Clipboard image type (pre-registered)</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-240</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 240</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_imageType'>imageType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="octetType-class_method">
-  
-    .<strong>octetType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: Raw octet stream</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-216</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 216</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_octetType'>octetType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="octetTypeName-class_method">
-  
-    .<strong>octetTypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type name: Raw octet stream</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-243</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 243</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_octetTypeName'>octetTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="stringType-class_method">
-  
-    .<strong>stringType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: Clipboard text type (pre-registered)</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-237</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 237</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_stringType'>stringType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="textType-class_method">
-  
-    .<strong>textType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: ASCII text request</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-222</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 222</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_textType'>textType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="textTypeName-class_method">
-  
-    .<strong>textTypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type name: ASCII text</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-249</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 249</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_textTypeName'>textTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="urilistType-class_method">
-  
-    .<strong>urilistType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: URI List</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-234</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 234</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_urilistType'>urilistType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="urilistTypeName-class_method">
-  
-    .<strong>urilistTypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type name: URI List</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-255</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 255</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_urilistTypeName'>urilistTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="utf16Type-class_method">
-  
-    .<strong>utf16Type</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: UTF-16 text request</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-228</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 228</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_utf16Type'>utf16Type</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="utf16TypeName-class_method">
-  
-    .<strong>utf16TypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type name: UTF-16 text request</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-261</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 261</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_utf16TypeName'>utf16TypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="utf8Type-class_method">
-  
-    .<strong>utf8Type</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type: UTF-8 text request</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-225</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 225</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_utf8Type'>utf8Type</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="utf8TypeName-class_method">
-  
-    .<strong>utf8TypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Common DND type name: UTF-8 text request</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-258</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 258</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_utf8TypeName'>utf8TypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-  </div>
-
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -5740,28 +4158,22 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When being dragged over, indicate acceptance or rejection of the dragged data. The <em>action</em> is a constant indicating the suggested drag action, one of:</p>
-<dl class="rdoc-list note-list"><dt><code>DRAG_REJECT</code></dt>
-<dd>
-<p>reject all drop actions</p>
-</dd><dt><code>DRAG_ACCEPT</code></dt>
-<dd>
-<p>accept any drop action</p>
-</dd><dt><code>DRAG_COPY</code></dt>
-<dd>
-<p>accept this drop as a copy</p>
-</dd><dt><code>DRAG_MOVE</code></dt>
-<dd>
-<p>accept this drop as a move</p>
-</dd><dt><code>DRAG_LINK</code></dt>
-<dd>
-<p>accept this drop as a link</p>
-</dd><dt><code>DRAG_PRIVATE</code></dt>
-<dd>
-<p>private</p>
-</dd></dl>
-
+    <p>When being dragged over, indicate acceptance or rejection of the dragged data.
+The <em>action</em> is a constant indicating the suggested drag action, one of:</p>
+<dl>
+<dt><code>DRAG_REJECT</code></dt>
+<dd><p>reject all drop actions</p></dd>
+<dt><code>DRAG_ACCEPT</code></dt>
+<dd><p>accept any drop action</p></dd>
+<dt><code>DRAG_COPY</code></dt>
+<dd><p>accept this drop as a copy</p></dd>
+<dt><code>DRAG_MOVE</code></dt>
+<dd><p>accept this drop as a move</p></dd>
+<dt><code>DRAG_LINK</code></dt>
+<dd><p>accept this drop as a link</p></dd>
+<dt><code>DRAG_PRIVATE</code></dt>
+<dd><p>private</p></dd>
+</dl>
 
   </div>
 </div>
@@ -5774,10 +4186,10 @@
       <pre class="lines">
 
 
-652</pre>
+687</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 652</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 687</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acceptDrop'>acceptDrop</span><span class='lparen'>(</span><span class='id identifier rubyid_action'>action</span><span class='op'>=</span><span class='const'>DRAG_ACCEPT</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5796,9 +4208,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Try to acquire the clipboard, given an array of drag types. Returns <code>true</code> on success.</p>
-
+    <p>Try to acquire the clipboard, given an array of drag types.
+Returns <code>true</code> on success.</p>
 
   </div>
 </div>
@@ -5811,10 +4222,10 @@
       <pre class="lines">
 
 
-591</pre>
+626</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 591</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 626</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acquireClipboard'>acquireClipboard</span><span class='lparen'>(</span><span class='id identifier rubyid_typesArray'>typesArray</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5833,9 +4244,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Try to acquire the primary selection, given an array of drag types. Returns <code>true</code> on success.</p>
-
+    <p>Try to acquire the primary selection, given an array of drag types.
+Returns <code>true</code> on success.</p>
 
   </div>
 </div>
@@ -5848,10 +4258,10 @@
       <pre class="lines">
 
 
-577</pre>
+612</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 577</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 612</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acquireSelection'>acquireSelection</span><span class='lparen'>(</span><span class='id identifier rubyid_typesArray'>typesArray</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5870,9 +4280,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is active.</p>
-
+    <p>Return <code>true</code> if this window is active.</p>
 
   </div>
 </div>
@@ -5898,10 +4306,10 @@
       <pre class="lines">
 
 
-420</pre>
+455</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 420</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 455</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_active?'>active?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5920,9 +4328,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Add this hot key to the closest ancestor’s accelerator table.</p>
-
+    <p>Add this hot key to the closest ancestor's accelerator table.</p>
 
   </div>
 </div>
@@ -5956,7 +4362,7 @@
     <span class='id identifier rubyid_win'>win</span> <span class='op'>=</span> <span class='id identifier rubyid_win'>win</span><span class='period'>.</span><span class='id identifier rubyid_parent'>parent</span>
   <span class='kw'>end</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_accel'>accel</span>
-    <span class='id identifier rubyid_accel'>accel</span><span class='period'>.</span><span class='id identifier rubyid_addAccel'>addAccel</span><span class='lparen'>(</span><span class='id identifier rubyid_code'>code</span><span class='comma'>,</span> <span class='kw'>self</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="../Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'>ID_HOTKEY</span><span class='comma'>,</span> <span class='const'>SEL_KEYPRESS</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="../Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'>ID_HOTKEY</span><span class='comma'>,</span> <span class='const'>SEL_KEYRELEASE</span><span class='rparen'>)</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_accel'>accel</span><span class='period'>.</span><span class='id identifier rubyid_addAccel'>addAccel</span><span class='lparen'>(</span><span class='id identifier rubyid_code'>code</span><span class='comma'>,</span> <span class='kw'>self</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'>ID_HOTKEY</span><span class='comma'>,</span> <span class='const'>SEL_KEYPRESS</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'>ID_HOTKEY</span><span class='comma'>,</span> <span class='const'>SEL_KEYRELEASE</span><span class='rparen'>)</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -5975,9 +4381,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window (<em>self</em>) comes after sibling window <em>other</em>,</p>
-
+    <p>Return <code>true</code> if this window (<em>self</em>) comes after sibling window <em>other</em>,</p>
 
   </div>
 </div>
@@ -6003,15 +4407,15 @@
       <pre class="lines">
 
 
-337
-338
-339</pre>
+406
+407
+408</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 337</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 406</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_after?'>after?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
-  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_after?'><span class='object_link'><a href="#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
+  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_after?'>after?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -6029,9 +4433,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window (self) comes before sibling window <em>other</em>.</p>
-
+    <p>Return <code>true</code> if this window (self) comes before sibling window <em>other</em>.</p>
 
   </div>
 </div>
@@ -6057,15 +4459,15 @@
       <pre class="lines">
 
 
-332
-333
-334</pre>
+401
+402
+403</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 332</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 401</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_before?'>before?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
-  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_before?'><span class='object_link'><a href="#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
+  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_before?'>before?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -6083,9 +4485,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Initiate a drag operation with an array of previously registered drag types</p>
-
+    <p>Initiate a drag operation with an array of previously registered drag types</p>
 
   </div>
 </div>
@@ -6098,10 +4498,10 @@
       <pre class="lines">
 
 
-611</pre>
+646</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 611</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 646</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_beginDrag'>beginDrag</span><span class='lparen'>(</span><span class='id identifier rubyid_typesArray'>typesArray</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6120,9 +4520,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is a control capable of receiving the focus.</p>
-
+    <p>Return <code>true</code> if this window is a control capable of receiving the focus.</p>
 
   </div>
 </div>
@@ -6148,10 +4546,10 @@
       <pre class="lines">
 
 
-423</pre>
+458</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 423</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 458</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_canFocus?'>canFocus?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6170,9 +4568,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Notification that focus moved to a new child window.</p>
-
+    <p>Notification that focus moved to a new child window.</p>
 
   </div>
 </div>
@@ -6185,10 +4581,10 @@
       <pre class="lines">
 
 
-438</pre>
+473</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 438</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 473</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_changeFocus'>changeFocus</span><span class='lparen'>(</span><span class='id identifier rubyid_child'>child</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6207,9 +4603,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the child window at specified index. Raises IndexError if <em>index</em> is out of range.</p>
-
+    <p>Return the child window at specified index. Raises IndexError if <em>index</em> is out of range.</p>
 
   </div>
 </div>
@@ -6222,10 +4616,10 @@
       <pre class="lines">
 
 
-390</pre>
+425</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 390</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 425</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_childAtIndex'>childAtIndex</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6244,9 +4638,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if specified <em>window</em> is ancestor of this window.</p>
-
+    <p>Return <code>true</code> if specified <em>window</em> is ancestor of this window.</p>
 
   </div>
 </div>
@@ -6294,9 +4686,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns an array containing all child windows of this window</p>
-
+    <p>Returns an array containing all child windows of this window</p>
 
   </div>
 </div>
@@ -6309,14 +4699,14 @@
       <pre class="lines">
 
 
-325
-326
-327
-328
-329</pre>
+394
+395
+396
+397
+398</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 325</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 394</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_children'>children</span>
   <span class='id identifier rubyid_kids'>kids</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
@@ -6339,9 +4729,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When being dragged over, indicate we want to receive <code>SEL_DND_MOTION</code> messages every time the cursor moves</p>
-
+    <p>When being dragged over, indicate we want to receive <code>SEL_DND_MOTION</code> messages
+every time the cursor moves</p>
 
   </div>
 </div>
@@ -6354,10 +4743,10 @@
       <pre class="lines">
 
 
-640</pre>
+675</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 640</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 675</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearDragRectangle'>clearDragRectangle</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6376,9 +4765,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clear window shape</p>
-
+    <p>Clear window shape</p>
 
   </div>
 </div>
@@ -6391,10 +4778,10 @@
       <pre class="lines">
 
 
-478</pre>
+513</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 478</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 513</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearShape'>clearShape</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6413,9 +4800,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return compose context (an FXComposeContext).</p>
-
+    <p>Return compose context (an FXComposeContext).</p>
 
   </div>
 </div>
@@ -6428,10 +4813,10 @@
       <pre class="lines">
 
 
-402</pre>
+437</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 402</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 437</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_composeContext'>composeContext</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6450,9 +4835,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is a composite.</p>
-
+    <p>Return <code>true</code> if this window is a composite.</p>
 
   </div>
 </div>
@@ -6478,10 +4861,10 @@
       <pre class="lines">
 
 
-565</pre>
+600</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 565</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 600</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_composite?'>composite?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6500,9 +4883,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window logically contains the given point (<em>parentX</em>, <em>parentY</em>).</p>
-
+    <p>Return <code>true</code> if this window logically contains the given point (<em>parentX</em>, <em>parentY</em>).</p>
 
   </div>
 </div>
@@ -6528,10 +4909,10 @@
       <pre class="lines">
 
 
-700</pre>
+735</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 700</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 735</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='id identifier rubyid_parentX'>parentX</span><span class='comma'>,</span> <span class='id identifier rubyid_parentY'>parentY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6550,9 +4931,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window contains <em>child</em> in its subtree.</p>
-
+    <p>Return <code>true</code> if this window contains <em>child</em> in its subtree.</p>
 
   </div>
 </div>
@@ -6600,9 +4979,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create all of the server-side resources for this window.</p>
-
+    <p>Create all of the server-side resources for this window.</p>
 
   </div>
 </div>
@@ -6615,10 +4992,10 @@
       <pre class="lines">
 
 
-463</pre>
+498</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 463</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 498</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_create'>create</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6637,9 +5014,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create compose context.</p>
-
+    <p>Create compose context.</p>
 
   </div>
 </div>
@@ -6652,10 +5027,10 @@
       <pre class="lines">
 
 
-405</pre>
+440</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 405</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 440</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createComposeContext'>createComposeContext</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6674,9 +5049,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the cursor position and mouse button-state as a three-element array.</p>
-
+    <p>Return the cursor position and mouse button-state as a three-element array.</p>
 
   </div>
 </div>
@@ -6689,10 +5062,10 @@
       <pre class="lines">
 
 
-411</pre>
+446</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 411</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 446</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cursorPosition'>cursorPosition</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6711,9 +5084,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this is the default window.</p>
-
+    <p>Return <code>true</code> if this is the default window.</p>
 
   </div>
 </div>
@@ -6739,10 +5110,10 @@
       <pre class="lines">
 
 
-448</pre>
+483</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 448</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 483</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_default?'>default?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6761,9 +5132,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the default height of this window</p>
-
+    <p>Return the default height of this window</p>
 
   </div>
 </div>
@@ -6798,9 +5167,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the default width of this window</p>
-
+    <p>Return the default width of this window</p>
 
   </div>
 </div>
@@ -6825,9 +5192,9 @@
 </div>
     
       <div class="method_details ">
-  <h3 class="signature " id="destroy-instance_method">
+  <h3 class="signature " id="delete-instance_method">
   
-    #<strong>destroy</strong>  &#x21d2; <tt>Object</tt> 
+    #<strong>delete</strong>  &#x21d2; <tt>Object</tt> 
   
 
   
@@ -6835,9 +5202,24 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Destroy the server-side resources for this window.</p>
-
+    <p>Delete this window and all its child windows immediately.</p>
+<p>In contrast to <span class='object_link'><a href="#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, which releases the server-side resources only, the window is
+removed from its parent and can not be used any longer. Calling any method other than
+<span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">Fox::FXObject#deleted?</a></span> on this window or on one of its children raises an exception afterwards.</p>
+<p>It can be used for top-level windows like <span class='object_link'><a href="FXDialogBox.html" title="Fox::FXDialogBox (class)">Fox::FXDialogBox</a></span> as well. Windows which are merely
+<em>owned</em> by this window, like a <span class='object_link'><a href="FXMenuPane.html" title="Fox::FXMenuPane (class)">Fox::FXMenuPane</a></span> or another dialog, are not deleted. Delete them
+before their owner.</p>
+<p>A window should not be deleted in one of its own message handlers, since the widget
+possibly continues to work with its data after the handler returned. Delay the deletion
+in this case:</p>
+<pre class="code ruby"><code class="ruby">  <span class='id identifier rubyid_button'>button</span><span class='period'>.</span><span class='id identifier rubyid_connect'>connect</span><span class='lparen'>(</span><span class='const'>SEL_COMMAND</span><span class='rparen'>)</span> <span class='kw'>do</span>
+    <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_addChore'>addChore</span> <span class='lbrace'>{</span> <span class='id identifier rubyid_button'>button</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span> <span class='rbrace'>}</span>
+  <span class='kw'>end</span>
+</code></pre>
+<p>Raises RuntimeError if the window is currently running modal (see <span class='object_link'><a href="FXDialogBox.html#execute-instance_method" title="Fox::FXDialogBox#execute (method)">Fox::FXDialogBox#execute</a></span>)
+or if it was not created by Ruby code, like the root window or the
+<span class='object_link'><a href="FXStatusBar.html#statusLine-instance_method" title="Fox::FXStatusBar#statusLine (method)">Fox::FXStatusBar#statusLine</a></span>, which is managed by the status bar.</p>
+<p>See also <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">Fox::FXObject#deleted?</a></span> to query the deletion status.</p>
 
   </div>
 </div>
@@ -6850,10 +5232,45 @@
       <pre class="lines">
 
 
-469</pre>
+422</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 469</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 422</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="destroy-instance_method">
+  
+    #<strong>destroy</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Destroy the server-side resources for this window.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+504</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 504</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_destroy'>destroy</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6872,9 +5289,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Destroy compose context.</p>
-
+    <p>Destroy compose context.</p>
 
   </div>
 </div>
@@ -6887,10 +5302,10 @@
       <pre class="lines">
 
 
-408</pre>
+443</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 408</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 443</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_destroyComposeContext'>destroyComposeContext</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6909,9 +5324,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Detach the server-side resources for this window.</p>
-
+    <p>Detach the server-side resources for this window.</p>
 
   </div>
 </div>
@@ -6924,10 +5337,10 @@
       <pre class="lines">
 
 
-466</pre>
+501</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 466</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 501</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_detach'>detach</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6946,9 +5359,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>DRAG_REJECT</code> when the drop target would not accept the drop; otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>, <code>DRAG_COPY</code>, <code>DRAG_MOVE</code> or <code>DRAG_LINK</code>.</p>
-
+    <p>Returns <code>DRAG_REJECT</code> when the drop target would not accept the drop;
+otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
+<code>DRAG_COPY</code>, <code>DRAG_MOVE</code> or <code>DRAG_LINK</code>.</p>
 
   </div>
 </div>
@@ -6961,10 +5374,10 @@
       <pre class="lines">
 
 
-657</pre>
+692</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 657</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 692</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_didAccept'>didAccept</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6983,9 +5396,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Disable the window from receiving mouse and keyboard events.</p>
-
+    <p>Disable the window from receiving mouse and keyboard events.</p>
 
   </div>
 </div>
@@ -6998,10 +5409,10 @@
       <pre class="lines">
 
 
-460</pre>
+495</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 460</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 495</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_disable'>disable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7020,9 +5431,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window does save-unders.</p>
-
+    <p>Return <code>true</code> if this window does save-unders.</p>
 
   </div>
 </div>
@@ -7048,10 +5457,10 @@
       <pre class="lines">
 
 
-713</pre>
+748</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 713</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 748</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_doesSaveUnder?'>doesSaveUnder?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7070,9 +5479,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if a drag operation has been initiated from this window</p>
-
+    <p>Return <code>true</code> if a drag operation has been initiated from this window</p>
 
   </div>
 </div>
@@ -7098,10 +5505,10 @@
       <pre class="lines">
 
 
-608</pre>
+643</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 608</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 643</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dragging?'>dragging?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7120,9 +5527,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Disable this window from receiving drops</p>
-
+    <p>Disable this window from receiving drops</p>
 
   </div>
 </div>
@@ -7135,10 +5540,10 @@
       <pre class="lines">
 
 
-602</pre>
+637</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 602</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 637</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropDisable'>dropDisable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7157,9 +5562,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Enable this window to receive drops</p>
-
+    <p>Enable this window to receive drops</p>
 
   </div>
 </div>
@@ -7172,10 +5575,10 @@
       <pre class="lines">
 
 
-599</pre>
+634</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 599</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 634</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropEnable'>dropEnable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7194,9 +5597,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is able to receive drops</p>
-
+    <p>Return <code>true</code> if this window is able to receive drops</p>
 
   </div>
 </div>
@@ -7222,10 +5623,10 @@
       <pre class="lines">
 
 
-605</pre>
+640</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 605</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 640</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropEnabled?'>dropEnabled?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7244,9 +5645,15 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sent by the drop target in response to <code>SEL_DND_DROP</code>.  The drag action should be the same as the action the drop target reported to the drag source in reponse to the <code>SEL_DND_MOTION</code> message. This function notifies the drag source that its part of the drop transaction is finished, and that it is free to release any resources involved in the drag operation. Calling <span class='object_link'><a href="#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span> is advisable in cases where the drop target needs to perform complex processing on the data received from the drag source, prior to returning from the <code>SEL_DND_DROP</code> message handler.</p>
-
+    <p>Sent by the drop target in response to <code>SEL_DND_DROP</code>.  The drag action
+should be the same as the action the drop target reported to the drag
+source in reponse to the <code>SEL_DND_MOTION</code> message.
+This function notifies the drag source that its part of the drop transaction
+is finished, and that it is free to release any resources involved in the
+drag operation.
+Calling <span class='object_link'><a href="#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span> is advisable in cases where the drop target needs
+to perform complex processing on the data received from the drag source,
+prior to returning from the <code>SEL_DND_DROP</code> message handler.</p>
 
   </div>
 </div>
@@ -7259,10 +5666,10 @@
       <pre class="lines">
 
 
-670</pre>
+705</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 670</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 705</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropFinished'>dropFinished</span><span class='lparen'>(</span><span class='id identifier rubyid_action'>action</span><span class='op'>=</span><span class='const'>DRAG_REJECT</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7281,9 +5688,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is the target of a drop</p>
-
+    <p>Return <code>true</code> if this window is the target of a drop</p>
 
   </div>
 </div>
@@ -7309,10 +5714,10 @@
       <pre class="lines">
 
 
-632</pre>
+667</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 632</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 667</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropTarget?'>dropTarget?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7331,9 +5736,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Iterate over the child windows for this window. Note that this only reaches the direct child windows for this window and no deeper descendants. To traverse the entire widget tree, use #each_child_recursive.</p>
-
+    <p>Iterate over the child windows for this window.
+Note that this only reaches the direct child windows for this window
+and no deeper descendants. To traverse the entire widget tree,
+use #each_child_recursive.</p>
 
   </div>
 </div>
@@ -7346,17 +5752,17 @@
       <pre class="lines">
 
 
-301
-302
-303
-304
-305
-306
-307
-308</pre>
+370
+371
+372
+373
+374
+375
+376
+377</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 301</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 370</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_each_child'>each_child</span> <span class='comment'># :yields: child
 </span>  <span class='id identifier rubyid_child'>child</span> <span class='op'>=</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_first'>first</span>
@@ -7382,9 +5788,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Traverse the widget tree starting from this window using depth-first traversal.</p>
-
+    <p>Traverse the widget tree starting from this window
+using depth-first traversal.</p>
 
   </div>
 </div>
@@ -7397,17 +5802,17 @@
       <pre class="lines">
 
 
-314
-315
-316
-317
-318
-319
-320
-321</pre>
+383
+384
+385
+386
+387
+388
+389
+390</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 314</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 383</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_each_child_recursive'>each_child_recursive</span> <span class='comment'># :yields: child
 </span>  <span class='id identifier rubyid_each_child'>each_child</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_child'>child</span><span class='op'>|</span>
@@ -7433,9 +5838,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Enable the window to receive mouse and keyboard events.</p>
-
+    <p>Enable the window to receive mouse and keyboard events.</p>
 
   </div>
 </div>
@@ -7448,10 +5851,10 @@
       <pre class="lines">
 
 
-457</pre>
+492</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 457</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 492</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_enable'>enable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7470,9 +5873,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is able to receive mouse and keyboard events.</p>
-
+    <p>Return <code>true</code> if this window is able to receive mouse and keyboard events.</p>
 
   </div>
 </div>
@@ -7498,10 +5899,10 @@
       <pre class="lines">
 
 
-417</pre>
+452</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 417</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 452</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_enabled?'>enabled?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7520,9 +5921,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Terminate the drag operation with or without actually dropping the data. Return the action performed by the target.</p>
-
+    <p>Terminate the drag operation with or without actually dropping the data.
+Return the action performed by the target.</p>
 
   </div>
 </div>
@@ -7535,10 +5935,10 @@
       <pre class="lines">
 
 
-629</pre>
+664</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 629</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 664</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_endDrag'>endDrag</span><span class='lparen'>(</span><span class='id identifier rubyid_drop'>drop</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7557,9 +5957,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Generate a SEL_UPDATE message for the window and its children.</p>
-
+    <p>Generate a SEL_UPDATE message for the window and its children.</p>
 
   </div>
 </div>
@@ -7572,10 +5970,10 @@
       <pre class="lines">
 
 
-514</pre>
+549</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 514</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 549</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_forceRefresh'>forceRefresh</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7594,9 +5992,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the child window at specified coordinates (<em>x</em>, <em>y</em>)</p>
-
+    <p>Return the child window at specified coordinates (<em>x</em>, <em>y</em>)</p>
 
   </div>
 </div>
@@ -7631,9 +6027,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get DND data; the caller becomes the owner of the array. The <em>origin</em> is a constant indicating the origin of the data, one of <code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>. The <em>type</em> is a previously registered drag type.</p>
-
+    <p>Get DND data; the caller becomes the owner of the array.
+The <em>origin</em> is a constant indicating the origin of the data, one of
+<code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>.
+The <em>type</em> is a previously registered drag type.</p>
 
   </div>
 </div>
@@ -7646,10 +6043,10 @@
       <pre class="lines">
 
 
-691</pre>
+726</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 691</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 726</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getDNDData'>getDNDData</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7668,9 +6065,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return height for given width</p>
-
+    <p>Return height for given width</p>
 
   </div>
 </div>
@@ -7705,9 +6100,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return width for given height</p>
-
+    <p>Return width for given height</p>
 
   </div>
 </div>
@@ -7742,9 +6135,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Grab the mouse to this window; future mouse events will be reported to this window even while the cursor goes outside of this window</p>
-
+    <p>Grab the mouse to this window; future mouse events will be
+reported to this window even while the cursor goes outside of this window</p>
 
   </div>
 </div>
@@ -7757,10 +6149,10 @@
       <pre class="lines">
 
 
-536</pre>
+571</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 536</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 571</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grab'>grab</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7779,9 +6171,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the window has been grabbed</p>
-
+    <p>Return <code>true</code> if the window has been grabbed</p>
 
   </div>
 </div>
@@ -7807,10 +6197,10 @@
       <pre class="lines">
 
 
-542</pre>
+577</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 542</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 577</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grabbed?'>grabbed?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7829,9 +6219,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if active grab is in effect</p>
-
+    <p>Return <code>true</code> if active grab is in effect</p>
 
   </div>
 </div>
@@ -7857,10 +6245,10 @@
       <pre class="lines">
 
 
-551</pre>
+586</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 551</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 586</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grabbedKeyboard?'>grabbedKeyboard?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7879,9 +6267,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Grab keyboard device</p>
-
+    <p>Grab keyboard device</p>
 
   </div>
 </div>
@@ -7894,10 +6280,10 @@
       <pre class="lines">
 
 
-545</pre>
+580</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 545</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 580</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grabKeyboard'>grabKeyboard</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7916,28 +6302,22 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When dragging, inform the drop target of the new position and the drag action. The <em>action</em> is a constant, one of:</p>
-<dl class="rdoc-list note-list"><dt><code>DRAG_REJECT</code></dt>
-<dd>
-<p>reject all drop actions</p>
-</dd><dt><code>DRAG_ACCEPT</code></dt>
-<dd>
-<p>accept any drop action</p>
-</dd><dt><code>DRAG_COPY</code></dt>
-<dd>
-<p>accept this drop as a copy</p>
-</dd><dt><code>DRAG_MOVE</code></dt>
-<dd>
-<p>accept this drop as a move</p>
-</dd><dt><code>DRAG_LINK</code></dt>
-<dd>
-<p>accept this drop as a link</p>
-</dd><dt><code>DRAG_PRIVATE</code></dt>
-<dd>
-<p>private</p>
-</dd></dl>
-
+    <p>When dragging, inform the drop target of the new position and
+the drag action. The <em>action</em> is a constant, one of:</p>
+<dl>
+<dt><code>DRAG_REJECT</code></dt>
+<dd><p>reject all drop actions</p></dd>
+<dt><code>DRAG_ACCEPT</code></dt>
+<dd><p>accept any drop action</p></dd>
+<dt><code>DRAG_COPY</code></dt>
+<dd><p>accept this drop as a copy</p></dd>
+<dt><code>DRAG_MOVE</code></dt>
+<dd><p>accept this drop as a move</p></dd>
+<dt><code>DRAG_LINK</code></dt>
+<dd><p>accept this drop as a link</p></dd>
+<dt><code>DRAG_PRIVATE</code></dt>
+<dd><p>private</p></dd>
+</dl>
 
   </div>
 </div>
@@ -7950,10 +6330,10 @@
       <pre class="lines">
 
 
-623</pre>
+658</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 623</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 658</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_handleDrag'>handleDrag</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_action'>action</span><span class='op'>=</span><span class='const'>DRAG_COPY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7972,9 +6352,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window owns the clipboard</p>
-
+    <p>Return <code>true</code> if this window owns the clipboard</p>
 
   </div>
 </div>
@@ -8000,10 +6378,10 @@
       <pre class="lines">
 
 
-585</pre>
+620</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 585</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 620</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasClipboard?'>hasClipboard?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8022,9 +6400,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window has the focus.</p>
-
+    <p>Return <code>true</code> if this window has the focus.</p>
 
   </div>
 </div>
@@ -8050,10 +6426,10 @@
       <pre class="lines">
 
 
-426</pre>
+461</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 426</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 461</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasFocus?'>hasFocus?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8072,9 +6448,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window owns the primary selection</p>
-
+    <p>Return <code>true</code> if this window owns the primary selection</p>
 
   </div>
 </div>
@@ -8100,10 +6474,10 @@
       <pre class="lines">
 
 
-571</pre>
+606</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 571</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 606</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasSelection?'>hasSelection?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8122,9 +6496,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the window height (in pixels).</p>
-
+    <p>Return the window height (in pixels).</p>
 
   </div>
 </div>
@@ -8159,9 +6531,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the window height; and flag the widget as being in need of layout by its parent.  This does not immediately update the server- side representation of the widget.</p>
-
+    <p>Set the window height; and flag the widget as being in need of
+layout by its parent.  This does not immediately update the server-
+side representation of the widget.</p>
 
   </div>
 </div>
@@ -8196,9 +6568,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Hide this window</p>
-
+    <p>Hide this window</p>
 
   </div>
 </div>
@@ -8211,10 +6581,10 @@
       <pre class="lines">
 
 
-557</pre>
+592</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 557</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 592</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hide'>hide</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8233,9 +6603,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the index (starting from zero) of the specified child <em>window</em>, or -1 if the window is not a child of this window.</p>
-
+    <p>Return the index (starting from zero) of the specified child <em>window</em>,
+or -1 if the window is not a child of this window.</p>
 
   </div>
 </div>
@@ -8270,9 +6639,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is in the focus chain.</p>
-
+    <p>Return <code>true</code> if this window is in the focus chain.</p>
 
   </div>
 </div>
@@ -8298,10 +6665,10 @@
       <pre class="lines">
 
 
-429</pre>
+464</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 429</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 464</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inFocusChain?'>inFocusChain?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8320,9 +6687,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this is the initial default window.</p>
-
+    <p>Return <code>true</code> if this is the initial default window.</p>
 
   </div>
 </div>
@@ -8348,10 +6713,10 @@
       <pre class="lines">
 
 
-454</pre>
+489</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 454</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 489</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initial?'>initial?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8370,9 +6735,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When being dragged over, return the drag action</p>
-
+    <p>When being dragged over, return the drag action</p>
 
   </div>
 </div>
@@ -8385,10 +6748,10 @@
       <pre class="lines">
 
 
-685</pre>
+720</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 685</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 720</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquireDNDAction'>inquireDNDAction</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8407,9 +6770,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When being dragged over, inquire the drag types being offered. The <em>origin</em> is a constant indicating the origin of the data, one of <code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>. Returns an array of drag types.</p>
-
+    <p>When being dragged over, inquire the drag types being offered.
+The <em>origin</em> is a constant indicating the origin of the data, one of
+<code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>.
+Returns an array of drag types.</p>
 
   </div>
 </div>
@@ -8422,10 +6786,10 @@
       <pre class="lines">
 
 
-676</pre>
+711</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 676</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 711</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquireDNDTypes'>inquireDNDTypes</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8444,9 +6808,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove the focus from this window.</p>
-
+    <p>Remove the focus from this window.</p>
 
   </div>
 </div>
@@ -8459,10 +6821,10 @@
       <pre class="lines">
 
 
-435</pre>
+470</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 435</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 470</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_killFocus'>killFocus</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8481,9 +6843,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Perform layout immediately.</p>
-
+    <p>Perform layout immediately.</p>
 
   </div>
 </div>
@@ -8496,10 +6856,10 @@
       <pre class="lines">
 
 
-511</pre>
+546</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 511</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 546</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_layout'>layout</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8518,9 +6878,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Relink this window after sibling window <em>other</em>, in the parent’s window list.</p>
-
+    <p>Relink this window after sibling window <em>other</em>, in the parent's window list.</p>
 
   </div>
 </div>
@@ -8533,12 +6891,12 @@
       <pre class="lines">
 
 
-347
-348
-349</pre>
+416
+417
+418</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 347</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 416</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_linkAfter'>linkAfter</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_reparent'>reparent</span><span class='lparen'>(</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_parent'>parent</span><span class='comma'>,</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_next'>next</span><span class='rparen'>)</span>
@@ -8559,9 +6917,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Relink this window before sibling window <em>other</em>, in the parent’s window list.</p>
-
+    <p>Relink this window before sibling window <em>other</em>, in the parent's window list.</p>
 
   </div>
 </div>
@@ -8574,12 +6930,12 @@
       <pre class="lines">
 
 
-342
-343
-344</pre>
+411
+412
+413</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 342</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 411</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_linkBefore'>linkBefore</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_reparent'>reparent</span><span class='lparen'>(</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_parent'>parent</span><span class='comma'>,</span> <span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
@@ -8600,9 +6956,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Lower this window to the bottom of the stacking order.</p>
-
+    <p>Lower this window to the bottom of the stacking order.</p>
 
   </div>
 </div>
@@ -8615,10 +6969,10 @@
       <pre class="lines">
 
 
-484</pre>
+519</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 484</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 519</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lower'>lower</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8637,9 +6991,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Move the window immediately, in the parent’s coordinate system. Update the server representation as well if the window is realized. Perform layout of the children when necessary.</p>
-
+    <p>Move the window immediately, in the parent's coordinate system.
+Update the server representation as well if the window is realized.
+Perform layout of the children when necessary.</p>
 
   </div>
 </div>
@@ -8652,10 +7006,10 @@
       <pre class="lines">
 
 
-491</pre>
+526</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 491</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 526</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_move'>move</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8674,9 +7028,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When being dragged over, return <code>true</code> if we are offered the given drag type. The <em>origin</em> is a constant indicating the origin of the data, one of <code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>. The <em>type</em> is a previously registered drag type.</p>
-
+    <p>When being dragged over, return <code>true</code> if we are offered the given drag type.
+The <em>origin</em> is a constant indicating the origin of the data, one of
+<code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>.
+The <em>type</em> is a previously registered drag type.</p>
 
   </div>
 </div>
@@ -8702,10 +7057,10 @@
       <pre class="lines">
 
 
-682</pre>
+717</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 682</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 717</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_offeredDNDType?'>offeredDNDType?</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8724,9 +7079,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Move and resize the window immediately, in the parent’s coordinate system. Update the server representation as well if the window is realized. Perform layout of the children when necessary.</p>
-
+    <p>Move and resize the window immediately, in the parent's coordinate system.
+Update the server representation as well if the window is realized.
+Perform layout of the children when necessary.</p>
 
   </div>
 </div>
@@ -8739,10 +7094,10 @@
       <pre class="lines">
 
 
-505</pre>
+540</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 505</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 540</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_position'>position</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8761,9 +7116,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Raise this window to the top of the stacking order.</p>
-
+    <p>Raise this window to the top of the stacking order.</p>
 
   </div>
 </div>
@@ -8776,10 +7129,10 @@
       <pre class="lines">
 
 
-481</pre>
+516</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 481</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 516</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_raiseWindow'>raiseWindow</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8798,9 +7151,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Mark this window’s layout as dirty</p>
-
+    <p>Mark this window's layout as dirty</p>
 
   </div>
 </div>
@@ -8813,10 +7164,10 @@
       <pre class="lines">
 
 
-508</pre>
+543</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 508</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 543</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_recalc'>recalc</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8835,9 +7186,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Release the clipboard. Returns <code>true</code> on success.</p>
-
+    <p>Release the clipboard. Returns <code>true</code> on success.</p>
 
   </div>
 </div>
@@ -8850,10 +7199,10 @@
       <pre class="lines">
 
 
-596</pre>
+631</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 596</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 631</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_releaseClipboard'>releaseClipboard</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8872,9 +7221,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Release the primary selection. Returns <code>true</code> on success.</p>
-
+    <p>Release the primary selection. Returns <code>true</code> on success.</p>
 
   </div>
 </div>
@@ -8887,10 +7234,10 @@
       <pre class="lines">
 
 
-582</pre>
+617</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 582</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 617</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_releaseSelection'>releaseSelection</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8909,9 +7256,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove this hot key from the closest ancestor’s accelerator table.</p>
-
+    <p>Remove this hot key from the closest ancestor's accelerator
+table.</p>
 
   </div>
 </div>
@@ -8964,9 +7310,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove specified child window</p>
-
+    <p>Delete the specified <em>child</em> window, if it is part of the subtree of this window.</p>
+<p>Returns <code>true</code> if the window was deleted and <code>false</code> if it isn't in the subtree.
+The <em>child</em> can not be used any longer afterwards, since it's deleted.</p>
+<p>See also:</p>
+<ul>
+<li><span class='object_link'><a href="#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>  - to delete a window regardless of its parent</li>
+<li><span class='object_link'><a href="#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>  - to move it to another parent.</li>
+</ul>
 
   </div>
 </div>
@@ -8979,10 +7330,10 @@
       <pre class="lines">
 
 
-387</pre>
+394</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 387</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 394</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeChild'>removeChild</span><span class='lparen'>(</span><span class='id identifier rubyid_child'>child</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9001,9 +7352,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>If marked but not yet painted, paint the entire window</p>
-
+    <p>If marked but not yet painted, paint the entire window</p>
 
   </div>
 </div>
@@ -9016,10 +7365,10 @@
       <pre class="lines">
 
 
-529</pre>
+564</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 529</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 564</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_repaint'>repaint</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9038,9 +7387,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Reparent this window under new <em>father</em> window, before <em>other</em> sibling..</p>
-
+    <p>Reparent this window under new <em>father</em> window, before <em>other</em> sibling..</p>
 
   </div>
 </div>
@@ -9053,10 +7400,10 @@
       <pre class="lines">
 
 
-517</pre>
+552</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 517</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 552</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_reparent'>reparent</span><span class='lparen'>(</span><span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9075,9 +7422,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Resize the window to the specified width and height immediately, updating the server representation as well, if the window was realized. Perform layout of the children when necessary.</p>
-
+    <p>Resize the window to the specified width and height immediately,
+updating the server representation as well, if the window was realized.
+Perform layout of the children when necessary.</p>
 
   </div>
 </div>
@@ -9090,10 +7437,10 @@
       <pre class="lines">
 
 
-498</pre>
+533</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 498</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 533</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_resize'>resize</span><span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9112,9 +7459,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Scroll rectangle (<em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>) by a shift of (<em>dx</em>, <em>dy</em>)</p>
-
+    <p>Scroll rectangle (<em>x</em>, <em>y</em>, <em>w</em>, <em>h</em>) by a shift of (<em>dx</em>, <em>dy</em>)</p>
 
   </div>
 </div>
@@ -9127,10 +7472,10 @@
       <pre class="lines">
 
 
-520</pre>
+555</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 520</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 555</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_scroll'>scroll</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9149,9 +7494,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Warp the cursor to the new position (<em>x</em>, <em>y</em>).</p>
-
+    <p>Warp the cursor to the new position (<em>x</em>, <em>y</em>).</p>
 
   </div>
 </div>
@@ -9164,10 +7507,10 @@
       <pre class="lines">
 
 
-414</pre>
+449</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 414</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 449</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setCursorPosition'>setCursorPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9186,9 +7529,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This changes the default window which responds to the <strong>Enter</strong> key in a dialog. If <em>enable</em> is <code>true</code>, this window becomes the default window; when <em>enable</em> is <code>false</code>, this window will no longer be the default window.  Finally, when <em>enable</em> is <code>MAYBE</code>, the default window will revert to the initial default window.</p>
-
+    <p>This changes the default window which responds to the <em>Enter</em>
+key in a dialog. If <em>enable</em> is <code>true</code>, this window becomes the default
+window; when <em>enable</em> is <code>false</code>, this window will no longer be the
+default window.  Finally, when <em>enable</em> is <code>MAYBE</code>, the default window
+will revert to the initial default window.</p>
 
   </div>
 </div>
@@ -9201,10 +7546,10 @@
       <pre class="lines">
 
 
-445</pre>
+480</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 445</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 480</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDefault'>setDefault</span><span class='lparen'>(</span><span class='id identifier rubyid_enable'>enable</span><span class='op'>=</span><span class='const'>TRUE</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9223,9 +7568,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set DND data; ownership is transferred to the system. The <em>origin</em> is a constant indicating the origin of the data, one of <code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>. The <em>type</em> is a previously registered drag type.</p>
-
+    <p>Set DND data; ownership is transferred to the system.
+The <em>origin</em> is a constant indicating the origin of the data, one of
+<code>FROM_SELECTION</code>, <code>FROM_CLIPBOARD</code> or <code>FROM_DRAGNDROP</code>.
+The <em>type</em> is a previously registered drag type.</p>
 
   </div>
 </div>
@@ -9238,10 +7584,10 @@
       <pre class="lines">
 
 
-697</pre>
+732</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 697</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 732</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDNDData'>setDNDData</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9260,9 +7606,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When being dragged over, indicate that no further <code>SEL_DND_MOTION</code> messages are required while the cursor is inside the given rectangle</p>
-
+    <p>When being dragged over, indicate that no further <code>SEL_DND_MOTION</code> messages
+are required while the cursor is inside the given rectangle</p>
 
   </div>
 </div>
@@ -9275,10 +7620,10 @@
       <pre class="lines">
 
 
-636</pre>
+671</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 636</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 671</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDragRectangle'>setDragRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_wantUpdates'>wantUpdates</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9297,9 +7642,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Move the focus to this window.</p>
-
+    <p>Move the focus to this window.</p>
 
   </div>
 </div>
@@ -9312,10 +7655,10 @@
       <pre class="lines">
 
 
-432</pre>
+467</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 432</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 467</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setFocus'>setFocus</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9334,9 +7677,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Make this window the initial default window.</p>
-
+    <p>Make this window the initial default window.</p>
 
   </div>
 </div>
@@ -9349,10 +7690,10 @@
       <pre class="lines">
 
 
-451</pre>
+486</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 451</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 486</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setInitial'>setInitial</span><span class='lparen'>(</span><span class='id identifier rubyid_enable'>enable</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9371,9 +7712,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set window shape, where <em>shape</em> is either an FXRegion, FXBitmap or FXIcon instance.</p>
-
+    <p>Set window shape, where <em>shape</em> is either an FXRegion, FXBitmap or
+FXIcon instance.</p>
 
   </div>
 </div>
@@ -9386,10 +7726,10 @@
       <pre class="lines">
 
 
-475</pre>
+510</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 475</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 510</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setShape'>setShape</span><span class='lparen'>(</span><span class='id identifier rubyid_shape'>shape</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9408,9 +7748,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is a shell window.</p>
-
+    <p>Return <code>true</code> if this window is a shell window.</p>
 
   </div>
 </div>
@@ -9458,9 +7796,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Show this window</p>
-
+    <p>Show this window</p>
 
   </div>
 </div>
@@ -9473,10 +7809,10 @@
       <pre class="lines">
 
 
-554</pre>
+589</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 554</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 589</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_show'>show</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9499,9 +7835,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is shown.</p>
-
+    <p>Return <code>true</code> if this window is shown.</p>
 
   </div>
 </div>
@@ -9527,10 +7861,10 @@
       <pre class="lines">
 
 
-560</pre>
+595</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 560</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 595</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shown?'>shown?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9549,9 +7883,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate message for localization; using the current FXTranslator, an attempt is made to translate the given message into the current language.  An optional hint may be passed to break any ties in case more than one tranlation is possible for the given message text. In addition, the name of the widget is passed as context name so that controls in a single dialog may be grouped together.</p>
-
+    <p>Translate message for localization; using the current FXTranslator,
+an attempt is made to translate the given message into the current
+language.  An optional hint may be passed to break any ties in case
+more than one tranlation is possible for the given message text.
+In addition, the name of the widget is passed as context name so
+that controls in a single dialog may be grouped together.</p>
 
   </div>
 </div>
@@ -9564,10 +7901,10 @@
       <pre class="lines">
 
 
-723</pre>
+758</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 723</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 758</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tr'>tr</span><span class='lparen'>(</span><span class='id identifier rubyid_message'>message</span><span class='comma'>,</span> <span class='id identifier rubyid_hint'>hint</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9586,9 +7923,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from <em>fromWindow</em>’s coordinate system to this window’s coordinate system. Returns a two-element array containing the coordinates in this window’s coordinate system.</p>
-
+    <p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from <em>fromWindow</em>'s coordinate system
+to this window's coordinate system. Returns a two-element array containing the
+coordinates in this window's coordinate system.</p>
 
   </div>
 </div>
@@ -9601,10 +7938,10 @@
       <pre class="lines">
 
 
-705</pre>
+740</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 705</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 740</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_translateCoordinatesFrom'>translateCoordinatesFrom</span><span class='lparen'>(</span><span class='id identifier rubyid_fromWindow'>fromWindow</span><span class='comma'>,</span> <span class='id identifier rubyid_fromX'>fromX</span><span class='comma'>,</span> <span class='id identifier rubyid_fromY'>fromY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9623,9 +7960,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from this window’s coordinate system to <em>toWindow</em>’s coordinate system. Returns a two-element array containing the coordinates in <em>toWindow</em>’s coordinate system.</p>
-
+    <p>Translate coordinates (<em>fromX</em>, <em>fromY</em>) from this window's coordinate system
+to <em>toWindow</em>'s coordinate system. Returns a two-element array containing the
+coordinates in <em>toWindow</em>'s coordinate system.</p>
 
   </div>
 </div>
@@ -9638,10 +7975,10 @@
       <pre class="lines">
 
 
-710</pre>
+745</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 710</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 745</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_translateCoordinatesTo'>translateCoordinatesTo</span><span class='lparen'>(</span><span class='id identifier rubyid_toWindow'>toWindow</span><span class='comma'>,</span> <span class='id identifier rubyid_fromX'>fromX</span><span class='comma'>,</span> <span class='id identifier rubyid_fromY'>fromY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9660,9 +7997,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this window is under the cursor</p>
-
+    <p>Return <code>true</code> if this window is under the cursor</p>
 
   </div>
 </div>
@@ -9688,10 +8023,10 @@
       <pre class="lines">
 
 
-568</pre>
+603</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 568</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 603</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_underCursor?'>underCursor?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9710,9 +8045,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Release the mouse grab</p>
-
+    <p>Release the mouse grab</p>
 
   </div>
 </div>
@@ -9725,10 +8058,10 @@
       <pre class="lines">
 
 
-539</pre>
+574</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 539</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 574</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ungrab'>ungrab</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9747,9 +8080,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Ungrab keyboard device</p>
-
+    <p>Ungrab keyboard device</p>
 
   </div>
 </div>
@@ -9762,10 +8093,10 @@
       <pre class="lines">
 
 
-548</pre>
+583</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 548</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 583</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ungrabKeyboard'>ungrabKeyboard</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9784,9 +8115,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Mark the specified rectangle dirty</p>
-
+    <p>Mark the specified rectangle dirty</p>
 
   </div>
 </div>
@@ -9799,10 +8128,10 @@
       <pre class="lines">
 
 
-523</pre>
+558</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 523</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 558</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -9821,9 +8150,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Setting visible to <code>true</code> calls #show, setting it to <code>false</code> calls #hide.</p>
-
+    <p>Setting visible to <code>true</code> calls #show, setting it to <code>false</code> calls #hide.</p>
 
   </div>
 </div>
@@ -9836,16 +8163,16 @@
       <pre class="lines">
 
 
-352
-353
-354
-355
-356
-357
-358</pre>
+421
+422
+423
+424
+425
+426
+427</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 352</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 421</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_visible='>visible=</span><span class='lparen'>(</span><span class='id identifier rubyid_vis'>vis</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_vis'>vis</span>
@@ -9870,9 +8197,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the window width (in pixels).</p>
-
+    <p>Return the window width (in pixels).</p>
 
   </div>
 </div>
@@ -9907,9 +8232,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the window width; and flag the widget as being in need of layout by its parent.  This does not immediately update the server- side representation of the widget.</p>
-
+    <p>Set the window width; and flag the widget as being in need of
+layout by its parent.  This does not immediately update the server-
+side representation of the widget.</p>
 
   </div>
 </div>
@@ -9938,9 +8263,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:35 2026 by
+  Generated on Fri Jan  1 17:49:27 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

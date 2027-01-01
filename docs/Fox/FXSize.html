@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXSize";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,16 +96,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXSize.rb</dd>
+    <dd>rdoc-sources/FXSize.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Size</p>
-
+    <p>Size</p>
 
   </div>
 </div>
@@ -137,9 +138,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Height [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Height [Integer].</p></div></span>
   
 </li>
 
@@ -164,9 +163,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Width [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Width [Integer].</p></div></span>
   
 </li>
 
@@ -201,9 +198,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if width or height is less than or equal to zero.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if width or height is less than or equal to zero.</p></div></span>
   
 </li>
 
@@ -225,9 +220,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Grow the rectangle by some amount and return a reference to the rectangle.</p></div></span>
   
 </li>
 
@@ -251,9 +244,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXSize instance, where <em>ww</em> and <em>hh</em> are the initial width and height.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXSize instance, where <em>ww</em> and <em>hh</em> are the initial width and height.</p></div></span>
   
 </li>
 
@@ -275,14 +266,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -299,9 +289,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXSize instance, where <em>ww</em> and <em>hh</em> are the initial width and height.</p>
-
+    <p>Return an initialized FXSize instance, where <em>ww</em> and
+<em>hh</em> are the initial width and height.</p>
 
   </div>
 </div>
@@ -343,9 +332,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Height [Integer]</p>
-
+    <p>Height [Integer]</p>
 
   </div>
 </div>
@@ -386,9 +373,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Width [Integer]</p>
-
+    <p>Width [Integer]</p>
 
   </div>
 </div>
@@ -434,9 +419,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if width or height is less than or equal to zero.</p>
-
+    <p>Return <code>true</code> if width or height is less than or equal to zero.</p>
 
   </div>
 </div>
@@ -484,24 +467,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>leftmargin</code></dt>
-<dd>
-<p>number of units to grow on the left side [Integer]</p>
-</dd><dt><code>rightmargin</code></dt>
-<dd>
-<p>number of units to grow on the right side [Integer]</p>
-</dd><dt><code>topmargin</code></dt>
-<dd>
-<p>number of units to grow on the top side [Integer]</p>
-</dd><dt><code>bottommargin</code></dt>
-<dd>
-<p>number of units to grow on the bottom side [Integer]</p>
-</dd></dl>
-
+    <p>Grow the rectangle by some amount and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>leftmargin</code></dt>
+<dd><p>number of units to grow on the left side [Integer]</p></dd>
+<dt><code>rightmargin</code></dt>
+<dd><p>number of units to grow on the right side [Integer]</p></dd>
+<dt><code>topmargin</code></dt>
+<dd><p>number of units to grow on the top side [Integer]</p></dd>
+<dt><code>bottommargin</code></dt>
+<dd><p>number of units to grow on the bottom side [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -536,24 +513,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>leftmargin</code></dt>
-<dd>
-<p>number of units to shrink on the left side [Integer]</p>
-</dd><dt><code>rightmargin</code></dt>
-<dd>
-<p>number of units to shrink on the right side [Integer]</p>
-</dd><dt><code>topmargin</code></dt>
-<dd>
-<p>number of units to shrink on the top side [Integer]</p>
-</dd><dt><code>bottommargin</code></dt>
-<dd>
-<p>number of units to shrink on the bottom side [Integer]</p>
-</dd></dl>
-
+    <p>Shrink the rectangle by some amount, and return a reference to the rectangle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>leftmargin</code></dt>
+<dd><p>number of units to shrink on the left side [Integer]</p></dd>
+<dt><code>rightmargin</code></dt>
+<dd><p>number of units to shrink on the right side [Integer]</p></dd>
+<dt><code>topmargin</code></dt>
+<dd><p>number of units to shrink on the top side [Integer]</p></dd>
+<dt><code>bottommargin</code></dt>
+<dd><p>number of units to shrink on the bottom side [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -582,9 +553,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:26 2026 by
+  Generated on Fri Jan  1 17:49:22 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

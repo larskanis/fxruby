@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXIconList";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -111,8 +113,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXIconList.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXIconList.rb<span class="defines">,<br>
   lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -120,134 +123,110 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A Icon List Widget displays a list of items, each with a text and optional icon.  Icon List can display its items in essentially three different ways; in big-icon mode, the bigger of the two icons is used for each item, and the text is placed underneath the icon. In mini- icon mode, the icons are listed in rows and columns, with the smaller icon preceding the text.  Finally, in detail mode the icons are listed in a single column, and all fields of the text are shown under a header control with one button for each subfield. When an item’s selected state changes, the icon list sends a <code>SEL_SELECTED</code> or <code>SEL_DESELECTED</code> message.  A change of the current item is signified by the <code>SEL_CHANGED</code> message. The icon list sends <code>SEL_COMMAND</code> messages when the user clicks on an item, and <code>SEL_CLICKED</code>, <code>SEL_DOUBLECLICKED</code>, and <code>SEL_TRIPLECLICKED</code> when the user clicks once, twice, or thrice, respectively. When items are added, replaced, or removed, the icon list sends messages of the type <code>SEL_INSERTED</code>, <code>SEL_REPLACED</code>, or <code>SEL_DELETED</code>. In each of these cases, the index to the item, if any, is passed in the 3rd argument of the message.</p>
-
-<h3 id="events">Events</h3>
-
+    <p>A Icon List Widget displays a list of items, each with a text and
+optional icon.  Icon List can display its items in essentially three
+different ways; in big-icon mode, the bigger of the two icons is used
+for each item, and the text is placed underneath the icon. In mini-
+icon mode, the icons are listed in rows and columns, with the smaller
+icon preceding the text.  Finally, in detail mode the icons are listed
+in a single column, and all fields of the text are shown under a
+header control with one button for each subfield.
+When an item's selected state changes, the icon list sends
+a <code>SEL_SELECTED</code> or <code>SEL_DESELECTED</code> message.  A change of the current
+item is signified by the <code>SEL_CHANGED</code> message.
+The icon list sends <code>SEL_COMMAND</code> messages when the user clicks on an item,
+and <code>SEL_CLICKED</code>, <code>SEL_DOUBLECLICKED</code>, and <code>SEL_TRIPLECLICKED</code> when the user
+clicks once, twice, or thrice, respectively.
+When items are added, replaced, or removed, the icon list sends messages
+of the type <code>SEL_INSERTED</code>, <code>SEL_REPLACED</code>, or <code>SEL_DELETED</code>.
+In each of these cases, the index to the item, if any, is passed in the
+3rd argument of the message.</p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXIconList to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_CHANGED</code></dt>
-<dd>
-<p>sent when the current list item changes; the message data is an Integer indicating the index of the current item.</p>
-</dd><dt><code>SEL_COMMAND</code></dt>
-<dd>
-<p>sent when the current list item changes; the message data is an Integer indicating the index of the current item.</p>
-</dd><dt><code>SEL_KEYPRESS</code></dt>
-<dd>
-<p>sent when a key goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_KEYRELEASE</code></dt>
-<dd>
-<p>sent when a key goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the right mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the right mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_CLICKED</code></dt>
-<dd>
-<p>sent when a list item is single-clicked; the message data is an Integer indicating the index of the current item.</p>
-</dd><dt><code>SEL_DOUBLECLICKED</code></dt>
-<dd>
-<p>sent when a list item is double-clicked; the message data is an Integer indicating the index of the current item.</p>
-</dd><dt><code>SEL_TRIPLECLICKED</code></dt>
-<dd>
-<p>sent when a list item is triple-clicked; the message data is an Integer indicating the index of the current item.</p>
-</dd><dt><code>SEL_SELECTED</code></dt>
-<dd>
-<p>sent when a list item is selected; the message data is an Integer indicating the index of the selected item.</p>
-</dd><dt><code>SEL_DESELECTED</code></dt>
-<dd>
-<p>sent when a list item is deselected; the message data is an Integer indicating the index of the deselected item.</p>
-</dd><dt><code>SEL_REPLACED</code></dt>
-<dd>
-<p>sent when a list item is about to be replaced; the message data is an Integer indicating the index of the item to be replaced.</p>
-</dd><dt><code>SEL_INSERTED</code></dt>
-<dd>
-<p>sent after a list item is inserted; the message data is an Integer indicating the index of the item that was inserted.</p>
-</dd><dt><code>SEL_DELETED</code></dt>
-<dd>
-<p>sent when a list item is about to be removed; the message data is an Integer indicating the index of the item to be removed.</p>
-</dd></dl>
-
-<h3 id="icon-list-styles">Icon list styles</h3>
-<dl class="rdoc-list note-list"><dt><code>ICONLIST_EXTENDEDSELECT</code></dt>
-<dd>
-<p>Extended selection mode</p>
-</dd><dt><code>ICONLIST_SINGLESELECT</code></dt>
-<dd>
-<p>At most one selected item</p>
-</dd><dt><code>ICONLIST_BROWSESELECT</code></dt>
-<dd>
-<p>Always exactly one selected item</p>
-</dd><dt><code>ICONLIST_MULTIPLESELECT</code></dt>
-<dd>
-<p>Multiple selection mode</p>
-</dd><dt><code>ICONLIST_AUTOSIZE</code></dt>
-<dd>
-<p>Automatically size item spacing</p>
-</dd><dt><code>ICONLIST_DETAILED</code></dt>
-<dd>
-<p>List mode</p>
-</dd><dt><code>ICONLIST_MINI_ICONS</code></dt>
-<dd>
-<p>Mini Icon mode</p>
-</dd><dt><code>ICONLIST_BIG_ICONS</code></dt>
-<dd>
-<p>Big Icon mode</p>
-</dd><dt><code>ICONLIST_ROWS</code></dt>
-<dd>
-<p>Row-wise mode</p>
-</dd><dt><code>ICONLIST_COLUMNS</code></dt>
-<dd>
-<p>Column-wise mode</p>
-</dd><dt><code>ICONLIST_NORMAL</code></dt>
-<dd>
-<p>same as <code>ICONLIST_EXTENDEDSELECT</code></p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_SHOW_DETAILS</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SHOW_MINI_ICONS</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SHOW_BIG_ICONS</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ARRANGE_BY_ROWS</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ARRANGE_BY_COLUMNS</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_HEADER_CHANGE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TIPTIMER</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LOOKUPTIMER</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_ALL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DESELECT_ALL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_INVERSE</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent when the current list item changes; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when the current list item changes; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
+<dd><p>sent when the right mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
+<dd><p>sent when the right mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_CLICKED</code></dt>
+<dd><p>sent when a list item is single-clicked; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_DOUBLECLICKED</code></dt>
+<dd><p>sent when a list item is double-clicked; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_TRIPLECLICKED</code></dt>
+<dd><p>sent when a list item is triple-clicked; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_SELECTED</code></dt>
+<dd><p>sent when a list item is selected; the message data is an Integer indicating the index of the selected item.</p></dd>
+<dt><code>SEL_DESELECTED</code></dt>
+<dd><p>sent when a list item is deselected; the message data is an Integer indicating the index of the deselected item.</p></dd>
+<dt><code>SEL_REPLACED</code></dt>
+<dd><p>sent when a list item is about to be replaced; the message data is an Integer indicating the index of the item to be replaced.</p></dd>
+<dt><code>SEL_INSERTED</code></dt>
+<dd><p>sent after a list item is inserted; the message data is an Integer indicating the index of the item that was inserted.</p></dd>
+<dt><code>SEL_DELETED</code></dt>
+<dd><p>sent when a list item is about to be removed; the message data is an Integer indicating the index of the item to be removed.</p></dd>
+</dl>
+<h3 id="Icon_list_styles">Icon list styles</h3>
+<dl>
+<dt><code>ICONLIST_EXTENDEDSELECT</code></dt>
+<dd><p>Extended selection mode</p></dd>
+<dt><code>ICONLIST_SINGLESELECT</code></dt>
+<dd><p>At most one selected item</p></dd>
+<dt><code>ICONLIST_BROWSESELECT</code></dt>
+<dd><p>Always exactly one selected item</p></dd>
+<dt><code>ICONLIST_MULTIPLESELECT</code></dt>
+<dd><p>Multiple selection mode</p></dd>
+<dt><code>ICONLIST_AUTOSIZE</code></dt>
+<dd><p>Automatically size item spacing</p></dd>
+<dt><code>ICONLIST_DETAILED</code></dt>
+<dd><p>List mode</p></dd>
+<dt><code>ICONLIST_MINI_ICONS</code></dt>
+<dd><p>Mini Icon mode</p></dd>
+<dt><code>ICONLIST_BIG_ICONS</code></dt>
+<dd><p>Big Icon mode</p></dd>
+<dt><code>ICONLIST_ROWS</code></dt>
+<dd><p>Row-wise mode</p></dd>
+<dt><code>ICONLIST_COLUMNS</code></dt>
+<dd><p>Column-wise mode</p></dd>
+<dt><code>ICONLIST_NORMAL</code></dt>
+<dd><p>same as <code>ICONLIST_EXTENDEDSELECT</code></p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_SHOW_DETAILS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SHOW_MINI_ICONS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SHOW_BIG_ICONS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ARRANGE_BY_ROWS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ARRANGE_BY_COLUMNS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_HEADER_CHANGE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TIPTIMER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LOOKUPTIMER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_ALL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DESELECT_ALL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_INVERSE</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -285,9 +264,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Index of anchor item, or -1 if none [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Index of anchor item, or -1 if none [Integer].</p></div></span>
   
 </li>
 
@@ -312,9 +289,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Index of current item, or -1 if none [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Index of current item, or -1 if none [Integer].</p></div></span>
   
 </li>
 
@@ -341,9 +316,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Index of item under the cursor, or -1 if none [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Index of item under the cursor, or -1 if none [Integer].</p></div></span>
   
 </li>
 
@@ -368,9 +341,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -397,9 +368,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">FXHeader</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">FXHeader</a></span>.</p></div></span>
   
 </li>
 
@@ -424,9 +393,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Status line help text [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Status line help text [String].</p></div></span>
   
 </li>
 
@@ -453,9 +420,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item height [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item height [Integer].</p></div></span>
   
 </li>
 
@@ -480,9 +445,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Maximum item space (in pixels) for each item [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Maximum item space (in pixels) for each item [Integer].</p></div></span>
   
 </li>
 
@@ -509,9 +472,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item width [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item width [Integer].</p></div></span>
   
 </li>
 
@@ -536,9 +497,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Icon list style [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Icon list style [Integer].</p></div></span>
   
 </li>
 
@@ -565,9 +524,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of columns [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of columns [Integer].</p></div></span>
   
 </li>
 
@@ -594,9 +551,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The number of header items in the header control [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The number of header items in the header control [Integer].</p></div></span>
   
 </li>
 
@@ -623,9 +578,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of items [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of items [Integer].</p></div></span>
   
 </li>
 
@@ -652,9 +605,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of rows [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of rows [Integer].</p></div></span>
   
 </li>
 
@@ -679,9 +630,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Background color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Background color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -706,9 +655,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -733,9 +680,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -790,9 +735,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Append header with given <em>text</em> and optional <em>icon</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Append header with given <em>text</em> and optional <em>icon</em>.</p></div></span>
   
 </li>
 
@@ -816,9 +759,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Append a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Append a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.</p></div></span>
   
 </li>
 
@@ -840,9 +781,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove all items from list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove all items from list.</p></div></span>
   
 </li>
 
@@ -864,9 +803,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Deselect item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Deselect item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -888,9 +825,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Disable item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Disable item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -912,9 +847,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calls block once for each item in the list, passing a reference to that item as a parameter.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calls block once for each item in the list, passing a reference to that item as a parameter.</p></div></span>
   
 </li>
 
@@ -936,9 +869,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Enable item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Enable item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -960,9 +891,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Extend selection from anchor index to <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Extend selection from anchor index to <em>index</em>.</p></div></span>
   
 </li>
 
@@ -984,9 +913,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Extract item from list and return a reference to the item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Extract item from list and return a reference to the item.</p></div></span>
   
 </li>
 
@@ -1008,9 +935,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill list by appending items from array of strings, and return the number of items appended.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill list by appending items from array of strings, and return the number of items appended.</p></div></span>
   
 </li>
 
@@ -1032,9 +957,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Search items by <em>text</em>, beginning from item <em>start</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Search items by <em>text</em>, beginning from item <em>start</em>.</p></div></span>
   
 </li>
 
@@ -1056,9 +979,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Search items by associated user <em>data</em>, beginning from item <em>start</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Search items by associated user <em>data</em>, beginning from item <em>start</em>.</p></div></span>
   
 </li>
 
@@ -1080,9 +1001,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return icon of header at <em>headerIndex</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return icon of header at <em>headerIndex</em>.</p></div></span>
   
 </li>
 
@@ -1104,9 +1023,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return size of header at <em>headerIndex</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return size of header at <em>headerIndex</em>.</p></div></span>
   
 </li>
 
@@ -1128,9 +1045,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return text of header at <em>headerIndex</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return text of header at <em>headerIndex</em>.</p></div></span>
   
 </li>
 
@@ -1152,9 +1067,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the item at the given <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the item at the given <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1176,9 +1089,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return index of item at (<em>x</em>, <em>y</em>), or -1 if none.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return index of item at (<em>x</em>, <em>y</em>), or -1 if none.</p></div></span>
   
 </li>
 
@@ -1200,9 +1111,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return big icon for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return big icon for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1224,9 +1133,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return user data for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return user data for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1248,9 +1155,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return mini icon for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return mini icon for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1272,9 +1177,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return text for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return text for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1296,9 +1199,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return item hit code: 0 outside, 1 icon, 2 text.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return item hit code: 0 outside, 1 icon, 2 text.</p></div></span>
   
 </li>
 
@@ -1322,9 +1223,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct icon list with no items in it initially.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct icon list with no items in it initially.</p></div></span>
   
 </li>
 
@@ -1346,9 +1245,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Insert item at <em>index</em> with given <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Insert item at <em>index</em> with given <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.</p></div></span>
   
 </li>
 
@@ -1370,9 +1267,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if item at <em>index</em> is the current item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if item at <em>index</em> is the current item.</p></div></span>
   
 </li>
 
@@ -1394,9 +1289,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if item at <em>index</em> is enabled.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if item at <em>index</em> is enabled.</p></div></span>
   
 </li>
 
@@ -1418,9 +1311,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if item at <em>index</em> is selected.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if item at <em>index</em> is selected.</p></div></span>
   
 </li>
 
@@ -1442,9 +1333,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if item at <em>index</em> is visible.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if item at <em>index</em> is visible.</p></div></span>
   
 </li>
 
@@ -1466,9 +1355,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Deselect all items.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Deselect all items.</p></div></span>
   
 </li>
 
@@ -1490,9 +1377,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Scroll to bring item into view.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Scroll to bring item into view.</p></div></span>
   
 </li>
 
@@ -1514,9 +1399,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the item..</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the item..</p></div></span>
   
 </li>
 
@@ -1538,9 +1421,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Prepend a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Prepend a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.</p></div></span>
   
 </li>
 
@@ -1562,9 +1443,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove header at <em>headerIndex</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove header at <em>headerIndex</em>.</p></div></span>
   
 </li>
 
@@ -1586,9 +1465,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove item at <em>index</em> from the list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove item at <em>index</em> from the list.</p></div></span>
   
 </li>
 
@@ -1610,9 +1487,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Select items in rectangle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Select items in rectangle.</p></div></span>
   
 </li>
 
@@ -1634,9 +1509,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Select item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Select item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1658,9 +1531,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change current item index.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change current item index.</p></div></span>
   
 </li>
 
@@ -1682,9 +1553,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change icon of header at <em>headerIndex</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change icon of header at <em>headerIndex</em>.</p></div></span>
   
 </li>
 
@@ -1706,9 +1575,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set headers from an array of strings.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set headers from an array of strings.</p></div></span>
   
 </li>
 
@@ -1730,9 +1597,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change size of header at <em>headerIndex</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change size of header at <em>headerIndex</em>.</p></div></span>
   
 </li>
 
@@ -1754,9 +1619,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change text of header at <em>headerIndex</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change text of header at <em>headerIndex</em>.</p></div></span>
   
 </li>
 
@@ -1778,9 +1641,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Replace item <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em> for the item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Replace item <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em> for the item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1802,9 +1663,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change big icon for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change big icon for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1826,9 +1685,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change user <em>data</em> for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change user <em>data</em> for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1850,9 +1707,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change mini icon for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change mini icon for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1874,9 +1729,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change text for item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change text for item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1898,9 +1751,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sort items.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sort items.</p></div></span>
   
 </li>
 
@@ -1922,9 +1773,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Toggle item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Toggle item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1946,17 +1795,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Repaint item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Repaint item at <em>index</em>.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -1977,6 +1826,7 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">FXComposite</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXComposite.html#maxChildHeight-instance_method" title="Fox::FXComposite#maxChildHeight (method)">#maxChildHeight</a></span>, <span class='object_link'><a href="FXComposite.html#maxChildWidth-instance_method" title="Fox::FXComposite#maxChildWidth (method)">#maxChildWidth</a></span></p>
 
@@ -1988,9 +1838,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
+  
   
   
   
@@ -2010,9 +1862,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">FXDrawable</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXDrawable.html#resize-instance_method" title="Fox::FXDrawable#resize (method)">#resize</a></span></p>
 
+  
   
   
   
@@ -2032,8 +1886,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -2048,9 +1903,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct icon list with no items in it initially</p>
-
+    <p>Construct icon list with no items in it initially</p>
 
   </div>
 </div>
@@ -2094,9 +1947,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Index of anchor item, or -1 if none [Integer]</p>
-
+    <p>Index of anchor item, or -1 if none [Integer]</p>
 
   </div>
 </div>
@@ -2137,9 +1988,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Index of current item, or -1 if none [Integer]</p>
-
+    <p>Index of current item, or -1 if none [Integer]</p>
 
   </div>
 </div>
@@ -2180,9 +2029,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Index of item under the cursor, or -1 if none [Integer]</p>
-
+    <p>Index of item under the cursor, or -1 if none [Integer]</p>
 
   </div>
 </div>
@@ -2223,9 +2070,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -2266,9 +2111,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">Fox::FXHeader</a></span></p>
-
+    <p>The header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">Fox::FXHeader</a></span></p>
 
   </div>
 </div>
@@ -2309,9 +2152,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Status line help text [String]</p>
-
+    <p>Status line help text [String]</p>
 
   </div>
 </div>
@@ -2352,9 +2193,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item height [Integer]</p>
-
+    <p>Item height [Integer]</p>
 
   </div>
 </div>
@@ -2395,9 +2234,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Maximum item space (in pixels) for each item [Integer]</p>
-
+    <p>Maximum item space (in pixels) for each item [Integer]</p>
 
   </div>
 </div>
@@ -2438,9 +2275,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item width [Integer]</p>
-
+    <p>Item width [Integer]</p>
 
   </div>
 </div>
@@ -2481,9 +2316,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Icon list style [Integer]</p>
-
+    <p>Icon list style [Integer]</p>
 
   </div>
 </div>
@@ -2524,9 +2357,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of columns [Integer]</p>
-
+    <p>Number of columns [Integer]</p>
 
   </div>
 </div>
@@ -2567,9 +2398,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The number of header items in the header control [Integer]</p>
-
+    <p>The number of header items in the header control [Integer]</p>
 
   </div>
 </div>
@@ -2610,9 +2439,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of items [Integer]</p>
-
+    <p>Number of items [Integer]</p>
 
   </div>
 </div>
@@ -2653,9 +2480,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of rows [Integer]</p>
-
+    <p>Number of rows [Integer]</p>
 
   </div>
 </div>
@@ -2696,9 +2521,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Background color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Background color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -2739,9 +2562,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Text color for selected item(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -2782,9 +2603,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -2830,9 +2649,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Append header with given <em>text</em> and optional <em>icon</em>.</p>
-
+    <p>Append header with given <em>text</em> and optional <em>icon</em>.</p>
 
   </div>
 </div>
@@ -2871,9 +2688,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Append a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list’s message target after the item is appended.</p>
-
+    <p>Append a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message target
+after the item is appended.</p>
 
   </div>
 </div>
@@ -2908,9 +2725,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove all items from list. If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the list’s message target before each item is removed.</p>
-
+    <p>Remove all items from list.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the list's message target
+before each item is removed.</p>
 
   </div>
 </div>
@@ -2945,9 +2762,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Deselect item at <em>index</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the list’s message target after the item is deselected. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Deselect item at <em>index</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the list's
+message target after the item is deselected.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2982,9 +2800,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Disable item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Disable item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3019,9 +2836,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calls block once for each item in the list, passing a reference to that item as a parameter.</p>
-
+    <p>Calls block once for each item in the list, passing a reference to that
+item as a parameter.</p>
 
   </div>
 </div>
@@ -3066,9 +2882,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Enable item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Enable item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3103,9 +2918,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Extend selection from anchor index to <em>index</em>. If <em>notify</em> is  <code>true</code>, a series of <code>SEL_SELECTED</code> and <code>SEL_DESELECTED</code> messages are sent to the list’s message target as the selected-state of different items changes. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Extend selection from anchor index to <em>index</em>.
+If <em>notify</em> is  <code>true</code>, a series of <code>SEL_SELECTED</code> and <code>SEL_DESELECTED</code> messages
+are sent to the list's message target as the selected-state of different items changes.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3140,9 +2956,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Extract item from list and return a reference to the item. If <em>notify</em> is  <code>true</code>, a <code>SEL_DELETED</code> message is sent to the list’s message target before the item is extracted from the list. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Extract item from list and return a reference to the item.
+If <em>notify</em> is  <code>true</code>, a <code>SEL_DELETED</code> message is sent to the list's
+message target before the item is extracted from the list.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3177,9 +2994,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill list by appending items from array of strings, and return the number of items appended.</p>
-
+    <p>Fill list by appending items from array of strings, and return the number
+of items appended.</p>
 
   </div>
 </div>
@@ -3214,9 +3030,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Search items by <em>text</em>, beginning from item <em>start</em>.  If the start item is -1 the search will start at the first item in the list. Flags may be SEARCH_FORWARD or SEARCH_BACKWARD to control the search direction; this can be combined with SEARCH_NOWRAP or SEARCH_WRAP to control whether the search wraps at the start or end of the list. The option SEARCH_IGNORECASE causes a case-insensitive match.  Finally, passing SEARCH_PREFIX causes searching for a prefix of the item name. Return -1 if no matching item is found.</p>
-
+    <p>Search items by <em>text</em>, beginning from item <em>start</em>.  If the start
+item is -1 the search will start at the first item in the list.
+Flags may be SEARCH_FORWARD or SEARCH_BACKWARD to control the
+search direction; this can be combined with SEARCH_NOWRAP or SEARCH_WRAP
+to control whether the search wraps at the start or end of the list.
+The option SEARCH_IGNORECASE causes a case-insensitive match.  Finally,
+passing SEARCH_PREFIX causes searching for a prefix of the item name.
+Return -1 if no matching item is found.</p>
 
   </div>
 </div>
@@ -3251,9 +3072,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Search items by associated user <em>data</em>, beginning from item <em>start</em>. If the start item is -1 the search will start at the first item in the list. Flags may be SEARCH_FORWARD or SEARCH_BACKWARD to control the search direction; this can be combined with SEARCH_NOWRAP or SEARCH_WRAP to control whether the search wraps at the start or end of the list.</p>
-
+    <p>Search items by associated user <em>data</em>, beginning from item <em>start</em>. If the
+start item is -1 the search will start at the first item in the list.
+Flags may be SEARCH_FORWARD or SEARCH_BACKWARD to control the
+search direction; this can be combined with SEARCH_NOWRAP or SEARCH_WRAP
+to control whether the search wraps at the start or end of the list.</p>
 
   </div>
 </div>
@@ -3288,9 +3111,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return icon of header at <em>headerIndex</em>. Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
-
+    <p>Return icon of header at <em>headerIndex</em>.
+Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3325,9 +3147,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return size of header at <em>headerIndex</em>. Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
-
+    <p>Return size of header at <em>headerIndex</em>.
+Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3362,9 +3183,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return text of header at <em>headerIndex</em>. Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
-
+    <p>Return text of header at <em>headerIndex</em>.
+Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3399,9 +3219,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the item at the given <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return the item at the given <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3436,9 +3255,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return index of item at (<em>x</em>, <em>y</em>), or -1 if none</p>
-
+    <p>Return index of item at (<em>x</em>, <em>y</em>), or -1 if none</p>
 
   </div>
 </div>
@@ -3473,9 +3290,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return big icon for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return big icon for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3510,9 +3326,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return user data for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return user data for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3547,9 +3362,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return mini icon for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return mini icon for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3584,9 +3398,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return text for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return text for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3621,9 +3434,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return item hit code: 0 outside, 1 icon, 2 text. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return item hit code: 0 outside, 1 icon, 2 text.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3658,9 +3470,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Insert item at <em>index</em> with given <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list’s message target after the item is inserted. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Insert item at <em>index</em> with given <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message target
+after the item is inserted.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3695,9 +3508,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if item at <em>index</em> is the current item. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if item at <em>index</em> is the current item.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3745,9 +3557,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if item at <em>index</em> is enabled. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if item at <em>index</em> is enabled.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3795,9 +3606,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if item at <em>index</em> is selected. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if item at <em>index</em> is selected.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3845,9 +3655,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if item at <em>index</em> is visible. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if item at <em>index</em> is visible.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -3895,9 +3704,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Deselect all items. If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the list’s message target for all the items that were selected before killSelection was called.</p>
-
+    <p>Deselect all items.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the list's message
+target for all the items that were selected before killSelection was called.</p>
 
   </div>
 </div>
@@ -3932,9 +3741,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Scroll to bring item into view. The argument is either a reference to an FXIconItem instance, or the integer index of an item in the list. For the latter case, <span class='object_link'><a href="#makeItemVisible-instance_method" title="Fox::FXIconList#makeItemVisible (method)">#makeItemVisible</a></span> raises IndexError if the index is out of bounds.</p>
-
+    <p>Scroll to bring item into view. The argument is either a reference to
+an FXIconItem instance, or the integer index of an item in the list.
+For the latter case, <span class='object_link'><a href="#makeItemVisible-instance_method" title="Fox::FXIconList#makeItemVisible (method)">#makeItemVisible</a></span> raises IndexError if the index
+is out of bounds.</p>
 
   </div>
 </div>
@@ -3969,9 +3779,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the item.. If <em>notify</em> is <code>true</code> and this move causes the current item to change, a <code>SEL_CHANGED</code> message is sent to the list’s message target to indicate this change in the current item. Raises IndexError if either <em>oldIndex</em> or <em>newIndex</em> is out of bounds.</p>
-
+    <p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the
+item..
+If <em>notify</em> is <code>true</code> and this move causes the current item to change, a
+<code>SEL_CHANGED</code> message is sent to the list's message target to indicate this
+change in the current item.
+Raises IndexError if either <em>oldIndex</em> or <em>newIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4006,9 +3819,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Prepend a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list’s message target after the item is prepended.</p>
-
+    <p>Prepend a new item with given <em>text</em> and optional <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message target
+after the item is prepended.</p>
 
   </div>
 </div>
@@ -4043,9 +3856,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove header at <em>headerIndex</em>. Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
-
+    <p>Remove header at <em>headerIndex</em>.
+Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4080,9 +3892,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove item at <em>index</em> from the list. If <em>notify</em> is  <code>true</code>, a <code>SEL_DELETED</code> message is sent to the list’s message target before the item is removed. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Remove item at <em>index</em> from the list.
+If <em>notify</em> is  <code>true</code>, a <code>SEL_DELETED</code> message is sent to the list's message target
+before the item is removed.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4117,9 +3930,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Select items in rectangle. If <em>notify</em> is <code>true</code>, a <code>SEL_SELECTED</code> message is sent to the list’s message target after each previously unselected item is selected.</p>
-
+    <p>Select items in rectangle.
+If <em>notify</em> is <code>true</code>, a <code>SEL_SELECTED</code> message is sent to the list's
+message target after each previously unselected item is selected.</p>
 
   </div>
 </div>
@@ -4154,9 +3967,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Select item at <em>index</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_SELECTED</code> message is sent to the list’s message target after the item is selected. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Select item at <em>index</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_SELECTED</code> message is sent to the list's
+message target after the item is selected.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4191,9 +4005,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change current item index. If <em>notify</em> is  <code>true</code>, a <code>SEL_CHANGED</code> message is sent to the list’s message target after the current item changes. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change current item index.
+If <em>notify</em> is  <code>true</code>, a <code>SEL_CHANGED</code> message is sent to the list's message target
+after the current item changes.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4228,9 +4043,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change icon of header at <em>headerIndex</em>. Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
-
+    <p>Change icon of header at <em>headerIndex</em>.
+Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4265,9 +4079,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set headers from an array of strings.</p>
-
+    <p>Set headers from an array of strings.</p>
 
   </div>
 </div>
@@ -4302,9 +4114,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change size of header at <em>headerIndex</em>. Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
-
+    <p>Change size of header at <em>headerIndex</em>.
+Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4339,9 +4150,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change text of header at <em>headerIndex</em>. Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
-
+    <p>Change text of header at <em>headerIndex</em>.
+Raises IndexError if <em>headerIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4376,9 +4186,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Replace item <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em> for the item at <em>index</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the list’s message target before the item is replaced. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Replace item <em>text</em>, <em>bigIcon</em>, <em>miniIcon</em> and user <em>data</em> for the item at <em>index</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the list's message target
+before the item is replaced.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4413,9 +4224,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change big icon for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change big icon for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4450,9 +4260,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change user <em>data</em> for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change user <em>data</em> for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4487,9 +4296,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change mini icon for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change mini icon for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4524,9 +4332,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change text for item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change text for item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4561,9 +4368,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sort items</p>
-
+    <p>Sort items</p>
 
   </div>
 </div>
@@ -4598,9 +4403,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Toggle item at <em>index</em>. If <em>notify</em> is  <code>true</code>, either a <code>SEL_SELECTED</code> or <code>SEL_DESELECTED</code> message is sent to the list’s message target to indicate the item’s new state. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Toggle item at <em>index</em>.
+If <em>notify</em> is  <code>true</code>, either a <code>SEL_SELECTED</code> or <code>SEL_DESELECTED</code>
+message is sent to the list's message target to indicate the item's
+new state.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4635,9 +4442,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Repaint item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Repaint item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -4666,9 +4472,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:46 2026 by
+  Generated on Fri Jan  1 17:49:33 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

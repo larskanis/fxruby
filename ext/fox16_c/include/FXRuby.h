@@ -94,6 +94,9 @@ void FXRbRegisterRubyObj(VALUE rubyObj, const void* foxObj);
 // to this (now dead) C++ object held by any Ruby object
 void FXRbUnregisterRubyObj(const void* foxObj);
 
+// Delete the window including all its children and release their Ruby objects
+void FXRbDeleteWindow(FXWindow* window);
+
 // Register an object that must be destroyed before FXApp is destroyed
 void FXRbRegisterAppSensitiveObject(FXObject* obj);
 void FXRbRegisterAppSensitiveObject(FXDC* dc);

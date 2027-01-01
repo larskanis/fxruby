@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXRanged";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,16 +96,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXRanged.rb</dd>
+    <dd>rdoc-sources/FXRanged.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Represents a range in 3-D space.</p>
-
+    <p>Represents a range in 3-D space.</p>
 
   </div>
 </div>
@@ -137,9 +138,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Lower corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Lower corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span>.</p></div></span>
   
 </li>
 
@@ -164,9 +163,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Upper corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Upper corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span>.</p></div></span>
   
 </li>
 
@@ -201,9 +198,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the center of the box (a point, as an FXVec3d instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the center of the box (a point, as an FXVec3d instance).</p></div></span>
   
 </li>
 
@@ -225,9 +220,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this box properly contains <em>aSphere</em> (an FXSphered instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this box properly contains <em>aSphere</em> (an FXSphered instance).</p></div></span>
   
 </li>
 
@@ -249,9 +242,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the _c_th corner of this box (an FXVec3d instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the _c_th corner of this box (an FXVec3d instance).</p></div></span>
   
 </li>
 
@@ -273,9 +264,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the depth of the box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the depth of the box.</p></div></span>
   
 </li>
 
@@ -297,9 +286,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the diagonal vector for the box (an FXVec3d instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the diagonal vector for the box (an FXVec3d instance).</p></div></span>
   
 </li>
 
@@ -321,9 +308,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the length of the diagonal of the box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the length of the diagonal of the box.</p></div></span>
   
 </li>
 
@@ -345,9 +330,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this is an empty range (i.e. if any of the side lengths is zero or less).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this is an empty range (i.e. if any of the side lengths is zero or less).</p></div></span>
   
 </li>
 
@@ -369,9 +352,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the height of the box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the height of the box.</p></div></span>
   
 </li>
 
@@ -393,9 +374,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Include the given range or point into this range and return a reference to self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Include the given range or point into this range and return a reference to self.</p></div></span>
   
 </li>
 
@@ -419,9 +398,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Initialize box to fully contain the given sphere (an FXSphered instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Initialize box to fully contain the given sphere (an FXSphered instance).</p></div></span>
   
 </li>
 
@@ -443,9 +420,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Intersect box with a plane <em>ax+by+cz+w</em>; returns -1, 0 or 1.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Intersect box with a plane <em>ax+by+cz+w</em>; returns -1, 0 or 1.</p></div></span>
   
 </li>
 
@@ -467,9 +442,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRanged instance which is the intersection of this box and another box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRanged instance which is the intersection of this box and another box.</p></div></span>
   
 </li>
 
@@ -491,9 +464,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return true if the ray from <em>u</em> to <em>v</em> (both FXVec3d instances representing the ray endpoints) intersects this box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return true if the ray from <em>u</em> to <em>v</em> (both FXVec3d instances representing the ray endpoints) intersects this box.</p></div></span>
   
 </li>
 
@@ -515,9 +486,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the length of the longest side of the box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the length of the longest side of the box.</p></div></span>
   
 </li>
 
@@ -539,9 +508,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if any part of this range overlaps the <em>other</em> range.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if any part of this range overlaps the <em>other</em> range.</p></div></span>
   
 </li>
 
@@ -563,9 +530,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the radius of the box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the radius of the box.</p></div></span>
   
 </li>
 
@@ -587,9 +552,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the length of the shortest side of the box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the length of the shortest side of the box.</p></div></span>
   
 </li>
 
@@ -611,9 +574,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRanged instance which is the union of this box and another box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRanged instance which is the union of this box and another box.</p></div></span>
   
 </li>
 
@@ -635,14 +596,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the width of the box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the width of the box.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -659,9 +619,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Initialize box to fully contain the given sphere (an FXSphered instance)</p>
-
+    <p>Initialize box to fully contain the given sphere (an FXSphered instance)</p>
 
   </div>
 </div>
@@ -703,9 +661,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Lower corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
-
+    <p>Lower corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
 
   </div>
 </div>
@@ -746,9 +702,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Upper corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
-
+    <p>Upper corner of range <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
 
   </div>
 </div>
@@ -794,9 +748,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the center of the box (a point, as an FXVec3d instance).</p>
-
+    <p>Return the center of the box (a point, as an FXVec3d instance).</p>
 
   </div>
 </div>
@@ -831,9 +783,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this box properly contains <em>aSphere</em> (an FXSphered instance)</p>
-
+    <p>Returns <code>true</code> if this box properly contains <em>aSphere</em> (an FXSphered
+instance)</p>
 
   </div>
 </div>
@@ -881,9 +832,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the _c_th corner of this box (an FXVec3d instance). Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
-
+    <p>Return the _c_th corner of this box (an FXVec3d instance).
+Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
 
   </div>
 </div>
@@ -918,9 +868,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the depth of the box</p>
-
+    <p>Return the depth of the box</p>
 
   </div>
 </div>
@@ -955,9 +903,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the diagonal vector for the box (an FXVec3d instance).</p>
-
+    <p>Return the diagonal vector for the box (an FXVec3d instance).</p>
 
   </div>
 </div>
@@ -992,9 +938,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the length of the diagonal of the box</p>
-
+    <p>Return the length of the diagonal of the box</p>
 
   </div>
 </div>
@@ -1029,9 +973,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this is an empty range (i.e. if any of the side lengths is zero or less).</p>
-
+    <p>Returns <code>true</code> if this is an empty range (i.e. if any of the side
+lengths is zero or less).</p>
 
   </div>
 </div>
@@ -1079,9 +1022,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the height of the box</p>
-
+    <p>Return the height of the box</p>
 
   </div>
 </div>
@@ -1116,15 +1057,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Include the given range or point into this range and return a reference to self. Valid forms are:</p>
-
+    <p>Include the given range or point into this range and return a reference
+to self. Valid forms are:</p>
 <pre class="code ruby"><code class="ruby">range.include!(aRange)  -&gt; range
 range.include!(x, y, z) -&gt; range
 range.include!(vec)     -&gt; range
-range.include!(sphere)  -&gt; range
-</code></pre>
-
+range.include!(sphere)  -&gt; range</code></pre>
 
   </div>
 </div>
@@ -1159,9 +1097,7 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Intersect box with a plane <em>ax+by+cz+w</em>; returns -1, 0 or 1.</p>
-
+    <p>Intersect box with a plane <em>ax+by+cz+w</em>; returns -1, 0 or 1.</p>
 
   </div>
 </div>
@@ -1196,9 +1132,8 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRanged instance which is the intersection of this box and another box.</p>
-
+    <p>Return a new FXRanged instance which is the intersection of this box
+and another box.</p>
 
   </div>
 </div>
@@ -1233,9 +1168,8 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return true if the ray from <em>u</em> to <em>v</em> (both FXVec3d instances representing the ray endpoints) intersects this box.</p>
-
+    <p>Return true if the ray from <em>u</em> to <em>v</em> (both FXVec3d instances
+representing the ray endpoints) intersects this box.</p>
 
   </div>
 </div>
@@ -1283,9 +1217,7 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the length of the longest side of the box</p>
-
+    <p>Return the length of the longest side of the box</p>
 
   </div>
 </div>
@@ -1320,9 +1252,7 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if any part of this range overlaps the <em>other</em> range.</p>
-
+    <p>Returns <code>true</code> if any part of this range overlaps the <em>other</em> range.</p>
 
   </div>
 </div>
@@ -1370,9 +1300,7 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the radius of the box</p>
-
+    <p>Return the radius of the box</p>
 
   </div>
 </div>
@@ -1407,9 +1335,7 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the length of the shortest side of the box</p>
-
+    <p>Return the length of the shortest side of the box</p>
 
   </div>
 </div>
@@ -1444,9 +1370,8 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRanged instance which is the union of this box and another box.</p>
-
+    <p>Return a new FXRanged instance which is the union of this box and
+another box.</p>
 
   </div>
 </div>
@@ -1481,9 +1406,7 @@ range.include!(sphere)  -&gt; range
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the width of the box</p>
-
+    <p>Return the width of the box</p>
 
   </div>
 </div>
@@ -1512,9 +1435,9 @@ range.include!(sphere)  -&gt; range
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:33 2026 by
+  Generated on Fri Jan  1 17:49:26 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXTable";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -111,8 +113,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXTable.rb<span class="defines">,<br />
-  lib/fox16/core.rb,<br /> lib/fox16/iterators.rb</span>
+    <dd>rdoc-sources/FXTable.rb<span class="defines">,<br>
+  lib/fox16/core.rb,<br> lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -120,190 +123,162 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>The FXTable widget displays a table of items, each with some text and optional icon.  A column Header control provide captions for each column, and a row Header control provides captions for each row.  Columns are resizable by means of the column Header control if the TABLE_COL_SIZABLE option is passed. Likewise, rows in the table are resizable if the TABLE_ROW_SIZABLE option is specified.  An entire row (column) can be selected by clicking on the a button in the row (column) Header control.  Passing TABLE_NO_COLSELECT disables column selection, and passing TABLE_NO_ROWSELECT disables column selection. When TABLE_COL_RENUMBER is specified, columns are automatically renumbered when columns are added or removed.  Similarly, TABLE_ROW_RENUMBER will cause row numbers to be recalculated automatically when rows are added or removed. To disable editing of cells in the table, the TABLE_READONLY can be specified. Cells in the table may or may not have items in them.  When populating a cell for the first time, an item will be automatically created if necessary.  Thus, a cell in the table takes no space unless it has actual contents. Moreover, a contiguous, rectangular region of cells in the table may refer to one single item; in that case, the item will be stretched to cover all the cells in the region, and no grid lines will be drawn interior to the spanning item.</p>
-
-<p>The Table widget issues SEL_SELECTED or SEL_DESELECTED when cells are selected or deselected, respectively.  The table position affected is passed along as the 3rd parameter of these messages. Whenever the current (focus) item is changed, a SEL_CHANGED message is sent with the new table position as a parameter. When items are added to the table, a SEL_INSERTED message is sent, with the table range of the newly added cells as the parameter in the message. When items are removed from the table, a SEL_DELETED message is sent prior to the removal of the items, and the table range of the removed cells is passed as a parameter. A SEL_REPLACED message is sent when the contents of a cell are changed, either through editing or by other means; the parameter is the range of affected cells.  This message is sent prior to the change. SEL_CLICKED, SEL_DOUBLECLICKED, and SEL_TRIPLECLICKED messages are sent when a cell is clicked, double-clicked, or triple-clicked, respectively. A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
-
-<h3 id="events">Events</h3>
-
+    <p>The FXTable widget displays a table of items, each with some text and optional
+icon.  A column Header control provide captions for each column, and a row
+Header control provides captions for each row.  Columns are resizable by
+means of the column Header control if the TABLE_COL_SIZABLE option is passed.
+Likewise, rows in the table are resizable if the TABLE_ROW_SIZABLE option is
+specified.  An entire row (column) can be selected by clicking on the a button
+in the row (column) Header control.  Passing TABLE_NO_COLSELECT disables column
+selection, and passing TABLE_NO_ROWSELECT disables column selection.
+When TABLE_COL_RENUMBER is specified, columns are automatically renumbered when
+columns are added or removed.  Similarly, TABLE_ROW_RENUMBER will cause row numbers
+to be recalculated automatically when rows are added or removed.
+To disable editing of cells in the table, the TABLE_READONLY can be specified.
+Cells in the table may or may not have items in them.  When populating a cell
+for the first time, an item will be automatically created if necessary.  Thus,
+a cell in the table takes no space unless it has actual contents.
+Moreover, a contiguous, rectangular region of cells in the table may refer to
+one single item; in that case, the item will be stretched to cover all the
+cells in the region, and no grid lines will be drawn interior to the spanning
+item.</p>
+<p>The Table widget issues SEL_SELECTED or SEL_DESELECTED when cells are selected
+or deselected, respectively.  The table position affected is passed along as the
+3rd parameter of these messages.
+Whenever the current (focus) item is changed, a SEL_CHANGED message is sent with
+the new table position as a parameter.
+When items are added to the table, a SEL_INSERTED message is sent, with the table
+range of the newly added cells as the parameter in the message.
+When items are removed from the table, a SEL_DELETED message is sent prior to the
+removal of the items, and the table range of the removed cells is passed as a parameter.
+A SEL_REPLACED message is sent when the contents of a cell are changed, either through
+editing or by other means; the parameter is the range of affected cells.  This message
+is sent prior to the change.
+SEL_CLICKED, SEL_DOUBLECLICKED, and SEL_TRIPLECLICKED messages are sent when a cell
+is clicked, double-clicked, or triple-clicked, respectively.
+A SEL_COMMAND is sent when an enabled item is clicked inside the table.</p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXTable to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_COMMAND</code></dt>
-<dd>
-<p>sent when a new item is clicked; the message data is an FXTablePos instance indicating the current cell.</p>
-</dd><dt><code>SEL_KEYPRESS</code></dt>
-<dd>
-<p>sent when a key goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_KEYRELEASE</code></dt>
-<dd>
-<p>sent when a key goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_SELECTED</code></dt>
-<dd>
-<p>sent when a cell is selected; the message data is an FXTablePos instance indicating the position of the selected cell.</p>
-</dd><dt><code>SEL_DESELECTED</code></dt>
-<dd>
-<p>sent when a cell is deselected; the message data is an FXTablePos instance indicating the position of the deselected cell.</p>
-</dd><dt><code>SEL_CHANGED</code></dt>
-<dd>
-<p>sent when the current cell changes; the message data is an FXTablePos instance indicating the current cell.</p>
-</dd><dt><code>SEL_CLICKED</code></dt>
-<dd>
-<p>sent when a cell is single-clicked; the message data is an FXTablePos instance indicating the current cell.</p>
-</dd><dt><code>SEL_DOUBLECLICKED</code></dt>
-<dd>
-<p>sent when a cell is double-clicked; the message data is an FXTablePos instance indicating the current cell.</p>
-</dd><dt><code>SEL_TRIPLECLICKED</code></dt>
-<dd>
-<p>sent when a cell is triple-clicked; the message data is an FXTablePos instance indicating the current cell.</p>
-</dd><dt><code>SEL_DELETED</code></dt>
-<dd>
-<p>sent when a range of cells is about to be removed; the message data is an FXTableRange instance indicating the cells to be removed.</p>
-</dd><dt><code>SEL_INSERTED</code></dt>
-<dd>
-<p>sent when a range of cells has been inserted; the message data is an FXTableRange instance indicating the cells inserted.</p>
-</dd><dt><code>SEL_REPLACED</code></dt>
-<dd>
-<p>sent when a range of cells has been replaced; the message data is an FXTableRange instance indicating the cells replaced.</p>
-</dd></dl>
-
-<h3 id="table-options">Table options</h3>
-<dl class="rdoc-list note-list"><dt><code>TABLE_COL_SIZABLE</code></dt>
-<dd>
-<p>Columns are resizable</p>
-</dd><dt><code>TABLE_ROW_SIZABLE</code></dt>
-<dd>
-<p>Rows are resizable</p>
-</dd><dt><code>TABLE_NO_COLSELECT</code></dt>
-<dd>
-<p>Disallow column selections</p>
-</dd><dt><code>TABLE_NO_ROWSELECT</code></dt>
-<dd>
-<p>Disallow row selections</p>
-</dd><dt><code>TABLE_READONLY</code></dt>
-<dd>
-<p>Table is not editable</p>
-</dd><dt><code>TABLE_COL_RENUMBER</code></dt>
-<dd>
-<p>Renumber columns</p>
-</dd><dt><code>TABLE_ROW_RENUMBER</code></dt>
-<dd>
-<p>Renumber rows</p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_HORZ_GRID</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_VERT_GRID</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TOGGLE_EDITABLE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DELETE_COLUMN</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DELETE_ROW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_INSERT_COLUMN</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_INSERT_ROW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_COLUMN_INDEX</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_ROW_INDEX</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_COLUMN</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_ROW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_CELL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SELECT_ALL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DESELECT_ALL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_LEFT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_RIGHT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_UP</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_DOWN</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_HOME</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_END</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_TOP</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_BOTTOM</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_PAGEDOWN</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE_PAGEUP</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_START_INPUT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_CANCEL_INPUT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ACCEPT_INPUT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MARK</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_EXTEND</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_CUT_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_COPY_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_PASTE_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DELETE_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when a new item is clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_SELECTED</code></dt>
+<dd><p>sent when a cell is selected; the message data is an FXTablePos instance indicating the position of the selected cell.</p></dd>
+<dt><code>SEL_DESELECTED</code></dt>
+<dd><p>sent when a cell is deselected; the message data is an FXTablePos instance indicating the position of the deselected cell.</p></dd>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent when the current cell changes; the message data is an FXTablePos instance indicating the current cell.</p></dd>
+<dt><code>SEL_CLICKED</code></dt>
+<dd><p>sent when a cell is single-clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
+<dt><code>SEL_DOUBLECLICKED</code></dt>
+<dd><p>sent when a cell is double-clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
+<dt><code>SEL_TRIPLECLICKED</code></dt>
+<dd><p>sent when a cell is triple-clicked; the message data is an FXTablePos instance indicating the current cell.</p></dd>
+<dt><code>SEL_DELETED</code></dt>
+<dd><p>sent when a range of cells is about to be removed; the message data is an FXTableRange instance indicating the cells to be removed.</p></dd>
+<dt><code>SEL_INSERTED</code></dt>
+<dd><p>sent when a range of cells has been inserted; the message data is an FXTableRange instance indicating the cells inserted.</p></dd>
+<dt><code>SEL_REPLACED</code></dt>
+<dd><p>sent when a range of cells has been replaced; the message data is an FXTableRange instance indicating the cells replaced.</p></dd>
+</dl>
+<h3 id="Table_options">Table options</h3>
+<dl>
+<dt><code>TABLE_COL_SIZABLE</code></dt>
+<dd><p>Columns are resizable</p></dd>
+<dt><code>TABLE_ROW_SIZABLE</code></dt>
+<dd><p>Rows are resizable</p></dd>
+<dt><code>TABLE_NO_COLSELECT</code></dt>
+<dd><p>Disallow column selections</p></dd>
+<dt><code>TABLE_NO_ROWSELECT</code></dt>
+<dd><p>Disallow row selections</p></dd>
+<dt><code>TABLE_READONLY</code></dt>
+<dd><p>Table is not editable</p></dd>
+<dt><code>TABLE_COL_RENUMBER</code></dt>
+<dd><p>Renumber columns</p></dd>
+<dt><code>TABLE_ROW_RENUMBER</code></dt>
+<dd><p>Renumber rows</p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_HORZ_GRID</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_VERT_GRID</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TOGGLE_EDITABLE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DELETE_COLUMN</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DELETE_ROW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_INSERT_COLUMN</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_INSERT_ROW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_COLUMN_INDEX</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_ROW_INDEX</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_COLUMN</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_ROW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_CELL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_ALL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DESELECT_ALL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_LEFT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_RIGHT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_UP</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_DOWN</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_HOME</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_END</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_TOP</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_BOTTOM</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_PAGEDOWN</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE_PAGEUP</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_START_INPUT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_CANCEL_INPUT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ACCEPT_INPUT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MARK</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_EXTEND</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_CUT_SEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_COPY_SEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_PASTE_SEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DELETE_SEL</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -339,9 +314,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Column number for anchor cell [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Column number for anchor cell [Integer].</p></div></span>
   
 </li>
 
@@ -368,9 +341,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Row number for anchor cell [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Row number for anchor cell [Integer].</p></div></span>
   
 </li>
 
@@ -395,9 +366,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Base GUI color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Base GUI color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -422,9 +391,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -449,9 +416,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Cell border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Cell border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -476,9 +441,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Cell border width, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Cell border width, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -505,9 +468,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Column header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">FXHeader</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Column header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">FXHeader</a></span>.</p></div></span>
   
 </li>
 
@@ -532,9 +493,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Column header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Column header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -559,9 +518,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The fixed column header height, if <em>columnHeaderMode</em> is <code>LAYOUT_FIX_HEIGHT</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The fixed column header height, if <em>columnHeaderMode</em> is <code>LAYOUT_FIX_HEIGHT</code>.</p></div></span>
   
 </li>
 
@@ -586,9 +543,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The column header height mode is either fixed (LAYOUT_FIX_HEIGHT) or variable.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The column header height mode is either fixed (LAYOUT_FIX_HEIGHT) or variable.</p></div></span>
   
 </li>
 
@@ -615,9 +570,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Button in the upper left corner <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">FXButton</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Button in the upper left corner <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">FXButton</a></span>.</p></div></span>
   
 </li>
 
@@ -644,9 +597,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Column number for current cell [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Column number for current cell [Integer].</p></div></span>
   
 </li>
 
@@ -673,9 +624,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Row number for current cell [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Row number for current cell [Integer].</p></div></span>
   
 </li>
 
@@ -700,9 +649,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default column width, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default column width, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -727,9 +674,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default row height, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default row height, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -754,9 +699,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -781,9 +724,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Grid color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Grid color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -808,9 +749,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Status line help text [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Status line help text [String].</p></div></span>
   
 </li>
 
@@ -835,9 +774,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -862,9 +799,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Bottom cell margin, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Bottom cell margin, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -889,9 +824,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Left cell margin, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Left cell margin, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -916,9 +849,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Right cell margin, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Right cell margin, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -943,9 +874,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Top cell margin, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Top cell margin, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -972,9 +901,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of columns [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of columns [Integer].</p></div></span>
   
 </li>
 
@@ -1001,9 +928,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of rows [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of rows [Integer].</p></div></span>
   
 </li>
 
@@ -1030,9 +955,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Row header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">FXHeader</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Row header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">FXHeader</a></span>.</p></div></span>
   
 </li>
 
@@ -1057,9 +980,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Row header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Row header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -1084,9 +1005,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The row header width mode is either fixed (LAYOUT_FIX_WIDTH) or variable.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The row header width mode is either fixed (LAYOUT_FIX_WIDTH) or variable.</p></div></span>
   
 </li>
 
@@ -1111,9 +1030,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The fixed row header width, if <em>rowHeaderMode</em> is <code>LAYOUT_FIX_WIDTH</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The fixed row header width, if <em>rowHeaderMode</em> is <code>LAYOUT_FIX_WIDTH</code>.</p></div></span>
   
 </li>
 
@@ -1138,9 +1055,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Background color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Background color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1167,9 +1082,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Ending column number for selection, or -1 if there is no selection [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Ending column number for selection, or -1 if there is no selection [Integer].</p></div></span>
   
 </li>
 
@@ -1196,9 +1109,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Ending row number for selection, or -1 if there is no selection [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Ending row number for selection, or -1 if there is no selection [Integer].</p></div></span>
   
 </li>
 
@@ -1225,9 +1136,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Starting column number for selection, or -1 if there is no selection [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Starting column number for selection, or -1 if there is no selection [Integer].</p></div></span>
   
 </li>
 
@@ -1254,9 +1163,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Starting row number for selection, or -1 if there is no selection [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Starting row number for selection, or -1 if there is no selection [Integer].</p></div></span>
   
 </li>
 
@@ -1281,9 +1188,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1308,9 +1213,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1335,9 +1238,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Stipple color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Stipple color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1362,9 +1263,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Table style [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Table style [Integer].</p></div></span>
   
 </li>
 
@@ -1389,9 +1288,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1416,9 +1313,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of visible columns [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of visible columns [Integer].</p></div></span>
   
 </li>
 
@@ -1443,9 +1338,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of visible rows [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of visible rows [Integer].</p></div></span>
   
 </li>
 
@@ -1477,63 +1370,6 @@
 
   
     <h2>
-      Class Method Summary
-      <small><a href="#" class="summary_toggle">collapse</a></small>
-    </h2>
-
-    <ul class="summary">
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#csvType-class_method" title="csvType (class method)">.<strong>csvType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the drag type for CSV data.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#csvTypeName-class_method" title="csvTypeName (class method)">.<strong>csvTypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the drag type name for CSV data.</p>
-</div></span>
-  
-</li>
-
-      
-    </ul>
-  
-    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -1557,9 +1393,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>End input mode and accept the new value from the control.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>End input mode and accept the new value from the control.</p></div></span>
   
 </li>
 
@@ -1581,9 +1415,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if any cells are selected.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if any cells are selected.</p></div></span>
   
 </li>
 
@@ -1605,9 +1437,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Append <em>numColumns</em> columns to the right of the table..</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Append <em>numColumns</em> columns to the right of the table..</p></div></span>
   
 </li>
 
@@ -1629,9 +1459,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Append <em>numRows</em> rows to the bottom of the table..</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Append <em>numRows</em> rows to the bottom of the table..</p></div></span>
   
 </li>
 
@@ -1653,9 +1481,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Cancel input mode.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Cancel input mode.</p></div></span>
   
 </li>
 
@@ -1677,9 +1503,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove all items from table.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove all items from table.</p></div></span>
   
 </li>
 
@@ -1701,9 +1525,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Determine column containing <em>x</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Determine column containing <em>x</em>.</p></div></span>
   
 </li>
 
@@ -1725,9 +1547,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set column renumbering to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set column renumbering to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -1749,9 +1569,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get column renumbering.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get column renumbering.</p></div></span>
   
 </li>
 
@@ -1773,9 +1591,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the specified column of cells is selected.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the specified column of cells is selected.</p></div></span>
   
 </li>
 
@@ -1797,9 +1613,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Determine the number of rows and columns in a block of text where columns are separated by characters from the set <em>cs</em>, and rows are separated by characters from the set <em>rs</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Determine the number of rows and columns in a block of text where columns are separated by characters from the set <em>cs</em>, and rows are separated by characters from the set <em>rs</em>.</p></div></span>
   
 </li>
 
@@ -1821,9 +1635,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create a new table item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create a new table item.</p></div></span>
   
 </li>
 
@@ -1845,9 +1657,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Disable cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Disable cell.</p></div></span>
   
 </li>
 
@@ -1869,9 +1679,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a table cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a table cell.</p></div></span>
   
 </li>
 
@@ -1893,9 +1701,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a range of cells.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a range of cells.</p></div></span>
   
 </li>
 
@@ -1917,9 +1723,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calls block once for each column in the table, passing an array of references (one element per row) as a parameter.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calls block once for each column in the table, passing an array of references (one element per row) as a parameter.</p></div></span>
   
 </li>
 
@@ -1943,9 +1747,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calls block once for each row in the table, passing an array of references (one element per column) as a parameter.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calls block once for each row in the table, passing an array of references (one element per column) as a parameter.</p></div></span>
   
 </li>
 
@@ -1967,9 +1769,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set editability of this table to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set editability of this table to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -1991,9 +1791,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this table is editable.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this table is editable.</p></div></span>
   
 </li>
 
@@ -2015,9 +1813,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Enable cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Enable cell.</p></div></span>
   
 </li>
 
@@ -2039,9 +1835,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Extend selection.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Extend selection.</p></div></span>
   
 </li>
 
@@ -2063,9 +1857,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Extract item from table and return a reference to it.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Extract item from table and return a reference to it.</p></div></span>
   
 </li>
 
@@ -2087,9 +1879,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Extract the text from all the cells in the specified range and return the result as a string.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Extract the text from all the cells in the specified range and return the result as a string.</p></div></span>
   
 </li>
 
@@ -2111,9 +1901,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p></div></span>
   
 </li>
 
@@ -2135,9 +1923,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fit column widths to contents, for the <em>nc</em> columns beginning with column index <em>col</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fit column widths to contents, for the <em>nc</em> columns beginning with column index <em>col</em>.</p></div></span>
   
 </li>
 
@@ -2159,9 +1945,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fit row heights to contents, for the <em>nr</em> rows beginning with row index <em>row</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fit row heights to contents, for the <em>nr</em> rows beginning with row index <em>row</em>.</p></div></span>
   
 </li>
 
@@ -2183,9 +1967,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Obtain cell background color.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Obtain cell background color.</p></div></span>
   
 </li>
 
@@ -2207,9 +1989,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return icon of column header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return icon of column header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2231,9 +2011,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return icon position of column header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return icon position of column header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2255,9 +2033,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return justify of column header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return justify of column header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2279,9 +2055,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return text of column header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return text of column header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2303,9 +2077,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get column width.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get column width.</p></div></span>
   
 </li>
 
@@ -2327,9 +2099,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get x-coordinate of column.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get x-coordinate of column.</p></div></span>
   
 </li>
 
@@ -2351,9 +2121,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the item (a reference to an FXTableItem) at the given <em>row</em> and <em>column</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the item (a reference to an FXTableItem) at the given <em>row</em> and <em>column</em>.</p></div></span>
   
 </li>
 
@@ -2375,9 +2143,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the border style for the cell at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the border style for the cell at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -2399,9 +2165,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return cell user data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return cell user data.</p></div></span>
   
 </li>
 
@@ -2423,9 +2187,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return item icon.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return item icon.</p></div></span>
   
 </li>
 
@@ -2447,9 +2209,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the relative position of the icon and text for the cell at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the relative position of the icon and text for the cell at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -2471,9 +2231,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return item justification for the cell at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return item justification for the cell at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -2495,9 +2253,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the background stipple style for the cell at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the background stipple style for the cell at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -2519,9 +2275,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return cell text for item at specified <em>row</em> and <em>column</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return cell text for item at specified <em>row</em> and <em>column</em>.</p></div></span>
   
 </li>
 
@@ -2543,9 +2297,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get row height.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get row height.</p></div></span>
   
 </li>
 
@@ -2567,9 +2319,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return icon of row header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return icon of row header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2591,9 +2341,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return icon position of row header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return icon position of row header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2615,9 +2363,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return justify of row header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return justify of row header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2639,9 +2385,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return text of row header at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return text of row header at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -2663,9 +2407,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get y-coordinate of row.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get y-coordinate of row.</p></div></span>
   
 </li>
 
@@ -2687,9 +2429,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set visibility of horizontal grid to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set visibility of horizontal grid to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -2711,9 +2451,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if horizontal grid is shown.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if horizontal grid is shown.</p></div></span>
   
 </li>
 
@@ -2737,9 +2475,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a new FXTable instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct a new FXTable instance.</p></div></span>
   
 </li>
 
@@ -2761,9 +2497,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Insert <em>numColumns</em> columns beginning at the specified <em>column</em> number.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Insert <em>numColumns</em> columns beginning at the specified <em>column</em> number.</p></div></span>
   
 </li>
 
@@ -2785,9 +2519,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Insert <em>numRows</em> rows beginning at the specified <em>row</em> number.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Insert <em>numRows</em> rows beginning at the specified <em>row</em> number.</p></div></span>
   
 </li>
 
@@ -2809,9 +2541,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is the current cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is the current cell.</p></div></span>
   
 </li>
 
@@ -2833,9 +2563,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is enabled.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is enabled.</p></div></span>
   
 </li>
 
@@ -2857,9 +2585,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is selected.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is selected.</p></div></span>
   
 </li>
 
@@ -2881,9 +2607,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the cell at position (<em>r</em>, <em>c</em>) is a spanning cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the cell at position (<em>r</em>, <em>c</em>) is a spanning cell.</p></div></span>
   
 </li>
 
@@ -2905,9 +2629,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is visible.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is visible.</p></div></span>
   
 </li>
 
@@ -2929,9 +2651,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Kill selection.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Kill selection.</p></div></span>
   
 </li>
 
@@ -2953,9 +2673,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Scroll to make cell at (<em>row</em>, <em>column</em>) fully visible.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Scroll to make cell at (<em>row</em>, <em>column</em>) fully visible.</p></div></span>
   
 </li>
 
@@ -2977,9 +2695,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return minimum column width for column <em>c</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return minimum column width for column <em>c</em>.</p></div></span>
   
 </li>
 
@@ -3001,9 +2717,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return minimum row height for row <em>r</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return minimum row height for row <em>r</em>.</p></div></span>
   
 </li>
 
@@ -3025,9 +2739,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Overlay the text for the cells in the specified range with the fields specified in <em>text</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Overlay the text for the cells in the specified range with the fields specified in <em>text</em>.</p></div></span>
   
 </li>
 
@@ -3049,9 +2761,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove the <em>nc</em> columns starting at the specified <em>column</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove the <em>nc</em> columns starting at the specified <em>column</em>.</p></div></span>
   
 </li>
 
@@ -3073,9 +2783,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove item at (<em>row</em>, <em>col</em>), replacing it with <code>nil</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove item at (<em>row</em>, <em>col</em>), replacing it with <code>nil</code>.</p></div></span>
   
 </li>
 
@@ -3097,9 +2805,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove all cells in the specified range of rows and columns.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove all cells in the specified range of rows and columns.</p></div></span>
   
 </li>
 
@@ -3121,9 +2827,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove the <em>nr</em> rows starting at the specified <em>row</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove the <em>nr</em> rows starting at the specified <em>row</em>.</p></div></span>
   
 </li>
 
@@ -3145,9 +2849,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Determine row containing <em>y</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Determine row containing <em>y</em>.</p></div></span>
   
 </li>
 
@@ -3169,9 +2871,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set row renumbering to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set row renumbering to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -3193,9 +2893,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get row renumbering.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get row renumbering.</p></div></span>
   
 </li>
 
@@ -3217,9 +2915,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the specified row of cells is selected.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the specified row of cells is selected.</p></div></span>
   
 </li>
 
@@ -3241,9 +2937,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Select a column of cells.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Select a column of cells.</p></div></span>
   
 </li>
 
@@ -3265,9 +2959,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Select cell at (<em>row</em>, <em>col</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Select cell at (<em>row</em>, <em>col</em>).</p></div></span>
   
 </li>
 
@@ -3289,9 +2981,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Select range.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Select range.</p></div></span>
   
 </li>
 
@@ -3313,9 +3003,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Select a row of cells.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Select a row of cells.</p></div></span>
   
 </li>
 
@@ -3337,9 +3025,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change anchored cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change anchored cell.</p></div></span>
   
 </li>
 
@@ -3361,9 +3047,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change cell background color.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change cell background color.</p></div></span>
   
 </li>
 
@@ -3385,9 +3069,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change column header icon.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change column header icon.</p></div></span>
   
 </li>
 
@@ -3409,9 +3091,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change column header icon position, e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change column header icon position, e.g.</p></div></span>
   
 </li>
 
@@ -3433,9 +3113,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change column header justify, e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change column header justify, e.g.</p></div></span>
   
 </li>
 
@@ -3457,9 +3135,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set column header at <em>index</em> to <em>text</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set column header at <em>index</em> to <em>text</em>.</p></div></span>
   
 </li>
 
@@ -3481,9 +3157,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set column width.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set column width.</p></div></span>
   
 </li>
 
@@ -3505,9 +3179,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change current cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change current cell.</p></div></span>
   
 </li>
 
@@ -3529,9 +3201,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Replace the item at the given <em>row</em> and <em>column</em> with a (possibly subclassed) <em>item</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Replace the item at the given <em>row</em> and <em>column</em> with a (possibly subclassed) <em>item</em>.</p></div></span>
   
 </li>
 
@@ -3553,9 +3223,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change item borders style for the item at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change item borders style for the item at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -3577,9 +3245,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Modify cell user data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Modify cell user data.</p></div></span>
   
 </li>
 
@@ -3601,9 +3267,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Modify cell icon, deleting the old icon if it was owned.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Modify cell icon, deleting the old icon if it was owned.</p></div></span>
   
 </li>
 
@@ -3625,9 +3289,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change relative position of icon and text of item at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change relative position of icon and text of item at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -3649,9 +3311,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change item justification for the cell at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change item justification for the cell at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -3673,9 +3333,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the background stipple style for the cell at (<em>r</em>, <em>c</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the background stipple style for the cell at (<em>r</em>, <em>c</em>).</p></div></span>
   
 </li>
 
@@ -3697,9 +3355,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Modify cell text for item at specified <em>row</em> and <em>col</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Modify cell text for item at specified <em>row</em> and <em>col</em>.</p></div></span>
   
 </li>
 
@@ -3721,9 +3377,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set row height.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set row height.</p></div></span>
   
 </li>
 
@@ -3745,9 +3399,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change row header icon.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change row header icon.</p></div></span>
   
 </li>
 
@@ -3769,9 +3421,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change row header icon position, e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change row header icon position, e.g.</p></div></span>
   
 </li>
 
@@ -3793,9 +3443,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change row header justify, e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change row header justify, e.g.</p></div></span>
   
 </li>
 
@@ -3817,9 +3465,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set row header at <em>index</em> to <em>text</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set row header at <em>index</em> to <em>text</em>.</p></div></span>
   
 </li>
 
@@ -3841,9 +3487,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Resize the table content to <em>numRows</em> rows and <em>numCols</em> columns.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Resize the table content to <em>numRows</em> rows and <em>numCols</em> columns.</p></div></span>
   
 </li>
 
@@ -3865,9 +3509,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Show or hide horizontal grid.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Show or hide horizontal grid.</p></div></span>
   
 </li>
 
@@ -3889,9 +3531,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Show or hide vertical grid.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Show or hide vertical grid.</p></div></span>
   
 </li>
 
@@ -3913,9 +3553,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Start input mode for the cell at the given position.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Start input mode for the cell at the given position.</p></div></span>
   
 </li>
 
@@ -3937,9 +3575,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Repaint cell.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Repaint cell.</p></div></span>
   
 </li>
 
@@ -3961,9 +3597,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Repaint cells between grid lines (<em>startRow</em>, <em>endRow</em>) and grid lines (<em>startCol</em>, <em>endCol</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Repaint cells between grid lines (<em>startRow</em>, <em>endRow</em>) and grid lines (<em>startCol</em>, <em>endCol</em>).</p></div></span>
   
 </li>
 
@@ -3985,9 +3619,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set visibility of vertical grid to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set visibility of vertical grid to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -4009,17 +3641,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Is vertical grid shown?.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Is vertical grid shown?.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -4040,6 +3672,7 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">FXComposite</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXComposite.html#maxChildHeight-instance_method" title="Fox::FXComposite#maxChildHeight (method)">#maxChildHeight</a></span>, <span class='object_link'><a href="FXComposite.html#maxChildWidth-instance_method" title="Fox::FXComposite#maxChildWidth (method)">#maxChildWidth</a></span></p>
 
@@ -4051,9 +3684,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
+  
   
   
   
@@ -4073,9 +3708,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">FXDrawable</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXDrawable.html#resize-instance_method" title="Fox::FXDrawable#resize (method)">#resize</a></span></p>
 
+  
   
   
   
@@ -4095,8 +3732,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -4111,48 +3749,36 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a new FXTable instance. The table is initially empty, and reports a default size based on the scroll areas’s scrollbar placement policy.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>p</code></dt>
-<dd>
-<p>the parent window for this table <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">Fox::FXComposite</a></span></p>
-</dd><dt><code>target</code></dt>
-<dd>
-<p>the message target (if any) for this table <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-</dd><dt><code>selector</code></dt>
-<dd>
-<p>the message identifier for this table [Integer]</p>
-</dd><dt><code>opts</code></dt>
-<dd>
-<p>table options [Integer]</p>
-</dd><dt><code>x</code></dt>
-<dd>
-<p>initial x-position [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>initial y-position [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>initial width [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>initial height [Integer]</p>
-</dd><dt><code>padLeft</code></dt>
-<dd>
-<p>internal padding on the left side, in pixels [Integer]</p>
-</dd><dt><code>padRight</code></dt>
-<dd>
-<p>internal padding on the right side, in pixels [Integer]</p>
-</dd><dt><code>padTop</code></dt>
-<dd>
-<p>internal padding on the top side, in pixels [Integer]</p>
-</dd><dt><code>padBottom</code></dt>
-<dd>
-<p>internal padding on the bottom side, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Construct a new FXTable instance.
+The table is initially empty, and reports a default size based on
+the scroll areas's scrollbar placement policy.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>p</code></dt>
+<dd><p>the parent window for this table <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">Fox::FXComposite</a></span></p></dd>
+<dt><code>target</code></dt>
+<dd><p>the message target (if any) for this table <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p></dd>
+<dt><code>selector</code></dt>
+<dd><p>the message identifier for this table [Integer]</p></dd>
+<dt><code>opts</code></dt>
+<dd><p>table options [Integer]</p></dd>
+<dt><code>x</code></dt>
+<dd><p>initial x-position [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>initial y-position [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>initial width [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>initial height [Integer]</p></dd>
+<dt><code>padLeft</code></dt>
+<dd><p>internal padding on the left side, in pixels [Integer]</p></dd>
+<dt><code>padRight</code></dt>
+<dd><p>internal padding on the right side, in pixels [Integer]</p></dd>
+<dt><code>padTop</code></dt>
+<dd><p>internal padding on the top side, in pixels [Integer]</p></dd>
+<dt><code>padBottom</code></dt>
+<dd><p>internal padding on the bottom side, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4196,9 +3822,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Column number for anchor cell [Integer]</p>
-
+    <p>Column number for anchor cell [Integer]</p>
 
   </div>
 </div>
@@ -4239,9 +3863,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Row number for anchor cell [Integer]</p>
-
+    <p>Row number for anchor cell [Integer]</p>
 
   </div>
 </div>
@@ -4282,9 +3904,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Base GUI color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Base GUI color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4325,9 +3945,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4368,9 +3986,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Cell border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Cell border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4411,9 +4027,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Cell border width, in pixels [Integer]</p>
-
+    <p>Cell border width, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -4454,9 +4068,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Column header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">Fox::FXHeader</a></span></p>
-
+    <p>Column header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">Fox::FXHeader</a></span></p>
 
   </div>
 </div>
@@ -4497,9 +4109,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Column header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Column header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -4540,9 +4150,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The fixed column header height, if <em>columnHeaderMode</em> is <code>LAYOUT_FIX_HEIGHT</code>.</p>
-
+    <p>The fixed column header height, if <em>columnHeaderMode</em> is <code>LAYOUT_FIX_HEIGHT</code>.</p>
 
   </div>
 </div>
@@ -4583,9 +4191,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The column header height mode is either fixed (LAYOUT_FIX_HEIGHT) or variable. In variable height mode, the column header will size to fit the contents in it. In fixed height mode, the size is explicitly set via the <em>columnHeaderHeight</em> attribute.</p>
-
+    <p>The column header height mode is either fixed (LAYOUT_FIX_HEIGHT) or variable.
+In variable height mode, the column header will size to fit the contents in it.
+In fixed height mode, the size is explicitly set via the <em>columnHeaderHeight</em>
+attribute.</p>
 
   </div>
 </div>
@@ -4626,9 +4235,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Button in the upper left corner <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">Fox::FXButton</a></span></p>
-
+    <p>Button in the upper left corner <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">Fox::FXButton</a></span></p>
 
   </div>
 </div>
@@ -4669,9 +4276,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Column number for current cell [Integer]</p>
-
+    <p>Column number for current cell [Integer]</p>
 
   </div>
 </div>
@@ -4712,9 +4317,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Row number for current cell [Integer]</p>
-
+    <p>Row number for current cell [Integer]</p>
 
   </div>
 </div>
@@ -4755,9 +4358,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default column width, in pixels [Integer]</p>
-
+    <p>Default column width, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -4798,9 +4399,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default row height, in pixels [Integer]</p>
-
+    <p>Default row height, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -4841,9 +4440,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -4884,9 +4481,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Grid color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Grid color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4927,9 +4522,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Status line help text [String]</p>
-
+    <p>Status line help text [String]</p>
 
   </div>
 </div>
@@ -4970,9 +4563,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Highlight color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -5013,9 +4604,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Bottom cell margin, in pixels [Integer]</p>
-
+    <p>Bottom cell margin, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -5056,9 +4645,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Left cell margin, in pixels [Integer]</p>
-
+    <p>Left cell margin, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -5099,9 +4686,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Right cell margin, in pixels [Integer]</p>
-
+    <p>Right cell margin, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -5142,9 +4727,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Top cell margin, in pixels [Integer]</p>
-
+    <p>Top cell margin, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -5185,9 +4768,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of columns [Integer]</p>
-
+    <p>Number of columns [Integer]</p>
 
   </div>
 </div>
@@ -5228,9 +4809,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of rows [Integer]</p>
-
+    <p>Number of rows [Integer]</p>
 
   </div>
 </div>
@@ -5271,9 +4850,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Row header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">Fox::FXHeader</a></span></p>
-
+    <p>Row header control <span class='object_link'><a href="FXHeader.html" title="Fox::FXHeader (class)">Fox::FXHeader</a></span></p>
 
   </div>
 </div>
@@ -5314,9 +4891,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Row header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Row header font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -5357,9 +4932,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The row header width mode is either fixed (LAYOUT_FIX_WIDTH) or variable. In variable width mode, the row header will size to fit the contents in it. In fixed width mode, the size is explicitly set via the <em>rowHeaderWidth</em> attribute.</p>
-
+    <p>The row header width mode is either fixed (LAYOUT_FIX_WIDTH) or variable.
+In variable width mode, the row header will size to fit the contents in it.
+In fixed width mode, the size is explicitly set via the <em>rowHeaderWidth</em>
+attribute.</p>
 
   </div>
 </div>
@@ -5400,9 +4976,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The fixed row header width, if <em>rowHeaderMode</em> is <code>LAYOUT_FIX_WIDTH</code>.</p>
-
+    <p>The fixed row header width, if <em>rowHeaderMode</em> is <code>LAYOUT_FIX_WIDTH</code>.</p>
 
   </div>
 </div>
@@ -5443,9 +5017,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Background color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Background color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -5486,9 +5058,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Ending column number for selection, or -1 if there is no selection [Integer]</p>
-
+    <p>Ending column number for selection, or -1 if there is no selection [Integer]</p>
 
   </div>
 </div>
@@ -5529,9 +5099,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Ending row number for selection, or -1 if there is no selection [Integer]</p>
-
+    <p>Ending row number for selection, or -1 if there is no selection [Integer]</p>
 
   </div>
 </div>
@@ -5572,9 +5140,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Starting column number for selection, or -1 if there is no selection [Integer]</p>
-
+    <p>Starting column number for selection, or -1 if there is no selection [Integer]</p>
 
   </div>
 </div>
@@ -5615,9 +5181,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Starting row number for selection, or -1 if there is no selection [Integer]</p>
-
+    <p>Starting row number for selection, or -1 if there is no selection [Integer]</p>
 
   </div>
 </div>
@@ -5658,9 +5222,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Text color for selected cell(s) <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -5701,9 +5263,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Shadow color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -5744,9 +5304,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Stipple color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Stipple color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -5787,9 +5345,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Table style [Integer]</p>
-
+    <p>Table style [Integer]</p>
 
   </div>
 </div>
@@ -5830,9 +5386,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -5873,9 +5427,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of visible columns [Integer]</p>
-
+    <p>Number of visible columns [Integer]</p>
 
   </div>
 </div>
@@ -5916,9 +5468,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of visible rows [Integer]</p>
-
+    <p>Number of visible rows [Integer]</p>
 
   </div>
 </div>
@@ -5949,86 +5499,6 @@
   </div>
 
 
-  <div id="class_method_details" class="method_details_list">
-    <h2>Class Method Details</h2>
-
-    
-      <div class="method_details first">
-  <h3 class="signature first" id="csvType-class_method">
-  
-    .<strong>csvType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Returns the drag type for CSV data</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-394</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 394</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXTable (class)">FXTable</a></span></span><span class='period'>.</span><span class='id identifier rubyid_csvType'>csvType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="csvTypeName-class_method">
-  
-    .<strong>csvTypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Returns the drag type name for CSV data</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-397</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXTable.rb', line 397</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXTable (class)">FXTable</a></span></span><span class='period'>.</span><span class='id identifier rubyid_csvTypeName'>csvTypeName</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-  </div>
-
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -6044,9 +5514,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>End input mode and accept the new value from the control. The item in the cell will be set to the value from the control, and the control will be deleted. If <code>true</code> is passed, a <code>SEL_REPLACED</code> callback will be generated to signify to the target that this call has a new value. You can also accept the input by sending the table an <code>ID_ACCEPT_INPUT</code> message.</p>
-
+    <p>End input mode and accept the new value from the control.
+The item in the cell will be set to the value from the control,
+and the control will be deleted. If <code>true</code> is passed, a <code>SEL_REPLACED</code>
+callback will be generated to signify to the target that this call
+has a new value. You can also accept the input by sending the table
+an <tt>ID_ACCEPT_INPUT</tt> message.</p>
 
   </div>
 </div>
@@ -6081,9 +5554,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if any cells are selected.</p>
-
+    <p>Return <code>true</code> if any cells are selected.</p>
 
   </div>
 </div>
@@ -6131,9 +5602,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Append <em>numColumns</em> columns to the right of the table.. If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the table�s message target for each cell that is inserted.</p>
-
+    <p>Append <em>numColumns</em> columns to the right of the table..
+If <em>notify</em> is <code>true</code>, a <tt>SEL_INSERTED</tt> message is sent to the
+table�s message target for each cell that is inserted.</p>
 
   </div>
 </div>
@@ -6146,12 +5617,12 @@
       <pre class="lines">
 
 
-634
-635
-636</pre>
+703
+704
+705</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 634</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 703</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_appendColumns'>appendColumns</span><span class='lparen'>(</span><span class='id identifier rubyid_numColumns'>numColumns</span><span class='op'>=</span><span class='int'>1</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_insertColumns'>insertColumns</span><span class='lparen'>(</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_numColumns'>numColumns</span><span class='comma'>,</span> <span class='id identifier rubyid_numColumns'>numColumns</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='rparen'>)</span>
@@ -6172,9 +5643,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Append <em>numRows</em> rows to the bottom of the table.. If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the table�s message target for each cell that is inserted.</p>
-
+    <p>Append <em>numRows</em> rows to the bottom of the table..
+If <em>notify</em> is <code>true</code>, a <tt>SEL_INSERTED</tt> message is sent to the
+table�s message target for each cell that is inserted.</p>
 
   </div>
 </div>
@@ -6187,12 +5658,12 @@
       <pre class="lines">
 
 
-643
-644
-645</pre>
+712
+713
+714</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 643</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 712</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_appendRows'>appendRows</span><span class='lparen'>(</span><span class='id identifier rubyid_numRows'>numRows</span><span class='op'>=</span><span class='int'>1</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_insertRows'>insertRows</span><span class='lparen'>(</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_numRows'>numRows</span><span class='comma'>,</span> <span class='id identifier rubyid_numRows'>numRows</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='rparen'>)</span>
@@ -6213,9 +5684,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Cancel input mode.  The input control is immediately deleted and the cell will retain its old value. You can also cancel input mode by sending the table an <code>ID_CANCEL_INPUT</code> message.</p>
-
+    <p>Cancel input mode.  The input control is immediately deleted
+and the cell will retain its old value. You can also cancel
+input mode by sending the table an <tt>ID_CANCEL_INPUT</tt> message.</p>
 
   </div>
 </div>
@@ -6250,9 +5721,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove all items from table. If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the table’s message target before the cells are removed.</p>
-
+    <p>Remove all items from table.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the table's
+message target before the cells are removed.</p>
 
   </div>
 </div>
@@ -6287,9 +5758,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Determine column containing <em>x</em>. Returns -1 if <em>x</em> is to the left of the first column, and <em>numColumns</em> if <em>x</em> is to the right of the last column. Otherwise, returns the column in the table containing <em>x</em>.</p>
-
+    <p>Determine column containing <em>x</em>.
+Returns -1 if <em>x</em> is to the left of the first column, and <em>numColumns</em> if <em>x</em> is
+to the right of the last column. Otherwise, returns the column in the table
+containing <em>x</em>.</p>
 
   </div>
 </div>
@@ -6324,9 +5796,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set column renumbering to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set column renumbering to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -6361,9 +5831,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get column renumbering</p>
-
+    <p>Get column renumbering</p>
 
   </div>
 </div>
@@ -6411,9 +5879,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the specified column of cells is selected. Raises IndexError if <em>c</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if the specified column of cells is selected.
+Raises IndexError if <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -6461,9 +5928,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Determine the number of rows and columns in a block of text where columns are separated by characters from the set <em>cs</em>, and rows are separated by characters from the set <em>rs</em>. Return a two-element array containing the number of rows and columns, respectively.</p>
-
+    <p>Determine the number of rows and columns in a block of text
+where columns are separated by characters from the set <em>cs</em>, and rows
+are separated by characters from the set <em>rs</em>.
+Return a two-element array containing the number of rows and
+columns, respectively.</p>
 
   </div>
 </div>
@@ -6498,9 +5967,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create a new table item</p>
-
+    <p>Create a new table item</p>
 
   </div>
 </div>
@@ -6535,9 +6002,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Disable cell. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Disable cell.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -6572,9 +6038,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a table cell</p>
-
+    <p>Draw a table cell</p>
 
   </div>
 </div>
@@ -6609,9 +6073,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a range of cells</p>
-
+    <p>Draw a range of cells</p>
 
   </div>
 </div>
@@ -6646,9 +6108,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calls block once for each column in the table, passing an array of references (one element per row) as a parameter.</p>
-
+    <p>Calls block once for each column in the table, passing an array of
+references (one element per row) as a parameter.</p>
 
   </div>
 </div>
@@ -6705,9 +6166,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calls block once for each row in the table, passing an array of references (one element per column) as a parameter.</p>
-
+    <p>Calls block once for each row in the table, passing an array of
+references (one element per column) as a parameter.</p>
 
   </div>
 </div>
@@ -6760,9 +6220,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set editability of this table to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set editability of this table to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -6797,9 +6255,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this table is editable.</p>
-
+    <p>Return <code>true</code> if this table is editable.</p>
 
   </div>
 </div>
@@ -6847,9 +6303,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Enable cell. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Enable cell.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -6884,9 +6339,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Extend selection. If <em>notify</em> is <code>true</code>, a series of <code>SEL_SELECTED</code> and <code>SEL_DESELECTED</code> messages are sent to the table’s message target after each affected item is selected or deselected. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Extend selection.
+If <em>notify</em> is <code>true</code>, a series of <code>SEL_SELECTED</code> and <code>SEL_DESELECTED</code> messages are sent to the table's message target
+after each affected item is selected or deselected.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -6921,9 +6377,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Extract item from table and return a reference to it. If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table’s message target before this cell is removed. Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
-
+    <p>Extract item from table and return a reference to it.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table's
+message target before this cell is removed.
+Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -6958,30 +6415,30 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Extract the text from all the cells in the specified range and return the result as a string. Within the result string, each column’s text is delimited by the string specified by <em>cs</em>, and each row is delimited by the string specified by <em>rs</em>. To reverse this operation (i.e. set the table cells’ text from a string), see <span class='object_link'><a href="#overlayText-instance_method" title="Fox::FXTable#overlayText (method)">#overlayText</a></span>. Raises IndexError if any of <em>startrow</em>, <em>endrow</em>, <em>startcol</em> or <em>endcol</em> is out of bounds.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>startrow</code></dt>
-<dd>
-<p>the starting row for the range [Integer]</p>
-</dd><dt><code>endrow</code></dt>
-<dd>
-<p>the ending row for the range [Integer]</p>
-</dd><dt><code>startcol</code></dt>
-<dd>
-<p>the starting column for the range [Integer]</p>
-</dd><dt><code>endcol</code></dt>
-<dd>
-<p>the ending column for the range [Integer]</p>
-</dd><dt><code>cs</code></dt>
-<dd>
-<p>the string to insert at each column break [String]</p>
-</dd><dt><code>rs</code></dt>
-<dd>
-<p>the string to insert at each row break [String]</p>
-</dd></dl>
-
+    <p>Extract the text from all the cells in the specified range and
+return the result as a string.
+Within the result string, each column's text is delimited by
+the string specified by <em>cs</em>, and each row is delimited by
+the string specified by <em>rs</em>.
+To reverse this operation (i.e. set the table cells' text
+from a string), see <span class='object_link'><a href="#overlayText-instance_method" title="Fox::FXTable#overlayText (method)">#overlayText</a></span>.
+Raises IndexError if any of <em>startrow</em>, <em>endrow</em>, <em>startcol</em>
+or <em>endcol</em> is out of bounds.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>startrow</code></dt>
+<dd><p>the starting row for the range [Integer]</p></dd>
+<dt><code>endrow</code></dt>
+<dd><p>the ending row for the range [Integer]</p></dd>
+<dt><code>startcol</code></dt>
+<dd><p>the starting column for the range [Integer]</p></dd>
+<dt><code>endcol</code></dt>
+<dd><p>the ending column for the range [Integer]</p></dd>
+<dt><code>cs</code></dt>
+<dd><p>the string to insert at each column break [String]</p></dd>
+<dt><code>rs</code></dt>
+<dd><p>the string to insert at each row break [String]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -7016,9 +6473,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
-
+    <p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
 
   </div>
 </div>
@@ -7057,9 +6512,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fit column widths to contents, for the <em>nc</em> columns beginning with column index <em>col</em>.</p>
-
+    <p>Fit column widths to contents, for the <em>nc</em> columns beginning with
+column index <em>col</em>.</p>
 
   </div>
 </div>
@@ -7094,9 +6548,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fit row heights to contents, for the <em>nr</em> rows beginning with row index <em>row</em>.</p>
-
+    <p>Fit row heights to contents, for the <em>nr</em> rows beginning with row index
+<em>row</em>.</p>
 
   </div>
 </div>
@@ -7131,9 +6584,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Obtain cell background color. The values for <em>row</em> and <em>column</em> are either zero or one. If the value is zero, returns the background color used for even-numbered rows (columns). If the value is one, returns the background color used for odd-numbered rows (columns). See also <span class='object_link'><a href="#setCellColor-instance_method" title="Fox::FXTable#setCellColor (method)">#setCellColor</a></span>.</p>
-
+    <p>Obtain cell background color.
+The values for <em>row</em> and <em>column</em> are either zero or one.
+If the value is zero, returns the background color used for even-numbered
+rows (columns). If the value is one, returns the background color used
+for odd-numbered rows (columns).
+See also <span class='object_link'><a href="#setCellColor-instance_method" title="Fox::FXTable#setCellColor (method)">#setCellColor</a></span>.</p>
 
   </div>
 </div>
@@ -7168,9 +6624,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return icon of column header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return icon of column header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7205,9 +6660,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return icon position of column header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return icon position of column header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7242,9 +6696,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return justify of column header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return justify of column header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7279,9 +6732,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return text of column header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return text of column header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7316,9 +6768,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get column width. Raises IndexError if <em>column</em> is out of bounds.</p>
-
+    <p>Get column width.
+Raises IndexError if <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7353,9 +6804,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get x-coordinate of column. Raises IndexError if <em>column</em> is out of bounds.</p>
-
+    <p>Get x-coordinate of column.
+Raises IndexError if <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7390,9 +6840,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the item (a reference to an FXTableItem) at the given <em>row</em> and <em>column</em>. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Return the item (a reference to an FXTableItem) at the given <em>row</em> and <em>column</em>.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7427,9 +6876,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the border style for the cell at (<em>r</em>, <em>c</em>). Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
+    <p>Return the border style for the cell at (<em>r</em>, <em>c</em>).
+Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7464,9 +6912,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return cell user data. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Return cell user data.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7501,9 +6948,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return item icon. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Return item icon.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7538,9 +6984,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the relative position of the icon and text for the cell at (<em>r</em>, <em>c</em>). Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
+    <p>Return the relative position of the icon and text for the cell at (<em>r</em>, <em>c</em>).
+Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7575,9 +7020,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return item justification for the cell at (<em>r</em>, <em>c</em>). Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
+    <p>Return item justification for the cell at (<em>r</em>, <em>c</em>).
+Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7612,9 +7056,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the background stipple style for the cell at (<em>r</em>, <em>c</em>). Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
+    <p>Return the background stipple style for the cell at (<em>r</em>, <em>c</em>).
+Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7649,9 +7092,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return cell text for item at specified <em>row</em> and <em>column</em>. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Return cell text for item at specified <em>row</em> and <em>column</em>.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7686,9 +7128,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get row height. Raises IndexError if <em>row</em> is out of bounds.</p>
-
+    <p>Get row height.
+Raises IndexError if <em>row</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7723,9 +7164,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return icon of row header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return icon of row header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7760,9 +7200,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return icon position of row header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return icon position of row header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7797,9 +7236,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return justify of row header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return justify of row header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7834,9 +7272,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return text of row header at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return text of row header at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7871,9 +7308,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get y-coordinate of row. Raises IndexError if <em>row</em> is out of bounds.</p>
-
+    <p>Get y-coordinate of row.
+Raises IndexError if <em>row</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -7908,9 +7344,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set visibility of horizontal grid to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set visibility of horizontal grid to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -7945,9 +7379,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if horizontal grid is shown.</p>
-
+    <p>Return <code>true</code> if horizontal grid is shown.</p>
 
   </div>
 </div>
@@ -7995,9 +7427,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Insert <em>numColumns</em> columns beginning at the specified <em>column</em> number. If <em>column</em> is equal to the number of columns in the table, the new columns are added to the right of the table. If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the table’s message target for each cell that is inserted. Raises IndexError if <em>column</em> is out of bounds.</p>
-
+    <p>Insert <em>numColumns</em> columns beginning at the specified <em>column</em> number.
+If <em>column</em> is equal to the number of columns in the table, the
+new columns are added to the right of the table.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the table's
+message target for each cell that is inserted.
+Raises IndexError if <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8032,9 +7467,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Insert <em>numRows</em> rows beginning at the specified <em>row</em> number. If <em>row</em> is equal to the number of rows in the table, the new rows are added to the bottom of the table. If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the table’s message target for each cell that is inserted. Raises IndexError if <em>row</em> is out of bounds.</p>
-
+    <p>Insert <em>numRows</em> rows beginning at the specified <em>row</em> number.
+If <em>row</em> is equal to the number of rows in the table, the new
+rows are added to the bottom of the table.
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the table's
+message target for each cell that is inserted.
+Raises IndexError if <em>row</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8069,9 +7507,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is the current cell. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is the current cell.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8119,9 +7556,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is enabled. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is enabled.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8169,9 +7605,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is selected. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is selected.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8219,9 +7654,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the cell at position (<em>r</em>, <em>c</em>) is a spanning cell. Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if the cell at position (<em>r</em>, <em>c</em>) is a spanning cell.
+Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8269,9 +7703,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is visible. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Returns <code>true</code> if the cell at position (<em>row</em>, <em>column</em>) is visible.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8319,9 +7752,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Kill selection. If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table’s message target for each cell that was previously selected.</p>
-
+    <p>Kill selection.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table's
+message target for each cell that was previously selected.</p>
 
   </div>
 </div>
@@ -8356,9 +7789,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Scroll to make cell at (<em>row</em>, <em>column</em>) fully visible. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Scroll to make cell at (<em>row</em>, <em>column</em>) fully visible.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8393,9 +7825,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return minimum column width for column <em>c</em>. Raises IndexError if <em>c</em> is out of bounds.</p>
-
+    <p>Return minimum column width for column <em>c</em>.
+Raises IndexError if <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8430,9 +7861,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return minimum row height for row <em>r</em>. Raises IndexError if <em>r</em> is out of bounds.</p>
-
+    <p>Return minimum row height for row <em>r</em>.
+Raises IndexError if <em>r</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8467,33 +7897,32 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Overlay the text for the cells in the specified range with the fields specified in <em>text</em>. Within the <em>text</em> string, each column’s text should delimited by the character specified by <em>cs</em>, and each row should be delimited by the character specified by <em>rs</em>. To reverse this operation (i.e. extract the table cells’ text into a string), see <span class='object_link'><a href="#extractText-instance_method" title="Fox::FXTable#extractText (method)">#extractText</a></span>. Raises IndexError if any of <em>startrow</em>, <em>endrow</em>, <em>startcol</em> or <em>endcol</em> is out of bounds.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>startrow</code></dt>
-<dd>
-<p>the starting row for the range [Integer]</p>
-</dd><dt><code>endrow</code></dt>
-<dd>
-<p>the ending row for the range [Integer]</p>
-</dd><dt><code>startcol</code></dt>
-<dd>
-<p>the starting column for the range [Integer]</p>
-</dd><dt><code>endcol</code></dt>
-<dd>
-<p>the ending column for the range [Integer]</p>
-</dd><dt><code>text</code></dt>
-<dd>
-<p>the text containing the new cell text [String]</p>
-</dd><dt><code>cs</code></dt>
-<dd>
-<p>the character to insert at each column break [String]</p>
-</dd><dt><code>rs</code></dt>
-<dd>
-<p>the character to insert at each row break [String]</p>
-</dd></dl>
-
+    <p>Overlay the text for the cells in the specified range with
+the fields specified in <em>text</em>.
+Within the <em>text</em> string, each column's text should delimited by
+the character specified by <em>cs</em>, and each row should be delimited by
+the character specified by <em>rs</em>.
+To reverse this operation (i.e. extract the table cells' text
+into a string), see <span class='object_link'><a href="#extractText-instance_method" title="Fox::FXTable#extractText (method)">#extractText</a></span>.
+Raises IndexError if any of <em>startrow</em>, <em>endrow</em>, <em>startcol</em>
+or <em>endcol</em> is out of bounds.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>startrow</code></dt>
+<dd><p>the starting row for the range [Integer]</p></dd>
+<dt><code>endrow</code></dt>
+<dd><p>the ending row for the range [Integer]</p></dd>
+<dt><code>startcol</code></dt>
+<dd><p>the starting column for the range [Integer]</p></dd>
+<dt><code>endcol</code></dt>
+<dd><p>the ending column for the range [Integer]</p></dd>
+<dt><code>text</code></dt>
+<dd><p>the text containing the new cell text [String]</p></dd>
+<dt><code>cs</code></dt>
+<dd><p>the character to insert at each column break [String]</p></dd>
+<dt><code>rs</code></dt>
+<dd><p>the character to insert at each row break [String]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -8528,9 +7957,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove the <em>nc</em> columns starting at the specified <em>column</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the table’s message target for each cell that is removed. Raises IndexError if <em>column</em> is less than zero, or if <em>column</em> + <em>nc</em> is greater than the current number of table columns.</p>
-
+    <p>Remove the <em>nc</em> columns starting at the specified <em>column</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the table's
+message target for each cell that is removed.
+Raises IndexError if <em>column</em> is less than zero, or if
+<em>column</em> + <em>nc</em> is greater than the current number of table columns.</p>
 
   </div>
 </div>
@@ -8565,9 +7996,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove item at (<em>row</em>, <em>col</em>), replacing it with <code>nil</code>. If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table’s message target before this cell is removed. Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
-
+    <p>Remove item at (<em>row</em>, <em>col</em>), replacing it with <code>nil</code>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table's
+message target before this cell is removed.
+Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8602,9 +8034,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove all cells in the specified range of rows and columns. If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table’s message target before each cell is removed. Raises IndexError if <em>startrow</em>, <em>endrow</em>, <em>startcol</em> or <em>endcol</em> is out of bounds.</p>
-
+    <p>Remove all cells in the specified range of rows and columns.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table's
+message target before each cell is removed.
+Raises IndexError if <em>startrow</em>, <em>endrow</em>, <em>startcol</em> or
+<em>endcol</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8639,9 +8073,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove the <em>nr</em> rows starting at the specified <em>row</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the table’s message target for each cell that is removed. Raises IndexError if <em>row</em> is less than zero, or if <em>row</em> + <em>nr</em> is greater than the current number of table rows.</p>
-
+    <p>Remove the <em>nr</em> rows starting at the specified <em>row</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DELETED</code> message is sent to the table's
+message target for each cell that is removed.
+Raises IndexError if <em>row</em> is less than zero, or if <em>row</em> + <em>nr</em>
+is greater than the current number of table rows.</p>
 
   </div>
 </div>
@@ -8676,9 +8112,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Determine row containing <em>y</em>. Returns -1 if <em>y</em> is above the first row, and <em>numRows</em> if <em>y</em> is below the last row. Otherwise, returns the row in the table containing <em>y</em>.</p>
-
+    <p>Determine row containing <em>y</em>.
+Returns -1 if <em>y</em> is above the first row, and <em>numRows</em> if <em>y</em> is below the last row.
+Otherwise, returns the row in the table containing <em>y</em>.</p>
 
   </div>
 </div>
@@ -8713,9 +8149,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set row renumbering to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set row renumbering to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -8750,9 +8184,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get row renumbering</p>
-
+    <p>Get row renumbering</p>
 
   </div>
 </div>
@@ -8800,9 +8232,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the specified row of cells is selected. Raises IndexError if <em>r</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if the specified row of cells is selected.
+Raises IndexError if <em>r</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8850,9 +8281,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Select a column of cells. If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table’s message target for each previously selected cell that becomes deselected as a result of this operation. Likewise, a <code>SEL_SELECTED</code> message is sent to the table’s message target for each newly-selected cell. Raises IndexError if <em>col</em> is out of bounds.</p>
-
+    <p>Select a column of cells.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table's message
+target for each previously selected cell that becomes deselected as a result of
+this operation. Likewise, a <code>SEL_SELECTED</code> message is sent to the table's
+message target for each newly-selected cell.
+Raises IndexError if <em>col</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8887,9 +8321,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Select cell at (<em>row</em>, <em>col</em>). If <em>notify</em> is <code>true</code>, a <code>SEL_SELECTED</code> message is sent to the table’s message target after the item is selected. Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
-
+    <p>Select cell at (<em>row</em>, <em>col</em>).
+If <em>notify</em> is <code>true</code>, a <code>SEL_SELECTED</code> message is sent to the table's message target
+after the item is selected.
+Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8902,12 +8337,12 @@
       <pre class="lines">
 
 
-652
-653
-654</pre>
+721
+722
+723</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 652</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 721</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selectItem'>selectItem</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_selectRange'>selectRange</span><span class='lparen'>(</span><span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_row'>row</span><span class='comma'>,</span> <span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_col'>col</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='rparen'>)</span>
@@ -8928,9 +8363,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Select range. If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table’s message target for each previously selected cell that becomes deselected as a result of this operation. Likewise, a <code>SEL_SELECTED</code> message is sent to the table’s message target for each newly-selected cell. Raises IndexError if <em>startRow</em>, <em>endRow</em>, <em>startColumn</em> or <em>endColumn</em> is out of bounds.</p>
-
+    <p>Select range.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table's message
+target for each previously selected cell that becomes deselected as a result of
+this operation. Likewise, a <code>SEL_SELECTED</code> message is sent to the table's
+message target for each newly-selected cell.
+Raises IndexError if <em>startRow</em>, <em>endRow</em>, <em>startColumn</em> or <em>endColumn</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -8965,9 +8403,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Select a row of cells. If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table’s message target for each previously selected cell that becomes deselected as a result of this operation. Likewise, a <code>SEL_SELECTED</code> message is sent to the table’s message target for each newly-selected cell. Raises IndexError if <em>row</em> is out of bounds.</p>
-
+    <p>Select a row of cells.
+If <em>notify</em> is <code>true</code>, a <code>SEL_DESELECTED</code> message is sent to the table's message
+target for each previously selected cell that becomes deselected as a result of
+this operation. Likewise, a <code>SEL_SELECTED</code> message is sent to the table's
+message target for each newly-selected cell.
+Raises IndexError if <em>row</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9002,9 +8443,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change anchored cell. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Change anchored cell.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9039,9 +8479,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change cell background color. The values for <em>row</em> and <em>column</em> are either zero or one. If the value is zero, this background color is used for even-numbered rows (columns). If the value is one, this background color is used for odd-numbered rows (columns). See also <span class='object_link'><a href="#getCellColor-instance_method" title="Fox::FXTable#getCellColor (method)">#getCellColor</a></span>.</p>
-
+    <p>Change cell background color.
+The values for <em>row</em> and <em>column</em> are either zero or one.
+If the value is zero, this background color is used for even-numbered
+rows (columns). If the value is one, this background color is used
+for odd-numbered rows (columns).
+See also <span class='object_link'><a href="#getCellColor-instance_method" title="Fox::FXTable#getCellColor (method)">#getCellColor</a></span>.</p>
 
   </div>
 </div>
@@ -9076,9 +8519,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change column header icon. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change column header icon.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9113,9 +8555,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change column header icon position, e.g. FXHeaderItem::BEFORE, etc. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change column header icon position, e.g. FXHeaderItem::BEFORE, etc.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9150,9 +8591,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change column header justify, e.g. FXHeaderItem::RIGHT, etc. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change column header justify, e.g. FXHeaderItem::RIGHT, etc.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9187,9 +8627,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set column header at <em>index</em> to <em>text</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Set column header at <em>index</em> to <em>text</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9224,9 +8663,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set column width. Raises IndexError if <em>column</em> is out of bounds.</p>
-
+    <p>Set column width.
+Raises IndexError if <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9261,9 +8699,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change current cell. If <em>notify</em> is <code>true</code>, a <code>SEL_CHANGED</code> message is sent to the table’s message target after the current item changes. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Change current cell.
+If <em>notify</em> is <code>true</code>, a <code>SEL_CHANGED</code> message is sent to the table's
+message target after the current item changes.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9298,9 +8737,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Replace the item at the given <em>row</em> and <em>column</em> with a (possibly subclassed) <em>item</em>. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Replace the item at the given <em>row</em> and <em>column</em> with a (possibly subclassed) <em>item</em>.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9335,11 +8773,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change item borders style for the item at (<em>r</em>, <em>c</em>). Borders on each side of the item can be turned controlled individually using FXTableItem::LBORDER, FXTableItem::RBORDER, FXTableItem::TBORDER and FXTableItem::BBORDER.</p>
-
+    <p>Change item borders style for the item at (<em>r</em>, <em>c</em>).
+Borders on each side of the item can be turned
+controlled individually using FXTableItem::LBORDER, FXTableItem::RBORDER,
+FXTableItem::TBORDER and FXTableItem::BBORDER.</p>
 <p>Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
 
   </div>
 </div>
@@ -9374,9 +8812,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Modify cell user data. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Modify cell user data.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9411,9 +8848,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Modify cell icon, deleting the old icon if it was owned. If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table’s message target before the item’s icon is changed.. Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
-
+    <p>Modify cell icon, deleting the old icon if it was owned.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table's
+message target before the item's icon is changed..
+Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9448,11 +8886,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change relative position of icon and text of item at (<em>r</em>, <em>c</em>). Passing FXTableItem::BEFORE or FXTableItem::AFTER places the icon before or after the text, and passing FXTableItem::ABOVE or FXTableItem::BELOW places it above or below the text, respectively. The default is 0 which places the text on top of the icon.</p>
-
+    <p>Change relative position of icon and text of item at (<em>r</em>, <em>c</em>).
+Passing FXTableItem::BEFORE or FXTableItem::AFTER places the icon
+before or after the text, and passing FXTableItem::ABOVE or
+FXTableItem::BELOW places it above or below the text, respectively.
+The default is 0 which places the text on top of the icon.</p>
 <p>Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
 
   </div>
 </div>
@@ -9487,11 +8926,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change item justification for the cell at (<em>r</em>, <em>c</em>). Horizontal justification is controlled by passing FXTableItem::RIGHT,  FXTableItem::LEFT, or FXTableItem::CENTER_X. Vertical justification is controlled by FXTableItem::TOP, FXTableItem::BOTTOM, or FXTableItem::CENTER_Y. The default is a combination of FXTableItem::RIGHT and FXTableItem::CENTER_Y.</p>
-
+    <p>Change item justification for the cell at (<em>r</em>, <em>c</em>).
+Horizontal justification is controlled by passing
+FXTableItem::RIGHT,  FXTableItem::LEFT, or FXTableItem::CENTER_X.
+Vertical justification is controlled by FXTableItem::TOP, FXTableItem::BOTTOM,
+or FXTableItem::CENTER_Y.
+The default is a combination of FXTableItem::RIGHT and FXTableItem::CENTER_Y.</p>
 <p>Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
 
   </div>
 </div>
@@ -9526,9 +8967,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the background stipple style for the cell at (<em>r</em>, <em>c</em>). Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
-
+    <p>Set the background stipple style for the cell at (<em>r</em>, <em>c</em>).
+Raises IndexError if either <em>r</em> or <em>c</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9563,9 +9003,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Modify cell text for item at specified <em>row</em> and <em>col</em>. If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table’s message target before the item’s text is changed.. Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
-
+    <p>Modify cell text for item at specified <em>row</em> and <em>col</em>.
+If <em>notify</em> is <code>true</code>, a <code>SEL_REPLACED</code> message is sent to the table's
+message target before the item's text is changed..
+Raises IndexError if either <em>row</em> or <em>col</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9600,9 +9041,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set row height. Raises IndexError if <em>row</em> is out of bounds.</p>
-
+    <p>Set row height.
+Raises IndexError if <em>row</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9637,9 +9077,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change row header icon. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change row header icon.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9674,9 +9113,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change row header icon position, e.g. FXHeaderItem::BEFORE, etc. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change row header icon position, e.g. FXHeaderItem::BEFORE, etc.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9711,9 +9149,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change row header justify, e.g. FXHeaderItem::RIGHT, etc. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Change row header justify, e.g. FXHeaderItem::RIGHT, etc.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9748,9 +9185,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set row header at <em>index</em> to <em>text</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Set row header at <em>index</em> to <em>text</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9785,18 +9221,19 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Resize the table content to <em>numRows</em> rows and <em>numCols</em> columns. Note that all existing items in the table will be destroyed and new items will be constructed. If <em>notify</em> is <code>true</code>, then</p>
-<ul><li>
-<p>a <code>SEL_DELETED</code> message will be sent to the table’s message target indicating which cells (if any) are about to be destroyed as a result of the resize;</p>
-</li><li>
-<p>a <code>SEL_INSERTED</code> message will be sent to the table’s message target indicating which cells (if any) were added as a result of the resize; and,</p>
-</li><li>
-<p>a <code>SEL_CHANGED</code> message will be sent to the table’s message target indicating the new current cell.</p>
-</li></ul>
-
+    <p>Resize the table content to <em>numRows</em> rows and <em>numCols</em> columns.
+Note that all existing items in the table will be destroyed and new
+items will be constructed.
+If <em>notify</em> is <code>true</code>, then</p>
+<ul>
+<li>a <code>SEL_DELETED</code> message will be sent to the table's message target
+indicating which cells (if any) are about to be destroyed as a result of the resize;</li>
+<li>a <code>SEL_INSERTED</code> message will be sent to the table's message target
+indicating which cells (if any) were added as a result of the resize; and,</li>
+<li>a <code>SEL_CHANGED</code> message will be sent to the table's message target
+indicating the new current cell.</li>
+</ul>
 <p>Raises ArgError if either <em>numRows</em> or <em>numCols</em> is less than zero.</p>
-
 
   </div>
 </div>
@@ -9831,9 +9268,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Show or hide horizontal grid. Note that this is equivalent to the <span class='object_link'><a href="#horizontalGridShown=-instance_method" title="Fox::FXTable#horizontalGridShown= (method)">#horizontalGridShown=</a></span> method.</p>
-
+    <p>Show or hide horizontal grid.
+Note that this is equivalent to the <span class='object_link'><a href="#horizontalGridShown=-instance_method" title="Fox::FXTable#horizontalGridShown= (method)">#horizontalGridShown=</a></span> method.</p>
 
   </div>
 </div>
@@ -9868,9 +9304,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Show or hide vertical grid. Note that this is equivalent to the <span class='object_link'><a href="#verticalGridShown=-instance_method" title="Fox::FXTable#verticalGridShown= (method)">#verticalGridShown=</a></span> method.</p>
-
+    <p>Show or hide vertical grid.
+Note that this is equivalent to the <span class='object_link'><a href="#verticalGridShown=-instance_method" title="Fox::FXTable#verticalGridShown= (method)">#verticalGridShown=</a></span> method.</p>
 
   </div>
 </div>
@@ -9905,9 +9340,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Start input mode for the cell at the given position. An input control is created which is used to edit the cell; it is filled by the original item’s contents if the cell contained an item.  You can enter input mode also by sending the table an <code>ID_START_INPUT</code> message.</p>
-
+    <p>Start input mode for the cell at the given position.
+An input control is created which is used to edit the cell;
+it is filled by the original item's contents if the cell contained
+an item.  You can enter input mode also by sending the table an
+<tt>ID_START_INPUT</tt> message.</p>
 
   </div>
 </div>
@@ -9942,9 +9379,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Repaint cell. Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
-
+    <p>Repaint cell.
+Raises IndexError if either <em>row</em> or <em>column</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -9979,9 +9415,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Repaint cells between grid lines (<em>startRow</em>, <em>endRow</em>) and grid lines (<em>startCol</em>, <em>endCol</em>). Raises IndexError if any of the starting or ending grid lines is out of bounds.</p>
-
+    <p>Repaint cells between grid lines (<em>startRow</em>, <em>endRow</em>) and grid lines
+(<em>startCol</em>, <em>endCol</em>).
+Raises IndexError if any of the starting or ending grid lines is out of bounds.</p>
 
   </div>
 </div>
@@ -10016,9 +9452,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set visibility of vertical grid to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set visibility of vertical grid to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -10053,9 +9487,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Is vertical grid shown?</p>
-
+    <p>Is vertical grid shown?</p>
 
   </div>
 </div>
@@ -10097,9 +9529,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:30 2026 by
+  Generated on Fri Jan  1 17:49:24 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

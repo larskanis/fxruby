@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXDC";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,8 +96,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXDC.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXDC.rb<span class="defines">,<br>
   lib/fox16/core.rb</span>
+
 </dd>
   </dl>
   
@@ -103,207 +106,156 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A device context is used to maintain the state of the graphics drawing system. Defining your drawing code in terms of the Abstract Device Context allows the drawing commands to be rendered on different types of surfaces, such as windows and images (FXDCWindow), or on paper (FXDCPrint). WYSYWYG may be obtained by using the same identical drawing code in your application regardless of the actual device surface being utilized.</p>
-
-<h3 id="drawing-bitblt-functions">Drawing (BITBLT) functions</h3>
-<dl class="rdoc-list note-list"><dt><code>BLT_CLR</code></dt>
-<dd>
-<p>D := 0</p>
-</dd><dt><code>BLT_SRC_AND_DST</code></dt>
-<dd>
-<p>D := S &amp; D</p>
-</dd><dt><code>BLT_SRC_AND_NOT_DST</code></dt>
-<dd>
-<p>D := S &amp; ~D</p>
-</dd><dt><code>BLT_SRC</code></dt>
-<dd>
-<p>D := S</p>
-</dd><dt><code>BLT_NOT_SRC_AND_DST</code></dt>
-<dd>
-<p>D := ~S &amp; D</p>
-</dd><dt><code>BLT_DST</code></dt>
-<dd>
-<p>D := D</p>
-</dd><dt><code>BLT_SRC_XOR_DST</code></dt>
-<dd>
-<p>D := S ^ D</p>
-</dd><dt><code>BLT_SRC_OR_DST</code></dt>
-<dd>
-<p>D := S | D</p>
-</dd><dt><code>BLT_NOT_SRC_AND_NOT_DST</code></dt>
-<dd>
-<p>D := ~S &amp; ~D  ==  D := ~(S | D)</p>
-</dd><dt><code>BLT_NOT_SRC_XOR_DST</code></dt>
-<dd>
-<p>D := ~S ^ D</p>
-</dd><dt><code>BLT_NOT_DST</code></dt>
-<dd>
-<p>D := ~D</p>
-</dd><dt><code>BLT_SRC_OR_NOT_DST</code></dt>
-<dd>
-<p>D := S | ~D</p>
-</dd><dt><code>BLT_NOT_SRC</code></dt>
-<dd>
-<p>D := ~S</p>
-</dd><dt><code>BLT_NOT_SRC_OR_DST</code></dt>
-<dd>
-<p>D := ~S | D</p>
-</dd><dt><code>BLT_NOT_SRC_OR_NOT_DST</code></dt>
-<dd>
-<p>D := ~S | ~D  ==  ~(S &amp; D)</p>
-</dd><dt><code>BLT_SET</code></dt>
-<dd>
-<p>D := 1</p>
-</dd></dl>
-
-<h3 id="line-styles">Line Styles</h3>
-<dl class="rdoc-list note-list"><dt><code>LINE_SOLID</code></dt>
-<dd>
-<p>Solid lines</p>
-</dd><dt><code>LINE_ONOFF_DASH</code></dt>
-<dd>
-<p>On-off dashed lines</p>
-</dd><dt><code>LINE_DOUBLE_DASH</code></dt>
-<dd>
-<p>Double dashed lines</p>
-</dd></dl>
-
-<h3 id="line-cap-styles">Line Cap Styles</h3>
-<dl class="rdoc-list note-list"><dt><code>CAP_NOT_LAST</code></dt>
-<dd>
-<p>Don’t include last end cap</p>
-</dd><dt><code>CAP_BUTT</code></dt>
-<dd>
-<p>Butting line end caps</p>
-</dd><dt><code>CAP_ROUND</code></dt>
-<dd>
-<p>Round line end caps</p>
-</dd><dt><code>CAP_PROJECTING</code></dt>
-<dd>
-<p>Projecting line end caps</p>
-</dd></dl>
-
-<h3 id="line-join-styles">Line Join Styles</h3>
-<dl class="rdoc-list note-list"><dt><code>JOIN_MITER</code></dt>
-<dd>
-<p>Mitered or pointy joints</p>
-</dd><dt><code>JOIN_ROUND</code></dt>
-<dd>
-<p>Round line joints</p>
-</dd><dt><code>JOIN_BEVEL</code></dt>
-<dd>
-<p>Beveled or flat joints</p>
-</dd></dl>
-
-<h3 id="fill-styles">Fill Styles</h3>
-<dl class="rdoc-list note-list"><dt><code>FILL_SOLID</code></dt>
-<dd>
-<p>Fill with solid color</p>
-</dd><dt><code>FILL_TILED</code></dt>
-<dd>
-<p>Fill with tiled bitmap</p>
-</dd><dt><code>FILL_STIPPLED</code></dt>
-<dd>
-<p>Fill where stipple mask is 1</p>
-</dd><dt><code>FILL_OPAQUESTIPPLED</code></dt>
-<dd>
-<p>Fill with foreground where mask is 1, background otherwise</p>
-</dd></dl>
-
-<h3 id="fill-rules">Fill Rules</h3>
-<dl class="rdoc-list note-list"><dt><code>RULE_EVEN_ODD</code></dt>
-<dd>
-<p>Even odd polygon filling</p>
-</dd><dt><code>RULE_WINDING</code></dt>
-<dd>
-<p>Winding rule polygon filling</p>
-</dd></dl>
-
-<h3 id="stippledither-patterns">Stipple/dither patterns</h3>
-<dl class="rdoc-list note-list"><dt><code>STIPPLE_0</code></dt>
-<dd>
-<p>Stipple pattern 0</p>
-</dd><dt><code>STIPPLE_NONE</code></dt>
-<dd>
-<p>Stipple pattern 0</p>
-</dd><dt><code>STIPPLE_BLACK</code></dt>
-<dd>
-<p>All ones</p>
-</dd><dt><code>STIPPLE_1</code></dt>
-<dd>
-<p>Stipple pattern 1</p>
-</dd><dt><code>STIPPLE_2</code></dt>
-<dd>
-<p>Stipple pattern 2</p>
-</dd><dt><code>STIPPLE_3</code></dt>
-<dd>
-<p>Stipple pattern 3</p>
-</dd><dt><code>STIPPLE_4</code></dt>
-<dd>
-<p>Stipple pattern 4</p>
-</dd><dt><code>STIPPLE_5</code></dt>
-<dd>
-<p>Stipple pattern 5</p>
-</dd><dt><code>STIPPLE_6</code></dt>
-<dd>
-<p>Stipple pattern 6</p>
-</dd><dt><code>STIPPLE_7</code></dt>
-<dd>
-<p>Stipple pattern 7</p>
-</dd><dt><code>STIPPLE_8</code></dt>
-<dd>
-<p>Stipple pattern 8</p>
-</dd><dt><code>STIPPLE_GRAY</code></dt>
-<dd>
-<p>50% gray</p>
-</dd><dt><code>STIPPLE_9</code></dt>
-<dd>
-<p>Stipple pattern 9</p>
-</dd><dt><code>STIPPLE_10</code></dt>
-<dd>
-<p>Stipple pattern 10</p>
-</dd><dt><code>STIPPLE_11</code></dt>
-<dd>
-<p>Stipple pattern 11</p>
-</dd><dt><code>STIPPLE_12</code></dt>
-<dd>
-<p>Stipple pattern 12</p>
-</dd><dt><code>STIPPLE_13</code></dt>
-<dd>
-<p>Stipple pattern 13</p>
-</dd><dt><code>STIPPLE_14</code></dt>
-<dd>
-<p>Stipple pattern 14</p>
-</dd><dt><code>STIPPLE_15</code></dt>
-<dd>
-<p>Stipple pattern 15</p>
-</dd><dt><code>STIPPLE_16</code></dt>
-<dd>
-<p>Stipple pattern 16</p>
-</dd><dt><code>STIPPLE_WHITE</code></dt>
-<dd>
-<p>All zeroes</p>
-</dd><dt><code>STIPPLE_HORZ</code></dt>
-<dd>
-<p>Horizontal hatch pattern</p>
-</dd><dt><code>STIPPLE_VERT</code></dt>
-<dd>
-<p>Vertical hatch pattern</p>
-</dd><dt><code>STIPPLE_CROSS</code></dt>
-<dd>
-<p>Cross-hatch pattern</p>
-</dd><dt><code>STIPPLE_DIAG</code></dt>
-<dd>
-<p>Diagonal // hatch pattern</p>
-</dd><dt><code>STIPPLE_REVDIAG</code></dt>
-<dd>
-<p>Reverse diagonal \ hatch pattern</p>
-</dd><dt><code>STIPPLE_CROSSDIAG</code></dt>
-<dd>
-<p>Cross-diagonal hatch pattern</p>
-</dd></dl>
-
+    <p>A device context is used to maintain the state of the graphics drawing system.
+Defining your drawing code in terms of the Abstract Device Context allows the
+drawing commands to be rendered on different types of surfaces, such as windows
+and images (FXDCWindow), or on paper (FXDCPrint).
+WYSYWYG may be obtained by using the same identical drawing code in your
+application regardless of the actual device surface being utilized.</p>
+<p>A device context which draws to a real surface must be finished explicitly and must not be
+left to the garbage collector.
+Use the block form of FXDCWindow.new or call FXDCWindow#end for windows and images.
+Use the block form of FXDCPrint#beginPrint or call FXDCPrint#endPrint for print jobs.
+FXDC itself has nothing to be finished.</p>
+<h3 id="Drawing__BITBLT__functions">Drawing (BITBLT) functions</h3>
+<dl>
+<dt><code>BLT_CLR</code></dt>
+<dd><p>D := 0</p></dd>
+<dt><code>BLT_SRC_AND_DST</code></dt>
+<dd><p>D := S &amp; D</p></dd>
+<dt><code>BLT_SRC_AND_NOT_DST</code></dt>
+<dd><p>D := S &amp; ~D</p></dd>
+<dt><code>BLT_SRC</code></dt>
+<dd><p>D := S</p></dd>
+<dt><code>BLT_NOT_SRC_AND_DST</code></dt>
+<dd><p>D := ~S &amp; D</p></dd>
+<dt><code>BLT_DST</code></dt>
+<dd><p>D := D</p></dd>
+<dt><code>BLT_SRC_XOR_DST</code></dt>
+<dd><p>D := S ^ D</p></dd>
+<dt><code>BLT_SRC_OR_DST</code></dt>
+<dd><p>D := S | D</p></dd>
+<dt><code>BLT_NOT_SRC_AND_NOT_DST</code></dt>
+<dd><p>D := ~S &amp; ~D  ==  D := ~(S | D)</p></dd>
+<dt><code>BLT_NOT_SRC_XOR_DST</code></dt>
+<dd><p>D := ~S ^ D</p></dd>
+<dt><code>BLT_NOT_DST</code></dt>
+<dd><p>D := ~D</p></dd>
+<dt><code>BLT_SRC_OR_NOT_DST</code></dt>
+<dd><p>D := S | ~D</p></dd>
+<dt><code>BLT_NOT_SRC</code></dt>
+<dd><p>D := ~S</p></dd>
+<dt><code>BLT_NOT_SRC_OR_DST</code></dt>
+<dd><p>D := ~S | D</p></dd>
+<dt><code>BLT_NOT_SRC_OR_NOT_DST</code></dt>
+<dd><p>D := ~S | ~D  ==  ~(S &amp; D)</p></dd>
+<dt><code>BLT_SET</code></dt>
+<dd><p>D := 1</p></dd>
+</dl>
+<h3 id="Line_Styles">Line Styles</h3>
+<dl>
+<dt><code>LINE_SOLID</code></dt>
+<dd><p>Solid lines</p></dd>
+<dt><code>LINE_ONOFF_DASH</code></dt>
+<dd><p>On-off dashed lines</p></dd>
+<dt><code>LINE_DOUBLE_DASH</code></dt>
+<dd><p>Double dashed lines</p></dd>
+</dl>
+<h3 id="Line_Cap_Styles">Line Cap Styles</h3>
+<dl>
+<dt><code>CAP_NOT_LAST</code></dt>
+<dd><p>Don't include last end cap</p></dd>
+<dt><code>CAP_BUTT</code></dt>
+<dd><p>Butting line end caps</p></dd>
+<dt><code>CAP_ROUND</code></dt>
+<dd><p>Round line end caps</p></dd>
+<dt><code>CAP_PROJECTING</code></dt>
+<dd><p>Projecting line end caps</p></dd>
+</dl>
+<h3 id="Line_Join_Styles">Line Join Styles</h3>
+<dl>
+<dt><code>JOIN_MITER</code></dt>
+<dd><p>Mitered or pointy joints</p></dd>
+<dt><code>JOIN_ROUND</code></dt>
+<dd><p>Round line joints</p></dd>
+<dt><code>JOIN_BEVEL</code></dt>
+<dd><p>Beveled or flat joints</p></dd>
+</dl>
+<h3 id="Fill_Styles">Fill Styles</h3>
+<dl>
+<dt><code>FILL_SOLID</code></dt>
+<dd><p>Fill with solid color</p></dd>
+<dt><code>FILL_TILED</code></dt>
+<dd><p>Fill with tiled bitmap</p></dd>
+<dt><code>FILL_STIPPLED</code></dt>
+<dd><p>Fill where stipple mask is 1</p></dd>
+<dt><code>FILL_OPAQUESTIPPLED</code></dt>
+<dd><p>Fill with foreground where mask is 1, background otherwise</p></dd>
+</dl>
+<h3 id="Fill_Rules">Fill Rules</h3>
+<dl>
+<dt><code>RULE_EVEN_ODD</code></dt>
+<dd><p>Even odd polygon filling</p></dd>
+<dt><code>RULE_WINDING</code></dt>
+<dd><p>Winding rule polygon filling</p></dd>
+</dl>
+<h3 id="Stipple_dither_patterns">Stipple/dither patterns</h3>
+<dl>
+<dt><tt>STIPPLE_0</tt></dt>
+<dd><p>Stipple pattern 0</p></dd>
+<dt><tt>STIPPLE_NONE</tt></dt>
+<dd><p>Stipple pattern 0</p></dd>
+<dt><tt>STIPPLE_BLACK</tt></dt>
+<dd><p>All ones</p></dd>
+<dt><tt>STIPPLE_1</tt></dt>
+<dd><p>Stipple pattern 1</p></dd>
+<dt><tt>STIPPLE_2</tt></dt>
+<dd><p>Stipple pattern 2</p></dd>
+<dt><tt>STIPPLE_3</tt></dt>
+<dd><p>Stipple pattern 3</p></dd>
+<dt><tt>STIPPLE_4</tt></dt>
+<dd><p>Stipple pattern 4</p></dd>
+<dt><tt>STIPPLE_5</tt></dt>
+<dd><p>Stipple pattern 5</p></dd>
+<dt><tt>STIPPLE_6</tt></dt>
+<dd><p>Stipple pattern 6</p></dd>
+<dt><tt>STIPPLE_7</tt></dt>
+<dd><p>Stipple pattern 7</p></dd>
+<dt><tt>STIPPLE_8</tt></dt>
+<dd><p>Stipple pattern 8</p></dd>
+<dt><tt>STIPPLE_GRAY</tt></dt>
+<dd><p>50% gray</p></dd>
+<dt><tt>STIPPLE_9</tt></dt>
+<dd><p>Stipple pattern 9</p></dd>
+<dt><tt>STIPPLE_10</tt></dt>
+<dd><p>Stipple pattern 10</p></dd>
+<dt><tt>STIPPLE_11</tt></dt>
+<dd><p>Stipple pattern 11</p></dd>
+<dt><tt>STIPPLE_12</tt></dt>
+<dd><p>Stipple pattern 12</p></dd>
+<dt><tt>STIPPLE_13</tt></dt>
+<dd><p>Stipple pattern 13</p></dd>
+<dt><tt>STIPPLE_14</tt></dt>
+<dd><p>Stipple pattern 14</p></dd>
+<dt><tt>STIPPLE_15</tt></dt>
+<dd><p>Stipple pattern 15</p></dd>
+<dt><tt>STIPPLE_16</tt></dt>
+<dd><p>Stipple pattern 16</p></dd>
+<dt><tt>STIPPLE_WHITE</tt></dt>
+<dd><p>All zeroes</p></dd>
+<dt><tt>STIPPLE_HORZ</tt></dt>
+<dd><p>Horizontal hatch pattern</p></dd>
+<dt><tt>STIPPLE_VERT</tt></dt>
+<dd><p>Vertical hatch pattern</p></dd>
+<dt><tt>STIPPLE_CROSS</tt></dt>
+<dd><p>Cross-hatch pattern</p></dd>
+<dt><tt>STIPPLE_DIAG</tt></dt>
+<dd><p>Diagonal // hatch pattern</p></dd>
+<dt><tt>STIPPLE_REVDIAG</tt></dt>
+<dd><p>Reverse diagonal \ hatch pattern</p></dd>
+<dt><tt>STIPPLE_CROSSDIAG</tt></dt>
+<dd><p>Cross-diagonal hatch pattern</p></dd>
+</dl>
 
   </div>
 </div>
@@ -343,9 +295,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>.</p></div></span>
   
 </li>
 
@@ -370,9 +320,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Background drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Background drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -399,9 +347,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Height of clip rectangle, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Height of clip rectangle, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -428,9 +374,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clip rectangle <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">FXRectangle</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clip rectangle <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">FXRectangle</a></span>.</p></div></span>
   
 </li>
 
@@ -457,9 +401,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clip region <span class='object_link'><a href="FXRegion.html" title="Fox::FXRegion (class)">FXRegion</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clip region <span class='object_link'><a href="FXRegion.html" title="Fox::FXRegion (class)">FXRegion</a></span>.</p></div></span>
   
 </li>
 
@@ -486,9 +428,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Width of clip rectangle, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Width of clip rectangle, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -515,9 +455,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>X-coordinate of clip rectangle [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>X-coordinate of clip rectangle [Integer].</p></div></span>
   
 </li>
 
@@ -544,9 +482,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Y-coordinate of clip rectangle [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Y-coordinate of clip rectangle [Integer].</p></div></span>
   
 </li>
 
@@ -573,9 +509,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Dash length [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Dash length [Integer].</p></div></span>
   
 </li>
 
@@ -602,9 +536,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Dash offset [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Dash offset [Integer].</p></div></span>
   
 </li>
 
@@ -631,9 +563,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Dash pattern [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Dash pattern [String].</p></div></span>
   
 </li>
 
@@ -658,9 +588,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill rule, one of <code>RULE_EVEN_ODD</code> or <code>RULE_WINDING</code> [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill rule, one of <code>RULE_EVEN_ODD</code> or <code>RULE_WINDING</code> [Integer].</p></div></span>
   
 </li>
 
@@ -685,9 +613,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill style, one of <code>FILL_SOLID</code>, <code>FILL_TILED</code>, <code>FILL_STIPPLED</code> or <code>FILL_OPAQUESTIPPLED</code> [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill style, one of <code>FILL_SOLID</code>, <code>FILL_TILED</code>, <code>FILL_STIPPLED</code> or <code>FILL_OPAQUESTIPPLED</code> [Integer].</p></div></span>
   
 </li>
 
@@ -712,9 +638,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Font to draw text with <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Font to draw text with <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -739,9 +663,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Foreground drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Foreground drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -766,9 +688,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Raster op function, one of <code>BLT_CLR</code>, <code>BLT_SRC</code>, <code>BLT_DST</code>, etc.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Raster op function, one of <code>BLT_CLR</code>, <code>BLT_SRC</code>, <code>BLT_DST</code>, etc.</p></div></span>
   
 </li>
 
@@ -793,9 +713,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Line cap style, one of <code>CAP_NOT_LAST</code>, <code>CAP_BUTT</code>, <code>CAP_ROUND</code> or <code>CAP_PROJECTING</code> [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Line cap style, one of <code>CAP_NOT_LAST</code>, <code>CAP_BUTT</code>, <code>CAP_ROUND</code> or <code>CAP_PROJECTING</code> [Integer].</p></div></span>
   
 </li>
 
@@ -820,9 +738,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Line join style, one of <code>JOIN_MITER</code>, <code>JOIN_ROUND</code> or <code>JOIN_BEVEL</code> [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Line join style, one of <code>JOIN_MITER</code>, <code>JOIN_ROUND</code> or <code>JOIN_BEVEL</code> [Integer].</p></div></span>
   
 </li>
 
@@ -847,9 +763,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Line style, one of <code>LINE_SOLID</code>, <code>LINE_ONOFF_DASH</code> or <code>LINE_DOUBLE_DASH</code> [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Line style, one of <code>LINE_SOLID</code>, <code>LINE_ONOFF_DASH</code> or <code>LINE_DOUBLE_DASH</code> [Integer].</p></div></span>
   
 </li>
 
@@ -874,9 +788,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Line width; a line width of zero means thinnest and fastest possible [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Line width; a line width of zero means thinnest and fastest possible [Integer].</p></div></span>
   
 </li>
 
@@ -901,9 +813,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Stipple pattern [FXBitmap or Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Stipple pattern [FXBitmap or Integer].</p></div></span>
   
 </li>
 
@@ -928,9 +838,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Tile image <span class='object_link'><a href="FXImage.html" title="Fox::FXImage (class)">FXImage</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Tile image <span class='object_link'><a href="FXImage.html" title="Fox::FXImage (class)">FXImage</a></span>.</p></div></span>
   
 </li>
 
@@ -965,9 +873,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clear clip mask.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clear clip mask.</p></div></span>
   
 </li>
 
@@ -989,9 +895,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clear clipping.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clear clipping.</p></div></span>
   
 </li>
 
@@ -1013,9 +917,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When you call <span class='object_link'><a href="#clipChildren-instance_method" title="Fox::FXDC#clipChildren (method)">#clipChildren</a></span> with the argument <code>true</code>, anything that you draw into this window will be clipped by its child windows.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When you call <span class='object_link'><a href="#clipChildren-instance_method" title="Fox::FXDC#clipChildren (method)">#clipChildren</a></span> with the argument <code>true</code>, anything that you draw into this window will be clipped by its child windows.</p></div></span>
   
 </li>
 
@@ -1037,9 +939,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw an arc.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw an arc.</p></div></span>
   
 </li>
 
@@ -1061,9 +961,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw arcs, where <em>arcs</em> is an array of FXArc instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw arcs, where <em>arcs</em> is an array of FXArc instances.</p></div></span>
   
 </li>
 
@@ -1085,9 +983,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Copy some rectangular area from <em>source</em> into the drawable attached to this device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Copy some rectangular area from <em>source</em> into the drawable attached to this device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p></div></span>
   
 </li>
 
@@ -1109,9 +1005,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw <em>bitmap</em> into the drawable attached to this device context.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw <em>bitmap</em> into the drawable attached to this device context.</p></div></span>
   
 </li>
 
@@ -1133,9 +1027,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p></div></span>
   
 </li>
 
@@ -1157,9 +1049,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw an ellipse.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw an ellipse.</p></div></span>
   
 </li>
 
@@ -1181,9 +1071,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw focus rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw focus rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p></div></span>
   
 </li>
 
@@ -1205,9 +1093,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw hashed box with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw hashed box with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p></div></span>
   
 </li>
 
@@ -1229,9 +1115,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw <em>icon</em> into the drawable attached to this device context.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw <em>icon</em> into the drawable attached to this device context.</p></div></span>
   
 </li>
 
@@ -1253,9 +1137,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a shaded version of an icon into the drawable attached to this device context.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a shaded version of an icon into the drawable attached to this device context.</p></div></span>
   
 </li>
 
@@ -1277,9 +1159,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a sunken version of an icon into the drawable attached to this device context.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a sunken version of an icon into the drawable attached to this device context.</p></div></span>
   
 </li>
 
@@ -1301,9 +1181,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw <em>image</em> into the drawable attached to this device context.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw <em>image</em> into the drawable attached to this device context.</p></div></span>
   
 </li>
 
@@ -1325,9 +1203,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -1349,9 +1225,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw the line from (<em>x1</em>, <em>y1</em>) to (<em>x2</em>, <em>y2</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw the line from (<em>x1</em>, <em>y1</em>) to (<em>x2</em>, <em>y2</em>).</p></div></span>
   
 </li>
 
@@ -1373,9 +1247,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw connected lines, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw connected lines, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1397,9 +1269,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw mutiple, unconnected lines (i.e. line segments), where <em>segments</em> is an array of FXSegment instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw mutiple, unconnected lines (i.e. line segments), where <em>segments</em> is an array of FXSegment instances.</p></div></span>
   
 </li>
 
@@ -1421,9 +1291,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw connected lines, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw connected lines, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1445,9 +1313,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a point at (<em>x</em>, <em>y</em>) in the current foreground drawing color.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a point at (<em>x</em>, <em>y</em>) in the current foreground drawing color.</p></div></span>
   
 </li>
 
@@ -1469,9 +1335,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw multiple points, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw multiple points, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1493,9 +1357,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw multiple points, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw multiple points, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1517,9 +1379,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p></div></span>
   
 </li>
 
@@ -1541,9 +1401,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw multiple rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw multiple rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p></div></span>
   
 </li>
 
@@ -1565,9 +1423,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p></div></span>
   
 </li>
 
@@ -1589,9 +1445,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -1613,9 +1467,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled arc (see documentation for <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled arc (see documentation for <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>).</p></div></span>
   
 </li>
 
@@ -1637,9 +1489,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled arcs, where <em>arcs</em> is an array of FXArc instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled arcs, where <em>arcs</em> is an array of FXArc instances.</p></div></span>
   
 </li>
 
@@ -1705,9 +1555,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a filled circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a filled circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p></div></span>
   
 </li>
 
@@ -1729,9 +1577,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1753,9 +1599,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1777,9 +1621,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1801,9 +1643,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1825,9 +1665,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a filled ellipse.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a filled ellipse.</p></div></span>
   
 </li>
 
@@ -1849,9 +1687,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1873,9 +1709,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p></div></span>
   
 </li>
 
@@ -1897,9 +1731,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p></div></span>
   
 </li>
 
@@ -1921,9 +1753,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw filled rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p></div></span>
   
 </li>
 
@@ -1945,9 +1775,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw a filled rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw a filled rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p></div></span>
   
 </li>
 
@@ -1971,9 +1799,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct dummy DC.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct dummy DC.</p></div></span>
   
 </li>
 
@@ -1995,9 +1821,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a color value (i.e. an FXColor) for the pixel at (<em>x</em>, <em>y</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a color value (i.e. an FXColor) for the pixel at (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -2019,9 +1843,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set clip mask to <em>bitmap</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set clip mask to <em>bitmap</em>.</p></div></span>
   
 </li>
 
@@ -2043,9 +1865,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set clip rectangle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set clip rectangle.</p></div></span>
   
 </li>
 
@@ -2067,14 +1887,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set dash pattern and dash offset.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set dash pattern and dash offset.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -2091,9 +1910,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct dummy DC</p>
-
+    <p>Construct dummy DC</p>
 
   </div>
 </div>
@@ -2106,10 +1923,10 @@
       <pre class="lines">
 
 
-199</pre>
+205</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 199</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 205</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_app'>app</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2135,9 +1952,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
-
+    <p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
 
   </div>
 </div>
@@ -2150,12 +1965,12 @@
       <pre class="lines">
 
 
-133
-134
-135</pre>
+139
+140
+141</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 133</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 139</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_app'>app</span>
   <span class='ivar'>@app</span>
@@ -2178,9 +1993,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Background drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Background drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -2193,12 +2006,12 @@
       <pre class="lines">
 
 
-139
-140
-141</pre>
+145
+146
+147</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 139</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 145</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_background'>background</span>
   <span class='ivar'>@background</span>
@@ -2221,9 +2034,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Height of clip rectangle, in pixels [Integer]</p>
-
+    <p>Height of clip rectangle, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -2236,12 +2047,12 @@
       <pre class="lines">
 
 
-193
-194
-195</pre>
+199
+200
+201</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 193</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 199</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipHeight'>clipHeight</span>
   <span class='ivar'>@clipHeight</span>
@@ -2264,9 +2075,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clip rectangle <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span></p>
-
+    <p>Clip rectangle <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span></p>
 
   </div>
 </div>
@@ -2279,12 +2088,12 @@
       <pre class="lines">
 
 
-181
-182
-183</pre>
+187
+188
+189</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 181</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 187</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipRectangle'>clipRectangle</span>
   <span class='ivar'>@clipRectangle</span>
@@ -2307,9 +2116,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clip region <span class='object_link'><a href="FXRegion.html" title="Fox::FXRegion (class)">Fox::FXRegion</a></span></p>
-
+    <p>Clip region <span class='object_link'><a href="FXRegion.html" title="Fox::FXRegion (class)">Fox::FXRegion</a></span></p>
 
   </div>
 </div>
@@ -2322,12 +2129,12 @@
       <pre class="lines">
 
 
-178
-179
-180</pre>
+184
+185
+186</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 178</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 184</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipRegion='>clipRegion=</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='ivar'>@clipRegion</span> <span class='op'>=</span> <span class='id identifier rubyid_value'>value</span>
@@ -2350,9 +2157,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Width of clip rectangle, in pixels [Integer]</p>
-
+    <p>Width of clip rectangle, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -2365,12 +2170,12 @@
       <pre class="lines">
 
 
-190
-191
-192</pre>
+196
+197
+198</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 190</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 196</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipWidth'>clipWidth</span>
   <span class='ivar'>@clipWidth</span>
@@ -2393,9 +2198,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>X-coordinate of clip rectangle [Integer]</p>
-
+    <p>X-coordinate of clip rectangle [Integer]</p>
 
   </div>
 </div>
@@ -2408,12 +2211,12 @@
       <pre class="lines">
 
 
-184
-185
-186</pre>
+190
+191
+192</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 184</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 190</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipX'>clipX</span>
   <span class='ivar'>@clipX</span>
@@ -2436,9 +2239,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Y-coordinate of clip rectangle [Integer]</p>
-
+    <p>Y-coordinate of clip rectangle [Integer]</p>
 
   </div>
 </div>
@@ -2451,12 +2252,12 @@
       <pre class="lines">
 
 
-187
-188
-189</pre>
+193
+194
+195</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 187</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 193</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipY'>clipY</span>
   <span class='ivar'>@clipY</span>
@@ -2479,9 +2280,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Dash length [Integer]</p>
-
+    <p>Dash length [Integer]</p>
 
   </div>
 </div>
@@ -2494,12 +2293,12 @@
       <pre class="lines">
 
 
-148
-149
-150</pre>
+154
+155
+156</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 148</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 154</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dashLength'>dashLength</span>
   <span class='ivar'>@dashLength</span>
@@ -2522,9 +2321,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Dash offset [Integer]</p>
-
+    <p>Dash offset [Integer]</p>
 
   </div>
 </div>
@@ -2537,12 +2334,12 @@
       <pre class="lines">
 
 
-145
-146
-147</pre>
+151
+152
+153</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 145</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 151</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dashOffset'>dashOffset</span>
   <span class='ivar'>@dashOffset</span>
@@ -2565,9 +2362,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Dash pattern [String]</p>
-
+    <p>Dash pattern [String]</p>
 
   </div>
 </div>
@@ -2580,12 +2375,12 @@
       <pre class="lines">
 
 
-142
-143
-144</pre>
+148
+149
+150</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 142</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 148</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dashPattern'>dashPattern</span>
   <span class='ivar'>@dashPattern</span>
@@ -2608,9 +2403,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill rule, one of <code>RULE_EVEN_ODD</code> or <code>RULE_WINDING</code> [Integer]</p>
-
+    <p>Fill rule, one of <code>RULE_EVEN_ODD</code> or <code>RULE_WINDING</code> [Integer]</p>
 
   </div>
 </div>
@@ -2623,12 +2416,12 @@
       <pre class="lines">
 
 
-166
-167
-168</pre>
+172
+173
+174</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 166</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 172</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRule'>fillRule</span>
   <span class='ivar'>@fillRule</span>
@@ -2651,9 +2444,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill style, one of <code>FILL_SOLID</code>, <code>FILL_TILED</code>, <code>FILL_STIPPLED</code> or <code>FILL_OPAQUESTIPPLED</code> [Integer]</p>
-
+    <p>Fill style, one of <code>FILL_SOLID</code>, <code>FILL_TILED</code>, <code>FILL_STIPPLED</code> or <code>FILL_OPAQUESTIPPLED</code> [Integer]</p>
 
   </div>
 </div>
@@ -2666,12 +2457,12 @@
       <pre class="lines">
 
 
-163
-164
-165</pre>
+169
+170
+171</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 163</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 169</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillStyle'>fillStyle</span>
   <span class='ivar'>@fillStyle</span>
@@ -2694,9 +2485,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Font to draw text with <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Font to draw text with <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -2709,12 +2498,12 @@
       <pre class="lines">
 
 
-196
-197
-198</pre>
+202
+203
+204</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 196</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 202</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
   <span class='ivar'>@font</span>
@@ -2737,9 +2526,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Foreground drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Foreground drawing color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -2752,12 +2539,12 @@
       <pre class="lines">
 
 
-136
-137
-138</pre>
+142
+143
+144</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 136</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 142</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_foreground'>foreground</span>
   <span class='ivar'>@foreground</span>
@@ -2780,9 +2567,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Raster op function, one of <code>BLT_CLR</code>, <code>BLT_SRC</code>, <code>BLT_DST</code>, etc. (see list above) [Integer]</p>
-
+    <p>Raster op function, one of <code>BLT_CLR</code>, <code>BLT_SRC</code>, <code>BLT_DST</code>, etc. (see list above) [Integer]</p>
 
   </div>
 </div>
@@ -2795,12 +2580,12 @@
       <pre class="lines">
 
 
-169
-170
-171</pre>
+175
+176
+177</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 169</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 175</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_function'>function</span>
   <span class='ivar'>@function</span>
@@ -2823,9 +2608,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Line cap style, one of <code>CAP_NOT_LAST</code>, <code>CAP_BUTT</code>, <code>CAP_ROUND</code> or <code>CAP_PROJECTING</code> [Integer]</p>
-
+    <p>Line cap style, one of <code>CAP_NOT_LAST</code>, <code>CAP_BUTT</code>, <code>CAP_ROUND</code> or <code>CAP_PROJECTING</code> [Integer]</p>
 
   </div>
 </div>
@@ -2838,12 +2621,12 @@
       <pre class="lines">
 
 
-154
-155
-156</pre>
+160
+161
+162</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 154</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 160</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineCap'>lineCap</span>
   <span class='ivar'>@lineCap</span>
@@ -2866,9 +2649,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Line join style, one of <code>JOIN_MITER</code>, <code>JOIN_ROUND</code> or <code>JOIN_BEVEL</code> [Integer]</p>
-
+    <p>Line join style, one of <code>JOIN_MITER</code>, <code>JOIN_ROUND</code> or <code>JOIN_BEVEL</code> [Integer]</p>
 
   </div>
 </div>
@@ -2881,12 +2662,12 @@
       <pre class="lines">
 
 
-157
-158
-159</pre>
+163
+164
+165</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 157</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 163</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineJoin'>lineJoin</span>
   <span class='ivar'>@lineJoin</span>
@@ -2909,9 +2690,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Line style, one of <code>LINE_SOLID</code>, <code>LINE_ONOFF_DASH</code> or <code>LINE_DOUBLE_DASH</code> [Integer]</p>
-
+    <p>Line style, one of <code>LINE_SOLID</code>, <code>LINE_ONOFF_DASH</code> or <code>LINE_DOUBLE_DASH</code> [Integer]</p>
 
   </div>
 </div>
@@ -2924,12 +2703,12 @@
       <pre class="lines">
 
 
-160
-161
-162</pre>
+166
+167
+168</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 160</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 166</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineStyle'>lineStyle</span>
   <span class='ivar'>@lineStyle</span>
@@ -2952,9 +2731,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Line width; a line width of zero means thinnest and fastest possible [Integer]</p>
-
+    <p>Line width; a line width of zero means thinnest and fastest possible [Integer]</p>
 
   </div>
 </div>
@@ -2967,12 +2744,12 @@
       <pre class="lines">
 
 
-151
-152
-153</pre>
+157
+158
+159</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 151</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 157</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineWidth'>lineWidth</span>
   <span class='ivar'>@lineWidth</span>
@@ -2995,9 +2772,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Stipple pattern [FXBitmap or Integer]</p>
-
+    <p>Stipple pattern [FXBitmap or Integer]</p>
 
   </div>
 </div>
@@ -3010,12 +2785,12 @@
       <pre class="lines">
 
 
-175
-176
-177</pre>
+181
+182
+183</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 175</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 181</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_stipple'>stipple</span>
   <span class='ivar'>@stipple</span>
@@ -3038,9 +2813,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Tile image <span class='object_link'><a href="FXImage.html" title="Fox::FXImage (class)">Fox::FXImage</a></span></p>
-
+    <p>Tile image <span class='object_link'><a href="FXImage.html" title="Fox::FXImage (class)">Fox::FXImage</a></span></p>
 
   </div>
 </div>
@@ -3053,12 +2826,12 @@
       <pre class="lines">
 
 
-172
-173
-174</pre>
+178
+179
+180</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 172</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 178</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tile'>tile</span>
   <span class='ivar'>@tile</span>
@@ -3086,9 +2859,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clear clip mask.</p>
-
+    <p>Clear clip mask.</p>
 
   </div>
 </div>
@@ -3101,10 +2872,10 @@
       <pre class="lines">
 
 
-703</pre>
+709</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 703</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 709</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearClipMask'>clearClipMask</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3123,9 +2894,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clear clipping.</p>
-
+    <p>Clear clipping.</p>
 
   </div>
 </div>
@@ -3138,10 +2907,10 @@
       <pre class="lines">
 
 
-685</pre>
+691</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 685</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 691</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearClipRectangle'>clearClipRectangle</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3160,15 +2929,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When you call <span class='object_link'><a href="#clipChildren-instance_method" title="Fox::FXDC#clipChildren (method)">#clipChildren</a></span> with the argument <code>true</code>, anything that you draw into this window will be clipped by its child windows. In other words, the child windows “obscure” the parent window. This is the default behavior. If you call <span class='object_link'><a href="#clipChildren-instance_method" title="Fox::FXDC#clipChildren (method)">#clipChildren</a></span> with <code>false</code>, anything that you draw into this window will be visible in its child windows (i.e. the drawing will <strong>not</strong> be clipped).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>yes</code></dt>
-<dd>
-<p>if <code>true</code>, drawing is clipped against child windows [Boolean]</p>
-</dd></dl>
-
+    <p>When you call <span class='object_link'><a href="#clipChildren-instance_method" title="Fox::FXDC#clipChildren (method)">#clipChildren</a></span> with the argument <code>true</code>, anything that you
+draw into this window will be clipped by its child windows. In other words,
+the child windows &quot;obscure&quot; the parent window. This is the default behavior.
+If you call <span class='object_link'><a href="#clipChildren-instance_method" title="Fox::FXDC#clipChildren (method)">#clipChildren</a></span> with <code>false</code>, anything that you draw into this
+window will be visible in its child windows (i.e. the drawing will <em>not</em>
+be clipped).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>yes</code></dt>
+<dd><p>if <code>true</code>, drawing is clipped against child windows [Boolean]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3181,10 +2952,10 @@
       <pre class="lines">
 
 
-717</pre>
+723</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 717</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 723</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipChildren'>clipChildren</span><span class='lparen'>(</span><span class='id identifier rubyid_yes'>yes</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3203,32 +2974,29 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw an arc. The argument <em>start</em> specifies the start of the arc relative to the three-o’clock position from the center, in units of degrees*64. The argument <em>extent</em> specifies the path and extent of the arc, relative to the start of the arc (also in units of degrees*64). The arguments <em>x</em>, <em>y</em>, <em>w</em>, and <em>h</em> specify the bounding rectangle of the arc.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>w</code></dt>
-<dd>
-<p>width of the bounding rectangle, in pixels [Integer]</p>
-</dd><dt><code>h</code></dt>
-<dd>
-<p>height of the bounding rectangle, in pixels [Integer]</p>
-</dd><dt><code>start</code></dt>
-<dd>
-<p>starting angle of the arc, in 64ths of a degree [Integer]</p>
-</dd><dt><code>extent</code></dt>
-<dd>
-<p>the path and extent of the arc, relative to the start of the arc (in 64ths of a degree) [Integer]</p>
-</dd></dl>
-
+    <p>Draw an arc.
+The argument <em>start</em> specifies the start of the arc relative to
+the three-o'clock position from the center, in units of degrees<em>64.
+The argument <em>extent</em> specifies the path and extent of the arc,
+relative to the start of the arc (also in units of degrees</em>64).
+The arguments <em>x</em>, <em>y</em>, <em>w</em>, and <em>h</em> specify the bounding rectangle
+of the arc.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><tt>x</tt></dt>
+<dd><p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>y</tt></dt>
+<dd><p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>w</tt></dt>
+<dd><p>width of the bounding rectangle, in pixels [Integer]</p></dd>
+<dt><tt>h</tt></dt>
+<dd><p>height of the bounding rectangle, in pixels [Integer]</p></dd>
+<dt><tt>start</tt></dt>
+<dd><p>starting angle of the arc, in 64ths of a degree [Integer]</p></dd>
+<dt><tt>extent</tt></dt>
+<dd><p>the path and extent of the arc, relative to the start of the arc (in 64ths of a degree) [Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawArcs-instance_method" title="Fox::FXDC#drawArcs (method)">#drawArcs</a></span>, <span class='object_link'><a href="#fillArc-instance_method" title="Fox::FXDC#fillArc (method)">#fillArc</a></span> and <span class='object_link'><a href="#fillArcs-instance_method" title="Fox::FXDC#fillArcs (method)">#fillArcs</a></span>.</p>
-
 
   </div>
 </div>
@@ -3241,10 +3009,10 @@
       <pre class="lines">
 
 
-358</pre>
+364</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 358</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 364</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawArc'>drawArc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_start'>start</span><span class='comma'>,</span> <span class='id identifier rubyid_extent'>extent</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3263,17 +3031,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw arcs, where <em>arcs</em> is an array of FXArc instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>arcs</code></dt>
-<dd>
-<p>an array of FXArc instances [Array]</p>
-</dd></dl>
-
+    <p>Draw arcs, where <em>arcs</em> is an array of FXArc instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>arcs</code></dt>
+<dd><p>an array of FXArc instances [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>, <span class='object_link'><a href="#fillArc-instance_method" title="Fox::FXDC#fillArc (method)">#fillArc</a></span> and <span class='object_link'><a href="#fillArcs-instance_method" title="Fox::FXDC#fillArcs (method)">#fillArcs</a></span>.</p>
-
 
   </div>
 </div>
@@ -3286,10 +3050,10 @@
       <pre class="lines">
 
 
-369</pre>
+375</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 369</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 375</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawArcs'>drawArcs</span><span class='lparen'>(</span><span class='id identifier rubyid_arcs'>arcs</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3308,39 +3072,29 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Copy some rectangular area from <em>source</em> into the drawable attached to this device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>source</code></dt>
-<dd>
-<p>the source drawable from which to copy <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">Fox::FXDrawable</a></span></p>
-</dd><dt><code>sx</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner of the source rectangle [Integer]</p>
-</dd><dt><code>sy</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner of the source rectangle [Integer]</p>
-</dd><dt><code>sw</code></dt>
-<dd>
-<p>width of the source rectangle, in pixels [Integer]</p>
-</dd><dt><code>sh</code></dt>
-<dd>
-<p>height of the source rectangle, in pixels [Integer]</p>
-</dd><dt><code>dx</code></dt>
-<dd>
-<p>x-coordinate of the the destination point in this drawable [Integer]</p>
-</dd><dt><code>dy</code></dt>
-<dd>
-<p>y-coordinate of the the destination point in this drawable [Integer]</p>
-</dd><dt><code>dw</code></dt>
-<dd>
-<p>destination width, in pixels [Integer]</p>
-</dd><dt><code>dh</code></dt>
-<dd>
-<p>destination height, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Copy some rectangular area from <em>source</em> into the drawable attached to this
+device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>source</code></dt>
+<dd><p>the source drawable from which to copy <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">Fox::FXDrawable</a></span></p></dd>
+<dt><code>sx</code></dt>
+<dd><p>x-coordinate of the upper left corner of the source rectangle [Integer]</p></dd>
+<dt><code>sy</code></dt>
+<dd><p>y-coordinate of the upper left corner of the source rectangle [Integer]</p></dd>
+<dt><code>sw</code></dt>
+<dd><p>width of the source rectangle, in pixels [Integer]</p></dd>
+<dt><code>sh</code></dt>
+<dd><p>height of the source rectangle, in pixels [Integer]</p></dd>
+<dt><code>dx</code></dt>
+<dd><p>x-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>y-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dw</code></dt>
+<dd><p>destination width, in pixels [Integer]</p></dd>
+<dt><code>dh</code></dt>
+<dd><p>destination height, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3353,10 +3107,10 @@
       <pre class="lines">
 
 
-541</pre>
+547</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 541</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 547</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawArea'>drawArea</span><span class='lparen'>(</span><span class='id identifier rubyid_source'>source</span><span class='comma'>,</span> <span class='id identifier rubyid_sx'>sx</span><span class='comma'>,</span> <span class='id identifier rubyid_sy'>sy</span><span class='comma'>,</span> <span class='id identifier rubyid_sw'>sw</span><span class='comma'>,</span> <span class='id identifier rubyid_sh'>sh</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3375,21 +3129,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw <em>bitmap</em> into the drawable attached to this device context.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>bitmap</code></dt>
-<dd>
-<p>bitmap to draw <span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">Fox::FXBitmap</a></span></p>
-</dd><dt><code>dx</code></dt>
-<dd>
-<p>x-coordinate of the the destination point in this drawable [Integer]</p>
-</dd><dt><code>dy</code></dt>
-<dd>
-<p>y-coordinate of the the destination point in this drawable [Integer]</p>
-</dd></dl>
-
+    <p>Draw <em>bitmap</em> into the drawable attached to this device context.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>bitmap</code></dt>
+<dd><p>bitmap to draw <span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">Fox::FXBitmap</a></span></p></dd>
+<dt><code>dx</code></dt>
+<dd><p>x-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>y-coordinate of the the destination point in this drawable [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3402,10 +3151,10 @@
       <pre class="lines">
 
 
-581</pre>
+587</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 581</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 587</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawBitmap'>drawBitmap</span><span class='lparen'>(</span><span class='id identifier rubyid_bitmap'>bitmap</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3424,15 +3173,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p>
-
-<h3 id="parameters">Parameters:</h3>
-
-<p><code>x</code>::	x-coordinate of the circle’s center [Integer] <code>y</code>::	y-coordinate of the circle’s center [Integer] <code>r</code>::	radius of the circle, in pixels [Integer]</p>
-
+    <p>Draw a circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the circle's center [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the circle's center [Integer]</p></dd>
+<dt><code>r</code></dt>
+<dd><p>radius of the circle, in pixels [Integer]</p></dd>
+</dl>
 <p>See also #fillCircle.</p>
-
 
   </div>
 </div>
@@ -3445,12 +3196,12 @@
       <pre class="lines">
 
 
-608
-609
-610</pre>
+677
+678
+679</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 608</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 677</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawCircle'>drawCircle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_r'>r</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_drawArc'>drawArc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='op'>-</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>-</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='int'>2</span><span class='op'>*</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='int'>2</span><span class='op'>*</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>360</span><span class='op'>*</span><span class='int'>64</span><span class='rparen'>)</span>
@@ -3471,9 +3222,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw an ellipse.</p>
-
+    <p>Draw an ellipse.</p>
 
   </div>
 </div>
@@ -3486,10 +3235,10 @@
       <pre class="lines">
 
 
-374</pre>
+380</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 374</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 380</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawEllipse'>drawEllipse</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3508,24 +3257,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw focus rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>width of the rectangle, in pixels [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>height of the rectangle, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Draw focus rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>width of the rectangle, in pixels [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>height of the rectangle, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3538,10 +3281,10 @@
       <pre class="lines">
 
 
-525</pre>
+531</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 525</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 531</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawFocusRectangle'>drawFocusRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3560,27 +3303,20 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw hashed box with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>width of the box, in pixels [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>height of the box, in pixels [Integer]</p>
-</dd><dt><code>b</code></dt>
-<dd>
-<p>border width, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Draw hashed box with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>width of the box, in pixels [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>height of the box, in pixels [Integer]</p></dd>
+<dt><code>b</code></dt>
+<dd><p>border width, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3593,10 +3329,10 @@
       <pre class="lines">
 
 
-513</pre>
+519</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 513</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 519</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawHashBox'>drawHashBox</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='op'>=</span><span class='int'>1</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3615,21 +3351,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw <em>icon</em> into the drawable attached to this device context.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>icon</code></dt>
-<dd>
-<p>icon to draw <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
-</dd><dt><code>dx</code></dt>
-<dd>
-<p>x-coordinate of the the destination point in this drawable [Integer]</p>
-</dd><dt><code>dy</code></dt>
-<dd>
-<p>y-coordinate of the the destination point in this drawable [Integer]</p>
-</dd></dl>
-
+    <p>Draw <em>icon</em> into the drawable attached to this device context.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>icon</code></dt>
+<dd><p>icon to draw <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p></dd>
+<dt><code>dx</code></dt>
+<dd><p>x-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>y-coordinate of the the destination point in this drawable [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3642,10 +3373,10 @@
       <pre class="lines">
 
 
-592</pre>
+598</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 592</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 598</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawIcon'>drawIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3664,21 +3395,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a shaded version of an icon into the drawable attached to this device context. This is typically used for drawing disabled labels and buttons.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>icon</code></dt>
-<dd>
-<p>icon to draw <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
-</dd><dt><code>dx</code></dt>
-<dd>
-<p>x-coordinate of the the destination point in this drawable [Integer]</p>
-</dd><dt><code>dy</code></dt>
-<dd>
-<p>y-coordinate of the the destination point in this drawable [Integer]</p>
-</dd></dl>
-
+    <p>Draw a shaded version of an icon into the drawable attached to this device context.
+This is typically used for drawing disabled labels and buttons.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>icon</code></dt>
+<dd><p>icon to draw <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p></dd>
+<dt><code>dx</code></dt>
+<dd><p>x-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>y-coordinate of the the destination point in this drawable [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3691,10 +3418,10 @@
       <pre class="lines">
 
 
-604</pre>
+610</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 604</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 610</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawIconShaded'>drawIconShaded</span><span class='lparen'>(</span><span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3713,21 +3440,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a sunken version of an icon into the drawable attached to this device context.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>icon</code></dt>
-<dd>
-<p>icon to draw <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
-</dd><dt><code>dx</code></dt>
-<dd>
-<p>x-coordinate of the the destination point in this drawable [Integer]</p>
-</dd><dt><code>dy</code></dt>
-<dd>
-<p>y-coordinate of the the destination point in this drawable [Integer]</p>
-</dd></dl>
-
+    <p>Draw a sunken version of an icon into the drawable attached to this device context.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>icon</code></dt>
+<dd><p>icon to draw <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p></dd>
+<dt><code>dx</code></dt>
+<dd><p>x-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>y-coordinate of the the destination point in this drawable [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3740,10 +3462,10 @@
       <pre class="lines">
 
 
-615</pre>
+621</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 615</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 621</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawIconSunken'>drawIconSunken</span><span class='lparen'>(</span><span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3762,21 +3484,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw <em>image</em> into the drawable attached to this device context.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>image</code></dt>
-<dd>
-<p>image to draw <span class='object_link'><a href="FXImage.html" title="Fox::FXImage (class)">Fox::FXImage</a></span></p>
-</dd><dt><code>dx</code></dt>
-<dd>
-<p>x-coordinate of the the destination point in this drawable [Integer]</p>
-</dd><dt><code>dy</code></dt>
-<dd>
-<p>y-coordinate of the the destination point in this drawable [Integer]</p>
-</dd></dl>
-
+    <p>Draw <em>image</em> into the drawable attached to this device context.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>image</code></dt>
+<dd><p>image to draw <span class='object_link'><a href="FXImage.html" title="Fox::FXImage (class)">Fox::FXImage</a></span></p></dd>
+<dt><code>dx</code></dt>
+<dd><p>x-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>y-coordinate of the the destination point in this drawable [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3789,10 +3506,10 @@
       <pre class="lines">
 
 
-570</pre>
+576</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 570</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 576</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawImage'>drawImage</span><span class='lparen'>(</span><span class='id identifier rubyid_image'>image</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3811,23 +3528,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>string</code></dt>
-<dd>
-<p>the text string to draw [String]</p>
-</dd></dl>
-
+    <p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>string</code></dt>
+<dd><p>the text string to draw [String]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawText-instance_method" title="Fox::FXDC#drawText (method)">#drawText</a></span>.</p>
-
 
   </div>
 </div>
@@ -3840,10 +3551,10 @@
       <pre class="lines">
 
 
-641</pre>
+647</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 641</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 647</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawImageText'>drawImageText</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3862,26 +3573,19 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw the line from (<em>x1</em>, <em>y1</em>) to (<em>x2</em>, <em>y2</em>).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>x1</code></dt>
-<dd>
-<p>x-coordinate of the starting point [Integer]</p>
-</dd><dt><code>y1</code></dt>
-<dd>
-<p>y-coordinate of the starting point [Integer]</p>
-</dd><dt><code>x2</code></dt>
-<dd>
-<p>x-coordinate of the ending point [Integer]</p>
-</dd><dt><code>y2</code></dt>
-<dd>
-<p>y-coordinate of the ending point [Integer]</p>
-</dd></dl>
-
+    <p>Draw the line from (<em>x1</em>, <em>y1</em>) to (<em>x2</em>, <em>y2</em>).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><tt>x1</tt></dt>
+<dd><p>x-coordinate of the starting point [Integer]</p></dd>
+<dt><tt>y1</tt></dt>
+<dd><p>y-coordinate of the starting point [Integer]</p></dd>
+<dt><tt>x2</tt></dt>
+<dd><p>x-coordinate of the ending point [Integer]</p></dd>
+<dt><tt>y2</tt></dt>
+<dd><p>y-coordinate of the ending point [Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawLines-instance_method" title="Fox::FXDC#drawLines (method)">#drawLines</a></span> and <span class='object_link'><a href="#drawLinesRel-instance_method" title="Fox::FXDC#drawLinesRel (method)">#drawLinesRel</a></span>.</p>
-
 
   </div>
 </div>
@@ -3894,10 +3598,10 @@
       <pre class="lines">
 
 
-260</pre>
+266</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 260</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 266</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLine'>drawLine</span><span class='lparen'>(</span><span class='id identifier rubyid_x1'>x1</span><span class='comma'>,</span> <span class='id identifier rubyid_y1'>y1</span><span class='comma'>,</span> <span class='id identifier rubyid_x2'>x2</span><span class='comma'>,</span> <span class='id identifier rubyid_y2'>y2</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3916,17 +3620,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw connected lines, where <em>points</em> is an array of FXPoint instances. The number of lines drawn is equal to the size of the <em>points</em> array minus one. Treats all points’ coordinates as relative to the origin.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>array of FXPoint instances that defines all points on the line [Array]</p>
-</dd></dl>
-
+    <p>Draw connected lines, where <em>points</em> is an array of FXPoint instances.
+The number of lines drawn is equal to the size of the <em>points</em>
+array minus one.
+Treats all points' coordinates as relative to the origin.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>array of FXPoint instances that defines all points on the line [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawLine-instance_method" title="Fox::FXDC#drawLine (method)">#drawLine</a></span> and <span class='object_link'><a href="#drawLinesRel-instance_method" title="Fox::FXDC#drawLinesRel (method)">#drawLinesRel</a></span>.</p>
-
 
   </div>
 </div>
@@ -3939,10 +3642,10 @@
       <pre class="lines">
 
 
-274</pre>
+280</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 274</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 280</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLines'>drawLines</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3961,15 +3664,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw mutiple, unconnected lines (i.e. line segments), where <em>segments</em> is an array of FXSegment instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>segments</code></dt>
-<dd>
-<p>an array of FXSegment instances [Array]</p>
-</dd></dl>
-
+    <p>Draw mutiple, unconnected lines (i.e. line segments), where <em>segments</em> is
+an array of FXSegment instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>segments</code></dt>
+<dd><p>an array of FXSegment instances [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -3982,10 +3683,10 @@
       <pre class="lines">
 
 
-299</pre>
+305</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 299</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 305</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLineSegments'>drawLineSegments</span><span class='lparen'>(</span><span class='id identifier rubyid_segments'>segments</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4004,17 +3705,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw connected lines, where <em>points</em> is an array of FXPoint instances. The number of lines drawn is equal to the size of the <em>points</em> array minus one. Treats each point’s coordinates (after the first) as relative to the previous point.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>array of FXPoint instances that defines all points on the line [Array]</p>
-</dd></dl>
-
+    <p>Draw connected lines, where <em>points</em> is an array of FXPoint instances.
+The number of lines drawn is equal to the size of the <em>points</em>
+array minus one.
+Treats each point's coordinates (after the first) as relative to
+the previous point.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>array of FXPoint instances that defines all points on the line [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawLine-instance_method" title="Fox::FXDC#drawLine (method)">#drawLine</a></span> and <span class='object_link'><a href="#drawLines-instance_method" title="Fox::FXDC#drawLines (method)">#drawLines</a></span>.</p>
-
 
   </div>
 </div>
@@ -4027,10 +3728,10 @@
       <pre class="lines">
 
 
-289</pre>
+295</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 289</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 295</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLinesRel'>drawLinesRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4049,20 +3750,15 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a point at (<em>x</em>, <em>y</em>) in the current foreground drawing color.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the point [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the point [Integer]</p>
-</dd></dl>
-
+    <p>Draw a point at (<em>x</em>, <em>y</em>) in the current foreground drawing color.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the point [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the point [Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawPoints-instance_method" title="Fox::FXDC#drawPoints (method)">#drawPoints</a></span> and <span class='object_link'><a href="#drawPointsRel-instance_method" title="Fox::FXDC#drawPointsRel (method)">#drawPointsRel</a></span>.</p>
-
 
   </div>
 </div>
@@ -4075,10 +3771,10 @@
       <pre class="lines">
 
 
-221</pre>
+227</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 221</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 227</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawPoint'>drawPoint</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4097,17 +3793,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw multiple points, where <em>points</em> is an array of FXPoint instances.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw multiple points, where <em>points</em> is an array of FXPoint instances.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>array of FXPoint instances [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawPoint-instance_method" title="Fox::FXDC#drawPoint (method)">#drawPoint</a></span> and <span class='object_link'><a href="#drawPointsRel-instance_method" title="Fox::FXDC#drawPointsRel (method)">#drawPointsRel</a></span>.</p>
-
 
   </div>
 </div>
@@ -4120,10 +3812,10 @@
       <pre class="lines">
 
 
-232</pre>
+238</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 232</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 238</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawPoints'>drawPoints</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4142,17 +3834,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw multiple points, where <em>points</em> is an array of FXPoint instances. Unlike <span class='object_link'><a href="#drawPoints-instance_method" title="Fox::FXDC#drawPoints (method)">#drawPoints</a></span>, where each of the points is drawn relative to the origin, <span class='object_link'><a href="#drawPointsRel-instance_method" title="Fox::FXDC#drawPointsRel (method)">#drawPointsRel</a></span> treats all coordinates after the first as relative to the previous point.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw multiple points, where <em>points</em> is an array of FXPoint instances.
+Unlike <span class='object_link'><a href="#drawPoints-instance_method" title="Fox::FXDC#drawPoints (method)">#drawPoints</a></span>, where each of the points is drawn relative to the
+origin, <span class='object_link'><a href="#drawPointsRel-instance_method" title="Fox::FXDC#drawPointsRel (method)">#drawPointsRel</a></span> treats all coordinates after the first as relative
+to the previous point.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>array of FXPoint instances [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawPoint-instance_method" title="Fox::FXDC#drawPoint (method)">#drawPoint</a></span> and <span class='object_link'><a href="#drawPoints-instance_method" title="Fox::FXDC#drawPoints (method)">#drawPoints</a></span>.</p>
-
 
   </div>
 </div>
@@ -4165,10 +3856,10 @@
       <pre class="lines">
 
 
-246</pre>
+252</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 246</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 252</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawPointsRel'>drawPointsRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4187,26 +3878,19 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of upper-left corner of the rectangle [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of upper-left corner of the rectangle [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>width of the rectangle, in pixels [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>height of the rectangle, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Draw rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of upper-left corner of the rectangle [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of upper-left corner of the rectangle [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>width of the rectangle, in pixels [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>height of the rectangle, in pixels [Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawRectangles-instance_method" title="Fox::FXDC#drawRectangles (method)">#drawRectangles</a></span>, <span class='object_link'><a href="#fillRectangle-instance_method" title="Fox::FXDC#fillRectangle (method)">#fillRectangle</a></span> and <span class='object_link'><a href="#fillRectangles-instance_method" title="Fox::FXDC#fillRectangles (method)">#fillRectangles</a></span>.</p>
-
 
   </div>
 </div>
@@ -4219,10 +3903,10 @@
       <pre class="lines">
 
 
-313</pre>
+319</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 313</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 319</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawRectangle'>drawRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4241,17 +3925,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw multiple rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>rectangles</code></dt>
-<dd>
-<p>an array of FXRectangle instances [Array]</p>
-</dd></dl>
-
+    <p>Draw multiple rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>rectangles</code></dt>
+<dd><p>an array of FXRectangle instances [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawRectangle-instance_method" title="Fox::FXDC#drawRectangle (method)">#drawRectangle</a></span>, <span class='object_link'><a href="#fillRectangle-instance_method" title="Fox::FXDC#fillRectangle (method)">#fillRectangle</a></span> and <span class='object_link'><a href="#fillRectangles-instance_method" title="Fox::FXDC#fillRectangles (method)">#fillRectangles</a></span>.</p>
-
 
   </div>
 </div>
@@ -4264,10 +3944,10 @@
       <pre class="lines">
 
 
-324</pre>
+330</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 324</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 330</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawRectangles'>drawRectangles</span><span class='lparen'>(</span><span class='id identifier rubyid_rectangles'>rectangles</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4286,24 +3966,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>w</code></dt>
-<dd>
-<p>width of the bounding rectangle, in pixels [Integer]</p>
-</dd><dt><code>h</code></dt>
-<dd>
-<p>height of the bounding rectangle, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Draw a rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><tt>x</tt></dt>
+<dd><p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>y</tt></dt>
+<dd><p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>w</tt></dt>
+<dd><p>width of the bounding rectangle, in pixels [Integer]</p></dd>
+<dt><tt>h</tt></dt>
+<dd><p>height of the bounding rectangle, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4316,10 +3990,10 @@
       <pre class="lines">
 
 
-336</pre>
+342</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 336</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 342</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawRoundRectangle'>drawRoundRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_ew'>ew</span><span class='comma'>,</span> <span class='id identifier rubyid_eh'>eh</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4338,23 +4012,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner [Integer]</p>
-</dd><dt><code>string</code></dt>
-<dd>
-<p>the text string to draw [String]</p>
-</dd></dl>
-
+    <p>Draw <em>string</em> at position (<em>x</em>, <em>y</em>).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the upper left corner [Integer]</p></dd>
+<dt><code>string</code></dt>
+<dd><p>the text string to draw [String]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawImageText-instance_method" title="Fox::FXDC#drawImageText (method)">#drawImageText</a></span>.</p>
-
 
   </div>
 </div>
@@ -4367,10 +4035,10 @@
       <pre class="lines">
 
 
-628</pre>
+634</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 628</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 634</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawText'>drawText</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4389,32 +4057,23 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled arc (see documentation for <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>w</code></dt>
-<dd>
-<p>width of the bounding rectangle, in pixels [Integer]</p>
-</dd><dt><code>h</code></dt>
-<dd>
-<p>height of the bounding rectangle, in pixels [Integer]</p>
-</dd><dt><code>start</code></dt>
-<dd>
-<p>starting angle of the arc, in 64ths of a degree [Integer]</p>
-</dd><dt><code>extent</code></dt>
-<dd>
-<p>the path and extent of the arc, relative to the start of the arc (in 64ths of a degree) [Integer]</p>
-</dd></dl>
-
+    <p>Draw filled arc (see documentation for <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><tt>x</tt></dt>
+<dd><p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>y</tt></dt>
+<dd><p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>w</tt></dt>
+<dd><p>width of the bounding rectangle, in pixels [Integer]</p></dd>
+<dt><tt>h</tt></dt>
+<dd><p>height of the bounding rectangle, in pixels [Integer]</p></dd>
+<dt><tt>start</tt></dt>
+<dd><p>starting angle of the arc, in 64ths of a degree [Integer]</p></dd>
+<dt><tt>extent</tt></dt>
+<dd><p>the path and extent of the arc, relative to the start of the arc (in 64ths of a degree) [Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>, <span class='object_link'><a href="#drawArcs-instance_method" title="Fox::FXDC#drawArcs (method)">#drawArcs</a></span> and <span class='object_link'><a href="#fillArcs-instance_method" title="Fox::FXDC#fillArcs (method)">#fillArcs</a></span>.</p>
-
 
   </div>
 </div>
@@ -4427,10 +4086,10 @@
       <pre class="lines">
 
 
-430</pre>
+436</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 430</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 436</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillArc'>fillArc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_start'>start</span><span class='comma'>,</span> <span class='id identifier rubyid_extent'>extent</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4449,17 +4108,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled arcs, where <em>arcs</em> is an array of FXArc instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>arcs</code></dt>
-<dd>
-<p>an array of FXArc instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled arcs, where <em>arcs</em> is an array of FXArc instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>arcs</code></dt>
+<dd><p>an array of FXArc instances [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>, <span class='object_link'><a href="#drawArcs-instance_method" title="Fox::FXDC#drawArcs (method)">#drawArcs</a></span> and <span class='object_link'><a href="#fillArc-instance_method" title="Fox::FXDC#fillArc (method)">#fillArc</a></span>.</p>
-
 
   </div>
 </div>
@@ -4472,10 +4127,10 @@
       <pre class="lines">
 
 
-441</pre>
+447</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 441</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 447</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillArcs'>fillArcs</span><span class='lparen'>(</span><span class='id identifier rubyid_arcs'>arcs</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4498,10 +4153,10 @@
       <pre class="lines">
 
 
-413</pre>
+419</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 413</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 419</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillChord'>fillChord</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_ang1'>ang1</span><span class='comma'>,</span> <span class='id identifier rubyid_ang2'>ang2</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4524,10 +4179,10 @@
       <pre class="lines">
 
 
-414</pre>
+420</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 414</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 420</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillChords'>fillChords</span><span class='lparen'>(</span><span class='id identifier rubyid_chords'>chords</span><span class='comma'>,</span> <span class='id identifier rubyid_nchords'>nchords</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4546,15 +4201,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a filled circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p>
-
-<h3 id="parameters">Parameters:</h3>
-
-<p><code>x</code>::	x-coordinate of the circle’s center [Integer] <code>y</code>::	y-coordinate of the circle’s center [Integer] <code>r</code>::	radius of the circle, in pixels [Integer]</p>
-
+    <p>Draw a filled circle centered at (<em>x</em>, <em>y</em>), with specified radius.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the circle's center [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the circle's center [Integer]</p></dd>
+<dt><code>r</code></dt>
+<dd><p>radius of the circle, in pixels [Integer]</p></dd>
+</dl>
 <p>See also #drawCircle.</p>
-
 
   </div>
 </div>
@@ -4567,12 +4224,12 @@
       <pre class="lines">
 
 
-623
-624
-625</pre>
+692
+693
+694</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 623</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 692</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillCircle'>fillCircle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_r'>r</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_fillArc'>fillArc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='op'>-</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>-</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='int'>2</span><span class='op'>*</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='int'>2</span><span class='op'>*</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>360</span><span class='op'>*</span><span class='int'>64</span><span class='rparen'>)</span>
@@ -4593,15 +4250,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>an array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>an array of FXPoint instances [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4614,10 +4268,10 @@
       <pre class="lines">
 
 
-473</pre>
+479</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 473</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 479</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillComplexPolygon'>fillComplexPolygon</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4636,15 +4290,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>an array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>an array of FXPoint instances [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4657,10 +4308,10 @@
       <pre class="lines">
 
 
-500</pre>
+506</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 500</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 506</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillComplexPolygonRel'>fillComplexPolygonRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4679,15 +4330,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>an array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>an array of FXPoint instances [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4700,10 +4348,10 @@
       <pre class="lines">
 
 
-464</pre>
+470</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 464</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 470</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillConcavePolygon'>fillConcavePolygon</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4722,15 +4370,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>an array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>an array of FXPoint instances [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4743,10 +4388,10 @@
       <pre class="lines">
 
 
-491</pre>
+497</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 491</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 497</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillConcavePolygonRel'>fillConcavePolygonRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4765,9 +4410,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a filled ellipse.</p>
-
+    <p>Draw a filled ellipse.</p>
 
   </div>
 </div>
@@ -4780,10 +4423,10 @@
       <pre class="lines">
 
 
-446</pre>
+452</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 446</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 452</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillEllipse'>fillEllipse</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4802,15 +4445,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>an array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled polygon, where <em>points</em> is an array of FXPoint instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>an array of FXPoint instances [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4823,10 +4463,10 @@
       <pre class="lines">
 
 
-455</pre>
+461</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 455</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 461</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillPolygon'>fillPolygon</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4845,15 +4485,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>points</code></dt>
-<dd>
-<p>an array of FXPoint instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled polygon with relative points, where <em>points</em> is an array of FXPoint instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>points</code></dt>
+<dd><p>an array of FXPoint instances [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -4866,10 +4503,10 @@
       <pre class="lines">
 
 
-482</pre>
+488</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 482</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 488</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillPolygonRel'>fillPolygonRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4888,26 +4525,19 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner of the rectangle [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner of the rectangle [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>width of the rectangle, in pixels [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>height of the rectangle, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Draw filled rectangle with upper-left corner at (<em>x</em>, <em>y</em>) and with width and height (<em>w</em>, <em>h</em>).</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the upper left corner of the rectangle [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the upper left corner of the rectangle [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>width of the rectangle, in pixels [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>height of the rectangle, in pixels [Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawRectangle-instance_method" title="Fox::FXDC#drawRectangle (method)">#drawRectangle</a></span>, <span class='object_link'><a href="#drawRectangles-instance_method" title="Fox::FXDC#drawRectangles (method)">#drawRectangles</a></span> and <span class='object_link'><a href="#fillRectangles-instance_method" title="Fox::FXDC#fillRectangles (method)">#fillRectangles</a></span>.</p>
-
 
   </div>
 </div>
@@ -4920,10 +4550,10 @@
       <pre class="lines">
 
 
-388</pre>
+394</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 388</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 394</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRectangle'>fillRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4942,17 +4572,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw filled rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>rectangles</code></dt>
-<dd>
-<p>an array of FXRectangle instances [Array]</p>
-</dd></dl>
-
+    <p>Draw filled rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>rectangles</code></dt>
+<dd><p>an array of FXRectangle instances [Array]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#drawRectangle-instance_method" title="Fox::FXDC#drawRectangle (method)">#drawRectangle</a></span>, <span class='object_link'><a href="#drawRectangles-instance_method" title="Fox::FXDC#drawRectangles (method)">#drawRectangles</a></span> and <span class='object_link'><a href="#fillRectangle-instance_method" title="Fox::FXDC#fillRectangle (method)">#fillRectangle</a></span>.</p>
-
 
   </div>
 </div>
@@ -4965,10 +4591,10 @@
       <pre class="lines">
 
 
-399</pre>
+405</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 399</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 405</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRectangles'>fillRectangles</span><span class='lparen'>(</span><span class='id identifier rubyid_rectangles'>rectangles</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4987,24 +4613,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw a filled rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p>
-</dd><dt><code>w</code></dt>
-<dd>
-<p>width of the bounding rectangle, in pixels [Integer]</p>
-</dd><dt><code>h</code></dt>
-<dd>
-<p>height of the bounding rectangle, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Draw a filled rounded rectangle with ellipse width <em>ew</em> and ellipse height <em>eh</em>.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><tt>x</tt></dt>
+<dd><p>x-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>y</tt></dt>
+<dd><p>y-coordinate of the upper left corner of the bounding rectangle [Integer]</p></dd>
+<dt><tt>w</tt></dt>
+<dd><p>width of the bounding rectangle, in pixels [Integer]</p></dd>
+<dt><tt>h</tt></dt>
+<dd><p>height of the bounding rectangle, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -5017,10 +4637,10 @@
       <pre class="lines">
 
 
-411</pre>
+417</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 411</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 417</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRoundRectangle'>fillRoundRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_ew'>ew</span><span class='comma'>,</span> <span class='id identifier rubyid_eh'>eh</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5039,18 +4659,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a color value (i.e. an FXColor) for the pixel at (<em>x</em>, <em>y</em>).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the pixel of interest [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the pixel of interest [Integer]</p>
-</dd></dl>
-
+    <p>Returns a color value (i.e. an FXColor) for the pixel at (<em>x</em>, <em>y</em>).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the pixel of interest [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the pixel of interest [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -5063,10 +4679,10 @@
       <pre class="lines">
 
 
-209</pre>
+215</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 209</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 215</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readPixel'>readPixel</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5085,23 +4701,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set clip mask to <em>bitmap</em>.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>bitmap</code></dt>
-<dd>
-<p>a bitmap to use for clipping <span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">Fox::FXBitmap</a></span></p>
-</dd><dt><code>dx</code></dt>
-<dd><dl class="rdoc-list label-list"><dt>Integer</dt>
-<dd></dd></dl>
-</dd><dt><code>dy</code></dt>
-<dd><dl class="rdoc-list label-list"><dt>Integer</dt>
-<dd></dd></dl>
-</dd></dl>
-
+    <p>Set clip mask to <em>bitmap</em>.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>bitmap</code></dt>
+<dd><p>a bitmap to use for clipping <span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">Fox::FXBitmap</a></span></p></dd>
+<dt><code>dx</code></dt>
+<dd><p>[Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>[Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#setClipRectangle-instance_method" title="Fox::FXDC#setClipRectangle (method)">#setClipRectangle</a></span>.</p>
-
 
   </div>
 </div>
@@ -5114,10 +4724,10 @@
       <pre class="lines">
 
 
-698</pre>
+704</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 698</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 704</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setClipMask'>setClipMask</span><span class='lparen'>(</span><span class='id identifier rubyid_bitmap'>bitmap</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5136,17 +4746,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set clip rectangle.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>rectangle</code></dt>
-<dd>
-<p>a rectangle that defines the clipping region [Integer]</p>
-</dd></dl>
-
+    <p>Set clip rectangle.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>rectangle</code></dt>
+<dd><p>a rectangle that defines the clipping region [Integer]</p></dd>
+</dl>
 <p>See also <span class='object_link'><a href="#setClipMask-instance_method" title="Fox::FXDC#setClipMask (method)">#setClipMask</a></span>.</p>
-
 
   </div>
 </div>
@@ -5159,10 +4765,10 @@
       <pre class="lines">
 
 
-669</pre>
+675</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 669</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 675</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setClipRectangle'>setClipRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5181,18 +4787,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set dash pattern and dash offset. A dash pattern of [1, 2, 3, 4] is a repeating pattern of 1 foreground pixel, 2 background pixels, 3 foreground pixels, and 4 background pixels. The offset is where in the pattern the system will start counting. The maximum length of the dash pattern array is 32 elements.</p>
-
-<h3 id="parameters">Parameters:</h3>
-<dl class="rdoc-list note-list"><dt><code>dashOffset</code></dt>
-<dd>
-<p>indicates which element of the dash pattern to start with (zero for the beginning) [Integer]</p>
-</dd><dt><code>dashPattern</code></dt>
-<dd>
-<p>array of integers indicating the dash pattern [Array]</p>
-</dd></dl>
-
+    <p>Set dash pattern and dash offset.
+A dash pattern of [1, 2, 3, 4] is a repeating pattern of 1 foreground pixel,
+2 background pixels, 3 foreground pixels, and 4 background pixels.
+The offset is where in the pattern the system will start counting.
+The maximum length of the dash pattern array is 32 elements.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>dashOffset</code></dt>
+<dd><p>indicates which element of the dash pattern to start with (zero for the beginning) [Integer]</p></dd>
+<dt><code>dashPattern</code></dt>
+<dd><p>array of integers indicating the dash pattern [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -5205,10 +4811,10 @@
       <pre class="lines">
 
 
-655</pre>
+661</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 655</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 661</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDashes'>setDashes</span><span class='lparen'>(</span><span class='id identifier rubyid_dashOffset'>dashOffset</span><span class='comma'>,</span> <span class='id identifier rubyid_dashPattern'>dashPattern</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5221,9 +4827,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:24 2026 by
+  Generated on Fri Jan  1 17:49:21 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

@@ -383,8 +383,43 @@ module Fox
     # or -1 if the window is not a child of this window.
     def indexOfChild(window) ; end
 
-    # Remove specified child window
+    # Delete the specified _child_ window, if it is part of the subtree of this window.
+    #
+    # Returns +true+ if the window was deleted and +false+ if it isn't in the subtree.
+    # The _child_ can not be used any longer afterwards, since it's deleted.
+    #
+    # See also:
+    # * {#delete}  - to delete a window regardless of its parent
+    # * {#reparent}  - to move it to another parent.
     def removeChild(child) ; end
+
+    #
+    # Delete this window and all its child windows immediately.
+    #
+    # In contrast to {#destroy}, which releases the server-side resources only, the window is
+    # removed from its parent and can not be used any longer. Calling any method other than
+    # {FXObject#deleted?} on this window or on one of its children raises an exception afterwards.
+    #
+    # It can be used for top-level windows like {FXDialogBox} as well. Windows which are merely
+    # _owned_ by this window, like a {FXMenuPane} or another dialog, are not deleted. Delete them
+    # before their owner.
+    #
+    # A window should not be deleted in one of its own message handlers, since the widget
+    # possibly continues to work with its data after the handler returned. Delay the deletion
+    # in this case:
+    #
+    # ```ruby
+    #   button.connect(SEL_COMMAND) do
+    #     app.addChore { button.delete }
+    #   end
+    # ```
+    #
+    # Raises RuntimeError if the window is currently running modal (see {FXDialogBox#execute})
+    # or if it was not created by Ruby code, like the root window or the
+    # {FXStatusBar#statusLine}, which is managed by the status bar.
+    #
+    # See also {FXObject#deleted?} to query the deletion status.
+    def delete() ; end
 
     # Return the child window at specified index. Raises IndexError if _index_ is out of range.
     def childAtIndex(index) ; end

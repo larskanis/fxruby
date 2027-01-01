@@ -62,6 +62,109 @@ class TC_FXWindow < Fox::TestCase
     assert_equal(0, parent.numChildren)
   end
 
+  # The children of a combo box are created by libfox.
+  # Their Ruby objects must not refer to freed memory afterwards.
+  def test_remove_child_releases_children_created_by_fox
+    frame = FXVerticalFrame.new(mainWindow)
+    children = FXComboBox.new(frame, 5).children
+    assert_operator(children.size, :>, 0)
+    mainWindow.removeChild(frame)
+    children.each do |child|
+      assert_raise_kind_of(RuntimeError) { child.width }
+    end
+  end
+
+  def test_delete
+    parent = FXVerticalFrame.new(mainWindow)
+    frame = FXHorizontalFrame.new(parent)
+    label = FXLabel.new(frame, "label")
+    assert_equal([false, false, false], [parent, frame, label].map(&:deleted?))
+
+    assert_nil(frame.delete)
+
+    assert_equal([false, true, true], [parent, frame, label].map(&:deleted?))
+    assert_equal(0, parent.numChildren)
+    assert_raise_kind_of(RuntimeError) { frame.numChildren }
+    assert_raise_kind_of(RuntimeError) { label.text }
+    assert_raise_kind_of(RuntimeError) { frame.delete }
+  end
+
+  def test_deleted_by_remove_child
+    label = FXLabel.new(mainWindow, "label")
+    mainWindow.removeChild(label)
+    assert_equal(true, label.deleted?)
+    assert_equal(false, mainWindow.deleted?)
+  end
+
+  def test_delete_dialog
+    dialog = FXDialogBox.new(mainWindow, "dialog")
+    label = FXLabel.new(dialog, "label")
+    app.create
+    dialog.delete
+    assert_equal([true, true], [dialog, label].map(&:deleted?))
+    assert_equal(false, mainWindow.deleted?)
+  end
+
+  # Windows created by libfox are still used by their parent
+  def test_delete_window_managed_by_fox
+    bar = FXStatusBar.new(mainWindow, STATUSBAR_WITH_DRAGCORNER)
+    [app.rootWindow, bar.statusLine, bar.dragCorner].each do |window|
+      assert_raise_kind_of(RuntimeError) { window.delete }
+      assert_equal(false, window.deleted?)
+    end
+    assert_equal("text", bar.statusLine.tap { |line| line.text = "text" }.text)
+  end
+
+  def test_delete_modal_dialog
+    dialog = FXDialogBox.new(mainWindow, "dialog")
+    app.create
+    mainWindow.create
+    error = nil
+    app.addTimeout(0) do
+      error = assert_raise_kind_of(RuntimeError) { dialog.delete }
+    ensure
+      dialog.handle(dialog, Fox.FXSEL(SEL_COMMAND, FXDialogBox::ID_CANCEL), nil)
+    end
+    dialog.execute
+    assert_match(/modal/, error.message)
+    assert_equal(false, dialog.deleted?)
+    dialog.delete
+    assert_equal(true, dialog.deleted?)
+  end
+
+  def test_delete_releases_children_created_by_fox
+    frame = FXVerticalFrame.new(mainWindow)
+    children = FXComboBox.new(frame, 5).children
+    assert_operator(children.size, :>, 0)
+    frame.delete
+    assert_equal([true] * children.size, children.map(&:deleted?))
+  end
+
+  def test_exit_after_delete
+    assert_clean_exit(<<~EOT)
+      win.show
+      20.times do
+        dialog = FXDialogBox.new(win, "dialog")
+        pane = FXMenuPane.new(dialog)
+        FXMenuCommand.new(pane, "command\tCtl-A")
+        field = FXTextField.new(FXVerticalFrame.new(dialog), 5)
+        dialog.create
+        # libfox aborts if the focus is set before create while a X input method is active
+        field.setFocus
+        dialog.show
+        app.runWhileEvents
+        pane.delete
+        dialog.delete
+        app.runWhileEvents
+        GC.start
+      end
+      button = FXButton.new(win, "button")
+      button.create
+      app.addChore { button.delete }
+      app.runOneEvent(false) until button.deleted?
+    EOT
+  end
+
   # On Windows menu panes are destroyed together with their owner window and receive SEL_DESTROY.
   # This must not call Ruby code, if the Ruby objects of the panes are freed before the app.
   def test_exit_with_menu_panes_freed_before_app

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXComboTableItem";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -98,7 +100,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/core.rb</dd>
+    <dd>lib/fox16/core.rb
+</dd>
   </dl>
   
 </div>
@@ -140,9 +143,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create input control for editing this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create input control for editing this item.</p></div></span>
   
 </li>
 
@@ -166,9 +167,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct new combobox table item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct new combobox table item.</p></div></span>
   
 </li>
 
@@ -190,9 +189,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return selections.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return selections.</p></div></span>
   
 </li>
 
@@ -214,9 +211,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set selections as an array of strings.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set selections as an array of strings.</p></div></span>
   
 </li>
 
@@ -238,17 +233,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set value from input control.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set value from input control.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -268,8 +263,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -284,9 +280,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct new combobox table item</p>
-
+    <p>Construct new combobox table item</p>
 
   </div>
 </div>
@@ -299,13 +293,13 @@
       <pre class="lines">
 
 
-491
-492
-493
-494</pre>
+560
+561
+562
+563</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 491</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 560</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_ic'>ic</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_ptr'>ptr</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_ic'>ic</span><span class='comma'>,</span> <span class='id identifier rubyid_ptr'>ptr</span><span class='rparen'>)</span>
@@ -334,9 +328,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create input control for editing this item</p>
-
+    <p>Create input control for editing this item</p>
 
   </div>
 </div>
@@ -349,28 +341,28 @@
       <pre class="lines">
 
 
-497
-498
-499
-500
-501
-502
-503
-504
-505
-506
-507
-508
-509
-510
-511
-512
-513
-514
-515</pre>
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+584</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 497</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 566</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getControlFor'>getControlFor</span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_combo'>combo</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FXComboBox.html" title="Fox::FXComboBox (class)">FXComboBox</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="FXComboBox.html#initialize-instance_method" title="Fox::FXComboBox#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_table'>table</span><span class='comma'>,</span> <span class='int'>1</span><span class='comma'>,</span> <span class='symbol'>:opts</span> <span class='op'>=&gt;</span> <span class='const'>COMBOBOX_STATIC</span><span class='comma'>,</span> <span class='symbol'>:padLeft</span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_table'>table</span><span class='period'>.</span><span class='id identifier rubyid_marginLeft'>marginLeft</span><span class='comma'>,</span> <span class='symbol'>:padRight</span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_table'>table</span><span class='period'>.</span><span class='id identifier rubyid_marginRight'>marginRight</span><span class='comma'>,</span> <span class='symbol'>:padTop</span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_table'>table</span><span class='period'>.</span><span class='id identifier rubyid_marginTop'>marginTop</span><span class='comma'>,</span> <span class='symbol'>:padBottom</span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_table'>table</span><span class='period'>.</span><span class='id identifier rubyid_marginBottom'>marginBottom</span><span class='rparen'>)</span>
@@ -407,9 +399,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return selections</p>
-
+    <p>Return selections</p>
 
   </div>
 </div>
@@ -422,12 +412,12 @@
       <pre class="lines">
 
 
-533
-534
-535</pre>
+602
+603
+604</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 533</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 602</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selections'>selections</span>
   <span class='ivar'>@selections</span>
@@ -448,9 +438,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set selections as an array of strings</p>
-
+    <p>Set selections as an array of strings</p>
 
   </div>
 </div>
@@ -463,17 +451,17 @@
       <pre class="lines">
 
 
-523
-524
-525
-526
-527
-528
-529
-530</pre>
+592
+593
+594
+595
+596
+597
+598
+599</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 523</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 592</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selections='>selections=</span><span class='lparen'>(</span><span class='id identifier rubyid_strings'>strings</span><span class='rparen'>)</span>
   <span class='ivar'>@selections</span> <span class='op'>=</span> <span class='id identifier rubyid_strings'>strings</span>
@@ -499,9 +487,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set value from input control</p>
-
+    <p>Set value from input control</p>
 
   </div>
 </div>
@@ -514,12 +500,12 @@
       <pre class="lines">
 
 
-518
-519
-520</pre>
+587
+588
+589</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 518</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 587</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setFromControl'>setFromControl</span><span class='lparen'>(</span><span class='id identifier rubyid_comboBox'>comboBox</span><span class='rparen'>)</span>
   <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='id identifier rubyid_comboBox'>comboBox</span><span class='period'>.</span><span class='id identifier rubyid_text'>text</span>
@@ -534,9 +520,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:31 2026 by
+  Generated on Fri Jan  1 17:49:57 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

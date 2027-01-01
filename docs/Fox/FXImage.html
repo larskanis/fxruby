@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXImage";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -100,8 +102,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXImage.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXImage.rb<span class="defines">,<br>
   lib/fox16/core.rb</span>
+
 </dd>
   </dl>
   
@@ -109,39 +112,44 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>An Image is a rectangular array of pixels.  It supports two representations of these pixels: a client-side pixel buffer which is stored as an array of FXColor, and a server-side pixmap which is stored in an organization directly compatible with the screen, for fast drawing onto the device. The server-side representation is not directly accessible from the current process as it lives in the process of the X Server or GDI.</p>
-
-<h3 id="image-rendering-hints">Image rendering hints</h3>
-<dl class="rdoc-list note-list"><dt><code>IMAGE_KEEP</code></dt>
-<dd>
-<p>Keep pixel data in client. By default, FOX discards of the client-side pixel data for an image after you call create() for that image. When the <code>IMAGE_KEEP</code> option is set for FXImage (or one of its subclasses), the client-side buffer is maintained. You will typically want to set this option if you intend to do repeated re-rendering of the image after it has been created.</p>
-</dd><dt><code>IMAGE_OWNED</code></dt>
-<dd>
-<p>If <code>IMAGE_OWNED</code> is set, the image pixel data is copied into the image. If <code>IMAGE_OWNED</code> is not set, a image pixel string is directly used as memory buffer of the image, without copying the data. If pixel data is given as an Array instead of a string, data is copied in any case.</p>
-</dd><dt><code>IMAGE_DITHER</code></dt>
-<dd>
-<p>Dither image to look better</p>
-</dd><dt><code>IMAGE_NEAREST</code></dt>
-<dd>
-<p>Turn off dithering and map to nearest color</p>
-</dd><dt><code>IMAGE_OPAQUE</code></dt>
-<dd>
-<p>Force opaque background</p>
-</dd><dt><code>IMAGE_ALPHACOLOR</code></dt>
-<dd>
-<p>By default, FOX will use the transparency color obtained from the image file as the transparency (alpha) color. If you pass the <code>IMAGE_ALPHACOLOR</code> flag, the user-specified transparency color will be used instead.</p>
-</dd><dt><code>IMAGE_SHMI</code></dt>
-<dd>
-<p>Using shared memory image</p>
-</dd><dt><code>IMAGE_SHMP</code></dt>
-<dd>
-<p>Using shared memory pixmap</p>
-</dd><dt><code>IMAGE_ALPHAGUESS</code></dt>
-<dd>
-<p>Guess transparency color from corners</p>
-</dd></dl>
-
+    <p>An Image is a rectangular array of pixels.  It supports two representations
+of these pixels: a client-side pixel buffer which is stored as an array of
+FXColor, and a server-side pixmap which is stored in an organization directly
+compatible with the screen, for fast drawing onto the device.
+The server-side representation is not directly accessible from the current
+process as it lives in the process of the X Server or GDI.</p>
+<h3 id="Image_rendering_hints">Image rendering hints</h3>
+<dl>
+<dt><code>IMAGE_KEEP</code></dt>
+<dd><p>Keep pixel data in client. By default, FOX discards of the client-side
+pixel data for an image after you call create() for that image. When the
+<code>IMAGE_KEEP</code> option is set for FXImage (or one of its subclasses), the
+client-side buffer is maintained. You will typically want to set this option
+if you intend to do repeated re-rendering of the image after it has been
+created.</p></dd>
+<dt><code>IMAGE_OWNED</code></dt>
+<dd><p>If <code>IMAGE_OWNED</code> is set, the image pixel data is copied into the image.
+If <code>IMAGE_OWNED</code> is not set, a image pixel string is directly used as
+memory buffer of the image, without copying the data.
+If pixel data is given as an Array instead of a string, data is copied in
+any case.</p></dd>
+<dt><code>IMAGE_DITHER</code></dt>
+<dd><p>Dither image to look better</p></dd>
+<dt><code>IMAGE_NEAREST</code></dt>
+<dd><p>Turn off dithering and map to nearest color</p></dd>
+<dt><code>IMAGE_OPAQUE</code></dt>
+<dd><p>Force opaque background</p></dd>
+<dt><code>IMAGE_ALPHACOLOR</code></dt>
+<dd><p>By default, FOX will use the transparency color obtained from the image
+file as the transparency (alpha) color. If you pass the <code>IMAGE_ALPHACOLOR</code>
+flag, the user-specified transparency color will be used instead.</p></dd>
+<dt><code>IMAGE_SHMI</code></dt>
+<dd><p>Using shared memory image</p></dd>
+<dt><code>IMAGE_SHMP</code></dt>
+<dd><p>Using shared memory pixmap</p></dd>
+<dt><code>IMAGE_ALPHAGUESS</code></dt>
+<dd><p>Guess transparency color from corners</p></dd>
+</dl>
 
   </div>
 </div>
@@ -181,11 +189,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><dl class="rdoc-list label-list"><dt>deprecated</dt>
-<dd>
-<p>Pixel data <span class='object_link'><a href="FXMemoryBuffer.html" title="Fox::FXMemoryBuffer (class)">FXMemoryBuffer</a></span>.</p>
-</dd></dl>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>[deprecated] Pixel data <span class='object_link'><a href="FXMemoryBuffer.html" title="Fox::FXMemoryBuffer (class)">FXMemoryBuffer</a></span>.</p></div></span>
   
 </li>
 
@@ -212,9 +216,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The pointer to the raw color representation of all image pixels.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The pointer to the raw color representation of all image pixels.</p></div></span>
   
 </li>
 
@@ -239,9 +241,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Option flags [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Option flags [Integer].</p></div></span>
   
 </li>
 
@@ -266,9 +266,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Array of colors of all image pixels.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Array of colors of all image pixels.</p></div></span>
   
 </li>
 
@@ -313,9 +311,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Blend image over uniform color.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Blend image over uniform color.</p></div></span>
   
 </li>
 
@@ -337,9 +333,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Crop image to given rectangle and then re-render the server-side image from the client-side pixel buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Crop image to given rectangle and then re-render the server-side image from the client-side pixel buffer.</p></div></span>
   
 </li>
 
@@ -361,9 +355,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fade an image to a certain color by a certain factor.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fade an image to a certain color by a certain factor.</p></div></span>
   
 </li>
 
@@ -385,9 +377,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill image with uniform color.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill image with uniform color.</p></div></span>
   
 </li>
 
@@ -409,9 +399,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the color of the pixel at (<em>x</em>, <em>y</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the color of the pixel at (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -433,9 +421,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill image using a bilinear gradient.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill image using a bilinear gradient.</p></div></span>
   
 </li>
 
@@ -457,9 +443,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Scan the image and return <code>false</code> if it’s fully opaque.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Scan the image and return <code>false</code> if it's fully opaque.</p></div></span>
   
 </li>
 
@@ -481,9 +465,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill image using a horizontal gradient.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill image using a horizontal gradient.</p></div></span>
   
 </li>
 
@@ -507,9 +489,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create an image.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create an image.</p></div></span>
   
 </li>
 
@@ -531,9 +511,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load pixel data from a stream.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load pixel data from a stream.</p></div></span>
   
 </li>
 
@@ -555,9 +533,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Mirror image horizontally and/or vertically and then re-render the server-side image from the client-side pixel buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Mirror image horizontally and/or vertically and then re-render the server-side image from the client-side pixel buffer.</p></div></span>
   
 </li>
 
@@ -579,9 +555,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a String of the raw color representation of all image pixels.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a String of the raw color representation of all image pixels.</p></div></span>
   
 </li>
 
@@ -603,9 +577,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Release the client-side pixels buffer, free it if it was owned (i.e. if the <code>IMAGE_OWNED</code> option is set)..</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Release the client-side pixels buffer, free it if it was owned (i.e. if the <code>IMAGE_OWNED</code> option is set)..</p></div></span>
   
 </li>
 
@@ -627,9 +599,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Render the image from client-side pixel buffer, if there is data and if the image width and height are greater than zero.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Render the image from client-side pixel buffer, if there is data and if the image width and height are greater than zero.</p></div></span>
   
 </li>
 
@@ -651,9 +621,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Restore client-side pixel buffer from image.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Restore client-side pixel buffer from image.</p></div></span>
   
 </li>
 
@@ -675,9 +643,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Rotate image counter-clockwise by some number of degrees and then re-render the server-side image from the client-side pixel buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Rotate image counter-clockwise by some number of degrees and then re-render the server-side image from the client-side pixel buffer.</p></div></span>
   
 </li>
 
@@ -699,9 +665,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Save pixel data to a stream.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Save pixel data to a stream.</p></div></span>
   
 </li>
 
@@ -723,9 +687,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Rescale pixels image to the specified width and height and then re-render the server-side image from the client-side pixel buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Rescale pixels image to the specified width and height and then re-render the server-side image from the client-side pixel buffer.</p></div></span>
   
 </li>
 
@@ -747,9 +709,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set pixel at (<em>x</em>, <em>y</em>) to <em>clr</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set pixel at (<em>x</em>, <em>y</em>) to <em>clr</em>.</p></div></span>
   
 </li>
 
@@ -771,9 +731,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Populate the image with new pixel data of the same size or of a new size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Populate the image with new pixel data of the same size or of a new size.</p></div></span>
   
 </li>
 
@@ -795,9 +753,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill image using a vertical gradient.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill image using a vertical gradient.</p></div></span>
   
 </li>
 
@@ -819,9 +775,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Shear image horizontally and then re-render the server-side image from the client-side pixel buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Shear image horizontally and then re-render the server-side image from the client-side pixel buffer.</p></div></span>
   
 </li>
 
@@ -843,17 +797,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Shear image verticallyand then re-render the server-side image from the client-side pixel buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Shear image verticallyand then re-render the server-side image from the client-side pixel buffer.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -873,6 +827,7 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXId.html" title="Fox::FXId (class)">FXId</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXId.html#create-instance_method" title="Fox::FXId#create (method)">#create</a></span>, <span class='object_link'><a href="FXId.html#created%3F-instance_method" title="Fox::FXId#created? (method)">#created?</a></span>, <span class='object_link'><a href="FXId.html#destroy-instance_method" title="Fox::FXId#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXId.html#detach-instance_method" title="Fox::FXId#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXId.html#runOnUiThread-instance_method" title="Fox::FXId#runOnUiThread (method)">#runOnUiThread</a></span></p>
 
@@ -884,8 +839,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -900,27 +856,26 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create an image.  If a client-side pixel buffer has been specified, the image owns the pixel buffer. If the <code>IMAGE_OWNED</code> flag is set but a <code>nil</code> pixel buffer is passed, a pixel buffer will be automatically created and will be owned by the image. The flags <code>IMAGE_SHMI</code> and <code>IMAGE_SHMP</code> may be specified for large images to instruct <span class='object_link'><a href="#render-instance_method" title="Fox::FXImage#render (method)">#render</a></span> to use shared memory to communicate with the server.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>a</code></dt>
-<dd>
-<p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
-</dd><dt><code>pixels</code></dt>
-<dd>
-<p>pixels [Array of FXColor values or string of raw [RGBA] values]</p>
-</dd><dt><code>opts</code></dt>
-<dd>
-<p>image options [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>image width [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>image height [Integer]</p>
-</dd></dl>
-
+    <p>Create an image.  If a client-side pixel buffer has been specified,
+the image owns the pixel buffer.
+If the <code>IMAGE_OWNED</code> flag is set but a <code>nil</code> pixel buffer is
+passed, a pixel buffer will be automatically created and will be owned
+by the image. The flags <code>IMAGE_SHMI</code> and <code>IMAGE_SHMP</code> may be specified for
+large images to instruct <span class='object_link'><a href="#render-instance_method" title="Fox::FXImage#render (method)">#render</a></span> to use shared memory to communicate
+with the server.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>pixels</code></dt>
+<dd><p>pixels [Array of FXColor values or string of raw [RGBA] values]</p></dd>
+<dt><code>opts</code></dt>
+<dd><p>image options [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>image width [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>image height [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -964,11 +919,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <dl class="rdoc-list label-list"><dt>deprecated</dt>
-<dd>
-<p>Pixel data <span class='object_link'><a href="FXMemoryBuffer.html" title="Fox::FXMemoryBuffer (class)">Fox::FXMemoryBuffer</a></span></p>
-</dd></dl>
-
+    <p>[deprecated] Pixel data <span class='object_link'><a href="FXMemoryBuffer.html" title="Fox::FXMemoryBuffer (class)">Fox::FXMemoryBuffer</a></span></p>
 
   </div>
 </div>
@@ -1009,11 +960,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The pointer to the raw color representation of all image pixels.</p>
-
+    <p>The pointer to the raw color representation of all image pixels.</p>
 <p>It can be used to pass raw image data to FFI, Fiddle or OpenGL.</p>
-
 
   </div>
 </div>
@@ -1054,9 +1002,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Option flags [Integer]</p>
-
+    <p>Option flags [Integer]</p>
 
   </div>
 </div>
@@ -1097,9 +1043,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Array of colors of all image pixels. Can also be written as String of raw [RGBA] values.</p>
-
+    <p>Array of colors of all image pixels. Can also be written as String of raw [RGBA] values.</p>
 
   </div>
 </div>
@@ -1145,15 +1089,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Blend image over uniform color.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>color</code></dt>
-<dd>
-<p>the blended color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Blend image over uniform color.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>color</code></dt>
+<dd><p>the blended color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -1188,27 +1129,24 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Crop image to given rectangle and then re-render the server-side image from the client-side pixel buffer. This method calls resize() to adjust the client and server side representations.  The new image may be smaller or larger than the old one; blank areas are filled with color. There must be at least one pixel of overlap between the old and the new image.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate for top left corner of the clip rectangle [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate for top left corner of the clip rectangle [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>width of the clip rectangle [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>height of the clip rectangle [Integer]</p>
-</dd><dt><code>color</code></dt>
-<dd>
-<p>fill color for blank areas after crop <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Crop image to given rectangle and then re-render the server-side image
+from the client-side pixel buffer. This method calls resize() to adjust the client
+and server side representations.  The new image may be smaller or larger
+than the old one; blank areas are filled with color. There must be at
+least one pixel of overlap between the old and the new image.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate for top left corner of the clip rectangle [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate for top left corner of the clip rectangle [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>width of the clip rectangle [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>height of the clip rectangle [Integer]</p></dd>
+<dt><code>color</code></dt>
+<dd><p>fill color for blank areas after crop <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -1243,18 +1181,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fade an image to a certain color by a certain factor. The <em>factor</em> is some integer value between 0 and 255 inclusive, where a factor of 255 indicates no fading and a factor of zero indicates that the image is completely faded to the fade <em>color</em>.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>color</code></dt>
-<dd>
-<p>the fade color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd><dt><code>factor</code></dt>
-<dd>
-<p>fading factor [Integer]</p>
-</dd></dl>
-
+    <p>Fade an image to a certain color by a certain factor. The <em>factor</em> is
+some integer value between 0 and 255 inclusive, where a factor of 255 indicates no fading and a factor
+of zero indicates that the image is completely faded to the fade <em>color</em>.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>color</code></dt>
+<dd><p>the fade color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+<dt><code>factor</code></dt>
+<dd><p>fading factor [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1289,9 +1225,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill image with uniform color.</p>
-
+    <p>Fill image with uniform color.</p>
 
   </div>
 </div>
@@ -1326,18 +1260,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the color of the pixel at (<em>x</em>, <em>y</em>).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the pixel of interest [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the pixel of interest [Integer]</p>
-</dd></dl>
-
+    <p>Return the color of the pixel at (<em>x</em>, <em>y</em>).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the pixel of interest [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the pixel of interest [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1372,24 +1302,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill image using a bilinear gradient.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>topleft</code></dt>
-<dd>
-<p>pixel color for top-left corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd><dt><code>topright</code></dt>
-<dd>
-<p>pixel color for top-right corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd><dt><code>bottomleft</code></dt>
-<dd>
-<p>pixel color for bottom-left corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd><dt><code>bottomright</code></dt>
-<dd>
-<p>pixel color for bottom-right corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Fill image using a bilinear gradient.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>topleft</code></dt>
+<dd><p>pixel color for top-left corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+<dt><code>topright</code></dt>
+<dd><p>pixel color for top-right corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+<dt><code>bottomleft</code></dt>
+<dd><p>pixel color for bottom-left corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+<dt><code>bottomright</code></dt>
+<dd><p>pixel color for bottom-right corner <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -1424,9 +1348,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Scan the image and return <code>false</code> if it’s fully opaque.</p>
-
+    <p>Scan the image and return <code>false</code> if it's fully opaque.</p>
 
   </div>
 </div>
@@ -1474,18 +1396,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill image using a horizontal gradient.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>left</code></dt>
-<dd>
-<p>starting color, for leftmost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd><dt><code>right</code></dt>
-<dd>
-<p>ending color, for rightmost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Fill image using a horizontal gradient.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>left</code></dt>
+<dd><p>starting color, for leftmost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+<dt><code>right</code></dt>
+<dd><p>ending color, for rightmost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -1520,17 +1438,21 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load pixel data from a stream.</p>
-
-<p>Note that the base class version of <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> expects to read the the pixel data in a neutral format (i.e. without any image format specific information). For example, if you have a 1024x768 image without an alpha channel (and thus only the red, green and blue channels), <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> will attempt to read a total of 1024*768*3*8 bytes from the stream. The behavior of <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> is different for subclasses such as FXPNGImage, where <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> will instead expects to read the image data in a specific image file format (i.e. the PNG file format).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>store</code></dt>
-<dd>
-<p>opened stream from which to read the pixel data <span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p>
-</dd></dl>
-
+    <p>Load pixel data from a stream.</p>
+<p>Note that the base class version of
+<span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> expects to read the the pixel data in a neutral format
+(i.e. without any image format specific information). For example, if
+you have a 1024x768 image without an alpha channel (and thus only the
+red, green and blue channels), <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> will attempt to read a total
+of 1024<em>768</em>3*8 bytes from the stream. The behavior of <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> is
+different for subclasses such as FXPNGImage, where <span class='object_link'><a href="#loadPixels-instance_method" title="Fox::FXImage#loadPixels (method)">#loadPixels</a></span> will instead
+expects to read the image data in a specific image file format (i.e. the
+PNG file format).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>store</code></dt>
+<dd><p>opened stream from which to read the pixel data <span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -1565,18 +1487,15 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Mirror image horizontally and/or vertically and then re-render the server-side image from the client-side pixel buffer.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>horizontal</code></dt>
-<dd>
-<p>if <code>true</code>, the image will be flipped from left to right [Boolean]</p>
-</dd><dt><code>vertical</code></dt>
-<dd>
-<p>if <code>true</code>, the image will be flipped from top to bottom [Boolean]</p>
-</dd></dl>
-
+    <p>Mirror image horizontally and/or vertically and then re-render the
+server-side image from the client-side pixel buffer.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>horizontal</code></dt>
+<dd><p>if <code>true</code>, the image will be flipped from left to right [Boolean]</p></dd>
+<dt><code>vertical</code></dt>
+<dd><p>if <code>true</code>, the image will be flipped from top to bottom [Boolean]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1611,13 +1530,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a String of the raw color representation of all image pixels.</p>
-
+    <p>Return a String of the raw color representation of all image pixels.</p>
 <p>Image pixels are stored bytewise as [RGBA] values.</p>
-
-<p>Optional offset and size can be used to retrieve a part of the image data. Both are counted in bytes.</p>
-
+<p>Optional offset and size can be used to retrieve a part of
+the image data. Both are counted in bytes.</p>
 
   </div>
 </div>
@@ -1652,9 +1568,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Release the client-side pixels buffer, free it if it was owned (i.e. if the <code>IMAGE_OWNED</code> option is set).. If it is not owned, the image just forgets about the buffer.</p>
-
+    <p>Release the client-side pixels buffer, free it if it was owned
+(i.e. if the <code>IMAGE_OWNED</code> option is set)..
+If it is not owned, the image just forgets about the buffer.</p>
 
   </div>
 </div>
@@ -1689,9 +1605,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Render the image from client-side pixel buffer, if there is data and if the image width and height are greater than zero.</p>
-
+    <p>Render the image from client-side pixel buffer, if there is data
+and if the image width and height are greater than zero.</p>
 
   </div>
 </div>
@@ -1726,9 +1641,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Restore client-side pixel buffer from image. This operation overwrites any current values for the client-side pixel buffer with values corresponding to the server-side image. If the image data is <code>nil</code> at the time <span class='object_link'><a href="#restore-instance_method" title="Fox::FXImage#restore (method)">#restore</a></span> is called, the image will first allocate an (owned) pixel buffer to use for this operation.</p>
-
+    <p>Restore client-side pixel buffer from image.
+This operation overwrites any current values for the client-side
+pixel buffer with values corresponding to the server-side image.
+If the image data is <code>nil</code> at the time <span class='object_link'><a href="#restore-instance_method" title="Fox::FXImage#restore (method)">#restore</a></span> is called, the
+image will first allocate an (owned) pixel buffer to use for this
+operation.</p>
 
   </div>
 </div>
@@ -1763,15 +1681,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Rotate image counter-clockwise by some number of degrees and then re-render the server-side image from the client-side pixel buffer.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>degrees</code></dt>
-<dd>
-<p>number of degrees by which to rotate the image [Integer]</p>
-</dd></dl>
-
+    <p>Rotate image counter-clockwise by some number of degrees and then
+re-render the server-side image from the client-side pixel buffer.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>degrees</code></dt>
+<dd><p>number of degrees by which to rotate the image [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1806,17 +1722,20 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Save pixel data to a stream.</p>
-
-<p>Note that the base class version of <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> saves the pixel data as-is, without any image format specific information. For example, if you have a 1024x768 image without an alpha channel (and thus only the red, green and blue channels) the total number of bytes written to the stream will be 1024*768*3*8. The behavior of <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> is different for subclasses such as FXPNGImage, where <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> will instead save the image data in a specific image file format (i.e. the PNG file format).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>store</code></dt>
-<dd>
-<p>opened stream to which to save the pixel data <span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p>
-</dd></dl>
-
+    <p>Save pixel data to a stream.</p>
+<p>Note that the base class version of
+<span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> saves the pixel data as-is, without any image format
+specific information. For example, if you have a 1024x768 image
+without an alpha channel (and thus only the red, green and blue
+channels) the total number of bytes written to the stream will be
+1024<em>768</em>3*8. The behavior of <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> is different for subclasses
+such as FXPNGImage, where <span class='object_link'><a href="#savePixels-instance_method" title="Fox::FXImage#savePixels (method)">#savePixels</a></span> will instead save the image
+data in a specific image file format (i.e. the PNG file format).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>store</code></dt>
+<dd><p>opened stream to which to save the pixel data <span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -1851,23 +1770,24 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Rescale pixels image to the specified width and height and then re-render the server-side image from the client-side pixel buffer. Note that this serves a slightly different purpose than the base class resize() method, which simply resizes the client-side pixel data buffer but doesn’t transform the image.</p>
-
-<p>The optional third argument specifies the <em>quality</em> of the scaling algorithm used. By default, <span class='object_link'><a href="#scale-instance_method" title="Fox::FXImage#scale (method)">#scale</a></span> uses a fast (but low quality) nearest-neighbor algorithm for scaling the image to its new size. To use the higher-quality scaling algorithm from FOX 1.0, you should pass in a value of 1 as the third argument to <span class='object_link'><a href="#scale-instance_method" title="Fox::FXImage#scale (method)">#scale</a></span>.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>width</code></dt>
-<dd>
-<p>new image width, in pixels [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>new image height, in pixels [Integer]</p>
-</dd><dt><code>quality</code></dt>
-<dd>
-<p>scaling algorithm quality, either 0 or 1 (see above) [Integer]</p>
-</dd></dl>
-
+    <p>Rescale pixels image to the specified width and height and then
+re-render the server-side image from the client-side pixel buffer. Note that this
+serves a slightly different purpose than the base class resize() method,
+which simply resizes the client-side pixel data buffer but doesn't
+transform the image.</p>
+<p>The optional third argument specifies the <em>quality</em> of the scaling algorithm
+used. By default, <span class='object_link'><a href="#scale-instance_method" title="Fox::FXImage#scale (method)">#scale</a></span> uses a fast (but low quality) nearest-neighbor algorithm
+for scaling the image to its new size. To use the higher-quality scaling algorithm
+from FOX 1.0, you should pass in a value of 1 as the third argument to <span class='object_link'><a href="#scale-instance_method" title="Fox::FXImage#scale (method)">#scale</a></span>.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>width</code></dt>
+<dd><p>new image width, in pixels [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>new image height, in pixels [Integer]</p></dd>
+<dt><code>quality</code></dt>
+<dd><p>scaling algorithm quality, either 0 or 1 (see above) [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1902,21 +1822,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set pixel at (<em>x</em>, <em>y</em>) to <em>clr</em>.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>x</code></dt>
-<dd>
-<p>x-coordinate of the pixel of interest [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>y-coordinate of the pixel of interest [Integer]</p>
-</dd><dt><code>clr</code></dt>
-<dd>
-<p>new color value for this pixel <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Set pixel at (<em>x</em>, <em>y</em>) to <em>clr</em>.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the pixel of interest [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the pixel of interest [Integer]</p></dd>
+<dt><code>clr</code></dt>
+<dd><p>new color value for this pixel <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -1951,28 +1866,24 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Populate the image with new pixel data of the same size or of a new size</p>
-
-<p>Pixel data is copied when IMAGE_OWNED option is set or when provided as Array. Pixel data is used without copying when IMAGE_OWNED isn’t set and provided as String. In that case the string must be writable and receives modifications to the image.</p>
-
-<p>If called with <code>width</code> and <code>height</code>, the size of the serverside representation of the image, if it exists, is adjusted but the contents are not updated yet. This can be done by calling render().</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>pixels</code></dt>
-<dd>
-<p>pixels [Array of FXColor values or string of raw [RGBA] values]</p>
-</dd><dt><code>opts</code></dt>
-<dd>
-<p>image options [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>image width [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>image height [Integer]</p>
-</dd></dl>
-
+    <p>Populate the image with new pixel data of the same size or of a new size</p>
+<p>Pixel data is copied when IMAGE_OWNED option is set or when provided as Array.
+Pixel data is used without copying when IMAGE_OWNED isn't set and provided as String.
+In that case the string must be writable and receives modifications to the image.</p>
+<p>If called with <code>width</code> and <code>height</code>, the size of the serverside representation
+of the image, if it exists, is adjusted but the contents are not updated yet.
+This can be done by calling render().</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>pixels</code></dt>
+<dd><p>pixels [Array of FXColor values or string of raw [RGBA] values]</p></dd>
+<dt><code>opts</code></dt>
+<dd><p>image options [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>image width [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>image height [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -2009,18 +1920,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill image using a vertical gradient.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>top</code></dt>
-<dd>
-<p>starting color, for topmost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd><dt><code>bottom</code></dt>
-<dd>
-<p>ending color, for bottommost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Fill image using a vertical gradient.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>top</code></dt>
+<dd><p>starting color, for topmost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+<dt><code>bottom</code></dt>
+<dd><p>ending color, for bottommost pixels <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -2055,18 +1962,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Shear image horizontally and then re-render the server-side image from the client-side pixel buffer. The number of pixels is equal to the <em>shear</em> parameter times 256. The area outside the image is filled with transparent black, unless another <em>color</em> is specified.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>shear</code></dt>
-<dd>
-<p>how far to shear [Integer]</p>
-</dd><dt><code>color</code></dt>
-<dd>
-<p>fill color for areas outside the sheared image <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Shear image horizontally and then re-render the server-side image
+from the client-side pixel buffer. The number of pixels is equal to the
+<em>shear</em> parameter times 256. The area outside the image is filled
+with transparent black, unless another <em>color</em> is specified.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>shear</code></dt>
+<dd><p>how far to shear [Integer]</p></dd>
+<dt><code>color</code></dt>
+<dd><p>fill color for areas outside the sheared image <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -2101,18 +2007,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Shear image verticallyand then re-render the server-side image from the client-side pixel buffer. The number of pixels is equal to the <em>shear</em> parameter times 256. The area outside the image is filled with transparent black, unless another <em>color</em> is specified.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>shear</code></dt>
-<dd>
-<p>how far to shear [Integer]</p>
-</dd><dt><code>color</code></dt>
-<dd>
-<p>fill color for areas outside the sheared image <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-</dd></dl>
-
+    <p>Shear image verticallyand then re-render the server-side image
+from the client-side pixel buffer. The number of pixels is equal to the
+<em>shear</em> parameter times 256. The area outside the image is filled
+with transparent black, unless another <em>color</em> is specified.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>shear</code></dt>
+<dd><p>how far to shear [Integer]</p></dd>
+<dt><code>color</code></dt>
+<dd><p>fill color for areas outside the sheared image <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -2141,9 +2046,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:27 2026 by
+  Generated on Fri Jan  1 17:49:23 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

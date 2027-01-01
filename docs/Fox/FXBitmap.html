@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXBitmap";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -100,31 +102,33 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXBitmap.rb</dd>
+    <dd>rdoc-sources/FXBitmap.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A bitmap is a rectangular array of pixels. It supports two representations of these pixels: a client-side pixel buffer, and a server-side pixmap which is stored in an organization directly compatible with the screen, for fast drawing onto the device. The server-side representation is not directly accessible from the current process at it lives in the process of the X server or GDI (on Microsoft Windows). The client-side pixel array is of size height x (width+7)/8 bytes; in other words, 8 pixels packed into a single byte, starting with bit zero on the left.</p>
-
-<h3 id="image-rendering-hints">Image rendering hints</h3>
-<dl class="rdoc-list note-list"><dt><code>BITMAP_KEEP</code></dt>
-<dd>
-<p>Keep pixel data in client</p>
-</dd><dt><code>BITMAP_OWNED</code></dt>
-<dd>
-<p>Pixel data is owned by image</p>
-</dd><dt><code>BITMAP_SHMI</code></dt>
-<dd>
-<p>Using shared memory image</p>
-</dd><dt><code>BITMAP_SHMP</code></dt>
-<dd>
-<p>Using shared memory pixmap</p>
-</dd></dl>
-
+    <p>A bitmap is a rectangular array of pixels.
+It supports two representations of these pixels: a client-side pixel buffer,
+and a server-side pixmap which is stored in an organization directly compatible
+with the screen, for fast drawing onto the device. The server-side representation
+is not directly accessible from the current process at it lives in the process
+of the X server or GDI (on Microsoft Windows).
+The client-side pixel array is of size height x (width+7)/8 bytes; in other
+words, 8 pixels packed into a single byte, starting with bit zero on the left.</p>
+<h3 id="Image_rendering_hints">Image rendering hints</h3>
+<dl>
+<dt><code>BITMAP_KEEP</code></dt>
+<dd><p>Keep pixel data in client</p></dd>
+<dt><code>BITMAP_OWNED</code></dt>
+<dd><p>Pixel data is owned by image</p></dd>
+<dt><code>BITMAP_SHMI</code></dt>
+<dd><p>Using shared memory image</p></dd>
+<dt><code>BITMAP_SHMP</code></dt>
+<dd><p>Using shared memory pixmap</p></dd>
+</dl>
 
   </div>
 </div>
@@ -173,9 +177,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Crop bitmap to given rectangle; this calls <span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client and server side representations.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Crop bitmap to given rectangle; this calls <span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client and server side representations.</p></div></span>
   
 </li>
 
@@ -219,9 +221,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill bitmap with uniform value.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill bitmap with uniform value.</p></div></span>
   
 </li>
 
@@ -243,9 +243,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the pixel data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the pixel data.</p></div></span>
   
 </li>
 
@@ -267,9 +265,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get pixel state (either <code>true</code> or <code>false</code>) at (<em>x</em>, <em>y</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get pixel state (either <code>true</code> or <code>false</code>) at (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -293,9 +289,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXBitmap instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXBitmap instance.</p></div></span>
   
 </li>
 
@@ -317,9 +311,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load pixel data from a stream.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load pixel data from a stream.</p></div></span>
   
 </li>
 
@@ -341,9 +333,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Mirror the bitmap horizontally and/or vertically.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Mirror the bitmap horizontally and/or vertically.</p></div></span>
   
 </li>
 
@@ -365,9 +355,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the option flags.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the option flags.</p></div></span>
   
 </li>
 
@@ -389,9 +377,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the options.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the options.</p></div></span>
   
 </li>
 
@@ -413,9 +399,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Release the client-side pixels buffer and free it if it was owned.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Release the client-side pixels buffer and free it if it was owned.</p></div></span>
   
 </li>
 
@@ -437,9 +421,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Render the server-side representation of the bitmap from the client-side pixels.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Render the server-side representation of the bitmap from the client-side pixels.</p></div></span>
   
 </li>
 
@@ -461,9 +443,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Resize both client-side and server-side representations (if any) to the given width and height.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Resize both client-side and server-side representations (if any) to the given width and height.</p></div></span>
   
 </li>
 
@@ -485,9 +465,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Retrieve pixels from the server-side bitmap.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Retrieve pixels from the server-side bitmap.</p></div></span>
   
 </li>
 
@@ -509,9 +487,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Rotate bitmap by <em>degrees</em> degrees (counter-clockwise).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Rotate bitmap by <em>degrees</em> degrees (counter-clockwise).</p></div></span>
   
 </li>
 
@@ -533,9 +509,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Save pixel data only.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Save pixel data only.</p></div></span>
   
 </li>
 
@@ -557,9 +531,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Rescale pixels image to the specified width and height; this calls <span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client and server side representations.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Rescale pixels image to the specified width and height; this calls <span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client and server side representations.</p></div></span>
   
 </li>
 
@@ -581,9 +553,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Populate the bitmap with new pixel data of a new size; it will assume ownership of the pixel data if the <code>BITMAP_OWNED</code> option is passed in the <em>opts</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Populate the bitmap with new pixel data of a new size; it will assume ownership of the pixel data if the <code>BITMAP_OWNED</code> option is passed in the <em>opts</em>.</p></div></span>
   
 </li>
 
@@ -605,17 +575,18 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change pixel at (<em>x</em>, <em>y</em>), where <em>color</em> is either <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change pixel at (<em>x</em>, <em>y</em>), where <em>color</em> is either <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
+  
   
   
   
@@ -641,8 +612,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -657,9 +629,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXBitmap instance. If a client-side pixel buffer (the <em>pixels</em> argument) has been specified, the bitmap does not own that pixel buffer unless the <code>BITMAP_OWNED</code> flag is set. If the <code>BITMAP_OWNED</code> flag <em>is</em> set, but a <code>nil</code> value for <em>pixels</em> is passed in, a pixel buffer will be automatically created and will be owned by the bitmap. The flags <code>BITMAP_SHMI</code> and <code>BITMAP_SHMP</code> may be specified for large bitmaps to instruct <span class='object_link'><a href="#render-instance_method" title="Fox::FXBitmap#render (method)">#render</a></span> to use shared memory to communicate with the server.</p>
-
+    <p>Return an initialized FXBitmap instance.
+If a client-side pixel buffer (the <em>pixels</em> argument) has been specified,
+the bitmap does not own that pixel buffer unless the <code>BITMAP_OWNED</code> flag
+is set. If the <code>BITMAP_OWNED</code> flag <em>is</em> set, but a <code>nil</code> value for <em>pixels</em>
+is passed in, a pixel buffer will be automatically created and will be
+owned by the bitmap. The flags <code>BITMAP_SHMI</code> and <code>BITMAP_SHMP</code> may be
+specified for large bitmaps to instruct <span class='object_link'><a href="#render-instance_method" title="Fox::FXBitmap#render (method)">#render</a></span> to use shared
+memory to communicate with the server.</p>
 
   </div>
 </div>
@@ -703,9 +680,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Crop bitmap to given rectangle; this calls <span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client and server side representations.  The new bitmap may be smaller or larger than the old one; blank areas are filled with <em>color</em>. There must be at least one pixel of overlap between the old and the new bitmap.</p>
-
+    <p>Crop bitmap to given rectangle; this calls <span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client
+and server side representations.  The new bitmap may be smaller or larger
+than the old one; blank areas are filled with <em>color</em>. There must be at
+least one pixel of overlap between the old and the new bitmap.</p>
 
   </div>
 </div>
@@ -766,9 +744,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill bitmap with uniform value</p>
-
+    <p>Fill bitmap with uniform value</p>
 
   </div>
 </div>
@@ -803,9 +779,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the pixel data.</p>
-
+    <p>Return the pixel data.</p>
 
   </div>
 </div>
@@ -840,9 +814,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get pixel state (either <code>true</code> or <code>false</code>) at (<em>x</em>, <em>y</em>)</p>
-
+    <p>Get pixel state (either <code>true</code> or <code>false</code>) at (<em>x</em>, <em>y</em>)</p>
 
   </div>
 </div>
@@ -877,9 +849,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load pixel data from a stream</p>
-
+    <p>Load pixel data from a stream</p>
 
   </div>
 </div>
@@ -914,9 +884,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Mirror the bitmap horizontally and/or vertically</p>
-
+    <p>Mirror the bitmap horizontally and/or vertically</p>
 
   </div>
 </div>
@@ -951,9 +919,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the option flags.</p>
-
+    <p>Return the option flags.</p>
 
   </div>
 </div>
@@ -988,9 +954,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the options.</p>
-
+    <p>Set the options.</p>
 
   </div>
 </div>
@@ -1025,9 +989,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Release the client-side pixels buffer and free it if it was owned. If it is not owned, the image just forgets about the buffer.</p>
-
+    <p>Release the client-side pixels buffer and free it if it was owned.
+If it is not owned, the image just forgets about the buffer.</p>
 
   </div>
 </div>
@@ -1062,9 +1025,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Render the server-side representation of the bitmap from the client-side pixels.</p>
-
+    <p>Render the server-side representation of the bitmap from the client-side pixels.</p>
 
   </div>
 </div>
@@ -1099,9 +1060,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Resize both client-side and server-side representations (if any) to the given width and height.  The new representations typically contain garbage after this operation and need to be re-filled.</p>
-
+    <p>Resize both client-side and server-side representations (if any) to the
+given width and height.  The new representations typically contain garbage
+after this operation and need to be re-filled.</p>
 
   </div>
 </div>
@@ -1136,9 +1097,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Retrieve pixels from the server-side bitmap.</p>
-
+    <p>Retrieve pixels from the server-side bitmap.</p>
 
   </div>
 </div>
@@ -1173,9 +1132,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Rotate bitmap by <em>degrees</em> degrees (counter-clockwise)</p>
-
+    <p>Rotate bitmap by <em>degrees</em> degrees (counter-clockwise)</p>
 
   </div>
 </div>
@@ -1210,9 +1167,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Save pixel data only</p>
-
+    <p>Save pixel data only</p>
 
   </div>
 </div>
@@ -1247,9 +1202,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Rescale pixels image to the specified width and height; this calls <span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client and server side representations.</p>
-
+    <p>Rescale pixels image to the specified width and height; this calls
+<span class='object_link'><a href="#resize-instance_method" title="Fox::FXBitmap#resize (method)">#resize</a></span> to adjust the client and server side representations.</p>
 
   </div>
 </div>
@@ -1284,9 +1238,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Populate the bitmap with new pixel data of a new size; it will assume ownership of the pixel data if the <code>BITMAP_OWNED</code> option is passed in the <em>opts</em>. The size of the server- side representation of the image, if it exists, is adjusted but the contents are not updated; to update the server-side representation, call <span class='object_link'><a href="#render-instance_method" title="Fox::FXBitmap#render (method)">#render</a></span>.</p>
-
+    <p>Populate the bitmap with new pixel data of a new size; it will assume ownership
+of the pixel data if the <code>BITMAP_OWNED</code> option is passed in the <em>opts</em>. The size of the server-
+side representation of the image, if it exists, is adjusted but the contents are
+not updated; to update the server-side representation, call <span class='object_link'><a href="#render-instance_method" title="Fox::FXBitmap#render (method)">#render</a></span>.</p>
 
   </div>
 </div>
@@ -1321,9 +1276,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change pixel at (<em>x</em>, <em>y</em>), where <em>color</em> is either <code>true</code> or <code>false</code>.</p>
-
+    <p>Change pixel at (<em>x</em>, <em>y</em>), where <em>color</em> is either <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -1352,9 +1305,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:31 2026 by
+  Generated on Fri Jan  1 17:49:25 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

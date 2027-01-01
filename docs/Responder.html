@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Responder";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -83,7 +85,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/responder.rb</dd>
+    <dd>lib/fox16/responder.rb
+</dd>
   </dl>
   
 </div>
@@ -120,9 +123,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Add new or replace existing map entry.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Add new or replace existing map entry.</p></div></span>
   
 </li>
 
@@ -144,9 +145,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Look up array index of this message map entry.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Look up array index of this message map entry.</p></div></span>
   
 </li>
 
@@ -168,9 +167,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Define one function.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Define one function.</p></div></span>
   
 </li>
 
@@ -192,9 +189,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Define range of functions.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Define range of functions.</p></div></span>
   
 </li>
 
@@ -216,9 +211,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Define one function type.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Define one function type.</p></div></span>
   
 </li>
 
@@ -240,9 +233,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Define range of function types.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Define range of function types.</p></div></span>
   
 </li>
 
@@ -264,9 +255,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Generates identifiers as class constants.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Generates identifiers as class constants.</p></div></span>
   
 </li>
 
@@ -288,14 +277,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the array of (selector -&gt; func) associations.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the array of (selector -&gt; func) associations.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -315,9 +303,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Add new or replace existing map entry</p>
-
+    <p>Add new or replace existing map entry</p>
 
   </div>
 </div>
@@ -368,9 +354,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Look up array index of this message map entry</p>
-
+    <p>Look up array index of this message map entry</p>
 
   </div>
 </div>
@@ -423,9 +407,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Define one function</p>
-
+    <p>Define one function</p>
 
   </div>
 </div>
@@ -446,7 +428,7 @@
       <pre class="code"><span class="info file"># File 'lib/fox16/responder.rb', line 67</span>
 
 <span class='kw'>def</span> <span class='const'>FXMAPFUNC</span><span class='lparen'>(</span><span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='id identifier rubyid_id'>id</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_id'>id</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_id'>id</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_id'>id</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_id'>id</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -464,9 +446,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Define range of functions</p>
-
+    <p>Define range of functions</p>
 
   </div>
 </div>
@@ -487,7 +467,7 @@
       <pre class="code"><span class="info file"># File 'lib/fox16/responder.rb', line 62</span>
 
 <span class='kw'>def</span> <span class='const'>FXMAPFUNCS</span><span class='lparen'>(</span><span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='id identifier rubyid_keylo'>keylo</span><span class='comma'>,</span> <span class='id identifier rubyid_keyhi'>keyhi</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_keylo'>keylo</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_keyhi'>keyhi</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_keylo'>keylo</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_keyhi'>keyhi</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -505,9 +485,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Define one function type</p>
-
+    <p>Define one function type</p>
 
   </div>
 </div>
@@ -528,7 +506,7 @@
       <pre class="code"><span class="info file"># File 'lib/fox16/responder.rb', line 57</span>
 
 <span class='kw'>def</span> <span class='const'>FXMAPTYPE</span><span class='lparen'>(</span><span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MINKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MAXKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MINKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MAXKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -546,9 +524,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Define range of function types</p>
-
+    <p>Define range of function types</p>
 
   </div>
 </div>
@@ -569,7 +545,7 @@
       <pre class="code"><span class="info file"># File 'lib/fox16/responder.rb', line 52</span>
 
 <span class='kw'>def</span> <span class='const'>FXMAPTYPES</span><span class='lparen'>(</span><span class='id identifier rubyid_typelo'>typelo</span><span class='comma'>,</span> <span class='id identifier rubyid_typehi'>typehi</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MINKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_typelo'>typelo</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MAXKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_typehi'>typehi</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_addMapEntry'>addMapEntry</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MINKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_typelo'>typelo</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='period'>.</span><span class='const'><span class='object_link'><a href="Fox/Fox.html#MKUINT-class_method" title="Fox.MKUINT (method)">MKUINT</a></span></span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Fox.html" title="Fox (module)">Fox</a></span></span><span class='op'>::</span><span class='const'>MAXKEY</span><span class='comma'>,</span> <span class='id identifier rubyid_typehi'>typehi</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_func'>func</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -587,9 +563,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Generates identifiers as class constants. Originally submitted by Sean O’Halpin, slightly modified by Lyle.</p>
-
+    <p>Generates identifiers as class constants. Originally submitted by
+Sean O'Halpin, slightly modified by Lyle.</p>
 
   </div>
 </div>
@@ -642,9 +617,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the array of (selector -&gt; func) associations</p>
-
+    <p>Return the array of (selector -&gt; func) associations</p>
 
   </div>
 </div>
@@ -683,9 +656,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:23 2026 by
+  Generated on Fri Jan  1 17:49:20 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXVisual";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -98,70 +100,53 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXVisual.rb</dd>
+    <dd>rdoc-sources/FXVisual.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>An FXVisual instance describes the pixel format for a drawable (i.e. an FXDrawable instance).</p>
-
-<h3 id="construction-options-for-fxvisual">Construction options for FXVisual</h3>
-<dl class="rdoc-list note-list"><dt><code>VISUAL_DEFAULT</code></dt>
-<dd>
-<p>Default visual</p>
-</dd><dt><code>VISUAL_MONOCHROME</code></dt>
-<dd>
-<p>Must be monochrome visual</p>
-</dd><dt><code>VISUAL_BEST</code></dt>
-<dd>
-<p>Best (deepest) visual</p>
-</dd><dt><code>VISUAL_INDEXCOLOR</code></dt>
-<dd>
-<p>Palette visual</p>
-</dd><dt><code>VISUAL_GRAYSCALE</code></dt>
-<dd>
-<p>Gray scale visual</p>
-</dd><dt><code>VISUAL_TRUECOLOR</code></dt>
-<dd>
-<p>Must be true color visual</p>
-</dd><dt><code>VISUAL_OWNCOLORMAP</code></dt>
-<dd>
-<p>Allocate private colormap</p>
-</dd><dt><code>VISUAL_DOUBLEBUFFER</code></dt>
-<dd>
-<p>Double-buffered <span class='object_link'><a href="FXGLVisual.html" title="Fox::FXGLVisual (class)">FXGLVisual</a></span></p>
-</dd><dt><code>VISUAL_STEREO</code></dt>
-<dd>
-<p>Stereo <span class='object_link'><a href="FXGLVisual.html" title="Fox::FXGLVisual (class)">FXGLVisual</a></span></p>
-</dd><dt><code>VISUAL_NOACCEL</code></dt>
-<dd>
-<p>No hardware acceleration [for broken h/w]</p>
-</dd><dt><code>VISUAL_SWAP_COPY</code></dt>
-<dd>
-<p>Buffer swap by copying (for FXGLVisual)</p>
-</dd></dl>
-
-<h3 id="visual-type">Visual type</h3>
-<dl class="rdoc-list note-list"><dt><code>VISUALTYPE_UNKNOWN</code></dt>
-<dd>
-<p>Undetermined visual type</p>
-</dd><dt><code>VISUALTYPE_MONO</code></dt>
-<dd>
-<p>Visual for drawing into 1-bpp surfaces</p>
-</dd><dt><code>VISUALTYPE_TRUE</code></dt>
-<dd>
-<p>True color</p>
-</dd><dt><code>VISUALTYPE_INDEX</code></dt>
-<dd>
-<p>Index [palette] color</p>
-</dd><dt><code>VISUALTYPE_GRAY</code></dt>
-<dd>
-<p>Gray scale</p>
-</dd></dl>
-
+    <p>An FXVisual instance describes the pixel format for a drawable (i.e. an FXDrawable instance).</p>
+<h3 id="Construction_options_for_FXVisual">Construction options for FXVisual</h3>
+<dl>
+<dt><code>VISUAL_DEFAULT</code></dt>
+<dd><p>Default visual</p></dd>
+<dt><code>VISUAL_MONOCHROME</code></dt>
+<dd><p>Must be monochrome visual</p></dd>
+<dt><code>VISUAL_BEST</code></dt>
+<dd><p>Best (deepest) visual</p></dd>
+<dt><code>VISUAL_INDEXCOLOR</code></dt>
+<dd><p>Palette visual</p></dd>
+<dt><code>VISUAL_GRAYSCALE</code></dt>
+<dd><p>Gray scale visual</p></dd>
+<dt><code>VISUAL_TRUECOLOR</code></dt>
+<dd><p>Must be true color visual</p></dd>
+<dt><code>VISUAL_OWNCOLORMAP</code></dt>
+<dd><p>Allocate private colormap</p></dd>
+<dt><code>VISUAL_DOUBLEBUFFER</code></dt>
+<dd><p>Double-buffered <span class='object_link'><a href="FXGLVisual.html" title="Fox::FXGLVisual (class)">FXGLVisual</a></span></p></dd>
+<dt><code>VISUAL_STEREO</code></dt>
+<dd><p>Stereo <span class='object_link'><a href="FXGLVisual.html" title="Fox::FXGLVisual (class)">FXGLVisual</a></span></p></dd>
+<dt><code>VISUAL_NOACCEL</code></dt>
+<dd><p>No hardware acceleration [for broken h/w]</p></dd>
+<dt><code>VISUAL_SWAP_COPY</code></dt>
+<dd><p>Buffer swap by copying (for FXGLVisual)</p></dd>
+</dl>
+<h3 id="Visual_type">Visual type</h3>
+<dl>
+<dt><code>VISUALTYPE_UNKNOWN</code></dt>
+<dd><p>Undetermined visual type</p></dd>
+<dt><code>VISUALTYPE_MONO</code></dt>
+<dd><p>Visual for drawing into 1-bpp surfaces</p></dd>
+<dt><code>VISUALTYPE_TRUE</code></dt>
+<dd><p>True color</p></dd>
+<dt><code>VISUALTYPE_INDEX</code></dt>
+<dd><p>Index [palette] color</p></dd>
+<dt><code>VISUALTYPE_GRAY</code></dt>
+<dd><p>Gray scale</p></dd>
+</dl>
 
   </div>
 </div>
@@ -201,9 +186,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Visual depth, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Visual depth, i.e.</p></div></span>
   
 </li>
 
@@ -230,9 +213,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Visual construction flags [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Visual construction flags [Integer].</p></div></span>
   
 </li>
 
@@ -257,9 +238,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Maximum number of colors [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Maximum number of colors [Integer].</p></div></span>
   
 </li>
 
@@ -286,9 +265,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of bits of blue [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of bits of blue [Integer].</p></div></span>
   
 </li>
 
@@ -315,9 +292,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of colors [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of colors [Integer].</p></div></span>
   
 </li>
 
@@ -344,9 +319,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of bits of green [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of bits of green [Integer].</p></div></span>
   
 </li>
 
@@ -373,9 +346,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of bits of red [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of bits of red [Integer].</p></div></span>
   
 </li>
 
@@ -402,9 +373,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The visual type, one of <code>VISUALTYPE_MONO</code>, <code>VISUALTYPE_TRUE</code> <code>VISUALTYPE_INDEX</code> or <code>VISUALTYPE_GRAY</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The visual type, one of <code>VISUALTYPE_MONO</code>, <code>VISUALTYPE_TRUE</code> <code>VISUALTYPE_INDEX</code> or <code>VISUALTYPE_GRAY</code>.</p></div></span>
   
 </li>
 
@@ -444,9 +413,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get color value for device pixel value <em>pix</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get color value for device pixel value <em>pix</em>.</p></div></span>
   
 </li>
 
@@ -468,9 +435,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get device pixel value for color value <em>clr</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get device pixel value for color value <em>clr</em>.</p></div></span>
   
 </li>
 
@@ -494,17 +459,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXVisual instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXVisual instance.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -524,8 +489,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -540,21 +506,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXVisual instance.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>a</code></dt>
-<dd>
-<p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
-</dd><dt><code>flgs</code></dt>
-<dd>
-<p>visual construction flags [Integer]</p>
-</dd><dt><code>d</code></dt>
-<dd>
-<p>requested visual depth, in bits [Integer]</p>
-</dd></dl>
-
+    <p>Return an initialized FXVisual instance.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>flgs</code></dt>
+<dd><p>visual construction flags [Integer]</p></dd>
+<dt><code>d</code></dt>
+<dd><p>requested visual depth, in bits [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -596,9 +557,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Visual depth, i.e. number of significant bits in color representation [Integer]</p>
-
+    <p>Visual depth, i.e. number of significant bits in color representation [Integer]</p>
 
   </div>
 </div>
@@ -639,9 +598,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Visual construction flags [Integer]</p>
-
+    <p>Visual construction flags [Integer]</p>
 
   </div>
 </div>
@@ -682,9 +639,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Maximum number of colors [Integer]</p>
-
+    <p>Maximum number of colors [Integer]</p>
 
   </div>
 </div>
@@ -725,9 +680,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of bits of blue [Integer]</p>
-
+    <p>Number of bits of blue [Integer]</p>
 
   </div>
 </div>
@@ -768,9 +721,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of colors [Integer]</p>
-
+    <p>Number of colors [Integer]</p>
 
   </div>
 </div>
@@ -811,9 +762,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of bits of green [Integer]</p>
-
+    <p>Number of bits of green [Integer]</p>
 
   </div>
 </div>
@@ -854,9 +803,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of bits of red [Integer]</p>
-
+    <p>Number of bits of red [Integer]</p>
 
   </div>
 </div>
@@ -897,9 +844,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The visual type, one of <code>VISUALTYPE_MONO</code>, <code>VISUALTYPE_TRUE</code> <code>VISUALTYPE_INDEX</code> or <code>VISUALTYPE_GRAY</code>. The visual type may also be <code>VISUALTYPE_UNKNOWN</code> before the visual is actually created.</p>
-
+    <p>The visual type, one of <code>VISUALTYPE_MONO</code>, <code>VISUALTYPE_TRUE</code>
+<code>VISUALTYPE_INDEX</code> or <code>VISUALTYPE_GRAY</code>. The visual type
+may also be <code>VISUALTYPE_UNKNOWN</code> before the visual is actually
+created.</p>
 
   </div>
 </div>
@@ -945,9 +893,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get color value for device pixel value <em>pix</em>.</p>
-
+    <p>Get color value for device pixel value <em>pix</em>.</p>
 
   </div>
 </div>
@@ -982,9 +928,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get device pixel value for color value <em>clr</em>.</p>
-
+    <p>Get device pixel value for color value <em>clr</em>.</p>
 
   </div>
 </div>
@@ -1013,9 +957,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:34 2026 by
+  Generated on Fri Jan  1 17:49:26 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>
