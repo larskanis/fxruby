@@ -53,9 +53,9 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.0"
 
   # Automatic apt package installation using rubygems-requirements-system
-  spec.requirements << "system: g++: debian: g++"
-  spec.requirements << "system: libxrandr: debian: libxrandr-dev"
-  spec.requirements << "system: libfox: debian: libfox-1.6-dev"
+  spec.requirements << "system: executable(g++): debian: g++"
+  spec.requirements << "system: xrandr: debian: libxrandr-dev"
+  spec.requirements << "system: fox: debian: libfox-1.6-dev"
 
   spec.add_runtime_dependency 'mini_portile2', '~> 2.1'
 
