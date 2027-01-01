@@ -37,6 +37,10 @@ module Fox
     #
     #   accelTable.addAccel(hotKey, proc { window.hide })
     #
+    # or the same with a lambda:
+    #
+    #   accelTable.addAccel(hotKey, lambda { |sender, sel, data| window.hide })
+    #
     # or to trigger the event on the key release event:
     #
     #   accelTable.addAccel(hotKey, nil, proc { window.hide })
