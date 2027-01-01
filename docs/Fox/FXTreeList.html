@@ -123,7 +123,88 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p><img src="../images/FXTreeList.png" alt="FXTreeList" /></p>
+    <p>A Tree List Widget organizes items in a hierarchical, tree-like fashion.
+Subtrees can be collapsed or expanded by double-clicking on an item
+or by clicking on the optional plus button in front of the item.
+Each item may have a text and optional open-icon as well as a closed-icon.
+The items may be connected by optional lines to show the hierarchical
+relationship.
+When an item's selected state changes, the treelist emits a SEL_SELECTED
+or SEL_DESELECTED message.  If an item is opened or closed, a message
+of type SEL_OPENED or SEL_CLOSED is sent.  When the subtree under an
+item is expanded, a SEL_EXPANDED or SEL_COLLAPSED message is issued.
+A change of the current item is signified by the SEL_CHANGED message.
+In addition, the tree list sends SEL_COMMAND messages when the user
+clicks on an item, and SEL_CLICKED, SEL_DOUBLECLICKED, and SEL_TRIPLECLICKED
+when the user clicks once, twice, or thrice, respectively.
+When items are added or removed, the tree list sends messages of the
+type SEL_INSERTED or SEL_DELETED.
+In each of these cases, a pointer to the item, if any, is passed in the
+3rd argument of the message.</p>
+<h3 id="Events">Events</h3>
+<p>The following messages are sent by FXTreeList to its target:</p>
+<dl>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
+<dd><p>sent when the right mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
+<dd><p>sent when the right mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when a list item is clicked on; the message data is a reference to the item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_CLICKED</code></dt>
+<dd><p>sent when the left mouse button is single-clicked in the list; the message data is a reference to the item clicked (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance) or <code>nil</code> if no item was clicked.</p></dd>
+<dt><code>SEL_DOUBLECLICKED</code></dt>
+<dd><p>sent when the left mouse button is double-clicked in the list; the message data is a reference to the item clicked (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance) or <code>nil</code> if no item was clicked.</p></dd>
+<dt><code>SEL_TRIPLECLICKED</code></dt>
+<dd><p>sent when the left mouse button is triple-clicked in the list; the message data is a reference to the item clicked (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance) or <code>nil</code> if no item was clicked.</p></dd>
+<dt><code>SEL_OPENED</code></dt>
+<dd><p>sent when an item is opened; the message data is a reference to the item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_CLOSED</code></dt>
+<dd><p>sent when an item is closed; the message data is a reference to the item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_EXPANDED</code></dt>
+<dd><p>sent when a sub-tree is expanded; the message data is a reference to the root item for the sub-tree (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_COLLAPSED</code></dt>
+<dd><p>sent when a sub-tree is collapsed; the message data is a reference to the root item for the sub-tree (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_SELECTED</code></dt>
+<dd><p>sent when an item is selected; the message data is a reference to the item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_DESELECTED</code></dt>
+<dd><p>sent when an item is deselected; the message data is a reference to the item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent when the current item changes; the message data is a reference to the current item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_INSERTED</code></dt>
+<dd><p>sent after an item is added to the list; the message data is a reference to the item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+<dt><code>SEL_DELETED</code></dt>
+<dd><p>sent before an item is removed from the list; the message data is a reference to the item (an <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span> instance).</p></dd>
+</dl>
+<h3 id="Tree_list_styles">Tree list styles</h3>
+<dl>
+<dt><code>TREELIST_EXTENDEDSELECT</code></dt>
+<dd><p>Extended selection mode allows for drag-selection of ranges of items</p></dd>
+<dt><code>TREELIST_SINGLESELECT</code></dt>
+<dd><p>Single selection mode allows up to one item to be selected</p></dd>
+<dt><code>TREELIST_BROWSESELECT</code></dt>
+<dd><p>Browse selection mode enforces one single item to be selected at all times</p></dd>
+<dt><code>TREELIST_MULTIPLESELECT</code></dt>
+<dd><p>Multiple selection mode is used for selection of individual items</p></dd>
+<dt><code>TREELIST_AUTOSELECT</code></dt>
+<dd><p>Automatically select under cursor</p></dd>
+<dt><code>TREELIST_SHOWS_LINES</code></dt>
+<dd><p>Lines shown</p></dd>
+<dt><code>TREELIST_SHOWS_BOXES</code></dt>
+<dd><p>Boxes to expand shown</p></dd>
+<dt><code>TREELIST_ROOT_BOXES</code></dt>
+<dd><p>Display root boxes also</p></dd>
+<dt><code>TREELIST_NORMAL</code></dt>
+<dd><p>same as <code>TREELIST_EXTENDEDSELECT</code></p></dd>
+</dl>
+<p><img src="../images/FXTreeList.png" alt="FXTreeList" /></p>
 
   </div>
 </div>
@@ -4898,7 +4979,7 @@ sent to the list's message target to indicate the change.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 20:49:59 2027 by
+  Generated on Fri Jan  1 21:54:31 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.0.6).
 </div>

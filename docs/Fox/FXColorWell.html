@@ -114,7 +114,52 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p><img src="../images/FXColorWell.png" alt="FXColorWell" /></p>
+    <p>A Color Well is a widget which controls color settings.
+Colors may be dragged and dropped from one color well to another.
+A double-click inside a color well will bring up the standard
+color dialog panel to edit the color well's color.
+Colors may be also pasted by name using middle-mouse click into/out of
+color wells from/to other selection-capable applications; for example,
+you can highlight the word `red' and paste it into a color well.</p>
+<h3 id="Events">Events</h3>
+<p>The following messages are sent from FXColorWell to its target:</p>
+<dl>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when a new color is applied; the message data is the color value.</p></dd>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent when the color changes; the message data is the color value.</p></dd>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_MIDDLEBUTTONPRESS</code></dt>
+<dd><p>sent when the middle mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_MIDDLEBUTTONRELEASE</code></dt>
+<dd><p>sent when the middle mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_CLICKED</code></dt>
+<dd><p>sent when the color well is single-clicked; the message data is the color value.</p></dd>
+<dt><code>SEL_DOUBLECLICKED</code></dt>
+<dd><p>sent when the color well is double-clicked; the message data is the color value.</p></dd>
+</dl>
+<h3 id="Color_Well_Styles">Color Well Styles</h3>
+<dl>
+<dt><code>COLORWELL_OPAQUEONLY</code></dt>
+<dd><p>Colors must be opaque</p></dd>
+<dt><code>COLORWELL_SOURCEONLY</code></dt>
+<dd><p>This color well is never a target</p></dd>
+<dt><code>COLORWELL_NORMAL</code></dt>
+<dd><p>Same as <code>JUSTIFY_NORMAL</code></p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_COLORDIALOG</code></dt>
+<dd><p>x</p></dd>
+</dl>
+<p><img src="../images/FXColorWell.png" alt="FXColorWell" /></p>
 
   </div>
 </div>
@@ -765,7 +810,7 @@ well's message target after the color is changed.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 20:50:00 2027 by
+  Generated on Fri Jan  1 21:54:32 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.0.6).
 </div>

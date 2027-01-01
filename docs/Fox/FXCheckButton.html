@@ -118,7 +118,44 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p><img src="../images/FXCheckButton.png" alt="FXCheckButton" /></p>
+    <p>A Check button is a tri-state button.  Normally, it is either
+<code>TRUE</code> or <code>FALSE</code>, and toggles between <code>TRUE</code> or <code>FALSE</code> whenever it is pressed.
+A third state <code>MAYBE</code> may be set to indicate that no selection has been made yet
+by the user, or that the state is ambiguous.
+When pressed, the Check Button sends a <tt>SEL_COMMAND</tt> to its target, and the
+message data represents the state of the check button.
+The option <tt>CHECKBUTTON_AUTOGRAY</tt> (<tt>CHECKBUTTON_AUTOHIDE</tt>) causes the button to be
+grayed out (hidden) if its handler does not respond to the <tt>SEL_UPDATE</tt> message.
+With the <tt>CHECKBUTTON_PLUS</tt> option, the Check Button will draw a + or - sign instead
+of a check. You can use this to make collapsible panels, by hooking up a Check
+Button to a layout manager via the <tt>ID_TOGGLE_SHOWN</tt> message. This will give a
+similar visual element as collapsing folders in a Tree List.</p>
+<h3 id="Events">Events</h3>
+<p>The following messages are sent by FXCheckButton to its target:</p>
+<dl>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when the button is clicked.</p></dd>
+</dl>
+<h3 id="CheckButton_styles">CheckButton styles</h3>
+<dl>
+<dt><code>CHECKBUTTON_AUTOGRAY</code></dt>
+<dd><p>Automatically gray out when not updated</p></dd>
+<dt><code>CHECKBUTTON_AUTOHIDE</code></dt>
+<dd><p>Automatically hide when not updated</p></dd>
+<dt><code>CHECKBUTTON_PLUS</code></dt>
+<dd><p>Draw a plus sign for unchecked and minus sign for checked</p></dd>
+<dt><code>CHECKBUTTON_NORMAL</code></dt>
+<dd><p><tt>JUSTIFY_NORMAL|ICON_BEFORE_TEXT</tt></p></dd>
+</dl>
+<p><img src="../images/FXCheckButton.png" alt="FXCheckButton" /></p>
 
   </div>
 </div>
@@ -879,7 +916,7 @@ after the state has been updated.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 20:50:09 2027 by
+  Generated on Fri Jan  1 21:54:40 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.0.6).
 </div>
