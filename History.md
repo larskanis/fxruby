@@ -38,6 +38,8 @@
 * Fix segfault in `FXFileDict.new` without a settings database.
 * Fix `FXGLVisual#accumAlphaSize=` raising an ArgumentError.
 * Fix `FXHeader#position` which couldn't be called without arguments.
+* Fix `FXRuler` and `FXRulerView` raising an ArgumentError when they are laid out.
+* Fix process abort when a `FXColorRing` is shown.
 * Add constants `FXGradientBar::GRIP_*`.
 
 ## 1.6.51 / 2026-11-12

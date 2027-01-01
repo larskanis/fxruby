@@ -3634,9 +3634,11 @@ module Fox
     def position=(*args) # :nodoc:
       setPosition(*args)
     end
-    undef_method(:position) if defined?(:position)
-    def position # :nodoc:
-      getPosition
+    alias move_and_resize position
+    private :move_and_resize
+    def position(*args) # :nodoc:
+      # Called with arguments it's FXWindow#position
+      args.empty? ? getPosition : move_and_resize(*args)
     end
     def contentSize=(*args) # :nodoc:
       setContentSize(*args)
