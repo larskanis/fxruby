@@ -38,7 +38,7 @@ module Fox
   # +ID_ALPHA_TEXT+::   x
   # +ID_ALPHA_LABEL+::   x
   # +ID_COLORPICK+::   x
-
+  #
   # ![FXColorSelector](../images/FXColorSelector.png)
   class FXColorSelector < FXPacker
 
