@@ -1,4 +1,4 @@
-## 1.6.52 / unreleased
+## 1.6.52 / 2027-01-01
 
 * Add missing functions of libfox-1.6 to the Ruby implementation of FXUndoList:
   - Add class `FXCommandGroup` and `FXUndoList#begin`, `#end` and `#abort` to undo/redo several commands as a unit.
