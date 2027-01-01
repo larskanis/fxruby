@@ -29,7 +29,7 @@ module Fox
   # +CHECKBUTTON_AUTOHIDE+::  Automatically hide when not updated
   # +CHECKBUTTON_PLUS+::      Draw a plus sign for unchecked and minus sign for checked
   # +CHECKBUTTON_NORMAL+::    <tt>JUSTIFY_NORMAL|ICON_BEFORE_TEXT</tt>
-
+  #
   # ![FXCheckButton](../images/FXCheckButton.png)
   class FXCheckButton < FXLabel
 

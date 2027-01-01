@@ -10,7 +10,7 @@ module Fox
   # +GROUPBOX_TITLE_CENTER+:: Title is centered
   # +GROUPBOX_TITLE_RIGHT+:: Title is right-justified
   # +GROUPBOX_NORMAL+::  same as <tt>GROUPBOX_TITLE_LEFT</tt>
-
+  #
   # ![FXGroupBox](../images/FXGroupBox.png)
   class FXGroupBox < FXPacker
 

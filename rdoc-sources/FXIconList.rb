@@ -131,7 +131,7 @@ module Fox
   # +ID_SELECT_ALL+::  x
   # +ID_DESELECT_ALL+::  x
   # +ID_SELECT_INVERSE+:: x
-
+  #
   # ![FXIconList](../images/FXIconList.png)
   class FXIconList < FXScrollArea
 

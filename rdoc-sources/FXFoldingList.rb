@@ -185,7 +185,7 @@ module Fox
   # +FOLDINGLIST_SHOWS_BOXES+::   Boxes to expand shown
   # +FOLDINGLIST_ROOT_BOXES+::   Display root boxes also
   # +FOLDINGLIST_NORMAL+::   same as +FOLDINGLIST_EXTENDEDSELECT+
-
+  #
   # ![FXFoldingList](../images/FXFoldingList.png)
   class FXFoldingList < FXScrollArea
 

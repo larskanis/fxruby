@@ -9,7 +9,7 @@ module Fox
   # +SEL_KEYRELEASE+:: sent when a key goes up; the message data is an {FXEvent} instance.
   # +SEL_MOTION+:: sent when the mouse moves; the message data is an {FXEvent} instance.
   # +SEL_PAINT+:: sent when the canvas needs to be redrawn; the message data is an {FXEvent} instance.
-
+  #
   # ![FXCanvas](../images/FXCanvas.png)
   class FXCanvas < FXWindow
     # Construct new drawing canvas widget

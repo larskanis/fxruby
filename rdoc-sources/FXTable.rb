@@ -258,7 +258,7 @@ module Fox
   # +ID_COPY_SEL+::  x
   # +ID_PASTE_SEL+::  x
   # +ID_DELETE_SEL+:: x
-
+  #
   # ![FXTable](../images/FXTable.png)
   class FXTable < FXScrollArea
 
@@ -266,9 +266,20 @@ module Fox
     attr_reader :cornerButton
 
     # Column header control {FXHeader}
+    #
+    # It can be used to change the colors of the column header:
+    #
+    #   table.columnHeader.backColor = FXRGB(0, 70, 140)
+    #   table.columnHeader.textColor = FXRGB(255, 255, 255)
+    #
+    # The colors apply to the whole header, not to single columns.
+    # Use {#rowHeader} and {#cornerButton} to change the row header and the upper
+    # left corner in the same way.
     attr_reader :columnHeader
 
     # Row header control {FXHeader}
+    #
+    # See {#columnHeader} for how to change the header colors.
     attr_reader :rowHeader
 
     # Number of visible rows [Integer]

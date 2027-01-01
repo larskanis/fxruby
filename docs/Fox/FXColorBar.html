@@ -114,7 +114,32 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p><img src="../images/FXColorBar.png" alt="FXColorBar" /></p>
+    <p>A Color Bar is a widget which controls the brightness (value) of a
+color by means of the hue, saturation, value specification system.
+It is most useful when used together with the Color Wheel which controls
+the hue and saturation.
+The options <tt>COLORBAR_HORIZONTAL</tt> and <tt>COLORBAR_VERTICAL</tt> control the orientation
+of the bar.</p>
+<h3 id="Events">Events</h3>
+<p>The following messages are sent by FXColorBar to its target:</p>
+<dl>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent continuously while the user is dragging the spot around; the message data is a three-element array containing the hue, saturation and value values.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when the user releases the mouse button and &quot;drops&quot; the spot at its new location; the message data is a three-element array containing the hue, saturation and value values.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+</dl>
+<h3 id="Color_bar_orientation">Color bar orientation</h3>
+<dl>
+<dt><code>COLORBAR_HORIZONTAL</code></dt>
+<dd><p>Color bar shown horizontally</p></dd>
+<dt><code>COLORBAR_VERTICAL</code></dt>
+<dd><p>Color bar shown vertically</p></dd>
+</dl>
+<p><img src="../images/FXColorBar.png" alt="FXColorBar" /></p>
 
   </div>
 </div>
@@ -703,7 +728,7 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 20:49:57 2027 by
+  Generated on Fri Jan  1 21:54:22 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.0.6).
 </div>

@@ -379,7 +379,7 @@ scrolling may be turned off.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Current x-position [Integer].</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Current x-position, which is zero or negative (see <span class='object_link'><a href="#setPosition-instance_method" title="Fox::FXScrollArea#setPosition (method)">#setPosition</a></span>) [Integer].</p></div></span>
   
 </li>
 
@@ -406,7 +406,7 @@ scrolling may be turned off.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Current y-position [Integer].</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Current y-position, which is zero or negative (see <span class='object_link'><a href="#setPosition-instance_method" title="Fox::FXScrollArea#setPosition (method)">#setPosition</a></span>) [Integer].</p></div></span>
   
 </li>
 
@@ -1009,7 +1009,7 @@ scrolling may be turned off.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Current x-position [Integer]</p>
+    <p>Current x-position, which is zero or negative (see <span class='object_link'><a href="#setPosition-instance_method" title="Fox::FXScrollArea#setPosition (method)">#setPosition</a></span>) [Integer]</p>
 
   </div>
 </div>
@@ -1050,7 +1050,7 @@ scrolling may be turned off.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Current y-position [Integer]</p>
+    <p>Current y-position, which is zero or negative (see <span class='object_link'><a href="#setPosition-instance_method" title="Fox::FXScrollArea#setPosition (method)">#setPosition</a></span>) [Integer]</p>
 
   </div>
 </div>
@@ -1144,7 +1144,8 @@ scrolling may be turned off.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Get the current position as an array [x, y]</p>
+    <p>Get the current position as an array [x, y].
+Both values are zero or negative (see <span class='object_link'><a href="#setPosition-instance_method" title="Fox::FXScrollArea#setPosition (method)">#setPosition</a></span>).</p>
 
   </div>
 </div>
@@ -1157,10 +1158,10 @@ scrolling may be turned off.</p>
       <pre class="lines">
 
 
-84</pre>
+93</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXScrollArea.rb', line 84</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXScrollArea.rb', line 93</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_position'>position</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1218,7 +1219,11 @@ scrolling may be turned off.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Set the current position to (<em>x</em>, <em>y</em>)</p>
+    <p>Set the current position to (<em>x</em>, <em>y</em>).</p>
+<p>The position is the offset of the content relative to the viewport, so
+that <em>x</em> and <em>y</em> must be zero or negative. For example, to show
+the content starting 100 pixels from its left and 50 pixels from its top edge:</p>
+<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_scrollArea'>scrollArea</span><span class='period'>.</span><span class='id identifier rubyid_setPosition'>setPosition</span><span class='lparen'>(</span><span class='op'>-</span><span class='int'>100</span><span class='comma'>,</span> <span class='op'>-</span><span class='int'>50</span><span class='rparen'>)</span></code></pre>
 
   </div>
 </div>
@@ -1231,10 +1236,10 @@ scrolling may be turned off.</p>
       <pre class="lines">
 
 
-81</pre>
+89</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXScrollArea.rb', line 81</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXScrollArea.rb', line 89</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setPosition'>setPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1295,7 +1300,7 @@ scrolling may be turned off.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 20:50:08 2027 by
+  Generated on Fri Jan  1 21:54:40 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.0.6).
 </div>

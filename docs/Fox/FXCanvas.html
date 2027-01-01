@@ -112,7 +112,20 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p><img src="../images/FXCanvas.png" alt="FXCanvas" /></p>
+    <p>Canvas, an area drawn by another object</p>
+<h3 id="Events">Events</h3>
+<p>The following messages are sent by FXCanvas to its target:</p>
+<dl>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_MOTION</code></dt>
+<dd><p>sent when the mouse moves; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_PAINT</code></dt>
+<dd><p>sent when the canvas needs to be redrawn; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+</dl>
+<p><img src="../images/FXCanvas.png" alt="FXCanvas" /></p>
 
   </div>
 </div>
@@ -287,7 +300,7 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 20:49:52 2027 by
+  Generated on Fri Jan  1 21:54:18 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.0.6).
 </div>

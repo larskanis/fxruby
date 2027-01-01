@@ -123,7 +123,111 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p><img src="../images/FXIconList.png" alt="FXIconList" /></p>
+    <p>A Icon List Widget displays a list of items, each with a text and
+optional icon.  Icon List can display its items in essentially three
+different ways; in big-icon mode, the bigger of the two icons is used
+for each item, and the text is placed underneath the icon. In mini-
+icon mode, the icons are listed in rows and columns, with the smaller
+icon preceding the text.  Finally, in detail mode the icons are listed
+in a single column, and all fields of the text are shown under a
+header control with one button for each subfield.
+When an item's selected state changes, the icon list sends
+a <code>SEL_SELECTED</code> or <code>SEL_DESELECTED</code> message.  A change of the current
+item is signified by the <code>SEL_CHANGED</code> message.
+The icon list sends <code>SEL_COMMAND</code> messages when the user clicks on an item,
+and <code>SEL_CLICKED</code>, <code>SEL_DOUBLECLICKED</code>, and <code>SEL_TRIPLECLICKED</code> when the user
+clicks once, twice, or thrice, respectively.
+When items are added, replaced, or removed, the icon list sends messages
+of the type <code>SEL_INSERTED</code>, <code>SEL_REPLACED</code>, or <code>SEL_DELETED</code>.
+In each of these cases, the index to the item, if any, is passed in the
+3rd argument of the message.</p>
+<h3 id="Events">Events</h3>
+<p>The following messages are sent by FXIconList to its target:</p>
+<dl>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent when the current list item changes; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when the current list item changes; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
+<dd><p>sent when the right mouse button goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
+<dd><p>sent when the right mouse button goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_CLICKED</code></dt>
+<dd><p>sent when a list item is single-clicked; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_DOUBLECLICKED</code></dt>
+<dd><p>sent when a list item is double-clicked; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_TRIPLECLICKED</code></dt>
+<dd><p>sent when a list item is triple-clicked; the message data is an Integer indicating the index of the current item.</p></dd>
+<dt><code>SEL_SELECTED</code></dt>
+<dd><p>sent when a list item is selected; the message data is an Integer indicating the index of the selected item.</p></dd>
+<dt><code>SEL_DESELECTED</code></dt>
+<dd><p>sent when a list item is deselected; the message data is an Integer indicating the index of the deselected item.</p></dd>
+<dt><code>SEL_REPLACED</code></dt>
+<dd><p>sent when a list item is about to be replaced; the message data is an Integer indicating the index of the item to be replaced.</p></dd>
+<dt><code>SEL_INSERTED</code></dt>
+<dd><p>sent after a list item is inserted; the message data is an Integer indicating the index of the item that was inserted.</p></dd>
+<dt><code>SEL_DELETED</code></dt>
+<dd><p>sent when a list item is about to be removed; the message data is an Integer indicating the index of the item to be removed.</p></dd>
+</dl>
+<h3 id="Icon_list_styles">Icon list styles</h3>
+<dl>
+<dt><code>ICONLIST_EXTENDEDSELECT</code></dt>
+<dd><p>Extended selection mode</p></dd>
+<dt><code>ICONLIST_SINGLESELECT</code></dt>
+<dd><p>At most one selected item</p></dd>
+<dt><code>ICONLIST_BROWSESELECT</code></dt>
+<dd><p>Always exactly one selected item</p></dd>
+<dt><code>ICONLIST_MULTIPLESELECT</code></dt>
+<dd><p>Multiple selection mode</p></dd>
+<dt><code>ICONLIST_AUTOSIZE</code></dt>
+<dd><p>Automatically size item spacing</p></dd>
+<dt><code>ICONLIST_DETAILED</code></dt>
+<dd><p>List mode</p></dd>
+<dt><code>ICONLIST_MINI_ICONS</code></dt>
+<dd><p>Mini Icon mode</p></dd>
+<dt><code>ICONLIST_BIG_ICONS</code></dt>
+<dd><p>Big Icon mode</p></dd>
+<dt><code>ICONLIST_ROWS</code></dt>
+<dd><p>Row-wise mode</p></dd>
+<dt><code>ICONLIST_COLUMNS</code></dt>
+<dd><p>Column-wise mode</p></dd>
+<dt><code>ICONLIST_NORMAL</code></dt>
+<dd><p>same as <code>ICONLIST_EXTENDEDSELECT</code></p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_SHOW_DETAILS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SHOW_MINI_ICONS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SHOW_BIG_ICONS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ARRANGE_BY_ROWS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ARRANGE_BY_COLUMNS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_HEADER_CHANGE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TIPTIMER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LOOKUPTIMER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_ALL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DESELECT_ALL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SELECT_INVERSE</code></dt>
+<dd><p>x</p></dd>
+</dl>
+<p><img src="../images/FXIconList.png" alt="FXIconList" /></p>
 
   </div>
 </div>
@@ -4535,7 +4639,7 @@ Raises IndexError if <em>index</em> is out of bounds.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 20:49:58 2027 by
+  Generated on Fri Jan  1 21:54:27 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.0.6).
 </div>

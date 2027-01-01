@@ -38,7 +38,7 @@ module Fox
   # +ID_REPEAT+::
   #   message identifier used by the timer (internally) that handles
   #   the auto-repeat feature (activated by the +ARROW_REPEAT+ option).
-
+  #
   # ![FXArrowButton](../images/FXArrowButton.png)
   class FXArrowButton < FXFrame
 
