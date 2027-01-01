@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXHeaderItem";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,67 +98,52 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXHeader.rb</dd>
+    <dd>rdoc-sources/FXHeader.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Header item</p>
-
-<h3 id="alignment-hints">Alignment hints</h3>
-<dl class="rdoc-list note-list"><dt><code>RIGHT</code></dt>
-<dd>
-<p>Align on right</p>
-</dd><dt><code>LEFT</code></dt>
-<dd>
-<p>Align on left</p>
-</dd><dt><code>CENTER_X</code></dt>
-<dd>
-<p>Align centered horizontally (default)</p>
-</dd><dt><code>TOP</code></dt>
-<dd>
-<p>Align on top</p>
-</dd><dt><code>BOTTOM</code></dt>
-<dd>
-<p>Align on bottom</p>
-</dd><dt><code>CENTER_Y</code></dt>
-<dd>
-<p>Align centered vertically (default)</p>
-</dd></dl>
-
-<h3 id="icon-position">Icon position</h3>
-<dl class="rdoc-list note-list"><dt><code>BEFORE</code></dt>
-<dd>
-<p>Icon before the text</p>
-</dd><dt><code>AFTER</code></dt>
-<dd>
-<p>Icon after the text</p>
-</dd><dt><code>ABOVE</code></dt>
-<dd>
-<p>Icon above the text</p>
-</dd><dt><code>BELOW</code></dt>
-<dd>
-<p>Icon below the text</p>
-</dd></dl>
-
-<h3 id="arrow">Arrow</h3>
-<dl class="rdoc-list note-list"><dt><code>ARROW_NONE</code></dt>
-<dd>
-<p>No arrow</p>
-</dd><dt><code>ARROW_UP</code></dt>
-<dd>
-<p>Arrow pointing up</p>
-</dd><dt><code>ARROW_DOWN</code></dt>
-<dd>
-<p>Arrow pointing down</p>
-</dd><dt><code>PRESSED</code></dt>
-<dd>
-<p>Pressed down</p>
-</dd></dl>
-
+    <p>Header item</p>
+<h3 id="Alignment_hints">Alignment hints</h3>
+<dl>
+<dt><code>RIGHT</code></dt>
+<dd><p>Align on right</p></dd>
+<dt><code>LEFT</code></dt>
+<dd><p>Align on left</p></dd>
+<dt><code>CENTER_X</code></dt>
+<dd><p>Align centered horizontally (default)</p></dd>
+<dt><code>TOP</code></dt>
+<dd><p>Align on top</p></dd>
+<dt><code>BOTTOM</code></dt>
+<dd><p>Align on bottom</p></dd>
+<dt><code>CENTER_Y</code></dt>
+<dd><p>Align centered vertically (default)</p></dd>
+</dl>
+<h3 id="Icon_position">Icon position</h3>
+<dl>
+<dt><code>BEFORE</code></dt>
+<dd><p>Icon before the text</p></dd>
+<dt><code>AFTER</code></dt>
+<dd><p>Icon after the text</p></dd>
+<dt><code>ABOVE</code></dt>
+<dd><p>Icon above the text</p></dd>
+<dt><code>BELOW</code></dt>
+<dd><p>Icon below the text</p></dd>
+</dl>
+<h3 id="Arrow">Arrow</h3>
+<dl>
+<dt><code>ARROW_NONE</code></dt>
+<dd><p>No arrow</p></dd>
+<dt><code>ARROW_UP</code></dt>
+<dd><p>Arrow pointing up</p></dd>
+<dt><code>ARROW_DOWN</code></dt>
+<dd><p>Arrow pointing down</p></dd>
+<dt><code>PRESSED</code></dt>
+<dd><p>Pressed down</p></dd>
+</dl>
 
   </div>
 </div>
@@ -190,9 +177,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sort direction (<code>FALSE</code>, <code>TRUE</code> or <code>MAYBE</code>) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sort direction (+FALSE+, <code>TRUE</code> or <code>MAYBE</code>) [Integer].</p></div></span>
   
 </li>
 
@@ -217,9 +202,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item’s user data [Object].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item's user data [Object].</p></div></span>
   
 </li>
 
@@ -244,9 +227,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item’s icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item's icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p></div></span>
   
 </li>
 
@@ -271,9 +252,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Icon position (one of <code>BEFORE</code>, <code>AFTER</code>, <code>ABOVE</code> or <code>BELOW</code>) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Icon position (one of <code>BEFORE</code>, <code>AFTER</code>, <code>ABOVE</code> or <code>BELOW</code>) [Integer].</p></div></span>
   
 </li>
 
@@ -298,9 +277,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Content justification (one of <code>LEFT</code>, <code>RIGHT</code>, <code>CENTER_X</code>, <code>TOP</code>, <code>BOTTOM</code> or <code>CENTER_Y</code>) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Content justification (one of <code>LEFT</code>, <code>RIGHT</code>, <code>CENTER_X</code>, <code>TOP</code>, <code>BOTTOM</code> or <code>CENTER_Y</code>) [Integer].</p></div></span>
   
 </li>
 
@@ -325,9 +302,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Current position [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Current position [Integer].</p></div></span>
   
 </li>
 
@@ -352,9 +327,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Size [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Size [Integer].</p></div></span>
   
 </li>
 
@@ -379,9 +352,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item’s text label [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item's text label [String].</p></div></span>
   
 </li>
 
@@ -416,9 +387,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create server-side resources.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create server-side resources.</p></div></span>
   
 </li>
 
@@ -440,9 +409,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Destroy server-side resources.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Destroy server-side resources.</p></div></span>
   
 </li>
 
@@ -464,9 +431,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Detach from server-side resources.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Detach from server-side resources.</p></div></span>
   
 </li>
 
@@ -488,9 +453,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the item’s content height in the header.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the item's content height in the header.</p></div></span>
   
 </li>
 
@@ -512,9 +475,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the item’s content width in the header.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the item's content width in the header.</p></div></span>
   
 </li>
 
@@ -538,9 +499,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct new item with given text, icon, size, and user-data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct new item with given text, icon, size, and user-data.</p></div></span>
   
 </li>
 
@@ -562,9 +521,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set pressed state to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set pressed state to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -586,9 +543,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if in pressed state.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if in pressed state.</p></div></span>
   
 </li>
 
@@ -610,17 +565,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the header item’s text label.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the header item's text label.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -630,7 +585,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -645,9 +600,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct new item with given text, icon, size, and user-data</p>
-
+    <p>Construct new item with given text, icon, size, and user-data</p>
 
   </div>
 </div>
@@ -691,9 +644,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sort direction (<code>FALSE</code>, <code>TRUE</code> or <code>MAYBE</code>) [Integer]</p>
-
+    <p>Sort direction (+FALSE+, <code>TRUE</code> or <code>MAYBE</code>) [Integer]</p>
 
   </div>
 </div>
@@ -734,9 +685,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item’s user data [Object]</p>
-
+    <p>Item's user data [Object]</p>
 
   </div>
 </div>
@@ -777,9 +726,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item’s icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
-
+    <p>Item's icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
 
   </div>
 </div>
@@ -820,9 +767,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Icon position (one of <code>BEFORE</code>, <code>AFTER</code>, <code>ABOVE</code> or <code>BELOW</code>) [Integer]</p>
-
+    <p>Icon position (one of <code>BEFORE</code>, <code>AFTER</code>, <code>ABOVE</code> or <code>BELOW</code>) [Integer]</p>
 
   </div>
 </div>
@@ -863,9 +808,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Content justification (one of <code>LEFT</code>, <code>RIGHT</code>, <code>CENTER_X</code>, <code>TOP</code>, <code>BOTTOM</code> or <code>CENTER_Y</code>) [Integer]</p>
-
+    <p>Content justification (one of <code>LEFT</code>, <code>RIGHT</code>, <code>CENTER_X</code>, <code>TOP</code>, <code>BOTTOM</code> or <code>CENTER_Y</code>) [Integer]</p>
 
   </div>
 </div>
@@ -906,9 +849,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Current position [Integer]</p>
-
+    <p>Current position [Integer]</p>
 
   </div>
 </div>
@@ -949,9 +890,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Size [Integer]</p>
-
+    <p>Size [Integer]</p>
 
   </div>
 </div>
@@ -992,9 +931,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item’s text label [String]</p>
-
+    <p>Item's text label [String]</p>
 
   </div>
 </div>
@@ -1040,9 +977,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create server-side resources</p>
-
+    <p>Create server-side resources</p>
 
   </div>
 </div>
@@ -1077,9 +1012,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Destroy server-side resources</p>
-
+    <p>Destroy server-side resources</p>
 
   </div>
 </div>
@@ -1114,9 +1047,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Detach from server-side resources</p>
-
+    <p>Detach from server-side resources</p>
 
   </div>
 </div>
@@ -1151,9 +1082,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the item’s content height in the header.</p>
-
+    <p>Return the item's content height in the header.</p>
 
   </div>
 </div>
@@ -1188,9 +1117,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the item’s content width in the header.</p>
-
+    <p>Return the item's content width in the header.</p>
 
   </div>
 </div>
@@ -1225,9 +1152,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set pressed state to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set pressed state to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -1262,9 +1187,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if in pressed state.</p>
-
+    <p>Return <code>true</code> if in pressed state.</p>
 
   </div>
 </div>
@@ -1312,9 +1235,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the header item’s text label</p>
-
+    <p>Return the header item's text label</p>
 
   </div>
 </div>
@@ -1343,9 +1264,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:31 2026 by
+  Generated on Fri Jan  1 17:49:25 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

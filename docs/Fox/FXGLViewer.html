@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXGLViewer";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -106,234 +108,164 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXGLViewer.rb</dd>
+    <dd>rdoc-sources/FXGLViewer.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Canvas, an area drawn by another object</p>
-
-<h3 id="events">Events</h3>
-
+    <p>Canvas, an area drawn by another object</p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXGLViewer to its message target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_KEYPRESS</code></dt>
-<dd>
-<p>sent when a key goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_KEYRELEASE</code></dt>
-<dd>
-<p>sent when a key goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_MIDDLEBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the middle mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_MIDDLEBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the middle mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
-<dd>
-<p>sent when the right mouse button goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
-<dd>
-<p>sent when the right mouse button goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_MOTION</code></dt>
-<dd>
-<p>sent when the mouse pointer is moved; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_MOUSEWHEEL</code></dt>
-<dd>
-<p>sent when the mouse wheel is spun; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_CLICKED</code></dt>
-<dd>
-<p>sent when the mouse is single-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p>
-</dd><dt><code>SEL_DOUBLECLICKED</code></dt>
-<dd>
-<p>sent when the mouse is double-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p>
-</dd><dt><code>SEL_TRIPLECLICKED</code></dt>
-<dd>
-<p>sent when the mouse is triple-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p>
-</dd><dt><code>SEL_PICKED</code></dt>
-<dd>
-<p>sent when an object is picked; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_SELECTED</code></dt>
-<dd>
-<p>sent when object(s) are selected in the viewer; the message data is an array of references to the selected objects.</p>
-</dd><dt><code>SEL_DESELECTED</code></dt>
-<dd>
-<p>sent when object(s) are deselected in the viewer; the message data is an array of references to the deselected objects.</p>
-</dd><dt><code>SEL_LASSOED</code></dt>
-<dd>
-<p>sent when a lasso-selection has been completed; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_INSERTED</code></dt>
-<dd>
-<p>sent when the viewer receives a <code>SEL_INSERTED</code> message.</p>
-</dd><dt><code>SEL_DELETED</code></dt>
-<dd>
-<p>sent when the viewer receives a <code>SEL_COMMAND</code> message with the <code>ID_DELETE_SEL</code> identifier; the message data is an array of references to the selected object(s).</p>
-</dd><dt><code>SEL_DRAGGED</code></dt>
-<dd>
-<p>sent when the selected object is dragged around in the viewer; the message data is a reference to the selected object.</p>
-</dd><dt><code>SEL_COMMAND</code></dt>
-<dd>
-<p>sent when the mouse is clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p>
-</dd><dt><code>SEL_CHANGED</code></dt>
-<dd>
-<p>sent when the selection changes; the message data is a reference to the newly selected object (or <code>nil</code>).</p>
-</dd></dl>
-
-<h3 id="fxglviewer-options">FXGLViewer options</h3>
-<dl class="rdoc-list note-list"><dt><code>VIEWER_LIGHTING</code></dt>
-<dd>
-<p>Lighting is on</p>
-</dd><dt><code>VIEWER_FOG</code></dt>
-<dd>
-<p>Fog mode on</p>
-</dd><dt><code>VIEWER_DITHER</code></dt>
-<dd>
-<p>Dithering</p>
-</dd></dl>
-
-<h3 id="projection-modes-class-constants">Projection modes (class constants)</h3>
-<dl class="rdoc-list note-list"><dt><code>PARALLEL</code></dt>
-<dd>
-<p>Parallel projection</p>
-</dd><dt><code>PERSPECTIVE</code></dt>
-<dd>
-<p>Perspective projection</p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_PERSPECTIVE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_PARALLEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FRONT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_BACK</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LEFT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_RIGHT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TOP</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_BOTTOM</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_RESETVIEW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FITVIEW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TIPTIMER</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TOP_COLOR</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_BOTTOM_COLOR</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_BACK_COLOR</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_AMBIENT_COLOR</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LIGHT_AMBIENT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LIGHT_DIFFUSE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LIGHT_SPECULAR</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LIGHTING</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TURBO</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FOG</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DITHER</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SCALE_X</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SCALE_Y</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SCALE_Z</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DIAL_X</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DIAL_Y</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DIAL_Z</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ROLL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_PITCH</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_YAW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FOV</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ZOOM</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_CUT_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_COPY_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_PASTE_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DELETE_SEL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_PRINT_IMAGE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_PRINT_VECTOR</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LASSO_ZOOM</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LASSO_SELECT</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
+<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
+<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_MIDDLEBUTTONPRESS</code></dt>
+<dd><p>sent when the middle mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_MIDDLEBUTTONRELEASE</code></dt>
+<dd><p>sent when the middle mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
+<dd><p>sent when the right mouse button goes down; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
+<dd><p>sent when the right mouse button goes up; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_MOTION</code></dt>
+<dd><p>sent when the mouse pointer is moved; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_MOUSEWHEEL</code></dt>
+<dd><p>sent when the mouse wheel is spun; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_CLICKED</code></dt>
+<dd><p>sent when the mouse is single-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p></dd>
+<dt><code>SEL_DOUBLECLICKED</code></dt>
+<dd><p>sent when the mouse is double-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p></dd>
+<dt><code>SEL_TRIPLECLICKED</code></dt>
+<dd><p>sent when the mouse is triple-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p></dd>
+<dt><code>SEL_PICKED</code></dt>
+<dd><p>sent when an object is picked; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_SELECTED</code></dt>
+<dd><p>sent when object(s) are selected in the viewer; the message data is an array of references to the selected objects.</p></dd>
+<dt><code>SEL_DESELECTED</code></dt>
+<dd><p>sent when object(s) are deselected in the viewer; the message data is an array of references to the deselected objects.</p></dd>
+<dt><code>SEL_LASSOED</code></dt>
+<dd><p>sent when a lasso-selection has been completed; the message data is an FXEvent instance.</p></dd>
+<dt><code>SEL_INSERTED</code></dt>
+<dd><p>sent when the viewer receives a <code>SEL_INSERTED</code> message.</p></dd>
+<dt><code>SEL_DELETED</code></dt>
+<dd><p>sent when the viewer receives a <code>SEL_COMMAND</code> message with the <code>ID_DELETE_SEL</code> identifier; the message data is an array of references to the selected object(s).</p></dd>
+<dt><code>SEL_DRAGGED</code></dt>
+<dd><p>sent when the selected object is dragged around in the viewer; the message data is a reference to the selected object.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when the mouse is clicked somewhere in the widget; the message data is a reference to the clicked object (possibly <code>nil</code>)</p></dd>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent when the selection changes; the message data is a reference to the newly selected object (or <code>nil</code>).</p></dd>
+</dl>
+<h3 id="FXGLViewer_options">FXGLViewer options</h3>
+<dl>
+<dt><code>VIEWER_LIGHTING</code></dt>
+<dd><p>Lighting is on</p></dd>
+<dt><code>VIEWER_FOG</code></dt>
+<dd><p>Fog mode on</p></dd>
+<dt><code>VIEWER_DITHER</code></dt>
+<dd><p>Dithering</p></dd>
+</dl>
+<h3 id="Projection_modes__class_constants_">Projection modes (class constants)</h3>
+<dl>
+<dt><code>PARALLEL</code></dt>
+<dd><p>Parallel projection</p></dd>
+<dt><code>PERSPECTIVE</code></dt>
+<dd><p>Perspective projection</p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_PERSPECTIVE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_PARALLEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_FRONT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_BACK</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LEFT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_RIGHT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TOP</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_BOTTOM</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_RESETVIEW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_FITVIEW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TIPTIMER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TOP_COLOR</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_BOTTOM_COLOR</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_BACK_COLOR</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_AMBIENT_COLOR</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LIGHT_AMBIENT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LIGHT_DIFFUSE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LIGHT_SPECULAR</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LIGHTING</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TURBO</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_FOG</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DITHER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SCALE_X</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SCALE_Y</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SCALE_Z</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DIAL_X</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DIAL_Y</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DIAL_Z</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ROLL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_PITCH</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_YAW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_FOV</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ZOOM</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_CUT_SEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_COPY_SEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_PASTE_SEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DELETE_SEL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_PRINT_IMAGE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_PRINT_VECTOR</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LASSO_ZOOM</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LASSO_SELECT</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -367,9 +299,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Global ambient light color FXMat4f.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Global ambient light color <span class='object_link'><a href="FXMat4f.html" title="Fox::FXMat4f (class)">FXMat4f</a></span>.</p></div></span>
   
 </li>
 
@@ -394,9 +324,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Object center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Object center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p></div></span>
   
 </li>
 
@@ -421,9 +349,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Target point distance [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Target point distance [Float].</p></div></span>
   
 </li>
 
@@ -450,9 +376,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Eye position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Eye position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p></div></span>
   
 </li>
 
@@ -479,9 +403,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Eyesight vector <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Eyesight vector <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p></div></span>
   
 </li>
 
@@ -506,9 +428,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Camera field of view angle (in degrees) [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Camera field of view angle (in degrees) [Float].</p></div></span>
   
 </li>
 
@@ -533,9 +453,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Status line help text [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Status line help text [String].</p></div></span>
   
 </li>
 
@@ -562,9 +480,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The inverse of the current transformation matrix FXMat4f.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The inverse of the current transformation matrix <span class='object_link'><a href="FXMat4f.html" title="Fox::FXMat4f (class)">FXMat4f</a></span>.</p></div></span>
   
 </li>
 
@@ -589,9 +505,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Light source settings <span class='object_link'><a href="FXLight.html" title="Fox::FXLight (class)">FXLight</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Light source settings <span class='object_link'><a href="FXLight.html" title="Fox::FXLight (class)">FXLight</a></span>.</p></div></span>
   
 </li>
 
@@ -616,9 +530,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default object material setting <span class='object_link'><a href="FXMaterial.html" title="Fox::FXMaterial (class)">FXMaterial</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default object material setting <span class='object_link'><a href="FXMaterial.html" title="Fox::FXMaterial (class)">FXMaterial</a></span>.</p></div></span>
   
 </li>
 
@@ -643,9 +555,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The maximum hits, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The maximum hits, i.e.</p></div></span>
   
 </li>
 
@@ -672,9 +582,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Size of pixel in model coordinates [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Size of pixel in model coordinates [Float].</p></div></span>
   
 </li>
 
@@ -699,9 +607,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Camera orientation <span class='object_link'><a href="FXQuatf.html" title="Fox::FXQuatf (class)">FXQuatf</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Camera orientation <span class='object_link'><a href="FXQuatf.html" title="Fox::FXQuatf (class)">FXQuatf</a></span>.</p></div></span>
   
 </li>
 
@@ -726,9 +632,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The projection mode (either <code>FXGLViewer::PERSPECTIVE</code> or <code>FXGLViewer::PARALLEL</code>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The projection mode (either <code>FXGLViewer::PERSPECTIVE</code> or <code>FXGLViewer::PARALLEL</code>).</p></div></span>
   
 </li>
 
@@ -753,9 +657,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Current scaling factors <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Current scaling factors <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p></div></span>
   
 </li>
 
@@ -780,9 +682,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The current scene object <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">FXGLObject</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The current scene object <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">FXGLObject</a></span>.</p></div></span>
   
 </li>
 
@@ -807,9 +707,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The selection <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">FXGLObject</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The selection <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">FXGLObject</a></span>.</p></div></span>
   
 </li>
 
@@ -834,9 +732,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Tool tip text [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Tool tip text [String].</p></div></span>
   
 </li>
 
@@ -863,9 +759,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The current transformation matrix FXMat4f.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The current transformation matrix <span class='object_link'><a href="FXMat4f.html" title="Fox::FXMat4f (class)">FXMat4f</a></span>.</p></div></span>
   
 </li>
 
@@ -892,9 +786,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set turbo mode [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set turbo mode [Boolean].</p></div></span>
   
 </li>
 
@@ -921,9 +813,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The viewport for this viewer <span class='object_link'><a href="FXViewport.html" title="Fox::FXViewport (class)">FXViewport</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The viewport for this viewer <span class='object_link'><a href="FXViewport.html" title="Fox::FXViewport (class)">FXViewport</a></span>.</p></div></span>
   
 </li>
 
@@ -950,9 +840,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Size of pixel in world coordinates [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Size of pixel in world coordinates [Float].</p></div></span>
   
 </li>
 
@@ -977,9 +865,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Camera zoom factor [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Camera zoom factor [Float].</p></div></span>
   
 </li>
 
@@ -1006,63 +892,6 @@
 
   
     <h2>
-      Class Method Summary
-      <small><a href="#" class="summary_toggle">collapse</a></small>
-    </h2>
-
-    <ul class="summary">
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#objectType-class_method" title="objectType (class method)">.<strong>objectType</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the FXDragType for FXGLObject.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#objectTypeName-class_method" title="objectTypeName (class method)">.<strong>objectTypeName</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the drag type name.</p>
-</div></span>
-  
-</li>
-
-      
-    </ul>
-  
-    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -1086,9 +915,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>When drawing a GL object, if doesTurbo? returns <code>true</code>, the object may choose to perform a reduced complexity drawing as the user is interactively manipulating; another update will be done later when the full complexity drawing can be performed again.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>When drawing a GL object, if doesTurbo? returns <code>true</code>, the object may choose to perform a reduced complexity drawing as the user is interactively manipulating; another update will be done later when the full complexity drawing can be performed again.</p></div></span>
   
 </li>
 
@@ -1110,9 +937,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate eye-coordinate to screen coordinate.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate eye-coordinate to screen coordinate.</p></div></span>
   
 </li>
 
@@ -1134,9 +959,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate eye coordinate to eye coordinate.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate eye coordinate to eye coordinate.</p></div></span>
   
 </li>
 
@@ -1158,9 +981,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fit viewer to the given bounding box.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fit viewer to the given bounding box.</p></div></span>
   
 </li>
 
@@ -1182,9 +1003,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return top or bottom window background color.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return top or bottom window background color.</p></div></span>
   
 </li>
 
@@ -1206,9 +1025,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return boresight vector (an array of two arrays).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return boresight vector (an array of two arrays).</p></div></span>
   
 </li>
 
@@ -1232,9 +1049,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct GL viewer widget sharing display list with another GL viewer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct GL viewer widget sharing display list with another GL viewer.</p></div></span>
   
 </li>
 
@@ -1256,9 +1071,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an array of all objects in the given rectangle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an array of all objects in the given rectangle.</p></div></span>
   
 </li>
 
@@ -1280,9 +1093,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if the viewer is locked.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if the viewer is locked.</p></div></span>
   
 </li>
 
@@ -1304,9 +1115,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Read the feedback buffer containing the current scene.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Read the feedback buffer containing the current scene.</p></div></span>
   
 </li>
 
@@ -1328,9 +1137,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Read the pixels off the screen as R,G,B tuples.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Read the pixels off the screen as R,G,B tuples.</p></div></span>
   
 </li>
 
@@ -1352,9 +1159,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate screen coordinate to eye coordinate at the given depth.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate screen coordinate to eye coordinate at the given depth.</p></div></span>
   
 </li>
 
@@ -1376,9 +1181,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate screen coordinate to eye coordinate at the target point depth.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate screen coordinate to eye coordinate at the target point depth.</p></div></span>
   
 </li>
 
@@ -1400,9 +1203,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change top, bottom or both background colors.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change top, bottom or both background colors.</p></div></span>
   
 </li>
 
@@ -1424,9 +1225,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change the model bounding box; this adjusts the viewer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change the model bounding box; this adjusts the viewer.</p></div></span>
   
 </li>
 
@@ -1448,9 +1247,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate object center.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate object center.</p></div></span>
   
 </li>
 
@@ -1472,9 +1269,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if turbo mode is enabled.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if turbo mode is enabled.</p></div></span>
   
 </li>
 
@@ -1496,9 +1291,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate world coordinate to eye coordinate.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate world coordinate to eye coordinate.</p></div></span>
   
 </li>
 
@@ -1520,9 +1313,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Translate world coordinate to eye coordinate depth.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate world coordinate to eye coordinate depth.</p></div></span>
   
 </li>
 
@@ -1544,17 +1335,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calculate world coordinate vector from screen movement.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calculate world coordinate vector from screen movement.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -1580,9 +1371,12 @@
   
   
   
+  
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
+  
   
   
   
@@ -1602,9 +1396,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">FXDrawable</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXDrawable.html#resize-instance_method" title="Fox::FXDrawable#resize (method)">#resize</a></span></p>
 
+  
   
   
   
@@ -1624,8 +1420,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -1640,9 +1437,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct GL viewer widget sharing display list with another GL viewer</p>
-
+    <p>Construct GL viewer widget sharing display list with another GL viewer</p>
 
   </div>
 </div>
@@ -1686,9 +1481,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Global ambient light color FXMat4f</p>
-
+    <p>Global ambient light color <span class='object_link'><a href="FXMat4f.html" title="Fox::FXMat4f (class)">Fox::FXMat4f</a></span></p>
 
   </div>
 </div>
@@ -1729,9 +1522,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Object center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
-
+    <p>Object center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
 
   </div>
 </div>
@@ -1772,9 +1563,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Target point distance [Float]</p>
-
+    <p>Target point distance [Float]</p>
 
   </div>
 </div>
@@ -1815,9 +1604,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Eye position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
-
+    <p>Eye position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
 
   </div>
 </div>
@@ -1858,9 +1645,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Eyesight vector <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
-
+    <p>Eyesight vector <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
 
   </div>
 </div>
@@ -1901,9 +1686,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Camera field of view angle (in degrees) [Float]</p>
-
+    <p>Camera field of view angle (in degrees) [Float]</p>
 
   </div>
 </div>
@@ -1944,9 +1727,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Status line help text [String]</p>
-
+    <p>Status line help text [String]</p>
 
   </div>
 </div>
@@ -1987,9 +1768,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The inverse of the current transformation matrix FXMat4f</p>
-
+    <p>The inverse of the current transformation matrix <span class='object_link'><a href="FXMat4f.html" title="Fox::FXMat4f (class)">Fox::FXMat4f</a></span></p>
 
   </div>
 </div>
@@ -2030,9 +1809,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Light source settings <span class='object_link'><a href="FXLight.html" title="Fox::FXLight (class)">Fox::FXLight</a></span></p>
-
+    <p>Light source settings <span class='object_link'><a href="FXLight.html" title="Fox::FXLight (class)">Fox::FXLight</a></span></p>
 
   </div>
 </div>
@@ -2073,9 +1850,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default object material setting <span class='object_link'><a href="FXMaterial.html" title="Fox::FXMaterial (class)">Fox::FXMaterial</a></span></p>
-
+    <p>Default object material setting <span class='object_link'><a href="FXMaterial.html" title="Fox::FXMaterial (class)">Fox::FXMaterial</a></span></p>
 
   </div>
 </div>
@@ -2116,9 +1891,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The maximum hits, i.e. the maximum size of the pick buffer [Integer]. When less than or equal to zero, picking is essentially turned off.</p>
-
+    <p>The maximum hits, i.e. the maximum size of the pick buffer [Integer].
+When less than or equal to zero, picking is essentially turned off.</p>
 
   </div>
 </div>
@@ -2159,9 +1933,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Size of pixel in model coordinates [Float]</p>
-
+    <p>Size of pixel in model coordinates [Float]</p>
 
   </div>
 </div>
@@ -2202,9 +1974,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Camera orientation <span class='object_link'><a href="FXQuatf.html" title="Fox::FXQuatf (class)">Fox::FXQuatf</a></span></p>
-
+    <p>Camera orientation <span class='object_link'><a href="FXQuatf.html" title="Fox::FXQuatf (class)">Fox::FXQuatf</a></span></p>
 
   </div>
 </div>
@@ -2245,9 +2015,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The projection mode (either <code>FXGLViewer::PERSPECTIVE</code> or <code>FXGLViewer::PARALLEL</code>)</p>
-
+    <p>The projection mode (either <code>FXGLViewer::PERSPECTIVE</code> or <code>FXGLViewer::PARALLEL</code>)</p>
 
   </div>
 </div>
@@ -2288,9 +2056,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Current scaling factors <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
-
+    <p>Current scaling factors <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
 
   </div>
 </div>
@@ -2331,9 +2097,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The current scene object <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">Fox::FXGLObject</a></span></p>
-
+    <p>The current scene object <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">Fox::FXGLObject</a></span></p>
 
   </div>
 </div>
@@ -2374,9 +2138,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The selection <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">Fox::FXGLObject</a></span></p>
-
+    <p>The selection <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">Fox::FXGLObject</a></span></p>
 
   </div>
 </div>
@@ -2417,9 +2179,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Tool tip text [String]</p>
-
+    <p>Tool tip text [String]</p>
 
   </div>
 </div>
@@ -2460,9 +2220,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The current transformation matrix FXMat4f</p>
-
+    <p>The current transformation matrix <span class='object_link'><a href="FXMat4f.html" title="Fox::FXMat4f (class)">Fox::FXMat4f</a></span></p>
 
   </div>
 </div>
@@ -2503,9 +2261,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set turbo mode [Boolean]</p>
-
+    <p>Set turbo mode [Boolean]</p>
 
   </div>
 </div>
@@ -2546,9 +2302,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The viewport for this viewer <span class='object_link'><a href="FXViewport.html" title="Fox::FXViewport (class)">Fox::FXViewport</a></span></p>
-
+    <p>The viewport for this viewer <span class='object_link'><a href="FXViewport.html" title="Fox::FXViewport (class)">Fox::FXViewport</a></span></p>
 
   </div>
 </div>
@@ -2589,9 +2343,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Size of pixel in world coordinates [Float]</p>
-
+    <p>Size of pixel in world coordinates [Float]</p>
 
   </div>
 </div>
@@ -2632,9 +2384,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Camera zoom factor [Float]</p>
-
+    <p>Camera zoom factor [Float]</p>
 
   </div>
 </div>
@@ -2665,86 +2415,6 @@
   </div>
 
 
-  <div id="class_method_details" class="method_details_list">
-    <h2>Class Method Details</h2>
-
-    
-      <div class="method_details first">
-  <h3 class="signature first" id="objectType-class_method">
-  
-    .<strong>objectType</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Returns the FXDragType for FXGLObject</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-247</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXGLViewer.rb', line 247</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXGLViewer (class)">FXGLViewer</a></span></span><span class='period'>.</span><span class='id identifier rubyid_objectType'>objectType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="objectTypeName-class_method">
-  
-    .<strong>objectTypeName</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Returns the drag type name</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-250</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXGLViewer.rb', line 250</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXGLViewer (class)">FXGLViewer</a></span></span><span class='period'>.</span><span class='id identifier rubyid_objectTypeName'>objectTypeName</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-  </div>
-
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -2760,9 +2430,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>When drawing a GL object, if doesTurbo? returns <code>true</code>, the object may choose to perform a reduced complexity drawing as the user is interactively manipulating; another update will be done later when the full complexity drawing can be performed again.</p>
-
+    <p>When drawing a GL object, if doesTurbo? returns <code>true</code>, the object
+may choose to perform a reduced complexity drawing as the user is
+interactively manipulating; another update will be done later when
+the full complexity drawing can be performed again.</p>
 
   </div>
 </div>
@@ -2810,9 +2481,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate eye-coordinate to screen coordinate. Returns a 2-element array [sx, sy] containing the screen coordinate.</p>
-
+    <p>Translate eye-coordinate to screen coordinate.
+Returns a 2-element array [sx, sy] containing the screen coordinate.</p>
 
   </div>
 </div>
@@ -2847,9 +2517,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate eye coordinate to eye coordinate</p>
-
+    <p>Translate eye coordinate to eye coordinate</p>
 
   </div>
 </div>
@@ -2884,9 +2552,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fit viewer to the given bounding box</p>
-
+    <p>Fit viewer to the given bounding box</p>
 
   </div>
 </div>
@@ -2921,9 +2587,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return top or bottom window background color.</p>
-
+    <p>Return top or bottom window background color.</p>
 
   </div>
 </div>
@@ -2958,9 +2622,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return boresight vector (an array of two arrays)</p>
-
+    <p>Return boresight vector (an array of two arrays)</p>
 
   </div>
 </div>
@@ -2995,9 +2657,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an array of all objects in the given rectangle</p>
-
+    <p>Return an array of all objects in the given rectangle</p>
 
   </div>
 </div>
@@ -3032,9 +2692,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if the viewer is locked</p>
-
+    <p>Returns <code>true</code> if the viewer is locked</p>
 
   </div>
 </div>
@@ -3082,9 +2740,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Read the feedback buffer containing the current scene.</p>
-
+    <p>Read the feedback buffer containing the current scene.</p>
 
   </div>
 </div>
@@ -3119,9 +2775,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Read the pixels off the screen as R,G,B tuples.</p>
-
+    <p>Read the pixels off the screen as R,G,B tuples.</p>
 
   </div>
 </div>
@@ -3156,9 +2810,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate screen coordinate to eye coordinate at the given depth.</p>
-
+    <p>Translate screen coordinate to eye coordinate at the given depth.</p>
 
   </div>
 </div>
@@ -3193,9 +2845,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate screen coordinate to eye coordinate at the target point depth</p>
-
+    <p>Translate screen coordinate to eye coordinate at the target point depth</p>
 
   </div>
 </div>
@@ -3230,9 +2880,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change top, bottom or both background colors.</p>
-
+    <p>Change top, bottom or both background colors.</p>
 
   </div>
 </div>
@@ -3267,9 +2915,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change the model bounding box; this adjusts the viewer</p>
-
+    <p>Change the model bounding box; this adjusts the viewer</p>
 
   </div>
 </div>
@@ -3304,9 +2950,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate object center</p>
-
+    <p>Translate object center</p>
 
   </div>
 </div>
@@ -3341,9 +2985,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if turbo mode is enabled</p>
-
+    <p>Returns <code>true</code> if turbo mode is enabled</p>
 
   </div>
 </div>
@@ -3391,9 +3033,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate world coordinate to eye coordinate</p>
-
+    <p>Translate world coordinate to eye coordinate</p>
 
   </div>
 </div>
@@ -3428,9 +3068,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Translate world coordinate to eye coordinate depth</p>
-
+    <p>Translate world coordinate to eye coordinate depth</p>
 
   </div>
 </div>
@@ -3465,9 +3103,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calculate world coordinate vector from screen movement</p>
-
+    <p>Calculate world coordinate vector from screen movement</p>
 
   </div>
 </div>
@@ -3496,9 +3132,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:45 2026 by
+  Generated on Fri Jan  1 17:49:33 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXGLObject";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXGLObject.rb</dd>
+    <dd>rdoc-sources/FXGLObject.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Basic OpenGL object.</p>
-
+    <p>Basic OpenGL object.</p>
 
   </div>
 </div>
@@ -148,9 +149,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a bounding box (an FXRangef instance) for this object.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a bounding box (an FXRangef instance) for this object.</p></div></span>
   
 </li>
 
@@ -172,9 +171,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this object can be deleted from the scene.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this object can be deleted from the scene.</p></div></span>
   
 </li>
 
@@ -196,9 +193,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this object can be dragged around.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this object can be dragged around.</p></div></span>
   
 </li>
 
@@ -220,9 +215,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new object which is a copy (i.e. a “clone”) of this one.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new object which is a copy (i.e. a &quot;clone&quot;) of this one.</p></div></span>
   
 </li>
 
@@ -244,9 +237,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Drag this object from one position to another.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Drag this object from one position to another.</p></div></span>
   
 </li>
 
@@ -268,9 +259,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw this object in a viewer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw this object in a viewer.</p></div></span>
   
 </li>
 
@@ -292,9 +281,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw this object for hit-testing purposes.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw this object for hit-testing purposes.</p></div></span>
   
 </li>
 
@@ -316,9 +303,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Identify sub-object given path, where <em>path</em> is a list of integer names pushed onto the stack during hit testing.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Identify sub-object given path, where <em>path</em> is a list of integer names pushed onto the stack during hit testing.</p></div></span>
   
 </li>
 
@@ -342,17 +327,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXGLObject instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXGLObject instance.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -362,7 +347,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -377,9 +362,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXGLObject instance.</p>
-
+    <p>Return an initialized FXGLObject instance.</p>
 
   </div>
 </div>
@@ -423,9 +406,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a bounding box (an FXRangef instance) for this object.</p>
-
+    <p>Return a bounding box (an FXRangef instance) for this object.</p>
 
   </div>
 </div>
@@ -460,9 +441,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this object can be deleted from the scene.</p>
-
+    <p>Return <code>true</code> if this object can be deleted from the scene.</p>
 
   </div>
 </div>
@@ -497,9 +476,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this object can be dragged around.</p>
-
+    <p>Return <code>true</code> if this object can be dragged around.</p>
 
   </div>
 </div>
@@ -534,9 +511,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new object which is a copy (i.e. a “clone”) of this one.</p>
-
+    <p>Return a new object which is a copy (i.e. a &quot;clone&quot;) of this one.</p>
 
   </div>
 </div>
@@ -571,27 +546,21 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Drag this object from one position to another. Returns <code>true</code> if the drag was successful.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>viewer</code></dt>
-<dd>
-<p>the viewer window in which we’re dragging <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span></p>
-</dd><dt><code>fx</code></dt>
-<dd>
-<p>x-coordinate for position we’re dragging from [Integer]</p>
-</dd><dt><code>fy</code></dt>
-<dd>
-<p>y-coordinate for position we’re dragging from [Integer]</p>
-</dd><dt><code>tx</code></dt>
-<dd>
-<p>x-coordinate for position we’re dragging to [Integer]</p>
-</dd><dt><code>ty</code></dt>
-<dd>
-<p>y-coordinate for position we’re dragging to [Integer]</p>
-</dd></dl>
-
+    <p>Drag this object from one position to another. Returns <code>true</code>
+if the drag was successful.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>viewer</code></dt>
+<dd><p>the viewer window in which we're dragging <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span></p></dd>
+<dt><code>fx</code></dt>
+<dd><p>x-coordinate for position we're dragging from [Integer]</p></dd>
+<dt><code>fy</code></dt>
+<dd><p>y-coordinate for position we're dragging from [Integer]</p></dd>
+<dt><code>tx</code></dt>
+<dd><p>x-coordinate for position we're dragging to [Integer]</p></dd>
+<dt><code>ty</code></dt>
+<dd><p>y-coordinate for position we're dragging to [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -626,15 +595,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw this object in a viewer.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>viewer</code></dt>
-<dd>
-<p>the viewer window into which we’re drawing <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span></p>
-</dd></dl>
-
+    <p>Draw this object in a viewer.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>viewer</code></dt>
+<dd><p>the viewer window into which we're drawing <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -669,15 +635,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw this object for hit-testing purposes.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>viewer</code></dt>
-<dd>
-<p>the viewer window into which we’re drawing <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span></p>
-</dd></dl>
-
+    <p>Draw this object for hit-testing purposes.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>viewer</code></dt>
+<dd><p>the viewer window into which we're drawing <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -712,15 +675,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Identify sub-object given path, where <em>path</em> is a list of integer names pushed onto the stack during hit testing.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>path</code></dt>
-<dd>
-<p>an array of integers [Array]</p>
-</dd></dl>
-
+    <p>Identify sub-object given path, where <em>path</em> is a list of integer
+names pushed onto the stack during hit testing.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>path</code></dt>
+<dd><p>an array of integers [Array]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -749,9 +710,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:44 2026 by
+  Generated on Fri Jan  1 17:49:32 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXDict";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,8 +98,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXDict.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXDict.rb<span class="defines">,<br>
   lib/fox16/dict.rb</span>
+
 </dd>
   </dl>
   
@@ -105,9 +108,10 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>The dictionary class maintains a fast-access hash table of entities indexed by a character string. It is typically used to map strings to pointers; however, derived classes may allow any type of data to be indexed by strings.</p>
-
+    <p>The dictionary class maintains a fast-access hash table of entities
+indexed by a character string.
+It is typically used to map strings to pointers; however, derived classes
+may allow any type of data to be indexed by strings.</p>
 
   </div>
 </div>
@@ -147,9 +151,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Position of first filled slot, or &gt;= total [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Position of first filled slot, or &gt;= total [Integer].</p></div></span>
   
 </li>
 
@@ -176,9 +178,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Position of last filled slot, or -1 [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Position of last filled slot, or -1 [Integer].</p></div></span>
   
 </li>
 
@@ -207,9 +207,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Total number of entries in the table [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Total number of entries in the table [Integer].</p></div></span>
   
 </li>
 
@@ -244,9 +242,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clear all entries.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clear all entries.</p></div></span>
   
 </li>
 
@@ -268,9 +264,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Iterate over the keys in this dictionary.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Iterate over the keys in this dictionary.</p></div></span>
   
 </li>
 
@@ -292,9 +286,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this dictionary contains no key-value pairs.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this dictionary contains no key-value pairs.</p></div></span>
   
 </li>
 
@@ -318,9 +310,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if the given <em>key</em> is present.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if the given <em>key</em> is present.</p></div></span>
   
 </li>
 
@@ -344,9 +334,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct an empty dictionary.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct an empty dictionary.</p></div></span>
   
 </li>
 
@@ -368,9 +356,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return key at position <em>pos</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return key at position <em>pos</em>.</p></div></span>
   
 </li>
 
@@ -392,9 +378,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a new array populated with the keys from this dictionary.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a new array populated with the keys from this dictionary.</p></div></span>
   
 </li>
 
@@ -416,9 +400,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return mark flag of entry at position <em>pos</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return mark flag of entry at position <em>pos</em>.</p></div></span>
   
 </li>
 
@@ -440,9 +422,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return position of next filled slot after <em>pos</em> in the hash table, or a value greater than or equal to total if no filled slot was found.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return position of next filled slot after <em>pos</em> in the hash table, or a value greater than or equal to total if no filled slot was found.</p></div></span>
   
 </li>
 
@@ -464,17 +444,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return position of previous filled slot before <em>pos</em> in the hash table, or a -1 if no filled slot was found.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return position of previous filled slot before <em>pos</em> in the hash table, or a -1 if no filled slot was found.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -484,7 +464,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -499,9 +479,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct an empty dictionary.</p>
-
+    <p>Construct an empty dictionary.</p>
 
   </div>
 </div>
@@ -543,9 +521,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Position of first filled slot, or &gt;= total [Integer]</p>
-
+    <p>Position of first filled slot, or &gt;= total [Integer]</p>
 
   </div>
 </div>
@@ -586,9 +562,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Position of last filled slot, or -1 [Integer]</p>
-
+    <p>Position of last filled slot, or -1 [Integer]</p>
 
   </div>
 </div>
@@ -633,9 +607,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Total number of entries in the table [Integer]</p>
-
+    <p>Total number of entries in the table [Integer]</p>
 
   </div>
 </div>
@@ -681,9 +653,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clear all entries</p>
-
+    <p>Clear all entries</p>
 
   </div>
 </div>
@@ -718,9 +688,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Iterate over the keys in this dictionary.</p>
-
+    <p>Iterate over the keys in this dictionary.</p>
 
   </div>
 </div>
@@ -757,9 +725,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this dictionary contains no key-value pairs.</p>
-
+    <p>Returns <code>true</code> if this dictionary contains no key-value pairs.</p>
 
   </div>
 </div>
@@ -811,9 +777,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if the given <em>key</em> is present.</p>
-
+    <p>Returns <code>true</code> if the given <em>key</em> is present.</p>
 
   </div>
 </div>
@@ -861,9 +825,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return key at position <em>pos</em>.</p>
-
+    <p>Return key at position <em>pos</em>.</p>
 
   </div>
 </div>
@@ -898,9 +860,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new array populated with the keys from this dictionary.</p>
-
+    <p>Returns a new array populated with the keys from this dictionary.</p>
 
   </div>
 </div>
@@ -935,9 +895,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return mark flag of entry at position <em>pos</em>.</p>
-
+    <p>Return mark flag of entry at position <em>pos</em>.</p>
 
   </div>
 </div>
@@ -985,9 +943,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return position of next filled slot after <em>pos</em> in the hash table, or a value greater than or equal to total if no filled slot was found.</p>
-
+    <p>Return position of next filled slot after <em>pos</em> in the hash table,
+or a value greater than or equal to total if no filled
+slot was found.</p>
 
   </div>
 </div>
@@ -1022,9 +980,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return position of previous filled slot before <em>pos</em> in the hash table, or a -1 if no filled slot was found.</p>
-
+    <p>Return position of previous filled slot before <em>pos</em> in the hash table,
+or a -1 if no filled slot was found.</p>
 
   </div>
 </div>
@@ -1053,9 +1010,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:25 2026 by
+  Generated on Fri Jan  1 17:49:21 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

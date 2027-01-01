@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXPseudoTarget";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -101,16 +103,17 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/responder2.rb</dd>
+    <dd>lib/fox16/responder2.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>FXPseudoTarget instances act as the message target for any widgets that elect to use the #connect method to map certain message types to blocks.</p>
-
+    <p>FXPseudoTarget instances act as the message target for any widgets that
+elect to use the #connect method to map certain message types to
+blocks.</p>
 
   </div>
 </div>
@@ -182,9 +185,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns an initialized FXPseudoTarget object.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns an initialized FXPseudoTarget object.</p></div></span>
   
 </li>
 
@@ -206,9 +207,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Handle a message from <em>sender</em>, with selector <em>sel</em> and message data <em>ptr</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Handle a message from <em>sender</em>, with selector <em>sel</em> and message data <em>ptr</em>.</p></div></span>
   
 </li>
 
@@ -230,17 +229,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Store an association between a message of type <em>message_type</em> with a callable object.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Store an association between a message of type <em>message_type</em> with a callable object.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -260,8 +259,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -276,9 +276,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns an initialized FXPseudoTarget object.</p>
-
+    <p>Returns an initialized FXPseudoTarget object.</p>
 
   </div>
 </div>
@@ -326,9 +324,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Handle a message from <em>sender</em>, with selector <em>sel</em> and message data <em>ptr</em>.</p>
-
+    <p>Handle a message from <em>sender</em>, with selector <em>sel</em> and
+message data <em>ptr</em>.</p>
 
   </div>
 </div>
@@ -376,13 +373,13 @@
   <span class='kw'>case</span> <span class='id identifier rubyid_message_type'>message_type</span>
   <span class='kw'>when</span> <span class='const'>SEL_TIMEOUT</span>
     <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:repeat</span><span class='rbracket'>]</span>
-      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'><span class='object_link'><a href="FXApp.html#instance-class_method" title="Fox::FXApp.instance (method)">instance</a></span></span><span class='period'>.</span><span class='id identifier rubyid_addTimeout'>addTimeout</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:delay</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
+      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'>instance</span><span class='period'>.</span><span class='id identifier rubyid_addTimeout'>addTimeout</span><span class='lparen'>(</span><span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:delay</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
     <span class='kw'>else</span>
       <span class='cvar'>@@targets_of_pending_timers</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='kw'>self</span><span class='rparen'>)</span>
     <span class='kw'>end</span>
   <span class='kw'>when</span> <span class='const'>SEL_CHORE</span>
     <span class='kw'>if</span> <span class='id identifier rubyid_params'>params</span><span class='lbracket'>[</span><span class='symbol'>:repeat</span><span class='rbracket'>]</span>
-      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'><span class='object_link'><a href="FXApp.html#instance-class_method" title="Fox::FXApp.instance (method)">instance</a></span></span><span class='period'>.</span><span class='id identifier rubyid_addChore'>addChore</span><span class='lparen'>(</span><span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
+      <span class='const'><span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'>instance</span><span class='period'>.</span><span class='id identifier rubyid_addChore'>addChore</span><span class='lparen'>(</span><span class='id identifier rubyid_callable_object'>callable_object</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
     <span class='kw'>else</span>
       <span class='cvar'>@@targets_of_pending_chores</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='kw'>self</span><span class='rparen'>)</span>
     <span class='kw'>end</span>
@@ -405,9 +402,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Store an association between a message of type <em>message_type</em> with a callable object.</p>
-
+    <p>Store an association between a message of type
+<em>message_type</em> with a callable object.</p>
 
   </div>
 </div>
@@ -462,9 +458,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:33 2026 by
+  Generated on Fri Jan  1 17:49:59 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

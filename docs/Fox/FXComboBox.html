@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXComboBox";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -111,8 +113,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXComboBox.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXComboBox.rb<span class="defines">,<br>
   lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -120,56 +123,53 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>An FXComboBox provides a way to select a string from a list of strings. Unless <code>COMBOBOX_STATIC</code> is passed, it also allows the user to enter a new string into the text field, for example if the desired entry is not in the list of strings.  Passing <code>COMBOBOX_REPLACE</code>, <code>COMBOBOX_INSERT_BEFORE</code>, <code>COMBOBOX_INSERT_AFTER</code>, <code>COMBOBOX_INSERT_FIRST</code>, or <code>COMBOBOX_INSERT_LAST</code> causes a newly entered text to replace the current one in the list, or be added before or after the current entry, or to be added at the beginning or end of the list. FXComboBox is intended to enter text; if you need to enter a choice from a list of options, it is recommended that the FXListBox widget is used instead. When the text in the field is changed, a <code>SEL_COMMAND</code> will be send to the target. The FXComboBox can also receive <code>ID_GETSTRINGVALUE</code> and <code>ID_SETSTRINGVALUE</code> and so on, which will behave similar to FXTextField in that they will retrieve or update the value of the field.</p>
-
-<h3 id="events">Events</h3>
-
+    <p>An FXComboBox provides a way to select a string from a list of strings.
+Unless <code>COMBOBOX_STATIC</code> is passed, it also allows the user to enter a new
+string into the text field, for example if the desired entry is not in the
+list of strings.  Passing <code>COMBOBOX_REPLACE</code>, <code>COMBOBOX_INSERT_BEFORE</code>, <code>COMBOBOX_INSERT_AFTER</code>,
+<code>COMBOBOX_INSERT_FIRST</code>, or <code>COMBOBOX_INSERT_LAST</code> causes a newly entered text to replace the
+current one in the list, or be added before or after the current entry, or to be added at
+the beginning or end of the list.
+FXComboBox is intended to enter text; if you need to enter a choice from a list of
+options, it is recommended that the FXListBox widget is used instead.
+When the text in the field is changed, a <code>SEL_COMMAND</code> will be send to the target.
+The FXComboBox can also receive <code>ID_GETSTRINGVALUE</code> and <code>ID_SETSTRINGVALUE</code> and so
+on, which will behave similar to FXTextField in that they will retrieve or update
+the value of the field.</p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXComboBox to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_CHANGED</code></dt>
-<dd>
-<p>sent when the text in the text field changes; the message data is a String containing the new text.</p>
-</dd><dt><code>SEL_COMMAND</code></dt>
-<dd>
-<p>sent when a new item is selected from the list, or when a command message is sent from the text field; the message data is a String containing the new text.</p>
-</dd></dl>
-
-<h3 id="combobox-styles">ComboBox styles</h3>
-<dl class="rdoc-list note-list"><dt><code>COMBOBOX_NO_REPLACE</code></dt>
-<dd>
-<p>Leave the list the same</p>
-</dd><dt><code>COMBOBOX_REPLACE</code></dt>
-<dd>
-<p>Replace current item with typed text</p>
-</dd><dt><code>COMBOBOX_INSERT_BEFORE</code></dt>
-<dd>
-<p>Typed text inserted before current</p>
-</dd><dt><code>COMBOBOX_INSERT_AFTER</code></dt>
-<dd>
-<p>Typed text inserted after current</p>
-</dd><dt><code>COMBOBOX_INSERT_FIRST</code></dt>
-<dd>
-<p>Typed text inserted at begin of list</p>
-</dd><dt><code>COMBOBOX_INSERT_LAST</code></dt>
-<dd>
-<p>Typed text inserted at end of list</p>
-</dd><dt><code>COMBOBOX_STATIC</code></dt>
-<dd>
-<p>Unchangable text box</p>
-</dd><dt><code>COMBOBOX_NORMAL</code></dt>
-<dd>
-<p>Default options for comboboxes</p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_LIST</code></dt>
-<dd>
-<p>identifier associated with the embedded FXList instance</p>
-</dd><dt><code>ID_TEXT</code></dt>
-<dd>
-<p>identifier associated with the embedded FXTextField instance</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent when the text in the text field changes; the message data is a String containing the new text.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when a new item is selected from the list, or when a command message is sent from the text field; the message data is a String containing the new text.</p></dd>
+</dl>
+<h3 id="ComboBox_styles">ComboBox styles</h3>
+<dl>
+<dt><code>COMBOBOX_NO_REPLACE</code></dt>
+<dd><p>Leave the list the same</p></dd>
+<dt><code>COMBOBOX_REPLACE</code></dt>
+<dd><p>Replace current item with typed text</p></dd>
+<dt><code>COMBOBOX_INSERT_BEFORE</code></dt>
+<dd><p>Typed text inserted before current</p></dd>
+<dt><code>COMBOBOX_INSERT_AFTER</code></dt>
+<dd><p>Typed text inserted after current</p></dd>
+<dt><code>COMBOBOX_INSERT_FIRST</code></dt>
+<dd><p>Typed text inserted at begin of list</p></dd>
+<dt><code>COMBOBOX_INSERT_LAST</code></dt>
+<dd><p>Typed text inserted at end of list</p></dd>
+<dt><code>COMBOBOX_STATIC</code></dt>
+<dd><p>Unchangable text box</p></dd>
+<dt><code>COMBOBOX_NORMAL</code></dt>
+<dd><p>Default options for comboboxes</p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_LIST</code></dt>
+<dd><p>identifier associated with the embedded FXList instance</p></dd>
+<dt><code>ID_TEXT</code></dt>
+<dd><p>identifier associated with the embedded FXTextField instance</p></dd>
+</dl>
 
   </div>
 </div>
@@ -203,9 +203,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -230,9 +228,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Combo box style [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Combo box style [Integer].</p></div></span>
   
 </li>
 
@@ -257,9 +253,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Index of current item, or -1 if no current item [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Index of current item, or -1 if no current item [Integer].</p></div></span>
   
 </li>
 
@@ -286,9 +280,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Editable state [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Editable state [Boolean].</p></div></span>
   
 </li>
 
@@ -313,9 +305,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -340,9 +330,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Status line help text [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Status line help text [String].</p></div></span>
   
 </li>
 
@@ -367,9 +355,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text justification mode; default is <code>JUSTIFY_LEFT</code> [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text justification mode; default is <code>JUSTIFY_LEFT</code> [Integer].</p></div></span>
   
 </li>
 
@@ -394,9 +380,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of columns [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of columns [Integer].</p></div></span>
   
 </li>
 
@@ -423,9 +407,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of items in the list [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of items in the list [Integer].</p></div></span>
   
 </li>
 
@@ -450,9 +432,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of visible items in the drop-down list [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of visible items in the drop-down list [Integer].</p></div></span>
   
 </li>
 
@@ -477,9 +457,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Background color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Background color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -504,9 +482,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -531,9 +507,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text [String].</p></div></span>
   
 </li>
 
@@ -558,9 +532,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -585,9 +557,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Tool tip message [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Tool tip message [String].</p></div></span>
   
 </li>
 
@@ -642,9 +612,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Append a new item to the list with the specified <em>text</em> and user <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Append a new item to the list with the specified <em>text</em> and user <em>data</em>.</p></div></span>
   
 </li>
 
@@ -666,9 +634,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove all items from the list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove all items from the list.</p></div></span>
   
 </li>
 
@@ -690,9 +656,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calls block once for each item in the list, passing the item’s text and user data as parameters.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calls block once for each item in the list, passing the item's text and user data as parameters.</p></div></span>
   
 </li>
 
@@ -714,9 +678,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if combobox is editable.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if combobox is editable.</p></div></span>
   
 </li>
 
@@ -738,9 +700,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Fill combo box by appending items from <em>strings</em>, where <em>strings</em> is an array of strings.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Fill combo box by appending items from <em>strings</em>, where <em>strings</em> is an array of strings.</p></div></span>
   
 </li>
 
@@ -762,9 +722,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Search for items by name, beginning from the item with index <em>start</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Search for items by name, beginning from the item with index <em>start</em>.</p></div></span>
   
 </li>
 
@@ -786,9 +744,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Search for items by associated user data, beginning from the item with index <em>start</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Search for items by associated user data, beginning from the item with index <em>start</em>.</p></div></span>
   
 </li>
 
@@ -810,9 +766,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p></div></span>
   
 </li>
 
@@ -834,9 +788,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get data pointer for the item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get data pointer for the item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -858,9 +810,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get text for the item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get text for the item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -884,9 +834,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXComboBox instance, with room to display <em>cols</em> columns of text.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXComboBox instance, with room to display <em>cols</em> columns of text.</p></div></span>
   
 </li>
 
@@ -908,9 +856,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Insert a new item at <em>index</em>, with the specified <em>text</em> and user <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Insert a new item at <em>index</em>, with the specified <em>text</em> and user <em>data</em>.</p></div></span>
   
 </li>
 
@@ -932,9 +878,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the item at <em>index</em> is the current item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the item at <em>index</em> is the current item.</p></div></span>
   
 </li>
 
@@ -956,9 +900,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the item.</p></div></span>
   
 </li>
 
@@ -980,9 +922,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the pane is shown.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the pane is shown.</p></div></span>
   
 </li>
 
@@ -1004,9 +944,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Prepend an item to the list with the specified <em>text</em> and user <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Prepend an item to the list with the specified <em>text</em> and user <em>data</em>.</p></div></span>
   
 </li>
 
@@ -1028,9 +966,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove the item at <em>index</em> from the list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove the item at <em>index</em> from the list.</p></div></span>
   
 </li>
 
@@ -1052,9 +988,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the text of the item at the given <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the text of the item at the given <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1076,9 +1010,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set current item to <em>index</em>, where <em>index</em> is the zero-based index of the item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set current item to <em>index</em>, where <em>index</em> is the zero-based index of the item.</p></div></span>
   
 </li>
 
@@ -1100,9 +1032,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Replace the item at <em>index</em> with a new item with the specified <em>text</em> and user <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Replace the item at <em>index</em> with a new item with the specified <em>text</em> and user <em>data</em>.</p></div></span>
   
 </li>
 
@@ -1124,9 +1054,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set user <em>data</em> for the item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set user <em>data</em> for the item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1148,9 +1076,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set text for the item at <em>index</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set text for the item at <em>index</em>.</p></div></span>
   
 </li>
 
@@ -1172,9 +1098,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sort items using current sort function.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sort items using current sort function.</p></div></span>
   
 </li>
 
@@ -1196,17 +1120,18 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the combo box text.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the combo box text.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
+  
   
   
   
@@ -1233,9 +1158,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
+  
   
   
   
@@ -1255,9 +1182,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">FXDrawable</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXDrawable.html#resize-instance_method" title="Fox::FXDrawable#resize (method)">#resize</a></span></p>
 
+  
   
   
   
@@ -1277,8 +1206,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -1293,51 +1223,36 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXComboBox instance, with room to display <em>cols</em> columns of text.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>p</code></dt>
-<dd>
-<p>the parent widget for this combo-box <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">Fox::FXComposite</a></span></p>
-</dd><dt><code>cols</code></dt>
-<dd>
-<p>number of columns [Integer]</p>
-</dd><dt><code>target</code></dt>
-<dd>
-<p>message target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-</dd><dt><code>selector</code></dt>
-<dd>
-<p>message identifier [Integer]</p>
-</dd><dt><code>opts</code></dt>
-<dd>
-<p>the options [Integer]</p>
-</dd><dt><code>x</code></dt>
-<dd>
-<p>initial x-position [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>initial y-position [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>initial width [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>initial height [Integer]</p>
-</dd><dt><code>padLeft</code></dt>
-<dd>
-<p>left-side padding, in pixels [Integer]</p>
-</dd><dt><code>padRight</code></dt>
-<dd>
-<p>right-side padding, in pixels [Integer]</p>
-</dd><dt><code>padTop</code></dt>
-<dd>
-<p>top-side padding, in pixels [Integer]</p>
-</dd><dt><code>padBottom</code></dt>
-<dd>
-<p>bottom-side padding, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Return an initialized FXComboBox instance, with room to display <em>cols</em> columns of text.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>p</code></dt>
+<dd><p>the parent widget for this combo-box <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">Fox::FXComposite</a></span></p></dd>
+<dt><code>cols</code></dt>
+<dd><p>number of columns [Integer]</p></dd>
+<dt><code>target</code></dt>
+<dd><p>message target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p></dd>
+<dt><code>selector</code></dt>
+<dd><p>message identifier [Integer]</p></dd>
+<dt><code>opts</code></dt>
+<dd><p>the options [Integer]</p></dd>
+<dt><code>x</code></dt>
+<dd><p>initial x-position [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>initial y-position [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>initial width [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>initial height [Integer]</p></dd>
+<dt><code>padLeft</code></dt>
+<dd><p>left-side padding, in pixels [Integer]</p></dd>
+<dt><code>padRight</code></dt>
+<dd><p>right-side padding, in pixels [Integer]</p></dd>
+<dt><code>padTop</code></dt>
+<dd><p>top-side padding, in pixels [Integer]</p></dd>
+<dt><code>padBottom</code></dt>
+<dd><p>bottom-side padding, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1381,9 +1296,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Window background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1424,9 +1337,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Combo box style [Integer]</p>
-
+    <p>Combo box style [Integer]</p>
 
   </div>
 </div>
@@ -1467,9 +1378,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Index of current item, or -1 if no current item [Integer]</p>
-
+    <p>Index of current item, or -1 if no current item [Integer]</p>
 
   </div>
 </div>
@@ -1510,9 +1419,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Editable state [Boolean]</p>
-
+    <p>Editable state [Boolean]</p>
 
   </div>
 </div>
@@ -1553,9 +1460,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Text font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -1596,9 +1501,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Status line help text [String]</p>
-
+    <p>Status line help text [String]</p>
 
   </div>
 </div>
@@ -1639,9 +1542,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text justification mode; default is <code>JUSTIFY_LEFT</code> [Integer]</p>
-
+    <p>Text justification mode; default is <code>JUSTIFY_LEFT</code> [Integer]</p>
 
   </div>
 </div>
@@ -1682,9 +1583,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of columns [Integer]</p>
-
+    <p>Number of columns [Integer]</p>
 
   </div>
 </div>
@@ -1725,9 +1624,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of items in the list [Integer]</p>
-
+    <p>Number of items in the list [Integer]</p>
 
   </div>
 </div>
@@ -1768,9 +1665,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of visible items in the drop-down list [Integer]</p>
-
+    <p>Number of visible items in the drop-down list [Integer]</p>
 
   </div>
 </div>
@@ -1811,9 +1706,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Background color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Background color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1854,9 +1747,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Text color for selected items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1897,9 +1788,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text [String]</p>
-
+    <p>Text [String]</p>
 
   </div>
 </div>
@@ -1940,9 +1829,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1983,9 +1870,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Tool tip message [String]</p>
-
+    <p>Tool tip message [String]</p>
 
   </div>
 </div>
@@ -2031,9 +1916,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Append a new item to the list with the specified <em>text</em> and user <em>data</em>.</p>
-
+    <p>Append a new item to the list with the specified <em>text</em> and user <em>data</em>.</p>
 
   </div>
 </div>
@@ -2068,9 +1951,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove all items from the list</p>
-
+    <p>Remove all items from the list</p>
 
   </div>
 </div>
@@ -2105,9 +1986,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calls block once for each item in the list, passing the item’s text and user data as parameters.</p>
-
+    <p>Calls block once for each item in the list, passing the item's text and
+user data as parameters.</p>
 
   </div>
 </div>
@@ -2152,9 +2032,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if combobox is editable</p>
-
+    <p>Return <code>true</code> if combobox is editable</p>
 
   </div>
 </div>
@@ -2202,9 +2080,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Fill combo box by appending items from <em>strings</em>, where <em>strings</em> is an array of strings. Return the number of items added.</p>
-
+    <p>Fill combo box by appending items from <em>strings</em>, where <em>strings</em> is
+an array of strings. Return the number of items added.</p>
 
   </div>
 </div>
@@ -2239,9 +2116,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Search for items by name, beginning from the item with index <em>start</em>. If the start item is -1, the search will start at the first item in the list. The search <em>flags</em> may be <code>SEARCH_FORWARD</code> or <code>SEARCH_BACKWARD</code>, to control the search direction; this can be combined with <code>SEARCH_NOWRAP</code> or <code>SEARCH_WRAP</code> to control whether the search wraps at the start or end of the list. The option <code>SEARCH_IGNORECASE</code> causes a case-insensitive match. Finally, passing <code>SEARCH_PREFIX</code> causes searching for a prefix of the item name. Returns the index of the first matching item, or -1 if no matching item is found.</p>
-
+    <p>Search for items by name, beginning from the item with index <em>start</em>.
+If the start item is -1, the search will start at the first item in the
+list. The search <em>flags</em> may be <code>SEARCH_FORWARD</code> or <code>SEARCH_BACKWARD</code>, to
+control the search direction; this can be combined with <code>SEARCH_NOWRAP</code> or
+<code>SEARCH_WRAP</code> to control whether the search wraps at the start or end of
+the list.
+The option <code>SEARCH_IGNORECASE</code> causes a case-insensitive match.
+Finally, passing <code>SEARCH_PREFIX</code> causes searching for a prefix of the
+item name.
+Returns the index of the first matching item, or -1 if no matching item
+is found.</p>
 
   </div>
 </div>
@@ -2276,9 +2161,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Search for items by associated user data, beginning from the item with index <em>start</em>. If the start item is -1, the search will start at the first item in the list. The search <em>flags</em> may be <code>SEARCH_FORWARD</code> or <code>SEARCH_BACKWARD</code>, to control the search direction; this can be combined with <code>SEARCH_NOWRAP</code> or <code>SEARCH_WRAP</code> to control whether the search wraps at the start or end of the list. Returns the index of the first matching item, or -1 if no matching item is found.</p>
-
+    <p>Search for items by associated user data, beginning from the item with
+index <em>start</em>.
+If the start item is -1, the search will start at the first item in the
+list.
+The search <em>flags</em> may be <code>SEARCH_FORWARD</code> or <code>SEARCH_BACKWARD</code>, to
+control the search direction; this can be combined with <code>SEARCH_NOWRAP</code> or
+<code>SEARCH_WRAP</code> to control whether the search wraps at the start or end of
+the list.
+Returns the index of the first matching item, or -1 if no matching item
+is found.</p>
 
   </div>
 </div>
@@ -2313,9 +2205,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
-
+    <p>Override Enumerable#first with FXWindow#first for backwards compatibility.</p>
 
   </div>
 </div>
@@ -2354,9 +2244,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get data pointer for the item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Get data pointer for the item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2391,9 +2280,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get text for the item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Get text for the item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2428,9 +2316,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Insert a new item at <em>index</em>, with the specified <em>text</em> and user <em>data</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Insert a new item at <em>index</em>, with the specified <em>text</em> and user <em>data</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2465,9 +2352,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the item at <em>index</em> is the current item. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return <code>true</code> if the item at <em>index</em> is the current item.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2515,9 +2401,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the item. Raises IndexError if either <em>oldIndex</em> or <em>newIndex</em> is out of bounds.</p>
-
+    <p>Move item from <em>oldIndex</em> to <em>newIndex</em> and return the new index of the item.
+Raises IndexError if either <em>oldIndex</em> or <em>newIndex</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2552,9 +2437,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the pane is shown.</p>
-
+    <p>Return <code>true</code> if the pane is shown.</p>
 
   </div>
 </div>
@@ -2602,9 +2485,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Prepend an item to the list with the specified <em>text</em> and user <em>data</em></p>
-
+    <p>Prepend an item to the list with the specified <em>text</em> and user <em>data</em></p>
 
   </div>
 </div>
@@ -2639,9 +2520,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove the item at <em>index</em> from the list. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Remove the item at <em>index</em> from the list.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2676,9 +2556,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the text of the item at the given <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Return the text of the item at the given <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2713,9 +2592,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set current item to <em>index</em>, where <em>index</em> is the zero-based index of the item. If <em>notify</em> is <code>true</code>, a <code>SEL_COMMAND</code> message is sent to the combo box’s message target.</p>
-
+    <p>Set current item to <em>index</em>, where <em>index</em> is the zero-based index of
+the item. If <em>notify</em> is <code>true</code>, a <code>SEL_COMMAND</code> message is sent
+to the combo box's message target.</p>
 
   </div>
 </div>
@@ -2750,9 +2629,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Replace the item at <em>index</em> with a new item with the specified <em>text</em> and user <em>data</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Replace the item at <em>index</em> with a new item with the specified <em>text</em> and user <em>data</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2787,9 +2665,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set user <em>data</em> for the item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Set user <em>data</em> for the item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2824,9 +2701,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set text for the item at <em>index</em>. Raises IndexError if <em>index</em> is out of bounds.</p>
-
+    <p>Set text for the item at <em>index</em>.
+Raises IndexError if <em>index</em> is out of bounds.</p>
 
   </div>
 </div>
@@ -2861,9 +2737,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sort items using current sort function</p>
-
+    <p>Sort items using current sort function</p>
 
   </div>
 </div>
@@ -2898,9 +2772,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the combo box text</p>
-
+    <p>Return the combo box text</p>
 
   </div>
 </div>
@@ -2929,9 +2801,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:42 2026 by
+  Generated on Fri Jan  1 17:49:31 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

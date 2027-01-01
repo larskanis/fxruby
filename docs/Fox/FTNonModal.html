@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FTNonModal";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -78,16 +80,16 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/execute_nonmodal.rb</dd>
+    <dd>lib/fox16/execute_nonmodal.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Module to include in FXDialogBox to provide an easy nonmodal version of execute.</p>
-
+    <p>Module to include in FXDialogBox to provide an easy nonmodal version
+of execute.</p>
 
   </div>
 </div>
@@ -126,9 +128,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Creates and shows the dialog, and registers the associated block to be called when the dialog is closed.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Creates and shows the dialog, and registers the associated block to be called when the dialog is closed.</p></div></span>
   
 </li>
 
@@ -150,9 +150,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Creates and shows the dialog, and registers the associated block to be called when the dialog is closed.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Creates and shows the dialog, and registers the associated block to be called when the dialog is closed.</p></div></span>
   
 </li>
 
@@ -196,9 +194,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Called when dialog is closed, with <em>accepted</em> equal to <code>true</code> if and only if the user accepted the dialog.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Called when dialog is closed, with <em>accepted</em> equal to <code>true</code> if and only if the user accepted the dialog.</p></div></span>
   
 </li>
 
@@ -220,9 +216,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -244,14 +238,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -271,19 +264,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Creates and shows the dialog, and registers the associated block to be called when the dialog is closed. The block is passed a boolean argument which is true if and only if the dialog was accepted.</p>
-
+    <p>Creates and shows the dialog, and registers the associated block to be
+called when the dialog is closed. The block is passed a boolean argument
+which is true if and only if the dialog was accepted.</p>
 <p>For example:</p>
-
 <pre class="code ruby"><code class="ruby">dialogBox.execute_modal do |accepted|
-  if accepted
-    puts &quot;Dialog accepted&quot;
-  else
-    puts &quot;Dialog cancelled&quot;
- end
-</code></pre>
-
+if accepted
+  puts &quot;Dialog accepted&quot;
+else
+  puts &quot;Dialog cancelled&quot;
+end</code></pre>
 
   </div>
 </div>
@@ -324,19 +314,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Creates and shows the dialog, and registers the associated block to be called when the dialog is closed. The block is passed a boolean argument which is true if and only if the dialog was accepted.</p>
-
+    <p>Creates and shows the dialog, and registers the associated block to be
+called when the dialog is closed. The block is passed a boolean argument
+which is true if and only if the dialog was accepted.</p>
 <p>For example:</p>
-
 <pre class="code ruby"><code class="ruby">dialogBox.execute_nonmodal do |accepted|
-  if accepted
-    puts &quot;Dialog accepted&quot;
-  else
-    puts &quot;Dialog cancelled&quot;
- end
-</code></pre>
-
+if accepted
+  puts &quot;Dialog accepted&quot;
+else
+  puts &quot;Dialog cancelled&quot;
+end</code></pre>
 
   </div>
 </div>
@@ -413,9 +400,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Called when dialog is closed, with <em>accepted</em> equal to <code>true</code> if and only if the user accepted the dialog.</p>
-
+    <p>Called when dialog is closed, with <em>accepted</em> equal to <code>true</code> if and
+only if the user accepted the dialog.</p>
 
   </div>
 </div>
@@ -464,9 +450,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -505,9 +489,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -540,9 +522,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:23 2026 by
+  Generated on Fri Jan  1 17:49:20 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

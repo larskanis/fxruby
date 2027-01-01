@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXPseudoKeyboard";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,24 +96,23 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/pseudokeyboard.rb</dd>
+    <dd>lib/fox16/pseudokeyboard.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>An FXPseudoKeyboard object provides a simple means to operate widgets programmatically, to aid test driven design. An FXPseudoKeyboard instance can be pointed at an FXObject and will manage the sending of events to it.</p>
-
+    <p>An FXPseudoKeyboard object provides a simple means to operate widgets
+programmatically, to aid test driven design. An FXPseudoKeyboard instance
+can be pointed at an FXObject and will manage the sending of events to
+it.</p>
 <p>For example:</p>
-
 <pre class="code ruby"><code class="ruby">textfield = FXTextField.new(...)
 pk = FXPseudoKeyboard.new(textfield)
 pk.doKeyPress     # sends a SEL_KEYPRESS message to the textfield
-pk.doKeyRelease   # sends a SEL_KEYRELEASE message to the textfield
-</code></pre>
-
+pk.doKeyRelease   # sends a SEL_KEYRELEASE message to the textfield</code></pre>
 
   </div>
 </div>
@@ -145,9 +146,7 @@ pk.doKeyRelease   # sends a SEL_KEYRELEASE message to the textfield
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the value of attribute target.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute target.</p></div></span>
   
 </li>
 
@@ -228,14 +227,13 @@ pk.doKeyRelease   # sends a SEL_KEYRELEASE message to the textfield
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>A new instance of FXPseudoKeyboard.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXPseudoKeyboard.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -252,9 +250,7 @@ pk.doKeyRelease   # sends a SEL_KEYRELEASE message to the textfield
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new instance of FXPseudoKeyboard.</p>
-
+    <p>Returns a new instance of FXPseudoKeyboard.</p>
 
   </div>
 </div>
@@ -300,9 +296,7 @@ pk.doKeyRelease   # sends a SEL_KEYRELEASE message to the textfield
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the value of attribute target.</p>
-
+    <p>Returns the value of attribute target.</p>
 
   </div>
 </div>
@@ -418,9 +412,9 @@ pk.doKeyRelease   # sends a SEL_KEYRELEASE message to the textfield
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:34 2026 by
+  Generated on Fri Jan  1 17:49:59 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

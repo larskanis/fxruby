@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXSpheref";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,16 +96,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXSpheref.rb</dd>
+    <dd>rdoc-sources/FXSpheref.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Spherical bounds</p>
-
+    <p>Spherical bounds</p>
 
   </div>
 </div>
@@ -137,9 +138,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p></div></span>
   
 </li>
 
@@ -164,9 +163,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sphere radius [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sphere radius [Float].</p></div></span>
   
 </li>
 
@@ -201,9 +198,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere properly contains <em>sphere</em> (another FXSpheref instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this sphere properly contains <em>sphere</em> (another FXSpheref instance).</p></div></span>
   
 </li>
 
@@ -225,9 +220,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the diameter of this sphere.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the diameter of this sphere.</p></div></span>
   
 </li>
 
@@ -249,9 +242,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p></div></span>
   
 </li>
 
@@ -273,9 +264,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Include the sphere <em>sphere</em> (an FXSpheref instance) into this sphere and return self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Include the sphere <em>sphere</em> (an FXSpheref instance) into this sphere and return self.</p></div></span>
   
 </li>
 
@@ -297,9 +286,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Expand radius to include sphere (an FXSpheref instance) and return self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Expand radius to include sphere (an FXSpheref instance) and return self.</p></div></span>
   
 </li>
 
@@ -323,9 +310,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Initialize sphere to fully contain the given bounding box (an FXRangef instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Initialize sphere to fully contain the given bounding box (an FXRangef instance).</p></div></span>
   
 </li>
 
@@ -347,9 +332,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1.</p></div></span>
   
 </li>
 
@@ -371,9 +354,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em> (both FXVec3f instances).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em> (both FXVec3f instances).</p></div></span>
   
 </li>
 
@@ -395,14 +376,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere overlaps with another sphere.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this sphere overlaps with another sphere.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -419,9 +399,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Initialize sphere to fully contain the given bounding box (an FXRangef instance).</p>
-
+    <p>Initialize sphere to fully contain the given bounding box (an FXRangef instance).</p>
 
   </div>
 </div>
@@ -463,9 +441,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
-
+    <p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
 
   </div>
 </div>
@@ -506,9 +482,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sphere radius [Float]</p>
-
+    <p>Sphere radius [Float]</p>
 
   </div>
 </div>
@@ -554,9 +528,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this sphere properly contains <em>sphere</em> (another FXSpheref instance).</p>
-
+    <p>Return <code>true</code> if this sphere properly contains <em>sphere</em> (another FXSpheref instance).</p>
 
   </div>
 </div>
@@ -604,9 +576,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the diameter of this sphere.</p>
-
+    <p>Return the diameter of this sphere.</p>
 
   </div>
 </div>
@@ -641,9 +611,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p>
-
+    <p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p>
 
   </div>
 </div>
@@ -691,9 +659,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Include the sphere <em>sphere</em> (an FXSpheref instance) into this sphere and return self.</p>
-
+    <p>Include the sphere <em>sphere</em> (an FXSpheref instance) into this sphere and return self.</p>
 
   </div>
 </div>
@@ -728,9 +694,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Expand radius to include sphere (an FXSpheref instance) and return self.</p>
-
+    <p>Expand radius to include sphere (an FXSpheref instance) and return self.</p>
 
   </div>
 </div>
@@ -765,9 +729,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1. Here, <em>plane</em> is an FXVec4f instance describing the plane.</p>
-
+    <p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1.
+Here, <em>plane</em> is an FXVec4f instance describing the plane.</p>
 
   </div>
 </div>
@@ -802,9 +765,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em> (both FXVec3f instances).</p>
-
+    <p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em>
+(both FXVec3f instances).</p>
 
   </div>
 </div>
@@ -852,9 +814,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this sphere overlaps with another sphere.</p>
-
+    <p>Return <code>true</code> if this sphere overlaps with another sphere.</p>
 
   </div>
 </div>
@@ -896,9 +856,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:40 2026 by
+  Generated on Fri Jan  1 17:49:29 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXStreamError";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,16 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/core.rb</dd>
+    <dd>lib/fox16/core.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>FXStreamError is the base class for exceptions which can occur when working with FXStream and its subclasses.</p>
-
+    <p>FXStreamError is the base class for exceptions which can occur when
+working with FXStream and its subclasses.</p>
 
   </div>
 </div>
@@ -123,135 +125,15 @@
 
 
 
-  
-    <h2>
-      Class Method Summary
-      <small><a href="#" class="summary_toggle">collapse</a></small>
-    </h2>
-
-    <ul class="summary">
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#makeStreamError-class_method" title="makeStreamError (class method)">.<strong>makeStreamError</strong>(status)  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This is a factory method that takes an FXStreamStatus code as its input and returns the appropriate exception class.</p>
-</div></span>
-  
-</li>
-
-      
-    </ul>
-  
-
-
-  
-
-  <div id="class_method_details" class="method_details_list">
-    <h2>Class Method Details</h2>
-
-    
-      <div class="method_details first">
-  <h3 class="signature first" id="makeStreamError-class_method">
-  
-    .<strong>makeStreamError</strong>(status)  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>This is a factory method that takes an FXStreamStatus code as its input and returns the appropriate exception class.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-422
-423
-424
-425
-426
-427
-428
-429
-430
-431
-432
-433
-434
-435
-436
-437
-438
-439
-440
-441
-442
-443</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 422</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXStreamError (class)">FXStreamError</a></span></span><span class='period'>.</span><span class='id identifier rubyid_makeStreamError'>makeStreamError</span><span class='lparen'>(</span><span class='id identifier rubyid_status'>status</span><span class='rparen'>)</span>
-  <span class='kw'>case</span> <span class='id identifier rubyid_status'>status</span>
-  <span class='kw'>when</span> <span class='const'>FXStreamEnd</span>
-    <span class='const'><span class='object_link'><a href="FXStreamEndError.html" title="Fox::FXStreamEndError (class)">FXStreamEndError</a></span></span>
-  <span class='kw'>when</span> <span class='const'>FXStreamFull</span>
-    <span class='const'><span class='object_link'><a href="FXStreamFullError.html" title="Fox::FXStreamFullError (class)">FXStreamFullError</a></span></span>
-  <span class='kw'>when</span> <span class='const'>FXStreamNoWrite</span>
-    <span class='const'><span class='object_link'><a href="FXStreamNoWriteError.html" title="Fox::FXStreamNoWriteError (class)">FXStreamNoWriteError</a></span></span>
-  <span class='kw'>when</span> <span class='const'>FXStreamNoRead</span>
-    <span class='const'><span class='object_link'><a href="FXStreamNoReadError.html" title="Fox::FXStreamNoReadError (class)">FXStreamNoReadError</a></span></span>
-  <span class='kw'>when</span> <span class='const'>FXStreamFormat</span>
-    <span class='const'><span class='object_link'><a href="FXStreamFormatError.html" title="Fox::FXStreamFormatError (class)">FXStreamFormatError</a></span></span>
-  <span class='kw'>when</span> <span class='const'>FXStreamUnknown</span>
-    <span class='const'><span class='object_link'><a href="FXStreamUnknownError.html" title="Fox::FXStreamUnknownError (class)">FXStreamUnknownError</a></span></span>
-  <span class='kw'>when</span> <span class='const'>FXStreamAlloc</span>
-    <span class='const'><span class='object_link'><a href="FXStreamAllocError.html" title="Fox::FXStreamAllocError (class)">FXStreamAllocError</a></span></span>
-  <span class='kw'>when</span> <span class='const'>FXStreamFailure</span>
-    <span class='const'><span class='object_link'><a href="FXStreamFailureError.html" title="Fox::FXStreamFailureError (class)">FXStreamFailureError</a></span></span>
-  <span class='kw'>else</span>
-    <span class='const'><span class='object_link'><a href="" title="Fox::FXStreamError (class)">FXStreamError</a></span></span>
-  <span class='kw'>end</span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-  </div>
 
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:31 2026 by
+  Generated on Fri Jan  1 17:49:57 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

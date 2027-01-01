@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXPrinter";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,76 +96,57 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXDCPrint.rb</dd>
+    <dd>rdoc-sources/FXDCPrint.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Describes printer</p>
-
-<h3 id="printer-flags">Printer flags</h3>
-<dl class="rdoc-list note-list"><dt><code>PRINT_DEST_PAPER</code></dt>
-<dd>
-<p>Send print to paper</p>
-</dd><dt><code>PRINT_DEST_FILE</code></dt>
-<dd>
-<p>Send print to file</p>
-</dd><dt><code>PRINT_PAGES_ALL</code></dt>
-<dd>
-<p>Print all pages</p>
-</dd><dt><code>PRINT_PAGES_EVEN</code></dt>
-<dd>
-<p>Print even pages only</p>
-</dd><dt><code>PRINT_PAGES_ODD</code></dt>
-<dd>
-<p>Print odd pages only</p>
-</dd><dt><code>PRINT_PAGES_RANGE</code></dt>
-<dd>
-<p>Print range of pages</p>
-</dd><dt><code>PRINT_COLLATE_NORMAL</code></dt>
-<dd>
-<p>Normal collate order</p>
-</dd><dt><code>PRINT_COLLATE_REVERSED</code></dt>
-<dd>
-<p>Reversed collate order</p>
-</dd><dt><code>PRINT_PORTRAIT</code></dt>
-<dd>
-<p>Portrait orientation</p>
-</dd><dt><code>PRINT_LANDSCAPE</code></dt>
-<dd>
-<p>Landscape orientation</p>
-</dd><dt><code>PRINT_BLACKANDWHITE</code></dt>
-<dd>
-<p>Black and white output</p>
-</dd><dt><code>PRINT_COLOR</code></dt>
-<dd>
-<p>Color output</p>
-</dd><dt><code>PRINT_NOBOUNDS</code></dt>
-<dd>
-<p>Must determine bounding box</p>
-</dd></dl>
-
-<h3 id="printer-media-size">Printer media size</h3>
-<dl class="rdoc-list note-list"><dt><code>MEDIA_CUSTOM</code></dt>
-<dd>
-<p>Custom paper size</p>
-</dd><dt><code>MEDIA_USLETTER</code></dt>
-<dd>
-<p>US Letter size</p>
-</dd><dt><code>MEDIA_LEGAL</code></dt>
-<dd>
-<p>US Legal size</p>
-</dd><dt><code>MEDIA_A4</code></dt>
-<dd>
-<p>A4</p>
-</dd><dt><code>MEDIA_ENVELOPE</code></dt>
-<dd>
-<p>#10 Envelope</p>
-</dd></dl>
-
+    <p>Describes printer</p>
+<h3 id="Printer_flags">Printer flags</h3>
+<dl>
+<dt><code>PRINT_DEST_PAPER</code></dt>
+<dd><p>Send print to paper</p></dd>
+<dt><code>PRINT_DEST_FILE</code></dt>
+<dd><p>Send print to file</p></dd>
+<dt><code>PRINT_PAGES_ALL</code></dt>
+<dd><p>Print all pages</p></dd>
+<dt><code>PRINT_PAGES_EVEN</code></dt>
+<dd><p>Print even pages only</p></dd>
+<dt><code>PRINT_PAGES_ODD</code></dt>
+<dd><p>Print odd pages only</p></dd>
+<dt><code>PRINT_PAGES_RANGE</code></dt>
+<dd><p>Print range of pages</p></dd>
+<dt><code>PRINT_COLLATE_NORMAL</code></dt>
+<dd><p>Normal collate order</p></dd>
+<dt><code>PRINT_COLLATE_REVERSED</code></dt>
+<dd><p>Reversed collate order</p></dd>
+<dt><code>PRINT_PORTRAIT</code></dt>
+<dd><p>Portrait orientation</p></dd>
+<dt><code>PRINT_LANDSCAPE</code></dt>
+<dd><p>Landscape orientation</p></dd>
+<dt><code>PRINT_BLACKANDWHITE</code></dt>
+<dd><p>Black and white output</p></dd>
+<dt><code>PRINT_COLOR</code></dt>
+<dd><p>Color output</p></dd>
+<dt><code>PRINT_NOBOUNDS</code></dt>
+<dd><p>Must determine bounding box</p></dd>
+</dl>
+<h3 id="Printer_media_size">Printer media size</h3>
+<dl>
+<dt><code>MEDIA_CUSTOM</code></dt>
+<dd><p>Custom paper size</p></dd>
+<dt><code>MEDIA_USLETTER</code></dt>
+<dd><p>US Letter size</p></dd>
+<dt><code>MEDIA_LEGAL</code></dt>
+<dd><p>US Legal size</p></dd>
+<dt><code>MEDIA_A4</code></dt>
+<dd><p>A4</p></dd>
+<dt><code>MEDIA_ENVELOPE</code></dt>
+<dd><p>#10 Envelope</p></dd>
+</dl>
 
   </div>
 </div>
@@ -197,9 +180,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Bottom margin [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Bottom margin [Float].</p></div></span>
   
 </li>
 
@@ -224,9 +205,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Current page to print [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Current page to print [Integer].</p></div></span>
   
 </li>
 
@@ -251,9 +230,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>First page that can be printed [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>First page that can be printed [Integer].</p></div></span>
   
 </li>
 
@@ -278,9 +255,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Flags [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Flags [Integer].</p></div></span>
   
 </li>
 
@@ -305,9 +280,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>On output, this is the first page to print [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>On output, this is the first page to print [Integer].</p></div></span>
   
 </li>
 
@@ -332,9 +305,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Last page that can be printed [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Last page that can be printed [Integer].</p></div></span>
   
 </li>
 
@@ -359,9 +330,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Left margin [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Left margin [Float].</p></div></span>
   
 </li>
 
@@ -386,9 +355,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Height of paper in points [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Height of paper in points [Float].</p></div></span>
   
 </li>
 
@@ -413,9 +380,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Media size index, one of <code>MEDIA_CUSTOM</code>, <code>MEDIA_USLETTER</code>, <code>MEDIA_LEGAL</code>, <code>MEDIA_A4</code> or <code>MEDIA_ENVELOPE</code> [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Media size index, one of <code>MEDIA_CUSTOM</code>, <code>MEDIA_USLETTER</code>, <code>MEDIA_LEGAL</code>, <code>MEDIA_A4</code> or <code>MEDIA_ENVELOPE</code> [Integer].</p></div></span>
   
 </li>
 
@@ -440,9 +405,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Width of paper in points (1/72 of an inch) [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Width of paper in points (1/72 of an inch) [Float].</p></div></span>
   
 </li>
 
@@ -467,9 +430,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Printer name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Printer name [String].</p></div></span>
   
 </li>
 
@@ -494,9 +455,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of copies [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of copies [Integer].</p></div></span>
   
 </li>
 
@@ -521,9 +480,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Right margin [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Right margin [Float].</p></div></span>
   
 </li>
 
@@ -548,9 +505,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>On output, last page to print [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>On output, last page to print [Integer].</p></div></span>
   
 </li>
 
@@ -575,9 +530,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Top margin [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Top margin [Float].</p></div></span>
   
 </li>
 
@@ -614,14 +567,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns an initialized FXPrinter instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns an initialized FXPrinter instance.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -638,9 +590,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns an initialized FXPrinter instance</p>
-
+    <p>Returns an initialized FXPrinter instance</p>
 
   </div>
 </div>
@@ -682,9 +632,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Bottom margin [Float]</p>
-
+    <p>Bottom margin [Float]</p>
 
   </div>
 </div>
@@ -725,9 +673,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Current page to print [Integer]</p>
-
+    <p>Current page to print [Integer]</p>
 
   </div>
 </div>
@@ -768,9 +714,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>First page that can be printed [Integer]</p>
-
+    <p>First page that can be printed [Integer]</p>
 
   </div>
 </div>
@@ -811,9 +755,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Flags [Integer]</p>
-
+    <p>Flags [Integer]</p>
 
   </div>
 </div>
@@ -854,9 +796,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>On output, this is the first page to print [Integer]</p>
-
+    <p>On output, this is the first page to print [Integer]</p>
 
   </div>
 </div>
@@ -897,9 +837,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Last page that can be printed [Integer]</p>
-
+    <p>Last page that can be printed [Integer]</p>
 
   </div>
 </div>
@@ -940,9 +878,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Left margin [Float]</p>
-
+    <p>Left margin [Float]</p>
 
   </div>
 </div>
@@ -983,9 +919,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Height of paper in points [Float]</p>
-
+    <p>Height of paper in points [Float]</p>
 
   </div>
 </div>
@@ -1026,9 +960,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Media size index, one of <code>MEDIA_CUSTOM</code>, <code>MEDIA_USLETTER</code>, <code>MEDIA_LEGAL</code>, <code>MEDIA_A4</code> or <code>MEDIA_ENVELOPE</code> [Integer]</p>
-
+    <p>Media size index, one of <code>MEDIA_CUSTOM</code>, <code>MEDIA_USLETTER</code>, <code>MEDIA_LEGAL</code>,
+<code>MEDIA_A4</code> or <code>MEDIA_ENVELOPE</code> [Integer]</p>
 
   </div>
 </div>
@@ -1069,9 +1002,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Width of paper in points (1/72 of an inch) [Float]</p>
-
+    <p>Width of paper in points (1/72 of an inch) [Float]</p>
 
   </div>
 </div>
@@ -1112,9 +1043,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Printer name [String]</p>
-
+    <p>Printer name [String]</p>
 
   </div>
 </div>
@@ -1155,9 +1084,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of copies [Integer]</p>
-
+    <p>Number of copies [Integer]</p>
 
   </div>
 </div>
@@ -1198,9 +1125,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Right margin [Float]</p>
-
+    <p>Right margin [Float]</p>
 
   </div>
 </div>
@@ -1241,9 +1166,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>On output, last page to print [Integer]</p>
-
+    <p>On output, last page to print [Integer]</p>
 
   </div>
 </div>
@@ -1284,9 +1207,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Top margin [Float]</p>
-
+    <p>Top margin [Float]</p>
 
   </div>
 </div>
@@ -1320,9 +1241,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:36 2026 by
+  Generated on Fri Jan  1 17:49:27 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>

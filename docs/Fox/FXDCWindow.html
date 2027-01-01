@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXDCWindow";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,22 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXDCWindow.rb</dd>
+    <dd>rdoc-sources/FXDCWindow.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A window device context allows drawing into an FXDrawable, such as an on-screen window (i.e. FXWindow and its derivatives) or an off-screen image (FXImage and its derivatives). Because certain hardware resources are locked down, only one FXDCWindow may be locked on a drawable at any one time.</p>
-
+    <p>A window device context allows drawing into an FXDrawable, such as an
+on-screen window (i.e. FXWindow and its derivatives) or an off-screen image (FXImage
+and its derivatives).
+Because certain hardware resources are locked down, only one FXDCWindow may be
+locked on a drawable at any one time.</p>
+<p>Each device context must be ended before its drawable is destroyed, either by using the
+block form of <span class='object_link'><a href="#initialize-instance_method" title="Fox::FXDCWindow#initialize (method)">FXDCWindow.new</a></span> or by calling <span class='object_link'><a href="#end-instance_method" title="Fox::FXDCWindow#end (method)">#end</a></span>.
+Otherwise its system resources are leaked and a warning is printed.</p>
 
   </div>
 </div>
@@ -149,9 +157,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Lock in a drawable surface.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Lock in a drawable surface.</p></div></span>
   
 </li>
 
@@ -173,9 +179,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Unlock the drawable surface.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Unlock the drawable surface.</p></div></span>
   
 </li>
 
@@ -199,17 +203,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a device context for drawing into a window (specified by <em>drawable</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct a device context for drawing into a window (specified by <em>drawable</em>).</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -234,9 +238,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a device context for drawing into a window (specified by <em>drawable</em>). If <em>event</em> is +nil_, the device context is constructed for normal drawing, and the clip rectangle is set to the whole rectange. If <em>event</em> is a reference to an FXEvent, the device context is constructed for painting in response to an expose; this sets the clip rectangle to the exposed rectangle. If an optional code block is provided, the new device context will be passed into the block as an argument and <span class='object_link'><a href="#end-instance_method" title="Fox::FXDCWindow#end (method)">#end</a></span> will be called automatically when the block terminates.</p>
-
+    <p>Construct a device context for drawing into a window (specified by <em>drawable</em>).
+If <em>event</em> is +nil_, the device context is constructed for normal drawing, and the
+clip rectangle is set to the whole rectange.
+If <em>event</em> is a reference to an FXEvent, the device context is constructed for
+painting in response to an expose; this sets the clip rectangle to the exposed rectangle.
+If an optional code block is provided, the new device context will be passed into the block as an
+argument and <span class='object_link'><a href="#end-instance_method" title="Fox::FXDCWindow#end (method)">#end</a></span> will be called automatically when the block terminates.</p>
 
   </div>
 </div>
@@ -249,11 +257,11 @@
       <pre class="lines">
 
 
-19
-20</pre>
+23
+24</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDCWindow.rb', line 19</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDCWindow.rb', line 23</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_drawable'>drawable</span><span class='comma'>,</span> <span class='id identifier rubyid_event'>event</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span> <span class='comment'># :yields: dc
 </span><span class='kw'>end</span></pre>
@@ -280,9 +288,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Lock in a drawable surface.</p>
-
+    <p>Lock in a drawable surface.</p>
 
   </div>
 </div>
@@ -295,10 +301,10 @@
       <pre class="lines">
 
 
-25</pre>
+29</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDCWindow.rb', line 25</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDCWindow.rb', line 29</span>
 
 <span class='kw'>def</span> <span class='kw'>begin</span><span class='lparen'>(</span><span class='id identifier rubyid_drawable'>drawable</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -317,9 +323,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Unlock the drawable surface.</p>
-
+    <p>Unlock the drawable surface.</p>
 
   </div>
 </div>
@@ -332,10 +336,10 @@
       <pre class="lines">
 
 
-30</pre>
+34</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDCWindow.rb', line 30</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDCWindow.rb', line 34</span>
 
 <span class='kw'>def</span> <span class='kw'>end</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -348,9 +352,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:43 2026 by
+  Generated on Fri Jan  1 17:49:31 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>
