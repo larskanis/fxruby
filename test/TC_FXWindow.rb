@@ -24,6 +24,26 @@ class TC_FXWindow < Fox::TestCase
     assert_raise(TypeError){ @window.width = nil }
   end
 
+  # On X11 libfox aborts in setFocus, if the window isn't created and an input method is active
+  def test_set_focus_before_create
+    assert_script_exits_cleanly(<<~EOT)
+      require 'fox16'
+      include Fox
+      ENV["XMODIFIERS"] = "" # Use the input method built into libX11
+      app = FXApp.new
+      win = FXMainWindow.new(app, "test")
+      [
+        -> { FXTextField.new(win, 5) },
+        -> { FXText.new(win) },
+        -> { FXComboBox.new(win, 5).children.grep(FXTextField).first }, # created by libfox
+      ].each do |new_field|
+        new_field.call.setFocus
+        app.create
+      end
+      puts "finished"
+    EOT
+  end
+
   # Child windows must not call methods of their parents, when they are garbage collected
   def test_exit_with_nested_windows
     assert_clean_exit(<<~EOT)

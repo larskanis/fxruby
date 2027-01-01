@@ -47,6 +47,7 @@ inline bool klass ## _canFocus(const klass* self){ \
   return self->klass::canFocus(); \
   } \
 inline void klass ## _setFocus(klass* self){ \
+  FXRbPrepareComposeContext(self); \
   self->klass::setFocus(); \
   } \
 inline void klass ## _killFocus(klass* self){ \
