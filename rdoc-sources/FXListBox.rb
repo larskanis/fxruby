@@ -8,6 +8,8 @@ module Fox
   # The List Box is able to receive ID_GETINTVALUE and ID_SETINTVALUE which
   # will retrieve the current option or change the selected option.
   #
+  # ![FXListBox](../images/FXListBox.png)
+  #
   # === Events
   #
   # The following messages are sent by FXListBox to its target:

@@ -2,6 +2,8 @@ module Fox
   #
   # FXGLCanvas is an area drawn by another object.
   #
+  # ![FXGLCanvas](../images/FXGLCanvas.png)
+  #
   class FXGLCanvas < FXCanvas
     # @overload initialize(parent, vis, target=nil, selector=0, opts=0, x=0, y=0, width=0, height=0)
     #   Construct an OpenGL-capable canvas, with its own private display list.

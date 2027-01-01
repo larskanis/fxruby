@@ -6,6 +6,8 @@ module Fox
   # displays a tree-structured view of the file system, and thereby makes up and down
   # navigation through the file system significantly easier.
   #
+  # ![FXDirSelector](../images/FXDirSelector.png)
+  #
   # === Message identifiers
   #
   # +ID_DIRNAME+:: x

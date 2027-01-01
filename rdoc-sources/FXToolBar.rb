@@ -5,6 +5,8 @@ module Fox
   # and adjusts the layout options accordingly.
   # See {FXDockBar} widget for more information on the docking behavior.
   #
+  # ![FXToolBar](../images/FXToolBar.png)
+  #
   class FXToolBar < FXDockBar
 
     # Docking side, one of +LAYOUT_SIDE_LEFT+, +LAYOUT_SIDE_RIGHT+, +LAYOUT_SIDE_TOP+ or +LAYOUT_SIDE_BOTTOM+ [Integer]

@@ -22,6 +22,8 @@ module Fox
   # The SEL_UPDATE message can be used to modify the MDI child's title (via
   # ID_SETSTRINGVALUE), and window icon (via ID_SETICONVALUE).
   #
+  # ![FXMDIChild](../images/FXMDIChild.png)
+  #
   # === Events
   #
   # The following messages are sent by FXMDIChild to its target:

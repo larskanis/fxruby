@@ -2,6 +2,8 @@ module Fox
   #
   # Progress bar widget
   #
+  # ![FXProgressBar](../images/FXProgressBar.png)
+  #
   # === Progress bar styles
   #
   # +PROGRESSBAR_HORIZONTAL+:: Horizontal display

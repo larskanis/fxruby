@@ -73,6 +73,8 @@ module Fox
   # In each of these cases, the index to the item, if any, is passed in the
   # 3rd argument of the message.
   #
+  # ![FXList](../images/FXList.png)
+  #
   # === Events
   #
   # The following messages are sent by FXList to its target:

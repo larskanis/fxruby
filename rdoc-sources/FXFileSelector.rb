@@ -2,6 +2,8 @@ module Fox
   #
   # File selection widget
   #
+  # ![FXFileSelector](../images/FXFileSelector.png)
+  #
   # === File selection modes
   #
   # +SELECTFILE_ANY+::  A single file, existing or not (to save to)

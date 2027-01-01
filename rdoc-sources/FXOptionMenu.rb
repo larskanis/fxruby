@@ -2,6 +2,8 @@ module Fox
   #
   # Option Menu Button
   #
+  # ![FXOption](../images/FXOption.png)
+  #
   # === Events
   #
   # The following messages are sent by FXOption to its target:
@@ -28,6 +30,8 @@ module Fox
 
   #
   # Option Menu
+  #
+  # ![FXOptionMenu](../images/FXOptionMenu.png)
   #
   # === Events
   #

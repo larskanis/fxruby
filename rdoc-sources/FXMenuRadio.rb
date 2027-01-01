@@ -9,6 +9,8 @@ module Fox
   # is supposed to be updated by a common +SEL_UPDATE+ handler to
   # properly maintain the state between them.
   #
+  # ![FXMenuRadio](../images/FXMenuRadio.png)
+  #
   # === Events
   #
   # The following messages are sent by FXMenuRadio to its target:

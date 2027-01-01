@@ -89,6 +89,8 @@ module Fox
   #
   # Canvas, an area drawn by another object
   #
+  # ![FXGLViewer](../images/FXGLViewer.png)
+  #
   # === Events
   #
   # The following messages are sent by FXGLViewer to its message target:

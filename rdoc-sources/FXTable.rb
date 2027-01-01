@@ -259,6 +259,7 @@ module Fox
   # +ID_PASTE_SEL+::  x
   # +ID_DELETE_SEL+:: x
 
+  # ![FXTable](../images/FXTable.png)
   class FXTable < FXScrollArea
 
     # Button in the upper left corner {FXButton}

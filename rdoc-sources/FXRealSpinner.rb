@@ -2,6 +2,8 @@ module Fox
   #
   # Real-valued spinner control
   #
+  # ![FXRealSpinner](../images/FXRealSpinner.png)
+  #
   # === Events
   #
   # The following messages are sent by FXRealSpinner to its target:

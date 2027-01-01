@@ -6,6 +6,8 @@ module Fox
   # pointer to the item. While manipulating the tree list, it may send
   # +SEL_CHANGED+ messages to indicate which item the cursor is hovering over.
   #
+  # ![FXTreeListBox](../images/FXTreeListBox.png)
+  #
   # === Events
   #
   # The following messages are sent by FXTreeListBox to its target:

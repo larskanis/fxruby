@@ -8,6 +8,8 @@ module Fox
   # Message boxes are usually run modally: the question must be answered
   # before the program may continue.
   #
+  # ![FXMessageBox](../images/FXMessageBox.png)
+  #
   # === Message box buttons
   #
   # +MBOX_OK+::    Message box has a only an *Ok* button

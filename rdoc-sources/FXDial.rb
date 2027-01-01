@@ -9,6 +9,8 @@ module Fox
   # An optional notch can be used to indicate the zero-position of
   # the dial; display of the notch is controlled by the <tt>DIAL_HAS_NOTCH</tt> option.
   #
+  # ![FXDial](../images/FXDial.png)
+  #
   # === Events
   #
   # The following messages are sent by FXDial to its target:

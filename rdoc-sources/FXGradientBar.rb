@@ -30,6 +30,8 @@ module Fox
   # The FXGradientBar is a control that is used to edit color gradient,
   # such as used in texture mapping and shape filling.
   #
+  # ![FXGradientBar](../images/FXGradientBar.png)
+  #
   # === Events
   #
   # The following messages are sent by FXGradientBar to its target:

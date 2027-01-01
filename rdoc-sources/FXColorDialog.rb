@@ -19,6 +19,7 @@ module Fox
   #
   # +ID_COLORSELECTOR+:: used internally to identify messages from the {FXColorSelector}
 
+  # ![FXColorDialog](../images/FXColorDialog.png)
   class FXColorDialog < FXDialogBox
 
     # The color {FXColor}

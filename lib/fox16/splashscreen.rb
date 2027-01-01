@@ -8,6 +8,8 @@ module Fox
   #
   # The FXSplashScreen window...
   #
+  # ![FXSplashScreen](../images/FXSplashScreen.png)
+  #
   class FXSplashScreen < FXDialogBox
 
     #

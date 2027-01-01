@@ -11,6 +11,8 @@ module Fox
   # When the four-way splitter is itself resized, each child is
   # proportionally resized, maintaining the same split-percentage.
   #
+  # ![FX4Splitter](../images/FX4Splitter.png)
+  #
   # === Events
   #
   # The following messages are sent by FX4Splitter to its target:

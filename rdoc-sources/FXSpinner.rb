@@ -2,6 +2,8 @@ module Fox
   #
   # Spinner control
   #
+  # ![FXSpinner](../images/FXSpinner.png)
+  #
   # === Events
   #
   # The following messages are sent by FXSpinner to its target:

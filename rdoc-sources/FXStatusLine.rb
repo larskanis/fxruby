@@ -12,6 +12,8 @@ module Fox
   # will be displayed in the highlight color, while the part after the newline
   # will be shown using the normal text color.
   #
+  # ![FXStatusLine](../images/FXStatusLine.png)
+  #
   # === Events
   #
   # The following messages are sent by FXStatusLine to its target:

@@ -13,6 +13,8 @@ module Fox
   # available space, that is to say, the document will always be fitten
   # with given left and right edges substracted from the available space.
   #
+  # ![FXRuler](../images/FXRuler.png)
+  #
   # === Events
   #
   # The following messages are sent by FXRuler to its target:

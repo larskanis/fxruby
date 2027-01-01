@@ -2,6 +2,8 @@ module Fox
   #
   # Dialog box window.
   #
+  # ![FXDialogBox](../images/FXDialogBox.png)
+  #
   # When a dialog box receives a +SEL_COMMAND+ message with identifier
   # +ID_CANCEL+ or +ID_ACCEPT+, the dialog box breaks out of the modal
   # loop and returns a completion code of either 0 or 1, respectively.

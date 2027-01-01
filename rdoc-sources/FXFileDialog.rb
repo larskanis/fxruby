@@ -2,6 +2,8 @@ module Fox
   #
   # File selection dialog
   #
+  # ![FXFileDialog](../images/FXFileDialog.png)
+  #
   # Each pattern in the _patternList_ comprises an optional name, followed by
   # a pattern in parentheses. The patterns are separated by newlines.
   # For example,

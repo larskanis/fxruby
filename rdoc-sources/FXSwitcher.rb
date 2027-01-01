@@ -14,6 +14,8 @@ module Fox
   # height of the current child, instead of the maximum width
   # or height of all of the children.
   #
+  # ![FXSwitcher](../images/FXSwitcher.png)
+  #
   # === Events
   #
   # The following messages are sent by FXSwitcher to its target:

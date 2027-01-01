@@ -27,6 +27,8 @@ module Fox
   #
   # Calendar widget
   #
+  # ![FXCalendar](../images/FXCalendar.png)
+  #
   # == Events
   #
   # The following messages are sent by FXCalendar to its target:

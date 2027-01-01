@@ -4,6 +4,8 @@ module Fox
   # to obtain a text string, integer, or real number from the user.
   # A "password" mode allows the key-in to remain hidden.
   #
+  # ![FXInputDialog](../images/FXInputDialog.png)
+  #
   # === Input dialog options
   #
   # +INPUTDIALOG_STRING+:: Ask for a string

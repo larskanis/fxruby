@@ -13,6 +13,8 @@ module Fox
   # Note that this means that the content window's position is not
   # necessarily equal to the scroll position of the scroll window!
   #
+  # ![FXScrollWindow](../images/FXScrollWindow.png)
+  #
   class FXScrollWindow < FXScrollArea
     #
     # Return an initialized FXScrollWindow instance.

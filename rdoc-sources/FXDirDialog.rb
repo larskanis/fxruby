@@ -2,6 +2,8 @@ module Fox
   #
   # Directory selection dialog
   #
+  # ![FXDirDialog](../images/FXDirDialog.png)
+  #
   class FXDirDialog < FXDialogBox
 
     # Directory [String]

@@ -2,6 +2,8 @@ module Fox
   #
   # Drive box
   #
+  # ![FXDriveBox](../images/FXDriveBox.png)
+  #
   # === Events
   #
   # The following messages are sent by FXDriveBox to its target:

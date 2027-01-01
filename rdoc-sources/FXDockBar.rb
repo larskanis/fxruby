@@ -7,6 +7,8 @@ module Fox
   # a +SEL_FLOATED+ message. In either case the dock site involved is passed
   # as the message data.
   #
+  # ![FXDockBar](../images/FXDockBar.png)
+  #
   # === Events
   #
   # The following messages are sent by FXDockBar to its target:

@@ -5,6 +5,8 @@ module Fox
   # at the end of the interaction, a final +SEL_COMMAND+ message is sent.
   # The message data represents the current knob value (an integer).
   #
+  # ![FXKnob](../images/FXKnob.png)
+  #
   # === Events
   #
   # The following messages are sent by FXKnob to its target:

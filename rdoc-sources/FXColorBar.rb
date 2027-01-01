@@ -21,6 +21,7 @@ module Fox
   # +COLORBAR_HORIZONTAL+:: Color bar shown horizontally
   # +COLORBAR_VERTICAL+:: Color bar shown vertically
 
+  # ![FXColorBar](../images/FXColorBar.png)
   class FXColorBar < FXFrame
 
     # Hue [Float]

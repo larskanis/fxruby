@@ -5,6 +5,8 @@ module Fox
   # When the dialog closes, the index of the selected choice is returned,
   # while a -1 is returned if the dialog was canceled,
   #
+  # ![FXChoiceBox](../images/FXChoiceBox.png)
+  #
   class FXChoiceBox < FXDialogBox
     #
     # Construct choice box with given caption, icon, message text, and with choices from array of strings.

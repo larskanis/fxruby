@@ -2,6 +2,8 @@ module Fox
   #
   # Printer selection dialog
   #
+  # ![FXPrintDialog](../images/FXPrintDialog.png)
+  #
   # == Message identifiers
   #
   # +ID_TO_PRINTER+::  x

@@ -5,6 +5,8 @@ module Fox
   # the SLIDER_INSIDE_BAR option and the regular look.  The latter may have optional
   # arrows on the slider thumb.
   #
+  # ![FXSlider](../images/FXSlider.png)
+  #
   # === Events
   #
   # The following messages are sent by FXSlider to its target:

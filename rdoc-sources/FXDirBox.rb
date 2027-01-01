@@ -8,6 +8,8 @@ module Fox
   # The Directory Box sends <tt>SEL_CHANGED</tt> and <tt>SEL_COMMAND</tt> messages, with the string
   # containing the full path to the selected item.
   #
+  # ![FXDirBox](../images/FXDirBox.png)
+  #
   # === Options
   #
   # +DIRBOX_NO_OWN_ASSOC+:: do not create associations for files

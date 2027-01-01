@@ -17,6 +17,8 @@ module Fox
   # multiple document interface, where the ultimate destination of a message
   # can be changed.
   #
+  # ![FXButton](../images/FXButton.png)
+  #
   # === Events
   #
   # The following messages are sent by FXButton to its target:

@@ -194,6 +194,7 @@ module Fox
   # +ID_BLINK+::
   # +ID_FLASH+::
 
+  # ![FXText](../images/FXText.png)
   class FXText < FXScrollArea
 
     # Top margin [Integer]

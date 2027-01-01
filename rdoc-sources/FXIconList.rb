@@ -132,6 +132,7 @@ module Fox
   # +ID_DESELECT_ALL+::  x
   # +ID_SELECT_INVERSE+:: x
 
+  # ![FXIconList](../images/FXIconList.png)
   class FXIconList < FXScrollArea
 
     # Number of items [Integer]

@@ -206,6 +206,7 @@ module Fox
   # +TREELIST_ROOT_BOXES+::  Display root boxes also
   # +TREELIST_NORMAL+::   same as +TREELIST_EXTENDEDSELECT+
 
+  # ![FXTreeList](../images/FXTreeList.png)
   class FXTreeList < FXScrollArea
 
     # Number of items [Integer]

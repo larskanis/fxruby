@@ -33,6 +33,7 @@ module Fox
   #
   # +ID_COLORDIALOG+::  x
 
+  # ![FXColorWell](../images/FXColorWell.png)
   class FXColorWell < FXFrame
 
     # The color {FXColor}

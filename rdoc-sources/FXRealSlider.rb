@@ -5,6 +5,8 @@ module Fox
   # the +REALSLIDER_INSIDE_BAR+ option and the regular look.  The latter may have optional
   # arrows on the slider thumb.
   #
+  # ![FXRealSlider](../images/FXRealSlider.png)
+  #
   # === Events
   #
   # The following messages are sent by FXRealSlider to its target:

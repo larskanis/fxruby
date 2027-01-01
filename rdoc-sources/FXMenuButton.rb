@@ -14,6 +14,8 @@ module Fox
   # the popup is set to appear; this can be turned off by passing the option
   # +MENUBUTTON_NOARROWS+.
   #
+  # ![FXMenuButton](../images/FXMenuButton.png)
+  #
   # === Events
   #
   # The following messages are sent by FXMenuButton to its target:

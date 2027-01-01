@@ -8,6 +8,8 @@ module Fox
   # The Frame widget is sometimes used by itself as a place holder, but most often is used
   # as a convenient base class for simple controls.
   #
+  # ![FXFrame](../images/FXFrame.png)
+  #
   # === Constants
   #
   # +DEFAULT_PAD+::   Default padding

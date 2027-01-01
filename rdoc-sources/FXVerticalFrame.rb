@@ -4,6 +4,8 @@ module Fox
   # place child-windows vertically from top-to-bottom, or bottom-to-top,
   # depending on the child window's layout hints.
   #
+  # ![FXVerticalFrame](../images/FXVerticalFrame.png)
+  #
   class FXVerticalFrame < FXPacker
     #
     # Return an initialized FXVerticalFrame instance.

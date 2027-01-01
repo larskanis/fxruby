@@ -101,6 +101,8 @@ module Fox
   # the split to fit the contents displayed underneath it.
   # The contents may be scrolled by calling setPosition().
   #
+  # ![FXHeader](../images/FXHeader.png)
+  #
   # === Events
   #
   # The following messages are sent by FXHeader to its target:

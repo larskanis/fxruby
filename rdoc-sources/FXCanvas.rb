@@ -10,6 +10,7 @@ module Fox
   # +SEL_MOTION+:: sent when the mouse moves; the message data is an {FXEvent} instance.
   # +SEL_PAINT+:: sent when the canvas needs to be redrawn; the message data is an {FXEvent} instance.
 
+  # ![FXCanvas](../images/FXCanvas.png)
   class FXCanvas < FXWindow
     # Construct new drawing canvas widget
     def initialize(parent, target=nil, selector=0, opts=FRAME_NORMAL, x=0, y=0, width=0, height=0) # :yields: theCanvas

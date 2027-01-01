@@ -8,6 +8,8 @@ module Fox
   # After the SEL_CLOSE message has been sent and no objection was raised, the main
   # window will delete itself.
   #
+  # ![FXMainWindow](../images/FXMainWindow.png)
+  #
   # === Events
   #
   # The following messages are sent by FXMainWindow to its target:

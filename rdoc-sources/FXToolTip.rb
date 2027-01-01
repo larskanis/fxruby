@@ -1,6 +1,8 @@
 module Fox
   # Hopefully Helpful Hint message
   #
+  # ![FXToolTip](../images/FXToolTip.png)
+  #
   # = Tooltip styles
   # TOOLTIP_PERMANENT:: Tooltip stays up indefinitely
   # TOOLTIP_VARIABLE::  Tooltip stays up variable time, depending on the length of the string

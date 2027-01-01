@@ -14,6 +14,8 @@ module Fox
   # on, which will behave similar to {FXTextField} in that they will retrieve or update
   # the value of the field.
   #
+  # ![FXComboBox](../images/FXComboBox.png)
+  #
   # === Events
   #
   # The following messages are sent by FXComboBox to its target:

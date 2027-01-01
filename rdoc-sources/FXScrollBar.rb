@@ -14,6 +14,8 @@ module Fox
   # of the mouse wheel as well.  Holding down the Control-key during wheel motion
   # will cause the scrolling to go faster than normal.
   #
+  # ![FXScrollBar](../images/FXScrollBar.png)
+  #
   # === Events
   #
   # The following messages are sent by FXScrollBar to its target:
@@ -89,6 +91,8 @@ module Fox
 
   #
   # Corner between scroll bars
+  #
+  # ![FXScrollCorner](../images/FXScrollCorner.png)
   #
   class FXScrollCorner < FXWindow
     #

@@ -2,6 +2,8 @@ module Fox
   #
   # The FXImageView widget displays a scrollable view of an image.
   #
+  # ![FXImageView](../images/FXImageView.png)
+  #
   # === Image alignment styles
   #
   # +IMAGEVIEW_NORMAL+:: Normal mode is centered

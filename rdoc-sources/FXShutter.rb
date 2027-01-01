@@ -5,6 +5,8 @@ module Fox
   # the content widget.  The content widget is itself embedded in a scroll
   # window to allow unlimited room for all the contents.
   #
+  # ![FXShutterItem](../images/FXShutterItem.png)
+  #
   # === Message identifiers
   #
   # +ID_SHUTTERITEM_BUTTON+:: x
@@ -52,6 +54,8 @@ module Fox
   # The Shutter widget provides a set of foldable sub panels.  Each subpanel
   # consists of a Shutter Item which contains a button and some contents.
   # A sub panel can be unfolded by pressing on that panel's button.
+  #
+  # ![FXShutter](../images/FXShutter.png)
   #
   # === Events
   #

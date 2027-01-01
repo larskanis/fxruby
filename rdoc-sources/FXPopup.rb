@@ -2,6 +2,8 @@ module Fox
   #
   # Popup window
   #
+  # ![FXPopup](../images/FXPopup.png)
+  #
   # === Popup internal orientation
   #
   # +POPUP_VERTICAL+::          Vertical orientation

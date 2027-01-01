@@ -4,6 +4,8 @@ module Fox
   # frame or vertical frame widget, behave like a set of connected springs
   # of various lengths.
   #
+  # ![FXSpring](../images/FXSpring.png)
+  #
   # The third and fourth arguments to the {FXSpring#initialize FXSpring.new} method (+relw+ and +relh+)
   # determine the "length" of the spring. You can also change these settings after
   # the widget is constructed using the {FXSpring#relativeWidth} and {FXSpring#relativeHeight}

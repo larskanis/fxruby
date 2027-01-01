@@ -10,6 +10,8 @@ module Fox
   # Alternatively, an application can implement a common +SEL_UPDATE+ handler to
   # check and uncheck radio buttons as appropriate.
   #
+  # ![FXRadioButton](../images/FXRadioButton.png)
+  #
   # === Events
   #
   # The following messages are sent by FXRadioButton to its target:

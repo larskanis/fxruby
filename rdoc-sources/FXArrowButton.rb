@@ -39,6 +39,7 @@ module Fox
   #   message identifier used by the timer (internally) that handles
   #   the auto-repeat feature (activated by the +ARROW_REPEAT+ option).
 
+  # ![FXArrowButton](../images/FXArrowButton.png)
   class FXArrowButton < FXFrame
 
     # Arrow button state, where +true+ means the button is down [Boolean]

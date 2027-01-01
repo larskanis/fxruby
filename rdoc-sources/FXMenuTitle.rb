@@ -3,6 +3,8 @@ module Fox
   # A menu title is a child of a menu bar which is responsible
   # for popping up a pulldown menu.
   #
+  # ![FXMenuTitle](../images/FXMenuTitle.png)
+  #
   # === Events
   #
   # The following messages are sent by FXMenuTitle to its target:

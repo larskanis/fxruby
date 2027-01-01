@@ -2,6 +2,8 @@ module Fox
   #
   # Menu bar
   #
+  # ![FXMenuBar](../images/FXMenuBar.png)
+  #
   class FXMenuBar < FXToolBar
     # @overload initialize(p, q, opts=LAYOUT_TOP|LAYOUT_LEFT|LAYOUT_FILL_X, x=0, y=0, width=0, height=0, padLeft=3, padRight=3, padTop=2, padBottom=2, hSpacing=DEFAULT_SPACING, vSpacing=DEFAULT_SPACING)
     #   Construct a floatable menubar.

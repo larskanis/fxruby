@@ -7,6 +7,8 @@ module Fox
   # In the tab book, activating a tab item also causes
   # the corresponding panel to be raised to the top.
   #
+  # ![FXTabItem](../images/FXTabItem.png)
+  #
   # === Events
   #
   # The following messages are sent by FXTabItem to its target:

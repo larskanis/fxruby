@@ -7,6 +7,8 @@ module Fox
   # Typically, the toolbar tab is paired with just one sibling widget
   # inside a paired container, e.g.
   #
+  # ![FXToolBarTab](../images/FXToolBarTab.png)
+  #
   #     FXHorizontalFrame.new(...) do |p|
   #       FXToolBarTab.new(p)
   #       FXLabel.new(p, "Hideable label", nil, LAYOUT_FILL_X)

@@ -16,6 +16,8 @@ module Fox
   # Empty cells can be obtained by simply placing a borderless {FXFrame} widget
   # as a space-holder.
   #
+  # ![FXMatrix](../images/FXMatrix.png)
+  #
   # === Matrix packing options
   #
   # +MATRIX_BY_ROWS+::  Fixed number of rows, add columns as needed

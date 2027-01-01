@@ -7,6 +7,8 @@ module Fox
   # triangle goes from a fully saturated "pure" color to "pastel" color;
   # the brightness goes from black to a bright color.
   #
+  # ![FXColorRing](../images/FXColorRing.png)
+  #
   # === Events
   #
   # The following messages are sent by FXColorRing to its target:

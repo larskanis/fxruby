@@ -11,6 +11,8 @@ module Fox
   end
 
   # Displays a list of colors
+  #
+  # ![FXColorList](../images/FXColorList.png)
   class FXColorList < FXList
 
     #

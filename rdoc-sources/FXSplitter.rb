@@ -16,6 +16,8 @@ module Fox
   # In a vertically-oriented splitter, children with +LAYOUT_FILL_Y+ and
   # +LAYOUT_FIX_HEIGHT+ behave analogously.
   #
+  # ![FXSplitter](../images/FXSplitter.png)
+  #
   # === Events
   #
   # The following messages are sent by FXSplitter to its target:

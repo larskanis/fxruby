@@ -4,6 +4,8 @@ module Fox
   # color. It is most often used together with a Color Bar which controls the
   # brightness.
   #
+  # ![FXColorWheel](../images/FXColorWheel.png)
+  #
   # === Events
   #
   # The following messages are sent by FXColorWheel to its target:

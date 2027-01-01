@@ -24,6 +24,7 @@
 * Fix many mismatches between the API documentation and the sources.
   Class methods like `FXMessageBox.error` or `FXApp.instance` are shown in the YARD documentation again.
   All variants of overloaded methods are listed per `@overload` tags instead of only the last one.
+* Add example images of all visible widgets to the API documentation. They can be updated per `rake docs:images`.
 * Add documented but missing or unusable methods:
   - `FXApp#modalModality`, `FXBitmap#data`, `#options`, `#options=`, `FXCursor#hotX=`, `#hotY=`, `FXDC#fillEllipse`
   - `FXFileDict#settings`, `#iconDict`, `#iconPath` and their setters, `FXFileSelector#matchMode`, `#matchMode=`, `#filenames`

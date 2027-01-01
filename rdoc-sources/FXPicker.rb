@@ -3,6 +3,8 @@ module Fox
   # A picker button allows you to identify an arbitrary
   # location on the screen.
   #
+  # ![FXPicker](../images/FXPicker.png)
+  #
   # === Events
   #
   # The following messages are sent by FXPicker to its target:

@@ -4,6 +4,8 @@ module Fox
   # on and the off state each time it is pressed.  For each state, the toggle
   # button has a unique icon and text label.
   #
+  # ![FXToggleButton](../images/FXToggleButton.png)
+  #
   # === Events
   #
   # The following messages are sent by FXToggleButton to its target:

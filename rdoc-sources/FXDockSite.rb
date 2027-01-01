@@ -21,6 +21,8 @@ module Fox
   # a top level window using +LAYOUT_SIDE_TOP+ or +LAYOUT_SIDE_BOTTOM+, and
   # vertically oriented if placed with +LAYOUT_SIDE_LEFT+ or +LAYOUT_SIDE_RIGHT+.
   #
+  # ![FXDockSite](../images/FXDockSite.png)
+  #
   # === Dock Site Options
   #
   # +DOCKSITE_WRAP+::  Dockbars are wrapped to another galley when not enough space on current galley
