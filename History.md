@@ -5,6 +5,8 @@
   - Add merging of commands per `FXCommand#canMerge?`, `FXCommand#mergeWith` and the third parameter of `FXUndoList#add`.
   - Add `FXUndoList#busy?`, `#redoCount`, `#size`, `ID_UNDO_COUNT` and `ID_REDO_COUNT`.
   - Add default implementations of `FXCommand#undoName` and `#redoName`.
+* Add `FXWindow#delete` to delete a window explicitly.
+* Add `FXObject#deleted?` to check if the underlying FOX object of a window, list item etc. was deleted.
 * Fix possible segfault after `FXWindow#removeChild`, if child windows created by libfox were used in Ruby, like the text field of a FXComboBox.
 * Raise an error if `FXUndoList#add` is called while an undo or redo operation is in progress, equal to libfox.
 * Fix `FXUndoList#trimCount` leaving a `nil` command in the list and `FXUndoList#trimSize` not updating `undoSize`.

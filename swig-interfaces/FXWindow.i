@@ -85,6 +85,7 @@ class FXComposite;
 %apply FXint CHILD_WINDOW_INDEX { FXint index };
 
 %rename("windowCount") FXWindow::getWindowCount() const;
+%rename("delete") FXWindow::deleteWindow();
 %rename("before?") FXWindow::before(const FXWindow *a,const FXWindow* b);
 %rename("before?") FXWindow::before(const FXWindow* b);
 %rename("after?") FXWindow::after(const FXWindow *a,const FXWindow* b);
@@ -410,6 +411,20 @@ public:
       else{
         return FALSE;
         }
+      }
+
+    // Delete this window and all its children
+    void deleteWindow(){
+      // Windows created by libfox are still used by the widget they belong to.
+      // This includes the root window, which is owned by the application.
+      if(FXRbIsBorrowed(self)){
+        rb_raise(rb_eRuntimeError,"window is managed by the FOX library and can not be deleted explicitly");
+        }
+      // The event loop still refers to the window
+      if(self->getApp()->isModal(self)){
+        rb_raise(rb_eRuntimeError,"window can not be deleted while it is running modal");
+        }
+      FXRbDeleteWindow(self);
       }
   }
 
