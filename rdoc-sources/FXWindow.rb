@@ -6,9 +6,9 @@ module Fox
   #
   # The following messages are sent by FXWindow to its target:
   #
-  # +SEL_MAP+::   sent when the window is mapped to the screen; the message data is an FXEvent instance.
-  # +SEL_UNMAP+::  sent when the window is unmapped; the message data is an FXEvent instance.
-  # +SEL_CONFIGURE+::  sent when the window's size changes; the message data is an FXEvent instance.
+  # +SEL_MAP+::   sent when the window is mapped to the screen; the message data is an {FXEvent} instance.
+  # +SEL_UNMAP+::  sent when the window is unmapped; the message data is an {FXEvent} instance.
+  # +SEL_CONFIGURE+::  sent when the window's size changes; the message data is an {FXEvent} instance.
   # +SEL_ENTER+::  sent when the mouse cursor enters this window
   # +SEL_LEAVE+::  sent when the mouse cursor leaves this window
   # +SEL_FOCUSIN+::  sent when this window gains the focus
@@ -16,12 +16,12 @@ module Fox
   # +SEL_UPDATE+::  sent when this window needs an update
   # +SEL_UNGRABBED+::  sent when this window loses the mouse grab (or capture)
   #
-  # For each of the following keyboard-related events, the message data is an FXEvent instance:
+  # For each of the following keyboard-related events, the message data is an {FXEvent} instance:
   #
   # +SEL_KEYPRESS+::  sent when a key is pressed
   # +SEL_KEYRELEASE+::  sent when a key is released
   #
-  # For each of the following mouse-related events, the message data is an FXEvent instance:
+  # For each of the following mouse-related events, the message data is an {FXEvent} instance:
   #
   # +SEL_MOTION+::  sent when the mouse moves
   # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down
@@ -32,19 +32,19 @@ module Fox
   # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up
   # +SEL_MOUSEWHEEL+::  sent when the mouse wheel is scrolled
   #
-  # For each of the following selection-related events, the message data is an FXEvent instance:
+  # For each of the following selection-related events, the message data is an {FXEvent} instance:
   #
   # +SEL_SELECTION_GAINED+:: sent when this window acquires the selection
   # +SEL_SELECTION_LOST+:: sent when this window loses the selection
   # +SEL_SELECTION_REQUEST+:: sent when this window's selection is requested
   #
-  # For each of the following clipboard-related events, the message data is an FXEvent instance:
+  # For each of the following clipboard-related events, the message data is an {FXEvent} instance:
   #
   # +SEL_CLIPBOARD_GAINED+:: sent when this window acquires the clipboard
   # +SEL_CLIPBOARD_LOST+:: sent when this window loses the clipboard
   # +SEL_CLIPBOARD_REQUEST+:: sent when this window's clipboard data is requested
   #
-  # For each of the following drag-and-drop events, the message data is an FXEvent instance:
+  # For each of the following drag-and-drop events, the message data is an {FXEvent} instance:
   #
   # +SEL_BEGINDRAG+::  sent at the beginning of a drag operation
   # +SEL_DRAGGED+::  sent while stuff is being dragged around
@@ -213,93 +213,89 @@ module Fox
     attr_accessor :backColor
 
     # Common DND type: Raw octet stream
-    def FXWindow.octetType; end
+    def self.octetType; end
 
     # Common DND type: Delete request
-    def FXWindow.deleteType; end
+    def self.deleteType; end
 
     # Common DND type: ASCII text request
-    def FXWindow.textType; end
+    def self.textType; end
 
     # Common DND type: UTF-8 text request
-    def FXWindow.utf8Type; end
+    def self.utf8Type; end
 
     # Common DND type: UTF-16 text request
-    def FXWindow.utf16Type; end
+    def self.utf16Type; end
 
     # Common DND type: Color
-    def FXWindow.colorType; end
+    def self.colorType; end
 
     # Common DND type: URI List
-    def FXWindow.urilistType; end
+    def self.urilistType; end
 
     # Common DND type: Clipboard text type (pre-registered)
-    def FXWindow.stringType; end
+    def self.stringType; end
 
     # Common DND type: Clipboard image type (pre-registered)
-    def FXWindow.imageType; end
+    def self.imageType; end
 
     # Common DND type name: Raw octet stream
-    def FXWindow.octetTypeName() ; end
+    def self.octetTypeName() ; end
 
     # Common DND type name: Delete request
-    def FXWindow.deleteTypeName() ; end
+    def self.deleteTypeName() ; end
 
     # Common DND type name: ASCII text
-    def FXWindow.textTypeName() ; end
+    def self.textTypeName() ; end
 
     # Common DND type name: Color
-    def FXWindow.colorTypeName() ; end
+    def self.colorTypeName() ; end
 
     # Common DND type name: URI List
-    def FXWindow.urilistTypeName() ; end
+    def self.urilistTypeName() ; end
 
     # Common DND type name: UTF-8 text request
-    def FXWindow.utf8TypeName() ; end
+    def self.utf8TypeName() ; end
 
     # Common DND type name: UTF-16 text request
-    def FXWindow.utf16TypeName() ; end
+    def self.utf16TypeName() ; end
 
+    # @overload initialize(p, opts=0, x=0, y=0, width=0, height=0)
+    #   Return an initialized FXWindow instance, for a child window.
     #
-    # Return an initialized FXWindow instance, for a child window.
+    #   ==== Parameters:
     #
-    # ==== Parameters:
+    #   +p+:: the parent window for this window {FXComposite}
+    #   +opts+:: window options [Integer]
+    #   +x+:: initial x-position [Integer]
+    #   +y+:: initial y-position [Integer]
+    #   +width+:: initial width [Integer]
+    #   +height+:: initial height [Integer]
+    #   @yield [theWindow]
     #
-    # +p+:: the parent window for this window {FXComposite}
-    # +opts+:: window options [Integer]
-    # +x+:: initial x-position [Integer]
-    # +y+:: initial y-position [Integer]
-    # +width+:: initial width [Integer]
-    # +height+:: initial height [Integer]
+    # @overload initialize(a, vis)
+    #   Return an initialized FXWindow instance, for a shell window.
     #
-    def initialize(p, opts=0, x=0, y=0, width=0, height=0) # :yields: theWindow
-    end
-
+    #   ==== Parameters:
     #
-    # Return an initialized FXWindow instance, for a shell window.
+    #   +a+:: an application instance {FXApp}
+    #   +vis+:: the visual to use for this window {FXVisual}
+    #   @yield [theWindow]
     #
-    # ==== Parameters:
+    # @overload initialize(a, own, opts, x, y, w, h)
+    #   Return an initialized FXWindow instance, for an owned window.
     #
-    # +a+:: an application instance {FXApp}
-    # +vis+:: the visual to use for this window {FXVisual}
+    #   ==== Parameters:
     #
-    def initialize(a, vis) # :yields: theWindow
-    end
-
-    #
-    # Return an initialized FXWindow instance, for an owned window.
-    #
-    # ==== Parameters:
-    #
-    # +a+:: an application instance {FXApp}
-    # +own+:: the owner window for this window {FXWindow}
-    # +opts+:: window options [Integer]
-    # +x+:: initial x-position [Integer]
-    # +y+:: initial y-position [Integer]
-    # +width+:: initial width [Integer]
-    # +height+:: initial height [Integer]
-    #
-    def initialize(a, own, opts, x, y, w, h) # :yields: theWindow
+    #   +a+:: an application instance {FXApp}
+    #   +own+:: the owner window for this window {FXWindow}
+    #   +opts+:: window options [Integer]
+    #   +x+:: initial x-position [Integer]
+    #   +y+:: initial y-position [Integer]
+    #   +width+:: initial width [Integer]
+    #   +height+:: initial height [Integer]
+    #   @yield [theWindow]
+    def initialize(*args) # :yields: theWindow
     end
 
     # Return the window width (in pixels).
@@ -425,13 +421,13 @@ module Fox
     def childAtIndex(index) ; end
 
     # Return the common ancestor of window _a_ and window _b_.
-    def FXWindow.commonAncestor(a, b); end
+    def self.commonAncestor(a, b); end
 
     # Return +true+ if sibling _a_ comes before sibling _b_.
-    def FXWindow.before?(a, b); end
+    def self.before?(a, b); end
 
     # Return +true+ if sibling _a_ comes after sibling _b_.
-    def FXWindow.after?(a, b); end
+    def self.after?(a, b); end
 
     # Return compose context (an FXComposeContext).
     def composeContext; end
@@ -504,8 +500,8 @@ module Fox
     def destroy(); end
 
     #
-    # Set window shape, where _shape_ is either an FXRegion, FXBitmap or
-    # FXIcon instance.
+    # Set window shape, where _shape_ is either an {FXRegion}, {FXBitmap} or
+    # {FXIcon} instance.
     #
     def setShape(shape); end
 
@@ -554,17 +550,19 @@ module Fox
     # Scroll rectangle (_x_, _y_, _w_, _h_) by a shift of (_dx_, _dy_)
     def scroll(x, y, w, h, dx, dy); end
 
-    # Mark the entire window client area dirty.
-    def update() ; end
+    # @overload update()
+    #   Mark the entire window client area dirty.
+    #
+    # @overload update(x, y, w, h)
+    #   Mark the specified rectangle dirty
+    def update(*args); end
 
-    # Mark the specified rectangle dirty
-    def update(x, y, w, h) ; end
-
-    # Process any outstanding repaint messages immediately, for the given rectangle
-    def repaint(x, y, w, h) ; end
-
-    # If marked but not yet painted, paint the entire window
-    def repaint() ; end
+    # @overload repaint(x, y, w, h)
+    #   Process any outstanding repaint messages immediately, for the given rectangle
+    #
+    # @overload repaint()
+    #   If marked but not yet painted, paint the entire window
+    def repaint(*args); end
 
     # Grab the mouse to this window; future mouse events will be
     # reported to this window even while the cursor goes outside of this window
@@ -748,7 +746,7 @@ module Fox
     def doesSaveUnder?() ; end
 
     #
-    # Translate message for localization; using the current FXTranslator,
+    # Translate message for localization; using the current {FXTranslator},
     # an attempt is made to translate the given message into the current
     # language.  An optional hint may be passed to break any ties in case
     # more than one tranlation is possible for the given message text.

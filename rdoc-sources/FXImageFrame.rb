@@ -1,6 +1,8 @@
 module Fox
   #
-  # An FXImageFrame is a simple frame widget that displays an FXImage image.
+  # An FXImageFrame is a simple frame widget that displays an {FXImage} image.
+  #
+  # ![FXImageFrame](../images/FXImageFrame.png)
   #
   class FXImageFrame < FXFrame
 

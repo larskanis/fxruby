@@ -1,56 +1,47 @@
 module Fox
   class FXQuatf < FXVec4f
-    # Return an initialized FXQuatf instance.
-    def initialize; end
-
+    # @overload initialize()
+    #   Return an initialized FXQuatf instance.
     #
-    # Construct an FXQuatf instance from a rotation axis and angle.
+    # @overload initialize(axis, phi=0.0)
+    #   Construct an FXQuatf instance from a rotation axis and angle.
     #
-    # ==== Parameters:
+    #   ==== Parameters:
     #
-    # +axis+::  the rotation axis {FXVec3f}
-    # +angle+::  the rotation angle (in radians) [Float]
+    #   +axis+::  the rotation axis {FXVec3f}
+    #   +phi+::  the rotation angle (in radians) [Float]
     #
-    def initialize(axis, phi=0.0); end
-
+    # @overload initialize(roll, pitch, yaw)
+    #   Construct from Euler angles yaw (z), pitch (y) and roll (x).
     #
-    # Construct from Euler angles yaw (z), pitch (y) and roll (x).
+    #   ==== Parameters:
     #
-    # ==== Parameters:
+    #   +roll+::  roll angle in radians [Float]
+    #   +pitch+::  pitch angle in radians [Float]
+    #   +yaw+::  yaw angle in radians [Float]
     #
-    # +roll+::  roll angle in radians [Float]
-    # +pitch+::  pitch angle in radians [Float]
-    # +yaw+::  yaw angle in radians [Float]
+    # @overload initialize(ex, ey, ez)
+    #   Construct quaternion from axes
     #
-    def initialize(roll, pitch, yaw); end
-
+    #   ==== Parameters:
     #
-    # Construct quaternion from axes
+    #   +ex+:: x-axis {FXVec3f}
+    #   +ey+:: y-axis {FXVec3f}
+    #   +ez+:: z-axis {FXVec3f}
     #
-    # ==== Parameters:
+    # @overload initialize(mat)
+    #   Construct quaternion from 3x3 matrix (where _mat_ is an {FXMat3f} instance).
     #
-    # +ex+:: x-axis {FXVec3f}
-    # +ey+:: y-axis {FXVec3f}
-    # +ez+:: z-axis {FXVec3f}
+    # @overload initialize(x, y, z, w)
+    #   Construct an FXQuatf from components.
     #
-    def initialize(ex, ey, ez); end
-
+    #   ==== Parameters:
     #
-    # Construct quaternion from 3x3 matrix (where _mat_ is an FXMat3f instance).
-    #
-    def initialize(mat); end
-
-    #
-    # Construct an FXQuatf from components.
-    #
-    # ==== Parameters:
-    #
-    # +x+::  x [Float]
-    # +y+::  y [Float]
-    # +z+::  z [Float]
-    # +width+::  w [Float]
-    #
-    def initialize(x, y, z, w); end
+    #   +x+::  x [Float]
+    #   +y+::  y [Float]
+    #   +z+::  z [Float]
+    #   +w+::  w [Float]
+    def initialize(*args); end
 
     # Adjust quaternion length; returns a reference to self.
     def adjust!; end
@@ -61,7 +52,7 @@ module Fox
     # ==== Parameters:
     #
     # +axis+::  the rotation axis {FXVec3f}
-    # +angle+::  the rotation angle (in radians) [Float]
+    # +phi+::  the rotation angle (in radians) [Float]
     #
     def setAxisAngle(axis, phi=0.0); end
 
@@ -70,7 +61,7 @@ module Fox
     #
     #     axis, angle = aQuaternion.getAxisAngle()
     #
-    # where _axis_ is an FXVec3f instance and _angle_ is the angle
+    # where _axis_ is an {FXVec3f} instance and _angle_ is the angle
     # of rotation in radians.
     #
     def getAxisAngle(); end
@@ -93,19 +84,19 @@ module Fox
     #
     def getRollPitchYaw(); end
 
-    # Set quaternion from axes (where _ex_, _ey_ and _ez_ are FXVec3f instances).
+    # Set quaternion from axes (where _ex_, _ey_ and _ez_ are {FXVec3f} instances).
     def setAxes(ex, ey, ez); end
 
-    # Get quaternion axes as a 3-element array of FXVec3f instances.
+    # Get quaternion axes as a 3-element array of {FXVec3f} instances.
     def getAxes(); end
 
-    # Return the local x-axis as an FXVec3f instance.
+    # Return the local x-axis as an {FXVec3f} instance.
     def getXAxis(); end
 
-    # Return the local y-axis as an FXVec3f instance.
+    # Return the local y-axis as an {FXVec3f} instance.
     def getYAxis(); end
 
-    # Return the local z-axis as an FXVec3f instance.
+    # Return the local z-axis as an {FXVec3f} instance.
     def getZAxis(); end
 
     #
@@ -133,20 +124,17 @@ module Fox
     #
     def conj; end
 
+    # @overload *(other)
+    #   Return the product of this quaternion and _other_ (another FXQuatf instance).
     #
-    # Return the product of this quaternion and _other_ (another FXQuatf instance).
+    # @overload *(vec)
+    #   Compute the rotation of a vector _vec_ by this quaternion; returns the
+    #   rotated vector (a new {FXVec3f} instance).
     #
+    #   ==== Parameters:
+    #
+    #   +vec+::  the vector to be rotated {FXVec3f}
     def *(other); end
-
-    #
-    # Compute the rotation of a vector _vec_ by this quaternion; returns the
-    # rotated vector (a new FXVec3f instance).
-    #
-    # ==== Parameters:
-    #
-    # +vec+::  the vector to be rotated {FXVec3f}
-    #
-    def *(vec); end
 
     #
     # Construct a quaternion from arc a->b on unit sphere and

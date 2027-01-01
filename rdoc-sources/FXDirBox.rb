@@ -8,6 +8,8 @@ module Fox
   # The Directory Box sends <tt>SEL_CHANGED</tt> and <tt>SEL_COMMAND</tt> messages, with the string
   # containing the full path to the selected item.
   #
+  # ![FXDirBox](../images/FXDirBox.png)
+  #
   # === Options
   #
   # +DIRBOX_NO_OWN_ASSOC+:: do not create associations for files
@@ -42,12 +44,12 @@ module Fox
     def getDirectory(); end
 
     #
-    # Change file associations, where _assoc_ is an FXFileDict instance.
+    # Change file associations, where _assoc_ is an {FXFileDict} instance.
     #
     def setAssociations(assoc); end
 
     #
-    # Return file associations (an FXFileDict instance).
+    # Return file associations (an {FXFileDict} instance).
     #
     def getAssociations(); end
   end

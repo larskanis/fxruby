@@ -3,6 +3,8 @@ module Fox
   # The menu separator is a simple decorative groove
   # used to delineate items in a popup menu.
   #
+  # ![FXMenuSeparator](../images/FXMenuSeparator.png)
+  #
   class FXMenuSeparator < FXWindow
 
     # Highlight color {FXColor}

@@ -4,6 +4,8 @@ module Fox
   # The dock title is also used simultaneously to provide a
   # caption above the dock bar.
   #
+  # ![FXDockTitle](../images/FXDockTitle.png)
+  #
   class FXDockTitle < FXDockHandler
     # Caption text for the grip [String]
     attr_accessor :caption

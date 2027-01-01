@@ -11,6 +11,7 @@ module Fox
   # +GROUPBOX_TITLE_RIGHT+:: Title is right-justified
   # +GROUPBOX_NORMAL+::  same as <tt>GROUPBOX_TITLE_LEFT</tt>
 
+  # ![FXGroupBox](../images/FXGroupBox.png)
   class FXGroupBox < FXPacker
 
     # Group box title text [String]

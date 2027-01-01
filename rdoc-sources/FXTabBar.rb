@@ -9,6 +9,8 @@ module Fox
   # method is called with _notify_ of +true+. This in turn causes the tab bar
   # to send a +SEL_COMMAND+ message to its target.
   #
+  # ![FXTabBar](../images/FXTabBar.png)
+  #
   # === Events
   #
   # The following messages are sent by FXTabBar to its target:

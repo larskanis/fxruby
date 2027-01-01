@@ -3,6 +3,8 @@ module Fox
   # The cascade menu widget is used to bring up a sub menu from a
   # pull down menu.
   #
+  # ![FXMenuCascade](../images/FXMenuCascade.png)
+  #
   class FXMenuCascade < FXMenuCaption
 
     # The popup menu {FXPopup}

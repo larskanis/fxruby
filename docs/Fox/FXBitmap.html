@@ -539,7 +539,7 @@ words, 8 pixels packed into a single byte, starting with bit zero on the left.</
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#setData-instance_method" title="#setData (instance method)">#<strong>setData</strong>(pix, opts, w, h)  &#x21d2; Object </a>
+      <a href="#setData-instance_method" title="#setData (instance method)">#<strong>setData</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -553,7 +553,7 @@ words, 8 pixels packed into a single byte, starting with bit zero on the left.</
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Populate the bitmap with new pixel data of a new size; it will assume ownership of the pixel data if the <code>BITMAP_OWNED</code> option is passed in the <em>opts</em>.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -696,10 +696,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-110</pre>
+107</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 110</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 107</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_crop'>crop</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -757,10 +757,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-113</pre>
+110</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 113</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 110</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fill'>fill</span><span class='lparen'>(</span><span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -792,10 +792,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-53</pre>
+50</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 53</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 50</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getData'>getData</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -827,10 +827,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-87</pre>
+84</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 87</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 84</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getPixel'>getPixel</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -862,10 +862,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-84</pre>
+81</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 84</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 81</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_loadPixels'>loadPixels</span><span class='lparen'>(</span><span class='id identifier rubyid_stream'>stream</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -897,10 +897,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-99</pre>
+96</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 99</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 96</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_mirror'>mirror</span><span class='lparen'>(</span><span class='id identifier rubyid_horizontal'>horizontal</span><span class='comma'>,</span> <span class='id identifier rubyid_vertical'>vertical</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -932,10 +932,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-56</pre>
+53</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 56</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 53</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_options'>options</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -967,10 +967,10 @@ least one pixel of overlap between the old and the new bitmap.</p>
       <pre class="lines">
 
 
-59</pre>
+56</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 59</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 56</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_options='>options=</span><span class='lparen'>(</span><span class='id identifier rubyid_opts'>opts</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1003,10 +1003,10 @@ If it is not owned, the image just forgets about the buffer.</p>
       <pre class="lines">
 
 
-71</pre>
+68</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 71</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 68</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_release'>release</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1038,10 +1038,10 @@ If it is not owned, the image just forgets about the buffer.</p>
       <pre class="lines">
 
 
-65</pre>
+62</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 65</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 62</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_render'>render</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1075,10 +1075,10 @@ after this operation and need to be re-filled.</p>
       <pre class="lines">
 
 
-78</pre>
+75</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 78</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 75</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_resize'>resize</span><span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1110,10 +1110,10 @@ after this operation and need to be re-filled.</p>
       <pre class="lines">
 
 
-62</pre>
+59</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 62</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 59</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_restore'>restore</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1145,10 +1145,10 @@ after this operation and need to be re-filled.</p>
       <pre class="lines">
 
 
-102</pre>
+99</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 102</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 99</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rotate'>rotate</span><span class='lparen'>(</span><span class='id identifier rubyid_degrees'>degrees</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1180,10 +1180,10 @@ after this operation and need to be re-filled.</p>
       <pre class="lines">
 
 
-81</pre>
+78</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 81</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 78</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_savePixels'>savePixels</span><span class='lparen'>(</span><span class='id identifier rubyid_stream'>stream</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1216,10 +1216,10 @@ after this operation and need to be re-filled.</p>
       <pre class="lines">
 
 
-96</pre>
+93</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 96</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 93</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_scale'>scale</span><span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1230,13 +1230,49 @@ after this operation and need to be re-filled.</p>
       <div class="method_details ">
   <h3 class="signature " id="setData-instance_method">
   
-    #<strong>setData</strong>(pix, opts, w, h)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>setData</strong>(pix, opts = 0)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>setData</strong>(pix, opts, w, h)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>setData</strong>(pix, opts = 0)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Populate the bitmap with new pixel data of the same size; it will assume
+ownership of the pixel data if the <code>BITMAP_OWNED</code> option is passed in the <em>opts</em>.
+The server-side representation of the image, if it exists, is not updated;
+to update ther server-side representation, call <span class='object_link'><a href="#render-instance_method" title="Fox::FXBitmap#render (method)">#render</a></span>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>setData</strong>(pix, opts, w, h)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Populate the bitmap with new pixel data of a new size; it will assume ownership
 of the pixel data if the <code>BITMAP_OWNED</code> option is passed in the <em>opts</em>. The size of the server-
@@ -1248,18 +1284,24 @@ not updated; to update the server-side representation, call <span class='object_
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-42</pre>
+47</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 42</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 47</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_setData'>setData</span><span class='lparen'>(</span><span class='id identifier rubyid_pix'>pix</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_setData'>setData</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -1289,10 +1331,10 @@ not updated; to update the server-side representation, call <span class='object_
       <pre class="lines">
 
 
-90</pre>
+87</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 90</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXBitmap.rb', line 87</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setPixel'>setPixel</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1305,9 +1347,9 @@ not updated; to update the server-side representation, call <span class='object_
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:25 2027 by
+  Generated on Fri Jan  1 20:49:52 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

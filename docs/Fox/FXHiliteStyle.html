@@ -325,6 +325,40 @@
 
 
 
+  
+    <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#from_text-class_method" title="from_text (class method)">.<strong>from_text</strong>(textw)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Construct a new FXHiliteStyle instance, with fields initialized from an <span class='object_link'><a href="FXText.html" title="Fox::FXText (class)">FXText</a></span> instance.</p></div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+
 
   <div id="instance_attr_details" class="attr_details">
     <h2>Instance Attribute Details</h2>
@@ -660,12 +694,76 @@
   </div>
 
 
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="from_text-class_method">
+  
+    .<strong>from_text</strong>(textw)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Construct a new FXHiliteStyle instance, with fields initialized from
+an <span class='object_link'><a href="FXText.html" title="Fox::FXText (class)">Fox::FXText</a></span> instance.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 191</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_from_text'>from_text</span><span class='lparen'>(</span><span class='id identifier rubyid_textw'>textw</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_hs'>hs</span> <span class='op'>=</span> <span class='id identifier rubyid_new'>new</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_activeBackColor'>activeBackColor</span> <span class='op'>=</span> <span class='id identifier rubyid_textw'>textw</span><span class='period'>.</span><span class='id identifier rubyid_activeBackColor'>activeBackColor</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_hiliteBackColor'>hiliteBackColor</span> <span class='op'>=</span> <span class='id identifier rubyid_textw'>textw</span><span class='period'>.</span><span class='id identifier rubyid_hiliteBackColor'>hiliteBackColor</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_hiliteForeColor'>hiliteForeColor</span> <span class='op'>=</span> <span class='id identifier rubyid_textw'>textw</span><span class='period'>.</span><span class='id identifier rubyid_hiliteTextColor'>hiliteTextColor</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_normalBackColor'>normalBackColor</span> <span class='op'>=</span> <span class='id identifier rubyid_textw'>textw</span><span class='period'>.</span><span class='id identifier rubyid_backColor'>backColor</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_normalForeColor'>normalForeColor</span> <span class='op'>=</span> <span class='id identifier rubyid_textw'>textw</span><span class='period'>.</span><span class='id identifier rubyid_textColor'>textColor</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_selectBackColor'>selectBackColor</span> <span class='op'>=</span> <span class='id identifier rubyid_textw'>textw</span><span class='period'>.</span><span class='id identifier rubyid_selBackColor'>selBackColor</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_selectForeColor'>selectForeColor</span> <span class='op'>=</span> <span class='id identifier rubyid_textw'>textw</span><span class='period'>.</span><span class='id identifier rubyid_selTextColor'>selTextColor</span>
+  <span class='id identifier rubyid_hs'>hs</span><span class='period'>.</span><span class='id identifier rubyid_style'>style</span> <span class='op'>=</span> <span class='int'>0</span>
+  <span class='id identifier rubyid_hs'>hs</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:22 2027 by
+  Generated on Fri Jan  1 20:49:50 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -6,9 +6,11 @@ module Fox
   # and use the double-bar when the toolbar needs to be floated
   # or docked.
   # The tool bar grip is automatically oriented properly by the
-  # the toolbar widget, similar to the FXSeparator widget.
+  # the toolbar widget, similar to the {FXSeparator} widget.
   # Holding the Control Key while dragging the grip will prevent
   # the toolbar from docking when it is near a dock site.
+  #
+  # ![FXToolBarGrip](../images/FXToolBarGrip.png)
   #
   # === Toolbar Grip styles
   #

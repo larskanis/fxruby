@@ -241,7 +241,7 @@ module Fox
     # Mode of current modal loop [Integer]
     attr_reader :modalModality
 
-    # Typing speed used for the FXIconList, FXList and FXTreeList widgets' lookup features,
+    # Typing speed used for the {FXIconList}, {FXList} and {FXTreeList} widgets' lookup features,
     # in milliseconds. Default value is 1000 milliseconds.
     attr_accessor :typingSpeed
 
@@ -285,7 +285,7 @@ module Fox
     attr_accessor :translator
 
     # Copyright notice for library
-    def FXApp.copyright() ; end
+    def self.copyright() ; end
 
     #
     # Construct application object; the _appName_ and _vendorName_ strings are used
@@ -407,16 +407,13 @@ module Fox
     # to 0, while the outermost event loop will return code equal to _value_.
     def stop(value=0); end
 
+    # @overload stopModal(window, value=0)
+    #   Break out of the matching modal loop, returning code equal to _value_.
+    #   All deeper nested event loops are terminated with code equal to 0.
     #
-    # Break out of the matching modal loop, returning code equal to _value_.
-    # All deeper nested event loops are terminated with code equal to 0.
-    #
-    def stopModal(window, value=0); end
-
-    #
-    # Break out of the innermost modal loop, returning code equal to _value_.
-    #
-    def stopModal(value=0); end
+    # @overload stopModal(value=0)
+    #   Break out of the innermost modal loop, returning code equal to _value_.
+    def stopModal(*args); end
 
     # Force GUI refresh
     def forceRefresh(); end
@@ -432,7 +429,7 @@ module Fox
     def repaint(); end
 
     #
-    # Return a reference to the registry (an FXRegistry instance).
+    # Return a reference to the registry (an {FXRegistry} instance).
     # The registry keeps settings and configuration information for an application,
     # which are automatically loaded when the application starts
     # up, and saved when the application terminates.
@@ -472,7 +469,7 @@ module Fox
     def beep(); end
 
     # Return application instance
-    def FXApp.instance(); end
+    def self.instance(); end
 
     # End the most deeply nested wait-cursor block.
     # See also {#beginWaitCursor}.
@@ -480,7 +477,7 @@ module Fox
 
     #
     # Return a reference to one of the default application cursors (an
-    # FXCursor instance), where _which_ is one of the default cursor
+    # {FXCursor} instance), where _which_ is one of the default cursor
     # identifiers listed above, e.g.
     #
     #   rotateCursor = app.getDefaultCursor(DEF_ROTATE_CURSOR)
@@ -500,7 +497,7 @@ module Fox
 
     #
     # Write a window and its children, and all resources reachable from this
-    # window, into the stream _store_ (an FXStream instance).
+    # window, into the stream _store_ (an {FXStream} instance).
     #
     # ==== Parameters:
     #

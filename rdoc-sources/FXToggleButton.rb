@@ -4,15 +4,17 @@ module Fox
   # on and the off state each time it is pressed.  For each state, the toggle
   # button has a unique icon and text label.
   #
+  # ![FXToggleButton](../images/FXToggleButton.png)
+  #
   # === Events
   #
   # The following messages are sent by FXToggleButton to its target:
   #
   # +SEL_COMMAND+::  sent when the toggle button is pressed.
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   #
   # === Toggle button flags
   #

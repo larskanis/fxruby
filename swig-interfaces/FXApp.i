@@ -530,8 +530,8 @@ public:
      * Read a window and its children from the stream store, and append
      * it under father; note it is initially not created yet.
      */
-    FXWindow* readWindow(FXStream& store,FXWindow*& window,FXWindow* father,FXWindow* owner){
-      window=0;
+    FXWindow* readWindow(FXStream& store,FXWindow* father,FXWindow* owner){
+      FXWindow* window=0;
       self->readWindow(store,window,father,owner);
       return window;
       }

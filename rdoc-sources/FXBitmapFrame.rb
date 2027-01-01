@@ -4,6 +4,8 @@ module Fox
   # image; the bitmap is not owned by the bitmap frame so it must be explicitly
   # deleted elsewhere.
   #
+  # ![FXBitmapFrame](../images/FXBitmapFrame.png)
+  #
   class FXBitmapFrame < FXFrame
 
     # The current image being displayed {FXBitmap}

@@ -15,6 +15,8 @@ module Fox
   # is called with _notify+=true. This causes the tab book to send a
   # +SEL_COMMAND+ message to its target.
   #
+  # ![FXTabBook](../images/FXTabBook.png)
+  #
   class FXTabBook < FXTabBar
     #
     # Return an initialized FXTabBook instance.

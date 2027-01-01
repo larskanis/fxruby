@@ -136,4 +136,11 @@ class TC_FXList < Fox::TestCase
       assert_equal('世界線航跡蔵', @list.getItem(0).text)
     end
   end
+
+  def test_item_focus
+    item = FXListItem.new("item")
+    assert_false item.hasFocus?
+    item.focus = true
+    assert_true item.hasFocus?
+  end
 end

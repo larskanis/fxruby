@@ -109,8 +109,8 @@
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
     <p>Postscript Printer Device Context</p>
-<p>Each print job started by #beginPrint must be finished, either by using the block form
-of #beginPrint or by calling <span class='object_link'><a href="#endPrint-instance_method" title="Fox::FXDCPrint#endPrint (method)">#endPrint</a></span>.
+<p>Each print job started by <span class='object_link'><a href="#beginPrint-instance_method" title="Fox::FXDCPrint#beginPrint (method)">#beginPrint</a></span> must be finished, either by using the block form
+of <span class='object_link'><a href="#beginPrint-instance_method" title="Fox::FXDCPrint#beginPrint (method)">#beginPrint</a></span> or by calling <span class='object_link'><a href="#endPrint-instance_method" title="Fox::FXDCPrint#endPrint (method)">#endPrint</a></span>.
 Otherwise the output is incomplete, the printer or file is not closed and a warning is printed.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_dc'>dc</span> <span class='op'>=</span> <span class='const'>FXDCPrint</span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Fox::FXDCPrint#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_app'>app</span><span class='rparen'>)</span>
 <span class='id identifier rubyid_dc'>dc</span><span class='period'>.</span><span class='id identifier rubyid_beginPrint'>beginPrint</span><span class='lparen'>(</span><span class='id identifier rubyid_printer'>printer</span><span class='rparen'>)</span> <span class='kw'>do</span>
@@ -119,7 +119,7 @@ Otherwise the output is incomplete, the printer or file is not closed and a warn
 <span class='kw'>end</span>
 <span class='kw'>end</span>
 </code></pre>
-<p>#beginPrint returns <code>false</code> if the printer or file can not be opened.
+<p><span class='object_link'><a href="#beginPrint-instance_method" title="Fox::FXDCPrint#beginPrint (method)">#beginPrint</a></span> returns <code>false</code> if the printer or file can not be opened.
 The block is not called in this case.
 Without a block nothing may be drawn and <span class='object_link'><a href="#endPrint-instance_method" title="Fox::FXDCPrint#endPrint (method)">#endPrint</a></span> must not be called then.</p>
 
@@ -137,7 +137,7 @@ Without a block nothing may be drawn and <span class='object_link'><a href="#end
   <h2>Instance Attribute Summary</h2>
   
   <h3 class="inherited">Attributes inherited from <span class='object_link'><a href="FXDC.html" title="Fox::FXDC (class)">FXDC</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXDC.html#app-instance_method" title="Fox::FXDC#app (method)">#app</a></span>, <span class='object_link'><a href="FXDC.html#background-instance_method" title="Fox::FXDC#background (method)">#background</a></span>, <span class='object_link'><a href="FXDC.html#clipHeight-instance_method" title="Fox::FXDC#clipHeight (method)">#clipHeight</a></span>, <span class='object_link'><a href="FXDC.html#clipRectangle-instance_method" title="Fox::FXDC#clipRectangle (method)">#clipRectangle</a></span>, <span class='object_link'><a href="FXDC.html#clipRegion=-instance_method" title="Fox::FXDC#clipRegion= (method)">#clipRegion</a></span>, <span class='object_link'><a href="FXDC.html#clipWidth-instance_method" title="Fox::FXDC#clipWidth (method)">#clipWidth</a></span>, <span class='object_link'><a href="FXDC.html#clipX-instance_method" title="Fox::FXDC#clipX (method)">#clipX</a></span>, <span class='object_link'><a href="FXDC.html#clipY-instance_method" title="Fox::FXDC#clipY (method)">#clipY</a></span>, <span class='object_link'><a href="FXDC.html#dashLength-instance_method" title="Fox::FXDC#dashLength (method)">#dashLength</a></span>, <span class='object_link'><a href="FXDC.html#dashOffset-instance_method" title="Fox::FXDC#dashOffset (method)">#dashOffset</a></span>, <span class='object_link'><a href="FXDC.html#dashPattern-instance_method" title="Fox::FXDC#dashPattern (method)">#dashPattern</a></span>, <span class='object_link'><a href="FXDC.html#fillRule-instance_method" title="Fox::FXDC#fillRule (method)">#fillRule</a></span>, <span class='object_link'><a href="FXDC.html#fillStyle-instance_method" title="Fox::FXDC#fillStyle (method)">#fillStyle</a></span>, <span class='object_link'><a href="FXDC.html#font-instance_method" title="Fox::FXDC#font (method)">#font</a></span>, <span class='object_link'><a href="FXDC.html#foreground-instance_method" title="Fox::FXDC#foreground (method)">#foreground</a></span>, <span class='object_link'><a href="FXDC.html#function-instance_method" title="Fox::FXDC#function (method)">#function</a></span>, <span class='object_link'><a href="FXDC.html#lineCap-instance_method" title="Fox::FXDC#lineCap (method)">#lineCap</a></span>, <span class='object_link'><a href="FXDC.html#lineJoin-instance_method" title="Fox::FXDC#lineJoin (method)">#lineJoin</a></span>, <span class='object_link'><a href="FXDC.html#lineStyle-instance_method" title="Fox::FXDC#lineStyle (method)">#lineStyle</a></span>, <span class='object_link'><a href="FXDC.html#lineWidth-instance_method" title="Fox::FXDC#lineWidth (method)">#lineWidth</a></span>, <span class='object_link'><a href="FXDC.html#stipple-instance_method" title="Fox::FXDC#stipple (method)">#stipple</a></span>, <span class='object_link'><a href="FXDC.html#tile-instance_method" title="Fox::FXDC#tile (method)">#tile</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXDC.html#app-instance_method" title="Fox::FXDC#app (method)">#app</a></span>, <span class='object_link'><a href="FXDC.html#background-instance_method" title="Fox::FXDC#background (method)">#background</a></span>, <span class='object_link'><a href="FXDC.html#clipHeight-instance_method" title="Fox::FXDC#clipHeight (method)">#clipHeight</a></span>, <span class='object_link'><a href="FXDC.html#clipRectangle-instance_method" title="Fox::FXDC#clipRectangle (method)">#clipRectangle</a></span>, <span class='object_link'><a href="FXDC.html#clipRegion=-instance_method" title="Fox::FXDC#clipRegion= (method)">#clipRegion</a></span>, <span class='object_link'><a href="FXDC.html#clipWidth-instance_method" title="Fox::FXDC#clipWidth (method)">#clipWidth</a></span>, <span class='object_link'><a href="FXDC.html#clipX-instance_method" title="Fox::FXDC#clipX (method)">#clipX</a></span>, <span class='object_link'><a href="FXDC.html#clipY-instance_method" title="Fox::FXDC#clipY (method)">#clipY</a></span>, <span class='object_link'><a href="FXDC.html#dashOffset-instance_method" title="Fox::FXDC#dashOffset (method)">#dashOffset</a></span>, <span class='object_link'><a href="FXDC.html#dashPattern-instance_method" title="Fox::FXDC#dashPattern (method)">#dashPattern</a></span>, <span class='object_link'><a href="FXDC.html#fillRule-instance_method" title="Fox::FXDC#fillRule (method)">#fillRule</a></span>, <span class='object_link'><a href="FXDC.html#fillStyle-instance_method" title="Fox::FXDC#fillStyle (method)">#fillStyle</a></span>, <span class='object_link'><a href="FXDC.html#font-instance_method" title="Fox::FXDC#font (method)">#font</a></span>, <span class='object_link'><a href="FXDC.html#foreground-instance_method" title="Fox::FXDC#foreground (method)">#foreground</a></span>, <span class='object_link'><a href="FXDC.html#function-instance_method" title="Fox::FXDC#function (method)">#function</a></span>, <span class='object_link'><a href="FXDC.html#lineCap-instance_method" title="Fox::FXDC#lineCap (method)">#lineCap</a></span>, <span class='object_link'><a href="FXDC.html#lineJoin-instance_method" title="Fox::FXDC#lineJoin (method)">#lineJoin</a></span>, <span class='object_link'><a href="FXDC.html#lineStyle-instance_method" title="Fox::FXDC#lineStyle (method)">#lineStyle</a></span>, <span class='object_link'><a href="FXDC.html#lineWidth-instance_method" title="Fox::FXDC#lineWidth (method)">#lineWidth</a></span>, <span class='object_link'><a href="FXDC.html#stipple-instance_method" title="Fox::FXDC#stipple (method)">#stipple</a></span>, <span class='object_link'><a href="FXDC.html#tile-instance_method" title="Fox::FXDC#tile (method)">#tile</a></span></p>
 
 
   
@@ -209,7 +209,7 @@ Without a block nothing may be drawn and <span class='object_link'><a href="#end
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Begin print session described by <em>job</em> (an FXPrinter instance).</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Begin print session described by <em>job</em> (an <span class='object_link'><a href="FXPrinter.html" title="Fox::FXPrinter (class)">FXPrinter</a></span> instance).</p></div></span>
   
 </li>
 
@@ -401,7 +401,7 @@ Without a block nothing may be drawn and <span class='object_link'><a href="#end
 </h3><div class="docstring">
   <div class="discussion">
     <p>Generate beginning of <em>page</em> (the page number).
-If an optional code block is provided, #endPage is automatically
+If an optional code block is provided, <span class='object_link'><a href="#endPage-instance_method" title="Fox::FXDCPrint#endPage (method)">#endPage</a></span> is automatically
 called after the block terminates.</p>
 
   </div>
@@ -494,11 +494,11 @@ called after the block terminates.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Begin print session described by <em>job</em> (an FXPrinter instance).
-If an optional code block is provided, #endPrint is automatically
+    <p>Begin print session described by <em>job</em> (an <span class='object_link'><a href="FXPrinter.html" title="Fox::FXPrinter (class)">Fox::FXPrinter</a></span> instance).
+If an optional code block is provided, <span class='object_link'><a href="#endPrint-instance_method" title="Fox::FXDCPrint#endPrint (method)">#endPrint</a></span> is automatically
 called after the block terminates and the result of the block is returned.</p>
 <p>Returns <code>false</code> if the printer or file can not be opened.
-The code block is not called and #endPrint must not be called in this case.</p>
+The code block is not called and <span class='object_link'><a href="#endPrint-instance_method" title="Fox::FXDCPrint#endPrint (method)">#endPrint</a></span> must not be called in this case.</p>
 
   </div>
 </div>
@@ -682,9 +682,9 @@ See also <span class='object_link'><a href="#beginPrint-instance_method" title="
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:27 2027 by
+  Generated on Fri Jan  1 20:49:54 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -51,7 +51,7 @@ module Fox
 
     #
     # Set the material for specified side, where _side_ = 0 or 1
-    # and _mtl_ is an FXMaterial instance.
+    # and _mtl_ is an {FXMaterial} instance.
     #
     def setMaterial(side, mtl); end
 
@@ -61,7 +61,7 @@ module Fox
     def getMaterial(side); end
 
     #
-    # Set the range (an FXRangef instance) for this shape.
+    # Set the range (an {FXRangef} instance) for this shape.
     #
     def setRange(box); end
   end

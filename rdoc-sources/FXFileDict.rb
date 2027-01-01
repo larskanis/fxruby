@@ -68,20 +68,20 @@ module Fox
     # Settings database {FXSettings}
     attr_accessor :settings
 
-    # Current icon search path {FXIconDict}
+    # Icon dictionary {FXIconDict}
     attr_accessor :iconDict
 
     # Current icon search path [String]
     attr_accessor :iconPath
 
     # Return the registry key used to find fallback executable icons.
-    def FXFileDict.defaultExecBinding(); end
+    def self.defaultExecBinding(); end
 
     # Return the registry key used to find fallback directory icons.
-    def FXFileDict.defaultDirBinding(); end
+    def self.defaultDirBinding(); end
 
     # Return the registry key used to find fallback document icons.
-    def FXFileDict.defaultFileBinding(); end
+    def self.defaultFileBinding(); end
 
     #
     # Construct a dictionary that maps file extensions to file associations.
@@ -118,13 +118,13 @@ module Fox
     #
     def find(ext); end
 
-    # Returns a reference to the FXFileAssoc instance...
+    # Returns a reference to the {FXFileAssoc} instance...
     def findFileBinding(pathname); end
 
-    # Returns a reference to the FXFileAssoc instance...
+    # Returns a reference to the {FXFileAssoc} instance...
     def findDirBinding(pathname); end
 
-    # Returns a reference to the FXFileAssoc instance...
+    # Returns a reference to the {FXFileAssoc} instance...
     def findExecBinding(pathname); end
   end
 end

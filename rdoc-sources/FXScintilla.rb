@@ -96,7 +96,7 @@ module Fox
   # +SEL_CHANGED+::
   #   sent when the Scintilla component calls NotifyChange to signal some event.
   # +SEL_RIGHTBUTTONPRESS+::
-  #   sent when the right mouse button goes down; the message data is an FXEvent instance.
+  #   sent when the right mouse button goes down; the message data is an {FXEvent} instance.
   #
   class FXScintilla < FXScrollArea
     #

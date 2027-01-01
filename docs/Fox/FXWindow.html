@@ -122,11 +122,11 @@
 <p>The following messages are sent by FXWindow to its target:</p>
 <dl>
 <dt><code>SEL_MAP</code></dt>
-<dd><p>sent when the window is mapped to the screen; the message data is an FXEvent instance.</p></dd>
+<dd><p>sent when the window is mapped to the screen; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
 <dt><code>SEL_UNMAP</code></dt>
-<dd><p>sent when the window is unmapped; the message data is an FXEvent instance.</p></dd>
+<dd><p>sent when the window is unmapped; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
 <dt><code>SEL_CONFIGURE</code></dt>
-<dd><p>sent when the window's size changes; the message data is an FXEvent instance.</p></dd>
+<dd><p>sent when the window's size changes; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
 <dt><code>SEL_ENTER</code></dt>
 <dd><p>sent when the mouse cursor enters this window</p></dd>
 <dt><code>SEL_LEAVE</code></dt>
@@ -140,14 +140,14 @@
 <dt><code>SEL_UNGRABBED</code></dt>
 <dd><p>sent when this window loses the mouse grab (or capture)</p></dd>
 </dl>
-<p>For each of the following keyboard-related events, the message data is an FXEvent instance:</p>
+<p>For each of the following keyboard-related events, the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance:</p>
 <dl>
 <dt><code>SEL_KEYPRESS</code></dt>
 <dd><p>sent when a key is pressed</p></dd>
 <dt><code>SEL_KEYRELEASE</code></dt>
 <dd><p>sent when a key is released</p></dd>
 </dl>
-<p>For each of the following mouse-related events, the message data is an FXEvent instance:</p>
+<p>For each of the following mouse-related events, the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance:</p>
 <dl>
 <dt><code>SEL_MOTION</code></dt>
 <dd><p>sent when the mouse moves</p></dd>
@@ -166,7 +166,7 @@
 <dt><code>SEL_MOUSEWHEEL</code></dt>
 <dd><p>sent when the mouse wheel is scrolled</p></dd>
 </dl>
-<p>For each of the following selection-related events, the message data is an FXEvent instance:</p>
+<p>For each of the following selection-related events, the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance:</p>
 <dl>
 <dt><code>SEL_SELECTION_GAINED</code></dt>
 <dd><p>sent when this window acquires the selection</p></dd>
@@ -175,7 +175,7 @@
 <dt><code>SEL_SELECTION_REQUEST</code></dt>
 <dd><p>sent when this window's selection is requested</p></dd>
 </dl>
-<p>For each of the following clipboard-related events, the message data is an FXEvent instance:</p>
+<p>For each of the following clipboard-related events, the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance:</p>
 <dl>
 <dt><code>SEL_CLIPBOARD_GAINED</code></dt>
 <dd><p>sent when this window acquires the clipboard</p></dd>
@@ -184,7 +184,7 @@
 <dt><code>SEL_CLIPBOARD_REQUEST</code></dt>
 <dd><p>sent when this window's clipboard data is requested</p></dd>
 </dl>
-<p>For each of the following drag-and-drop events, the message data is an FXEvent instance:</p>
+<p>For each of the following drag-and-drop events, the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance:</p>
 <dl>
 <dt><code>SEL_BEGINDRAG</code></dt>
 <dd><p>sent at the beginning of a drag operation</p></dd>
@@ -933,6 +933,434 @@
   <p class="inherited"><span class='object_link'><a href="FXId.html#app-instance_method" title="Fox::FXId#app (method)">#app</a></span>, <span class='object_link'><a href="FXId.html#userData-instance_method" title="Fox::FXId#userData (method)">#userData</a></span>, <span class='object_link'><a href="FXId.html#xid-instance_method" title="Fox::FXId#xid (method)">#xid</a></span></p>
 
 
+  
+    <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#after%3F-class_method" title="after? (class method)">.<strong>after?</strong>(a, b)  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if sibling <em>a</em> comes after sibling <em>b</em>.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#before%3F-class_method" title="before? (class method)">.<strong>before?</strong>(a, b)  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if sibling <em>a</em> comes before sibling <em>b</em>.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#colorType-class_method" title="colorType (class method)">.<strong>colorType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: Color.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#colorTypeName-class_method" title="colorTypeName (class method)">.<strong>colorTypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type name: Color.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#commonAncestor-class_method" title="commonAncestor (class method)">.<strong>commonAncestor</strong>(a, b)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return the common ancestor of window <em>a</em> and window <em>b</em>.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#deleteType-class_method" title="deleteType (class method)">.<strong>deleteType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: Delete request.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#deleteTypeName-class_method" title="deleteTypeName (class method)">.<strong>deleteTypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type name: Delete request.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#imageType-class_method" title="imageType (class method)">.<strong>imageType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: Clipboard image type (pre-registered).</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#octetType-class_method" title="octetType (class method)">.<strong>octetType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: Raw octet stream.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#octetTypeName-class_method" title="octetTypeName (class method)">.<strong>octetTypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type name: Raw octet stream.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#stringType-class_method" title="stringType (class method)">.<strong>stringType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: Clipboard text type (pre-registered).</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#textType-class_method" title="textType (class method)">.<strong>textType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: ASCII text request.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#textTypeName-class_method" title="textTypeName (class method)">.<strong>textTypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type name: ASCII text.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#urilistType-class_method" title="urilistType (class method)">.<strong>urilistType</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: URI List.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#urilistTypeName-class_method" title="urilistTypeName (class method)">.<strong>urilistTypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type name: URI List.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#utf16Type-class_method" title="utf16Type (class method)">.<strong>utf16Type</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: UTF-16 text request.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#utf16TypeName-class_method" title="utf16TypeName (class method)">.<strong>utf16TypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type name: UTF-16 text request.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#utf8Type-class_method" title="utf8Type (class method)">.<strong>utf8Type</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type: UTF-8 text request.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#utf8TypeName-class_method" title="utf8TypeName (class method)">.<strong>utf8TypeName</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Common DND type name: UTF-8 text request.</p></div></span>
+  
+</li>
+
+      
+    </ul>
+    
   
     <h2>
       Instance Method Summary
@@ -2308,7 +2736,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(a, own, opts, x, y, w, h)  &#x21d2; FXWindow </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXWindow </a>
     
 
     
@@ -2324,7 +2752,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return an initialized FXWindow instance, for an owned window.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXWindow.</p></div></span>
   
 </li>
 
@@ -2684,7 +3112,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#repaint-instance_method" title="#repaint (instance method)">#<strong>repaint</strong>  &#x21d2; Object </a>
+      <a href="#repaint-instance_method" title="#repaint (instance method)">#<strong>repaint</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -2698,7 +3126,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>If marked but not yet painted, paint the entire window.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -2918,7 +3346,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Set window shape, where <em>shape</em> is either an FXRegion, FXBitmap or FXIcon instance.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Set window shape, where <em>shape</em> is either an <span class='object_link'><a href="FXRegion.html" title="Fox::FXRegion (class)">FXRegion</a></span>, <span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">FXBitmap</a></span> or <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span> instance.</p></div></span>
   
 </li>
 
@@ -3008,7 +3436,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Translate message for localization; using the current FXTranslator, an attempt is made to translate the given message into the current language.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Translate message for localization; using the current <span class='object_link'><a href="FXTranslator.html" title="Fox::FXTranslator (class)">FXTranslator</a></span>, an attempt is made to translate the given message into the current language.</p></div></span>
   
 </li>
 
@@ -3126,7 +3554,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#update-instance_method" title="#update (instance method)">#<strong>update</strong>(x, y, w, h)  &#x21d2; Object </a>
+      <a href="#update-instance_method" title="#update (instance method)">#<strong>update</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -3140,7 +3568,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Mark the specified rectangle dirty.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -3162,7 +3590,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Setting visible to <code>true</code> calls #show, setting it to <code>false</code> calls #hide.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Setting visible to <code>true</code> calls <span class='object_link'><a href="#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, setting it to <code>false</code> calls <span class='object_link'><a href="#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>.</p></div></span>
   
 </li>
 
@@ -3264,13 +3692,111 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(a, own, opts, x, y, w, h)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>(p, opts = 0, x = 0, y = 0, width = 0, height = 0) {|theWindow| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, vis) {|theWindow| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, own, opts, x, y, w, h) {|theWindow| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns a new instance of FXWindow.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(p, opts = 0, x = 0, y = 0, width = 0, height = 0) {|theWindow| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an initialized FXWindow instance, for a child window.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>p</code></dt>
+<dd><p>the parent window for this window <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">Fox::FXComposite</a></span></p></dd>
+<dt><code>opts</code></dt>
+<dd><p>window options [Integer]</p></dd>
+<dt><code>x</code></dt>
+<dd><p>initial x-position [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>initial y-position [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>initial width [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>initial height [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theWindow</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, vis) {|theWindow| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an initialized FXWindow instance, for a shell window.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>vis</code></dt>
+<dd><p>the visual to use for this window <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">Fox::FXVisual</a></span></p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theWindow</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, own, opts, x, y, w, h) {|theWindow| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Return an initialized FXWindow instance, for an owned window.</p>
 <h4 id="Parameters_">Parameters:</h4>
@@ -3295,6 +3821,25 @@
 </div>
 <div class="tags">
   
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theWindow</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -3302,13 +3847,13 @@
       <pre class="lines">
 
 
-275
-276</pre>
+298
+299</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 275</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 298</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span> <span class='comment'># :yields: theWindow
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='comment'># :yields: theWindow
 </span><span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -4143,6 +4688,703 @@
   </div>
 
 
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="after?-class_method">
+  
+    .<strong>after?</strong>(a, b)  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if sibling <em>a</em> comes after sibling <em>b</em>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+430</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 430</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_after?'>after?</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="before?-class_method">
+  
+    .<strong>before?</strong>(a, b)  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if sibling <em>a</em> comes before sibling <em>b</em>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+427</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 427</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_before?'>before?</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="colorType-class_method">
+  
+    .<strong>colorType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: Color</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+231</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 231</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_colorType'>colorType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="colorTypeName-class_method">
+  
+    .<strong>colorTypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type name: Color</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+252</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 252</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_colorTypeName'>colorTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="commonAncestor-class_method">
+  
+    .<strong>commonAncestor</strong>(a, b)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return the common ancestor of window <em>a</em> and window <em>b</em>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+424</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 424</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_commonAncestor'>commonAncestor</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="deleteType-class_method">
+  
+    .<strong>deleteType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: Delete request</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+219</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 219</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_deleteType'>deleteType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="deleteTypeName-class_method">
+  
+    .<strong>deleteTypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type name: Delete request</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+246</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 246</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_deleteTypeName'>deleteTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="imageType-class_method">
+  
+    .<strong>imageType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: Clipboard image type (pre-registered)</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+240</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 240</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_imageType'>imageType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="octetType-class_method">
+  
+    .<strong>octetType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: Raw octet stream</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+216</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 216</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_octetType'>octetType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="octetTypeName-class_method">
+  
+    .<strong>octetTypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type name: Raw octet stream</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+243</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 243</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_octetTypeName'>octetTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="stringType-class_method">
+  
+    .<strong>stringType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: Clipboard text type (pre-registered)</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+237</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 237</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_stringType'>stringType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="textType-class_method">
+  
+    .<strong>textType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: ASCII text request</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+222</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 222</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_textType'>textType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="textTypeName-class_method">
+  
+    .<strong>textTypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type name: ASCII text</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+249</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 249</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_textTypeName'>textTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="urilistType-class_method">
+  
+    .<strong>urilistType</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: URI List</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+234</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 234</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_urilistType'>urilistType</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="urilistTypeName-class_method">
+  
+    .<strong>urilistTypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type name: URI List</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+255</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 255</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_urilistTypeName'>urilistTypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="utf16Type-class_method">
+  
+    .<strong>utf16Type</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: UTF-16 text request</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+228</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 228</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_utf16Type'>utf16Type</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="utf16TypeName-class_method">
+  
+    .<strong>utf16TypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type name: UTF-16 text request</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+261</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 261</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_utf16TypeName'>utf16TypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="utf8Type-class_method">
+  
+    .<strong>utf8Type</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type: UTF-8 text request</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+225</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 225</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_utf8Type'>utf8Type</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="utf8TypeName-class_method">
+  
+    .<strong>utf8TypeName</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Common DND type name: UTF-8 text request</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+258</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 258</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_utf8TypeName'>utf8TypeName</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -4186,10 +5428,10 @@ The <em>action</em> is a constant indicating the suggested drag action, one of:<
       <pre class="lines">
 
 
-687</pre>
+685</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 687</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 685</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acceptDrop'>acceptDrop</span><span class='lparen'>(</span><span class='id identifier rubyid_action'>action</span><span class='op'>=</span><span class='const'>DRAG_ACCEPT</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4222,10 +5464,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-626</pre>
+624</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 626</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 624</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acquireClipboard'>acquireClipboard</span><span class='lparen'>(</span><span class='id identifier rubyid_typesArray'>typesArray</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4258,10 +5500,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-612</pre>
+610</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 612</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 610</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acquireSelection'>acquireSelection</span><span class='lparen'>(</span><span class='id identifier rubyid_typesArray'>typesArray</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4306,10 +5548,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-455</pre>
+451</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 455</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 451</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_active?'>active?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4341,19 +5583,19 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
+336
+337
+338
+339
 340
 341
 342
 343
 344
-345
-346
-347
-348
-349</pre>
+345</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 340</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 336</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_addHotKey'>addHotKey</span><span class='lparen'>(</span><span class='id identifier rubyid_code'>code</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_accel'>accel</span> <span class='op'>=</span> <span class='kw'>nil</span>
@@ -4415,7 +5657,7 @@ Returns <code>true</code> on success.</p>
       <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 406</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_after?'>after?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
-  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_after?'>after?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
+  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_after?'><span class='object_link'><a href="#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -4467,7 +5709,7 @@ Returns <code>true</code> on success.</p>
       <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 401</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_before?'>before?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
-  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_before?'>before?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
+  <span class='const'><span class='object_link'><a href="" title="Fox::FXWindow (class)">FXWindow</a></span></span><span class='period'>.</span><span class='id identifier rubyid_before?'><span class='object_link'><a href="#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -4498,10 +5740,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-646</pre>
+644</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 646</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 644</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_beginDrag'>beginDrag</span><span class='lparen'>(</span><span class='id identifier rubyid_typesArray'>typesArray</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4546,10 +5788,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-458</pre>
+454</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 458</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 454</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_canFocus?'>canFocus?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4581,10 +5823,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-473</pre>
+469</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 473</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 469</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_changeFocus'>changeFocus</span><span class='lparen'>(</span><span class='id identifier rubyid_child'>child</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4616,10 +5858,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-425</pre>
+421</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 425</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 421</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_childAtIndex'>childAtIndex</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4664,10 +5906,10 @@ Returns <code>true</code> on success.</p>
       <pre class="lines">
 
 
-372</pre>
+368</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 372</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 368</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_childOf?'>childOf?</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4743,10 +5985,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-675</pre>
+673</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 675</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 673</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearDragRectangle'>clearDragRectangle</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4778,10 +6020,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-513</pre>
+509</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 513</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 509</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearShape'>clearShape</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4813,10 +6055,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-437</pre>
+433</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 437</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 433</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_composeContext'>composeContext</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4861,10 +6103,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-600</pre>
+598</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 600</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 598</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_composite?'>composite?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4909,10 +6151,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-735</pre>
+733</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 735</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 733</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='id identifier rubyid_parentX'>parentX</span><span class='comma'>,</span> <span class='id identifier rubyid_parentY'>parentY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4957,10 +6199,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-377</pre>
+373</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 377</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 373</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_containsChild?'>containsChild?</span><span class='lparen'>(</span><span class='id identifier rubyid_child'>child</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4992,10 +6234,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-498</pre>
+494</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 498</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 494</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_create'>create</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5027,10 +6269,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-440</pre>
+436</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 440</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 436</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createComposeContext'>createComposeContext</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5062,10 +6304,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-446</pre>
+442</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 446</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 442</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cursorPosition'>cursorPosition</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5110,10 +6352,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-483</pre>
+479</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 483</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 479</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_default?'>default?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5145,10 +6387,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-329</pre>
+325</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 329</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 325</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_defaultHeight'>defaultHeight</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5180,10 +6422,10 @@ every time the cursor moves</p>
       <pre class="lines">
 
 
-326</pre>
+322</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 326</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 322</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_defaultWidth'>defaultWidth</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5232,10 +6474,10 @@ or if it was not created by Ruby code, like the root window or the
       <pre class="lines">
 
 
-422</pre>
+418</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 422</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 418</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5267,10 +6509,10 @@ or if it was not created by Ruby code, like the root window or the
       <pre class="lines">
 
 
-504</pre>
+500</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 504</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 500</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_destroy'>destroy</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5302,10 +6544,10 @@ or if it was not created by Ruby code, like the root window or the
       <pre class="lines">
 
 
-443</pre>
+439</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 443</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 439</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_destroyComposeContext'>destroyComposeContext</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5337,10 +6579,10 @@ or if it was not created by Ruby code, like the root window or the
       <pre class="lines">
 
 
-501</pre>
+497</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 501</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 497</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_detach'>detach</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5374,10 +6616,10 @@ otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
       <pre class="lines">
 
 
-692</pre>
+690</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 692</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 690</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_didAccept'>didAccept</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5409,10 +6651,10 @@ otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
       <pre class="lines">
 
 
-495</pre>
+491</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 495</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 491</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_disable'>disable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5457,10 +6699,10 @@ otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
       <pre class="lines">
 
 
-748</pre>
+746</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 748</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 746</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_doesSaveUnder?'>doesSaveUnder?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5505,10 +6747,10 @@ otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
       <pre class="lines">
 
 
-643</pre>
+641</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 643</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 641</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dragging?'>dragging?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5540,10 +6782,10 @@ otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
       <pre class="lines">
 
 
-637</pre>
+635</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 637</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 635</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropDisable'>dropDisable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5575,10 +6817,10 @@ otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
       <pre class="lines">
 
 
-634</pre>
+632</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 634</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 632</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropEnable'>dropEnable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5623,10 +6865,10 @@ otherwise indicates acceptance by returning one of <code>DRAG_ACCEPT</code>,
       <pre class="lines">
 
 
-640</pre>
+638</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 640</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 638</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropEnabled?'>dropEnabled?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5666,10 +6908,10 @@ prior to returning from the <code>SEL_DND_DROP</code> message handler.</p>
       <pre class="lines">
 
 
-705</pre>
+703</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 705</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 703</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropFinished'>dropFinished</span><span class='lparen'>(</span><span class='id identifier rubyid_action'>action</span><span class='op'>=</span><span class='const'>DRAG_REJECT</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5714,10 +6956,10 @@ prior to returning from the <code>SEL_DND_DROP</code> message handler.</p>
       <pre class="lines">
 
 
-667</pre>
+665</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 667</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 665</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dropTarget?'>dropTarget?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5739,7 +6981,7 @@ prior to returning from the <code>SEL_DND_DROP</code> message handler.</p>
     <p>Iterate over the child windows for this window.
 Note that this only reaches the direct child windows for this window
 and no deeper descendants. To traverse the entire widget tree,
-use #each_child_recursive.</p>
+use <span class='object_link'><a href="#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>.</p>
 
   </div>
 </div>
@@ -5851,10 +7093,10 @@ using depth-first traversal.</p>
       <pre class="lines">
 
 
-492</pre>
+488</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 492</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 488</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_enable'>enable</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5899,10 +7141,10 @@ using depth-first traversal.</p>
       <pre class="lines">
 
 
-452</pre>
+448</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 452</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 448</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_enabled?'>enabled?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5935,10 +7177,10 @@ Return the action performed by the target.</p>
       <pre class="lines">
 
 
-664</pre>
+662</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 664</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 662</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_endDrag'>endDrag</span><span class='lparen'>(</span><span class='id identifier rubyid_drop'>drop</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5970,10 +7212,10 @@ Return the action performed by the target.</p>
       <pre class="lines">
 
 
-549</pre>
+545</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 549</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 545</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_forceRefresh'>forceRefresh</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6005,10 +7247,10 @@ Return the action performed by the target.</p>
       <pre class="lines">
 
 
-380</pre>
+376</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 380</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 376</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getChildAt'>getChildAt</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6043,10 +7285,10 @@ The <em>type</em> is a previously registered drag type.</p>
       <pre class="lines">
 
 
-726</pre>
+724</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 726</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 724</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getDNDData'>getDNDData</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6078,10 +7320,10 @@ The <em>type</em> is a previously registered drag type.</p>
       <pre class="lines">
 
 
-335</pre>
+331</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 335</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 331</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getHeightForWidth'>getHeightForWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_givenWidth'>givenWidth</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6113,10 +7355,10 @@ The <em>type</em> is a previously registered drag type.</p>
       <pre class="lines">
 
 
-332</pre>
+328</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 332</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 328</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getWidthForHeight'>getWidthForHeight</span><span class='lparen'>(</span><span class='id identifier rubyid_givenHeight'>givenHeight</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6149,10 +7391,10 @@ reported to this window even while the cursor goes outside of this window</p>
       <pre class="lines">
 
 
-571</pre>
+569</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 571</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 569</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grab'>grab</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6197,10 +7439,10 @@ reported to this window even while the cursor goes outside of this window</p>
       <pre class="lines">
 
 
-577</pre>
+575</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 577</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 575</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grabbed?'>grabbed?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6245,10 +7487,10 @@ reported to this window even while the cursor goes outside of this window</p>
       <pre class="lines">
 
 
-586</pre>
+584</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 586</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 584</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grabbedKeyboard?'>grabbedKeyboard?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6280,10 +7522,10 @@ reported to this window even while the cursor goes outside of this window</p>
       <pre class="lines">
 
 
-580</pre>
+578</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 580</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 578</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_grabKeyboard'>grabKeyboard</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6330,10 +7572,10 @@ the drag action. The <em>action</em> is a constant, one of:</p>
       <pre class="lines">
 
 
-658</pre>
+656</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 658</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 656</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_handleDrag'>handleDrag</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_action'>action</span><span class='op'>=</span><span class='const'>DRAG_COPY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6378,10 +7620,10 @@ the drag action. The <em>action</em> is a constant, one of:</p>
       <pre class="lines">
 
 
-620</pre>
+618</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 620</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 618</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasClipboard?'>hasClipboard?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6426,10 +7668,10 @@ the drag action. The <em>action</em> is a constant, one of:</p>
       <pre class="lines">
 
 
-461</pre>
+457</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 461</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 457</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasFocus?'>hasFocus?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6474,10 +7716,10 @@ the drag action. The <em>action</em> is a constant, one of:</p>
       <pre class="lines">
 
 
-606</pre>
+604</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 606</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 604</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasSelection?'>hasSelection?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6509,10 +7751,10 @@ the drag action. The <em>action</em> is a constant, one of:</p>
       <pre class="lines">
 
 
-316</pre>
+312</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 316</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 312</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_height'>height</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6546,10 +7788,10 @@ side representation of the widget.</p>
       <pre class="lines">
 
 
-323</pre>
+319</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 323</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 319</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_height='>height=</span><span class='lparen'>(</span><span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6581,10 +7823,10 @@ side representation of the widget.</p>
       <pre class="lines">
 
 
-592</pre>
+590</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 592</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 590</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hide'>hide</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6617,10 +7859,10 @@ or -1 if the window is not a child of this window.</p>
       <pre class="lines">
 
 
-384</pre>
+380</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 384</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 380</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_indexOfChild'>indexOfChild</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6665,10 +7907,10 @@ or -1 if the window is not a child of this window.</p>
       <pre class="lines">
 
 
-464</pre>
+460</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 464</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 460</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inFocusChain?'>inFocusChain?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6713,10 +7955,10 @@ or -1 if the window is not a child of this window.</p>
       <pre class="lines">
 
 
-489</pre>
+485</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 489</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 485</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initial?'>initial?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6748,10 +7990,10 @@ or -1 if the window is not a child of this window.</p>
       <pre class="lines">
 
 
-720</pre>
+718</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 720</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 718</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquireDNDAction'>inquireDNDAction</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6786,10 +8028,10 @@ Returns an array of drag types.</p>
       <pre class="lines">
 
 
-711</pre>
+709</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 711</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 709</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquireDNDTypes'>inquireDNDTypes</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6821,10 +8063,10 @@ Returns an array of drag types.</p>
       <pre class="lines">
 
 
-470</pre>
+466</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 470</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 466</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_killFocus'>killFocus</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6856,10 +8098,10 @@ Returns an array of drag types.</p>
       <pre class="lines">
 
 
-546</pre>
+542</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 546</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 542</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_layout'>layout</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6969,10 +8211,10 @@ Returns an array of drag types.</p>
       <pre class="lines">
 
 
-519</pre>
+515</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 519</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 515</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lower'>lower</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7006,10 +8248,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-526</pre>
+522</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 526</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 522</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_move'>move</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7057,10 +8299,10 @@ The <em>type</em> is a previously registered drag type.</p>
       <pre class="lines">
 
 
-717</pre>
+715</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 717</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 715</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_offeredDNDType?'>offeredDNDType?</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7094,10 +8336,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-540</pre>
+536</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 540</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 536</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_position'>position</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7129,10 +8371,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-516</pre>
+512</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 516</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 512</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_raiseWindow'>raiseWindow</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7164,10 +8406,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-543</pre>
+539</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 543</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 539</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_recalc'>recalc</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7199,10 +8441,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-631</pre>
+629</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 631</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 629</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_releaseClipboard'>releaseClipboard</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7234,10 +8476,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-617</pre>
+615</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 617</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 615</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_releaseSelection'>releaseSelection</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7270,19 +8512,19 @@ table.</p>
       <pre class="lines">
 
 
+351
+352
+353
+354
 355
 356
 357
 358
 359
-360
-361
-362
-363
-364</pre>
+360</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 355</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 351</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_remHotKey'>remHotKey</span><span class='lparen'>(</span><span class='id identifier rubyid_code'>code</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_accel'>accel</span> <span class='op'>=</span> <span class='kw'>nil</span>
@@ -7330,10 +8572,10 @@ The <em>child</em> can not be used any longer afterwards, since it's deleted.</p
       <pre class="lines">
 
 
-394</pre>
+390</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 394</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 390</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeChild'>removeChild</span><span class='lparen'>(</span><span class='id identifier rubyid_child'>child</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7344,13 +8586,46 @@ The <em>child</em> can not be used any longer afterwards, since it's deleted.</p
       <div class="method_details ">
   <h3 class="signature " id="repaint-instance_method">
   
-    #<strong>repaint</strong>  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>repaint</strong>(x, y, w, h)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>repaint</strong>  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>repaint</strong>(x, y, w, h)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Process any outstanding repaint messages immediately, for the given rectangle</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>repaint</strong>  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>If marked but not yet painted, paint the entire window</p>
 
@@ -7359,18 +8634,24 @@ The <em>child</em> can not be used any longer afterwards, since it's deleted.</p
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-564</pre>
+565</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 564</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 565</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_repaint'>repaint</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_repaint'>repaint</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -7400,10 +8681,10 @@ The <em>child</em> can not be used any longer afterwards, since it's deleted.</p
       <pre class="lines">
 
 
-552</pre>
+548</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 552</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 548</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_reparent'>reparent</span><span class='lparen'>(</span><span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7437,10 +8718,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-533</pre>
+529</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 533</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 529</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_resize'>resize</span><span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7472,10 +8753,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-555</pre>
+551</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 555</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 551</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_scroll'>scroll</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7507,10 +8788,10 @@ Perform layout of the children when necessary.</p>
       <pre class="lines">
 
 
-449</pre>
+445</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 449</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 445</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setCursorPosition'>setCursorPosition</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7546,10 +8827,10 @@ will revert to the initial default window.</p>
       <pre class="lines">
 
 
-480</pre>
+476</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 480</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 476</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDefault'>setDefault</span><span class='lparen'>(</span><span class='id identifier rubyid_enable'>enable</span><span class='op'>=</span><span class='const'>TRUE</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7584,10 +8865,10 @@ The <em>type</em> is a previously registered drag type.</p>
       <pre class="lines">
 
 
-732</pre>
+730</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 732</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 730</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDNDData'>setDNDData</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='comma'>,</span> <span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7620,10 +8901,10 @@ are required while the cursor is inside the given rectangle</p>
       <pre class="lines">
 
 
-671</pre>
+669</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 671</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 669</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDragRectangle'>setDragRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_wantUpdates'>wantUpdates</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7655,10 +8936,10 @@ are required while the cursor is inside the given rectangle</p>
       <pre class="lines">
 
 
-467</pre>
+463</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 467</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 463</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setFocus'>setFocus</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7690,10 +8971,10 @@ are required while the cursor is inside the given rectangle</p>
       <pre class="lines">
 
 
-486</pre>
+482</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 486</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 482</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setInitial'>setInitial</span><span class='lparen'>(</span><span class='id identifier rubyid_enable'>enable</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7712,8 +8993,8 @@ are required while the cursor is inside the given rectangle</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Set window shape, where <em>shape</em> is either an FXRegion, FXBitmap or
-FXIcon instance.</p>
+    <p>Set window shape, where <em>shape</em> is either an <span class='object_link'><a href="FXRegion.html" title="Fox::FXRegion (class)">Fox::FXRegion</a></span>, <span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">Fox::FXBitmap</a></span> or
+<span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span> instance.</p>
 
   </div>
 </div>
@@ -7726,10 +9007,10 @@ FXIcon instance.</p>
       <pre class="lines">
 
 
-510</pre>
+506</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 510</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 506</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setShape'>setShape</span><span class='lparen'>(</span><span class='id identifier rubyid_shape'>shape</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7774,10 +9055,10 @@ FXIcon instance.</p>
       <pre class="lines">
 
 
-367</pre>
+363</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 367</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 363</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shell?'>shell?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7809,10 +9090,10 @@ FXIcon instance.</p>
       <pre class="lines">
 
 
-589</pre>
+587</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 589</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 587</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_show'>show</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7861,10 +9142,10 @@ FXIcon instance.</p>
       <pre class="lines">
 
 
-595</pre>
+593</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 595</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 593</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shown?'>shown?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7883,7 +9164,7 @@ FXIcon instance.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Translate message for localization; using the current FXTranslator,
+    <p>Translate message for localization; using the current <span class='object_link'><a href="FXTranslator.html" title="Fox::FXTranslator (class)">Fox::FXTranslator</a></span>,
 an attempt is made to translate the given message into the current
 language.  An optional hint may be passed to break any ties in case
 more than one tranlation is possible for the given message text.
@@ -7901,10 +9182,10 @@ that controls in a single dialog may be grouped together.</p>
       <pre class="lines">
 
 
-758</pre>
+756</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 758</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 756</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tr'>tr</span><span class='lparen'>(</span><span class='id identifier rubyid_message'>message</span><span class='comma'>,</span> <span class='id identifier rubyid_hint'>hint</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7938,10 +9219,10 @@ coordinates in this window's coordinate system.</p>
       <pre class="lines">
 
 
-740</pre>
+738</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 740</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 738</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_translateCoordinatesFrom'>translateCoordinatesFrom</span><span class='lparen'>(</span><span class='id identifier rubyid_fromWindow'>fromWindow</span><span class='comma'>,</span> <span class='id identifier rubyid_fromX'>fromX</span><span class='comma'>,</span> <span class='id identifier rubyid_fromY'>fromY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7975,10 +9256,10 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
       <pre class="lines">
 
 
-745</pre>
+743</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 745</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 743</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_translateCoordinatesTo'>translateCoordinatesTo</span><span class='lparen'>(</span><span class='id identifier rubyid_toWindow'>toWindow</span><span class='comma'>,</span> <span class='id identifier rubyid_fromX'>fromX</span><span class='comma'>,</span> <span class='id identifier rubyid_fromY'>fromY</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8023,10 +9304,10 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
       <pre class="lines">
 
 
-603</pre>
+601</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 603</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 601</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_underCursor?'>underCursor?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8058,10 +9339,10 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
       <pre class="lines">
 
 
-574</pre>
+572</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 574</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 572</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ungrab'>ungrab</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8093,10 +9374,10 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
       <pre class="lines">
 
 
-583</pre>
+581</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 583</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 581</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ungrabKeyboard'>ungrabKeyboard</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8107,7 +9388,11 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
       <div class="method_details ">
   <h3 class="signature " id="update-instance_method">
   
-    #<strong>update</strong>(x, y, w, h)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>update</strong>  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>update</strong>(x, y, w, h)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -8115,12 +9400,47 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>update</strong>  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Mark the entire window client area dirty.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>update</strong>(x, y, w, h)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
     <p>Mark the specified rectangle dirty</p>
 
   </div>
 </div>
 <div class="tags">
   
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -8133,7 +9453,7 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
     <td>
       <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 558</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -8150,7 +9470,7 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Setting visible to <code>true</code> calls #show, setting it to <code>false</code> calls #hide.</p>
+    <p>Setting visible to <code>true</code> calls <span class='object_link'><a href="#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, setting it to <code>false</code> calls <span class='object_link'><a href="#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>.</p>
 
   </div>
 </div>
@@ -8210,10 +9530,10 @@ coordinates in <em>toWindow</em>'s coordinate system.</p>
       <pre class="lines">
 
 
-306</pre>
+302</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 306</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 302</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_width'>width</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8247,10 +9567,10 @@ side representation of the widget.</p>
       <pre class="lines">
 
 
-313</pre>
+309</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 313</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXWindow.rb', line 309</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_width='>width=</span><span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -8263,9 +9583,9 @@ side representation of the widget.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:27 2027 by
+  Generated on Fri Jan  1 20:49:54 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -193,6 +193,38 @@
 
   
     <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#normal-class_method" title="normal (class method)">.<strong>normal</strong>(*args)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+    <h2>
       Instance Method Summary
       <small><a href="#" class="summary_toggle">collapse</a></small>
     </h2>
@@ -466,7 +498,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; FXVec3d </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXVec3d </a>
     
 
     
@@ -482,7 +514,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return an FXVec3d instance initialized from specified component values.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXVec3d.</p></div></span>
   
 </li>
 
@@ -614,13 +646,46 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3d (class)">FXVec3d</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3d (class)">FXVec3d</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3d (class)">FXVec3d</a></span></tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns a new instance of FXVec3d.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3d (class)">FXVec3d</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an FXVec3d instance with <em>x</em>, <em>y</em> and <em>z</em> initialized to zeroes.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3d (class)">FXVec3d</a></span></tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Return an FXVec3d instance initialized from specified component values.</p>
 
@@ -629,18 +694,24 @@
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-11</pre>
+13</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 11</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 13</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -777,6 +848,87 @@
   </div>
 
 
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="normal-class_method">
+  
+    
+      <span class="overload">.<strong>normal</strong>(a, b, c)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">.<strong>normal</strong>(a, b, c, d)  &#x21d2; <tt>Object</tt> </span>
+    
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">.<strong>normal</strong>(a, b, c)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Compute normal vector from points <em>a</em>, <em>b</em> and <em>c</em> (each of which is
+an FXVec3d instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">.<strong>normal</strong>(a, b, c, d)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Compute approximate normal from four points <em>a</em>, <em>b</em>, <em>c</em> and <em>d</em>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+109</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 109</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_normal'>normal</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
   <div id="instance_method_details" class="method_details_list">
     <h2>Instance Method Details</h2>
 
@@ -807,10 +959,10 @@ multiplication of this vector's elements by the scalar
       <pre class="lines">
 
 
-52</pre>
+49</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 52</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 49</span>
 
 <span class='kw'>def</span> <span class='op'>*</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -844,10 +996,10 @@ one.</p>
       <pre class="lines">
 
 
-38</pre>
+35</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 38</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 35</span>
 
 <span class='kw'>def</span> <span class='op'>+</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -881,10 +1033,10 @@ one.</p>
       <pre class="lines">
 
 
-45</pre>
+42</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 45</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 42</span>
 
 <span class='kw'>def</span> <span class='op'>-</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -916,10 +1068,10 @@ one.</p>
       <pre class="lines">
 
 
-31</pre>
+28</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 31</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 28</span>
 
 <span class='kw'>def</span> <span class='op'>-@</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -954,10 +1106,10 @@ Raises ZeroDivisionError if <em>n</em> is identically zero.</p>
       <pre class="lines">
 
 
-60</pre>
+57</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 60</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 57</span>
 
 <span class='kw'>def</span> <span class='op'>/</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -989,10 +1141,10 @@ Raises ZeroDivisionError if <em>n</em> is identically zero.</p>
       <pre class="lines">
 
 
-71</pre>
+68</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 71</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 68</span>
 
 <span class='kw'>def</span> <span class='op'>==</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1025,10 +1177,10 @@ Raises IndexError if <em>index</em> is out of range.</p>
       <pre class="lines">
 
 
-22</pre>
+19</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 22</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 19</span>
 
 <span class='kw'>def</span> <span class='op'>[]</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1061,10 +1213,10 @@ Raises IndexError if <em>index</em> is out of range.</p>
       <pre class="lines">
 
 
-28</pre>
+25</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 28</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 25</span>
 
 <span class='kw'>def</span> <span class='op'>[]=</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1096,10 +1248,10 @@ Raises IndexError if <em>index</em> is out of range.</p>
       <pre class="lines">
 
 
-86</pre>
+83</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 86</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 83</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clamp'>clamp</span><span class='lparen'>(</span><span class='id identifier rubyid_lo'>lo</span><span class='comma'>,</span> <span class='id identifier rubyid_hi'>hi</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1131,10 +1283,10 @@ Raises IndexError if <em>index</em> is out of range.</p>
       <pre class="lines">
 
 
-68</pre>
+65</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 68</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 65</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cross'>cross</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1166,10 +1318,10 @@ Raises IndexError if <em>index</em> is out of range.</p>
       <pre class="lines">
 
 
-65</pre>
+62</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 65</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 62</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dot'>dot</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1202,10 +1354,10 @@ vector and <em>other</em>.</p>
       <pre class="lines">
 
 
-104</pre>
+101</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 101</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hi'>hi</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1237,10 +1389,10 @@ vector and <em>other</em>.</p>
       <pre class="lines">
 
 
-81</pre>
+78</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 81</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 78</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_length'>length</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1272,10 +1424,10 @@ vector and <em>other</em>.</p>
       <pre class="lines">
 
 
-76</pre>
+73</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 76</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 73</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_length2'>length2</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1308,10 +1460,10 @@ vector and <em>other</em>.</p>
       <pre class="lines">
 
 
-98</pre>
+95</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 98</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 95</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lo'>lo</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1344,10 +1496,10 @@ of this one.</p>
       <pre class="lines">
 
 
-92</pre>
+89</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 92</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3d.rb', line 89</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_normalize'>normalize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1395,9 +1547,9 @@ of this one.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:24 2027 by
+  Generated on Fri Jan  1 20:49:52 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -35,7 +35,6 @@
 %rename("include!") FXRangef::include(const FXRangef& box);
 %rename("include!") FXRangef::include(const FXSpheref& sphere);
 
-%rename("intersects?") FXRangef::intersect(const FXVec3f& u,const FXVec3f& v) const;
 %rename("union") FXRangef::onion(const FXRangef& other) const;
 
 /// Range

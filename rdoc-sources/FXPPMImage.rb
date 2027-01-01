@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("ppm").
     #
-    def FXPPMImage.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXPNGImage.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXPPMImage instance.

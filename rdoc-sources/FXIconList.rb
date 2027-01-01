@@ -89,12 +89,12 @@ module Fox
   #
   # +SEL_CHANGED+::  sent when the current list item changes; the message data is an Integer indicating the index of the current item.
   # +SEL_COMMAND+::  sent when the current list item changes; the message data is an Integer indicating the index of the current item.
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_CLICKED+::  sent when a list item is single-clicked; the message data is an Integer indicating the index of the current item.
   # +SEL_DOUBLECLICKED+:: sent when a list item is double-clicked; the message data is an Integer indicating the index of the current item.
   # +SEL_TRIPLECLICKED+:: sent when a list item is triple-clicked; the message data is an Integer indicating the index of the current item.
@@ -132,6 +132,7 @@ module Fox
   # +ID_DESELECT_ALL+::  x
   # +ID_SELECT_INVERSE+:: x
 
+  # ![FXIconList](../images/FXIconList.png)
   class FXIconList < FXScrollArea
 
     # Number of items [Integer]
@@ -227,17 +228,18 @@ module Fox
     # Raises IndexError if _index_ is out of bounds.
     def getItem(itemIndex); end
 
-    # Replace the item at _index_ with a (possibly subclassed) _item_.
-    # If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
-    # before the item is replaced.
-    # Raises IndexError if _index_ is out of bounds.
-    def setItem(index, item, notify=false); end
-
-    # Replace item _text_, _bigIcon_, _miniIcon_ and user _data_ for the item at _index_.
-    # If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
-    # before the item is replaced.
-    # Raises IndexError if _index_ is out of bounds.
-    def setItem(index, text, bigIcon=nil, miniIcon=nil, data=nil, notify=false); end
+    # @overload setItem(index, item, notify=false)
+    #   Replace the item at _index_ with a (possibly subclassed) _item_.
+    #   If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
+    #   before the item is replaced.
+    #   Raises IndexError if _index_ is out of bounds.
+    #
+    # @overload setItem(index, text, bigIcon=nil, miniIcon=nil, data=nil, notify=false)
+    #   Replace item _text_, _bigIcon_, _miniIcon_ and user _data_ for the item at _index_.
+    #   If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
+    #   before the item is replaced.
+    #   Raises IndexError if _index_ is out of bounds.
+    def setItem(*args); end
 
     #
     # Fill list by appending items from array of strings, and return the number
@@ -245,39 +247,42 @@ module Fox
     #
     def fillItems(strings, big=nil, mini=nil, data=nil, notify=false); end
 
-    # Insert a new (possibly subclassed) _item_ at the given _index_.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is inserted.
-    # Raises IndexError if _index_ is out of bounds.
-    def insertItem(index, item, notify=false); end
+    # @overload insertItem(index, item, notify=false)
+    #   Insert a new (possibly subclassed) _item_ at the given _index_.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is inserted.
+    #   Raises IndexError if _index_ is out of bounds.
+    #
+    # @overload insertItem(index, text, bigIcon=nil, miniIcon=nil, data=nil, notify=false)
+    #   Insert item at _index_ with given _text_, _bigIcon_, _miniIcon_ and user _data_.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is inserted.
+    #   Raises IndexError if _index_ is out of bounds.
+    def insertItem(*args); end
 
-    # Insert item at _index_ with given _text_, _bigIcon_, _miniIcon_ and user _data_.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is inserted.
-    # Raises IndexError if _index_ is out of bounds.
-    def insertItem(index, text, bigIcon=nil, miniIcon=nil, data=nil, notify=false); end
-
-    # Append a new (possibly subclassed) _item_ to the end of the list.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is appended.
-    def appendItem(item, notify=false); end
-
-    # Append a new item with given _text_ and optional _bigIcon_, _miniIcon_ and user _data_.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is appended.
-    def appendItem(text, bigIcon=nil, miniIcon=nil, data=nil, notify=false); end
+    # @overload appendItem(item, notify=false)
+    #   Append a new (possibly subclassed) _item_ to the end of the list.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is appended.
+    #
+    # @overload appendItem(text, bigIcon=nil, miniIcon=nil, data=nil, notify=false)
+    #   Append a new item with given _text_ and optional _bigIcon_, _miniIcon_ and user _data_.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is appended.
+    def appendItem(*args); end
 
     alias << appendItem
 
-    # Prepend a new (possibly subclassed) _item_ to the beginning of the list.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is prepended.
-    def prependItem(item, notify=false); end
-
-    # Prepend a new item with given _text_ and optional _bigIcon_, _miniIcon_ and user _data_.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is prepended.
-    def prependItem(text, bigIcon=nil, miniIcon=nil, data=nil, notify=false); end
+    # @overload prependItem(item, notify=false)
+    #   Prepend a new (possibly subclassed) _item_ to the beginning of the list.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is prepended.
+    #
+    # @overload prependItem(text, bigIcon=nil, miniIcon=nil, data=nil, notify=false)
+    #   Prepend a new item with given _text_ and optional _bigIcon_, _miniIcon_ and user _data_.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is prepended.
+    def prependItem(*args); end
 
     #
     # Move item from _oldIndex_ to _newIndex_ and return the new index of the
@@ -334,7 +339,7 @@ module Fox
 
     #
     # Scroll to bring item into view. The argument is either a reference to
-    # an FXIconItem instance, or the integer index of an item in the list.
+    # an {FXIconItem} instance, or the integer index of an item in the list.
     # For the latter case, {#makeItemVisible} raises IndexError if the index
     # is out of bounds.
     #

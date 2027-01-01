@@ -1,37 +1,35 @@
 module Fox
   class FXRegion
-    # Construct new empty region
-    def initialize; end
-
-    # Construct new region copied from region _r_ (another FXRegion instance).
-    def initialize(r); end
-
-    # Construct new region from rectangle _rect_ (an FXRectangle instance)
-    def initialize(rect); end
-
+    # @overload initialize()
+    #   Construct new empty region
     #
-    # Construct rectangle region, where (_x_, _y_) are the coordinates of the
-    # upper left-hand corner and (_w_, _h_) are its width and height.
+    # @overload initialize(r)
+    #   Construct new region copied from region _r_ (another FXRegion instance).
     #
-    def initialize(x, y, w, h); end
-
+    # @overload initialize(rect)
+    #   Construct new region from rectangle _rect_ (an {FXRectangle} instance)
     #
-    # Construct polygon region from an array of points. Here, _points_ is
-    # an array of FXPoint instances.
+    # @overload initialize(x, y, w, h)
+    #   Construct rectangle region, where (_x_, _y_) are the coordinates of the
+    #   upper left-hand corner and (_w_, _h_) are its width and height.
     #
-    def initialize(points, winding=false); end
+    # @overload initialize(points, winding=false)
+    #   Construct polygon region from an array of points. Here, _points_ is
+    #   an array of FXPoint instances.
+    def initialize(*args); end
 
     # Return +true+ if this region is empty
     def empty?; end
 
-    # Return +true+ if this region contains the point at (_x_, _y_).
-    def contains?(x, y); end
+    # @overload contains?(x, y)
+    #   Return +true+ if this region contains the point at (_x_, _y_).
+    #
+    # @overload contains?(x, y, w, h)
+    #   Return +true+ if this region contains the rectangle whose upper left
+    #   corner is at (_x_, _y_) and whose width and height are (_w_, _h_).
+    def contains?(*args); end
 
-    # Return +true+ if this region contains the rectangle whose upper left
-    # corner is at (_x_, _y_) and whose width and height are (_w_, _h_).
-    def contains?(x, y, w, h); end
-
-    # Return the bounding box (an FXRectangle instance) for this region.
+    # Return the bounding box (an {FXRectangle} instance) for this region.
     def bounds; end
 
     # Offset this region by (_dx_, _dy_) units, and return a reference to

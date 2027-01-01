@@ -113,7 +113,7 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p>A data target allows a valuator widget such as an FXSlider or FXTextField
+    <p>A data target allows a valuator widget such as an <span class='object_link'><a href="FXSlider.html" title="Fox::FXSlider (class)">FXSlider</a></span> or <span class='object_link'><a href="FXTextField.html" title="Fox::FXTextField (class)">FXTextField</a></span>
 to be directly connected with a variable in the program.
 Whenever the valuator control changes, the variable connected through
 the data target is automatically updated; conversely, whenever the program
@@ -122,8 +122,8 @@ to reflect this new value on the display. For example:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='const'>FXDataTarget</span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Fox::FXDataTarget#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Some Text</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
 <span class='id identifier rubyid_textfield'>textfield</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FXTextField.html" title="Fox::FXTextField (class)">FXTextField</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="FXTextField.html#initialize-instance_method" title="Fox::FXTextField#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='int'>12</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='const'>FXDataTarget</span><span class='op'>::</span><span class='const'>ID_VALUE</span><span class='rparen'>)</span>
 </code></pre>
-<p>Data targets also allow connecting other kinds of widgets (like FXRadioButton and
-FXMenuCommand) to a variable. In this case, the new value of the connected variable
+<p>Data targets also allow connecting other kinds of widgets (like <span class='object_link'><a href="FXRadioButton.html" title="Fox::FXRadioButton (class)">FXRadioButton</a></span> and
+<span class='object_link'><a href="FXMenuCommand.html" title="Fox::FXMenuCommand (class)">FXMenuCommand</a></span>) to a variable. In this case, the new value of the connected variable
 is computed by subtracting <code>FXDataTarget::ID_OPTION</code> from the message
 identifier. For example, to tie a group of radio buttons to a single data target's
 value (so that the buttons are mutually exclusive), use code like this:</p>
@@ -553,9 +553,9 @@ data target's value.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:44 2027 by
+  Generated on Fri Jan  1 20:50:07 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

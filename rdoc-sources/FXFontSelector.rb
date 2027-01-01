@@ -2,6 +2,8 @@ module Fox
   #
   # Font selection widget
   #
+  # ![FXFontSelector](../images/FXFontSelector.png)
+  #
   # === Message identifiers
   #
   # +ID_FAMILY+:: x

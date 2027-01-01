@@ -6,6 +6,8 @@ module Fox
   # SEPARATOR_RIDGE, and SEPARATOR_LINE options.  Since its derived from Frame,
   # it can also have the frame's border styles.
   #
+  # ![FXSeparator](../images/FXSeparator.png)
+  #
   # === Separator options
   #
   # +SEPARATOR_NONE+::  Nothing visible
@@ -25,6 +27,8 @@ module Fox
 
   #
   # Horizontal separator
+  #
+  # ![FXHorizontalSeparator](../images/FXHorizontalSeparator.png)
   #
   class FXHorizontalSeparator < FXSeparator
     #
@@ -49,6 +53,8 @@ module Fox
 
   #
   # Vertical separator
+  #
+  # ![FXVerticalSeparator](../images/FXVerticalSeparator.png)
   #
   class FXVerticalSeparator < FXSeparator
     #

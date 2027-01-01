@@ -12,12 +12,28 @@ class TC_FXGradientBar < Fox::TestCase
   def test_getSegment
   end
   def test_getGrip
+    assert_equal(0, FXGradientBar::GRIP_NONE)
   end
   def test_getNumSegments
   end
   def test_setGradients
+    segments = @gradientBar.gradients
+    segments[0].lowerColor = FXRGB(1, 2, 3)
+    @gradientBar.gradients = segments
+    assert_equal(FXRGB(1, 2, 3), @gradientBar.getSegmentLowerColor(0))
+
+    @gradientBar.gradients = segments * 2
+    assert_equal(segments.size * 2, @gradientBar.numSegments)
+
+    assert_raise(ArgumentError) { @gradientBar.gradients = [] }
+    assert_raise(TypeError) { @gradientBar.gradients = [1] }
+    assert_raise(TypeError) { @gradientBar.gradients = [nil] }
+    assert_raise(TypeError) { @gradientBar.gradients = nil }
   end
   def test_getGradients
+    segments = @gradientBar.gradients
+    assert_equal(@gradientBar.numSegments, segments.size)
+    assert_kind_of(FXGradient, segments[0])
   end
   def test_setCurrentSegment
   end

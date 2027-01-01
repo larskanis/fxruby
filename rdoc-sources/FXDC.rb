@@ -43,14 +43,14 @@ module Fox
   # A device context is used to maintain the state of the graphics drawing system.
   # Defining your drawing code in terms of the Abstract Device Context allows the
   # drawing commands to be rendered on different types of surfaces, such as windows
-  # and images (FXDCWindow), or on paper (FXDCPrint).
+  # and images ({FXDCWindow}), or on paper ({FXDCPrint}).
   # WYSYWYG may be obtained by using the same identical drawing code in your
   # application regardless of the actual device surface being utilized.
   #
   # A device context which draws to a real surface must be finished explicitly and must not be
   # left to the garbage collector.
-  # Use the block form of FXDCWindow.new or call FXDCWindow#end for windows and images.
-  # Use the block form of FXDCPrint#beginPrint or call FXDCPrint#endPrint for print jobs.
+  # Use the block form of {FXDCWindow#initialize FXDCWindow.new} or call {FXDCWindow#end} for windows and images.
+  # Use the block form of {FXDCPrint#beginPrint} or call {FXDCPrint#endPrint} for print jobs.
   # FXDC itself has nothing to be finished.
   #
   # === Drawing (BITBLT) functions
@@ -150,9 +150,6 @@ module Fox
     # Dash offset [Integer]
     attr_reader :dashOffset
 
-    # Dash length [Integer]
-    attr_reader :dashLength
-
     # Line width; a line width of zero means thinnest and fastest possible [Integer]
     attr_accessor :lineWidth
 
@@ -177,7 +174,7 @@ module Fox
     # Tile image {FXImage}
     attr_accessor :tile
 
-    # Stipple pattern [FXBitmap or Integer]
+    # Stipple pattern [{FXBitmap} or Integer]
     attr_accessor :stipple
 
     # Clip region {FXRegion}
@@ -205,7 +202,7 @@ module Fox
     def initialize(app) ; end
 
     #
-    # Returns a color value (i.e. an FXColor) for the pixel at (_x_, _y_).
+    # Returns a color value (i.e. an {FXColor}) for the pixel at (_x_, _y_).
     #
     # ==== Parameters:
     #
@@ -296,11 +293,11 @@ module Fox
 
     #
     # Draw mutiple, unconnected lines (i.e. line segments), where _segments_ is
-    # an array of FXSegment instances.
+    # an array of {FXSegment} instances.
     #
     # === Parameters:
     #
-    # +segments+:: an array of FXSegment instances [Array]
+    # +segments+:: an array of {FXSegment} instances [Array]
     #
     def drawLineSegments(segments) ; end
 
@@ -319,11 +316,11 @@ module Fox
     def drawRectangle(x, y, w, h) ; end
 
     #
-    # Draw multiple rectangles, where _rectangles_ is an array of FXRectangle instances.
+    # Draw multiple rectangles, where _rectangles_ is an array of {FXRectangle} instances.
     #
     # === Parameters:
     #
-    # +rectangles+:: an array of FXRectangle instances [Array]
+    # +rectangles+:: an array of {FXRectangle} instances [Array]
     #
     # See also {#drawRectangle}, {#fillRectangle} and {#fillRectangles}.
     #
@@ -364,11 +361,11 @@ module Fox
     def drawArc(x, y, w, h, start, extent) ; end
 
     #
-    # Draw arcs, where _arcs_ is an array of FXArc instances.
+    # Draw arcs, where _arcs_ is an array of {FXArc} instances.
     #
     # === Parameters:
     #
-    # +arcs+:: an array of FXArc instances [Array]
+    # +arcs+:: an array of {FXArc} instances [Array]
     #
     # See also {#drawArc}, {#fillArc} and {#fillArcs}.
     #
@@ -394,11 +391,11 @@ module Fox
     def fillRectangle(x, y, w, h) ; end
 
     #
-    # Draw filled rectangles, where _rectangles_ is an array of FXRectangle instances.
+    # Draw filled rectangles, where _rectangles_ is an array of {FXRectangle} instances.
     #
     # === Parameters:
     #
-    # +rectangles+:: an array of FXRectangle instances [Array]
+    # +rectangles+:: an array of {FXRectangle} instances [Array]
     #
     # See also {#drawRectangle}, {#drawRectangles} and {#fillRectangle}.
     #
@@ -436,11 +433,11 @@ module Fox
     def fillArc(x, y, w, h, start, extent) ; end
 
     #
-    # Draw filled arcs, where _arcs_ is an array of FXArc instances.
+    # Draw filled arcs, where _arcs_ is an array of {FXArc} instances.
     #
     # === Parameters:
     #
-    # +arcs+:: an array of FXArc instances [Array]
+    # +arcs+:: an array of {FXArc} instances [Array]
     #
     # See also {#drawArc}, {#drawArcs} and {#fillArc}.
     #
@@ -530,39 +527,36 @@ module Fox
     #
     def drawFocusRectangle(x, y, w, h) ; end
 
+    # @overload drawArea(source, sx, sy, sw, sh, dx, dy)
+    #   Copy some rectangular area from _source_ into the drawable attached to this
+    #   device context.
     #
-    # Copy some rectangular area from _source_ into the drawable attached to this
-    # device context.
+    #   === Parameters:
     #
-    # === Parameters:
+    #   +source+:: the source drawable from which to copy {FXDrawable}
+    #   +sx+::  x-coordinate of the upper left corner of the source rectangle [Integer]
+    #   +sy+::  y-coordinate of the upper left corner of the source rectangle [Integer]
+    #   +sw+::  width of the source rectangle, in pixels [Integer]
+    #   +sh+::  height of the source rectangle, in pixels [Integer]
+    #   +dx+::  x-coordinate of the the destination point in this drawable [Integer]
+    #   +dy+::  y-coordinate of the the destination point in this drawable [Integer]
     #
-    # +source+:: the source drawable from which to copy {FXDrawable}
-    # +sx+::  x-coordinate of the upper left corner of the source rectangle [Integer]
-    # +sy+::  y-coordinate of the upper left corner of the source rectangle [Integer]
-    # +sw+::  width of the source rectangle, in pixels [Integer]
-    # +sh+::  height of the source rectangle, in pixels [Integer]
-    # +dx+::  x-coordinate of the the destination point in this drawable [Integer]
-    # +dy+::  y-coordinate of the the destination point in this drawable [Integer]
+    # @overload drawArea(source, sx, sy, sw, sh, dx, dy, dw, dh)
+    #   Copy some rectangular area from _source_ into the drawable attached to this
+    #   device context, stretching it to width _dw_ and height _dh_.
     #
-    def drawArea(source, sx, sy, sw, sh, dx, dy) ; end
-
+    #   === Parameters:
     #
-    # Copy some rectangular area from _source_ into the drawable attached to this
-    # device context, stretching it to width _dw_ and height _dh_.
-    #
-    # === Parameters:
-    #
-    # +source+:: the source drawable from which to copy {FXDrawable}
-    # +sx+::  x-coordinate of the upper left corner of the source rectangle [Integer]
-    # +sy+::  y-coordinate of the upper left corner of the source rectangle [Integer]
-    # +sw+::  width of the source rectangle, in pixels [Integer]
-    # +sh+::  height of the source rectangle, in pixels [Integer]
-    # +dx+::  x-coordinate of the the destination point in this drawable [Integer]
-    # +dy+::  y-coordinate of the the destination point in this drawable [Integer]
-    # +dw+::  destination width, in pixels [Integer]
-    # +dh+::  destination height, in pixels [Integer]
-    #
-    def drawArea(source, sx, sy, sw, sh, dx, dy, dw, dh) ; end
+    #   +source+:: the source drawable from which to copy {FXDrawable}
+    #   +sx+::  x-coordinate of the upper left corner of the source rectangle [Integer]
+    #   +sy+::  y-coordinate of the upper left corner of the source rectangle [Integer]
+    #   +sw+::  width of the source rectangle, in pixels [Integer]
+    #   +sh+::  height of the source rectangle, in pixels [Integer]
+    #   +dx+::  x-coordinate of the the destination point in this drawable [Integer]
+    #   +dy+::  y-coordinate of the the destination point in this drawable [Integer]
+    #   +dw+::  destination width, in pixels [Integer]
+    #   +dh+::  destination height, in pixels [Integer]
+    def drawArea(*args); end
 
     #
     # Draw _image_ into the drawable attached to this device context.
@@ -660,30 +654,27 @@ module Fox
     #
     def setDashes(dashOffset, dashPattern) ; end
 
+    # @overload setClipRectangle(x, y, w, h)
+    #   Set clip rectangle.
     #
-    # Set clip rectangle.
+    #   === Parameters:
     #
-    # === Parameters:
+    #   +x+:: x-coordinate of the upper left corner of the clip rectangle [Integer]
+    #   +y+:: y-coordinate of the upper left corner of the clip rectangle [Integer]
+    #   +width+:: width of the clip rectangle, in pixels [Integer]
+    #   +height+:: height of the clip rectangle, in pixels [Integer]
     #
-    # +x+:: x-coordinate of the upper left corner of the clip rectangle [Integer]
-    # +y+:: y-coordinate of the upper left corner of the clip rectangle [Integer]
-    # +width+:: width of the clip rectangle, in pixels [Integer]
-    # +height+:: height of the clip rectangle, in pixels [Integer]
+    #   See also {#setClipMask}.
     #
-    # See also {#setClipMask}.
+    # @overload setClipRectangle(rectangle)
+    #   Set clip rectangle.
     #
-    def setClipRectangle(x, y, w, h) ; end
-
+    #   === Parameters:
     #
-    # Set clip rectangle.
+    #   +rectangle+:: a rectangle that defines the clipping region [Integer]
     #
-    # === Parameters:
-    #
-    # +rectangle+:: a rectangle that defines the clipping region [Integer]
-    #
-    # See also {#setClipMask}.
-    #
-    def setClipRectangle(rectangle) ; end
+    #   See also {#setClipMask}.
+    def setClipRectangle(*args); end
 
     #
     # Clear clipping.

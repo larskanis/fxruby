@@ -16,12 +16,14 @@ module Fox
   # In a vertically-oriented splitter, children with +LAYOUT_FILL_Y+ and
   # +LAYOUT_FIX_HEIGHT+ behave analogously.
   #
+  # ![FXSplitter](../images/FXSplitter.png)
+  #
   # === Events
   #
   # The following messages are sent by FXSplitter to its target:
   #
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_COMMAND+::  sent at the end of a resize operation, to signal that the resize is complete
   # +SEL_CHANGED+::  sent continuously while a resize operation is occurring
   #
@@ -41,36 +43,34 @@ module Fox
     # Splitter bar size, in pixels [Integer]
     attr_accessor :barSize
 
+    # @overload initialize(p, opts=SPLITTER_NORMAL, x=0, y=0, width=0, height=0)
+    #   Return an initialized FXSplitter instance.
     #
-    # Return an initialized FXSplitter instance.
+    #   ==== Parameters:
     #
-    # ==== Parameters:
+    #   +p+:: the parent widget for this splitter {FXComposite}
+    #   +opts+:: the options [Integer]
+    #   +x+:: initial x-position [Integer]
+    #   +y+:: initial y-position [Integer]
+    #   +width+:: initial width [Integer]
+    #   +height+:: initial height [Integer]
+    #   @yield [theSplitter]
     #
-    # +p+:: the parent widget for this splitter {FXComposite}
-    # +opts+:: the options [Integer]
-    # +x+:: initial x-position [Integer]
-    # +y+:: initial y-position [Integer]
-    # +width+:: initial width [Integer]
-    # +height+:: initial height [Integer]
+    # @overload initialize(p, tgt, sel, opts=SPLITTER_NORMAL, x=0, y=0, width=0, height=0)
+    #   Return an initialized FXSplitter instance.
     #
-    def initialize(p, opts=SPLITTER_NORMAL, x=0, y=0, width=0, height=0) # :yields: theSplitter
-    end
-
+    #   ==== Parameters:
     #
-    # Return an initialized FXSplitter instance.
-    #
-    # ==== Parameters:
-    #
-    # +p+:: the parent widget for this splitter {FXComposite}
-    # +target+:: the message target for this splitter {FXObject}
-    # +selector+:: the message identifier for this splitter [Integer]
-    # +opts+:: the options [Integer]
-    # +x+:: initial x-position [Integer]
-    # +y+:: initial y-position [Integer]
-    # +width+:: initial width [Integer]
-    # +height+:: initial height [Integer]
-    #
-    def initialize(p, tgt, sel, opts=SPLITTER_NORMAL, x=0, y=0, width=0, height=0) # :yields: theSplitter
+    #   +p+:: the parent widget for this splitter {FXComposite}
+    #   +target+:: the message target for this splitter {FXObject}
+    #   +selector+:: the message identifier for this splitter [Integer]
+    #   +opts+:: the options [Integer]
+    #   +x+:: initial x-position [Integer]
+    #   +y+:: initial y-position [Integer]
+    #   +width+:: initial width [Integer]
+    #   +height+:: initial height [Integer]
+    #   @yield [theSplitter]
+    def initialize(*args) # :yields: theSplitter
     end
 
     #

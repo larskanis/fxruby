@@ -55,6 +55,8 @@ module Fox
   # display mode.
   # The File list widget supports drags and drops of files.
   #
+  # ![FXFileList](../images/FXFileList.png)
+  #
   # === File List options
   #
   # +FILELIST_SHOWHIDDEN+:: Show hidden files or directories

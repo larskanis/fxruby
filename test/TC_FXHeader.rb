@@ -78,5 +78,15 @@ class TC_FXHeader < Fox::TestCase
     @header.removeItem(1, true)
     assert_equal(1, itemIndex)
   end
+
+  def test_position
+    @header.position = -5
+    assert_equal(-5, @header.position)
+  end
+
+  def test_position_with_arguments_moves_and_resizes
+    @header.position(1, 2, 30, 40)
+    assert_equal([1, 2, 30, 40], [@header.x, @header.y, @header.width, @header.height])
+  end
 end
 

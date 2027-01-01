@@ -198,7 +198,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return the center of the box (a point, as an FXVec3d instance).</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the center of the box (a point, as an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instance).</p></div></span>
   
 </li>
 
@@ -206,7 +206,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(aSphere)  &#x21d2; Boolean </a>
+      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(*args)  &#x21d2; Boolean </a>
     
 
     
@@ -220,7 +220,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this box properly contains <em>aSphere</em> (an FXSphered instance).</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -242,7 +242,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return the _c_th corner of this box (an FXVec3d instance).</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the _c_th corner of this box (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instance).</p></div></span>
   
 </li>
 
@@ -286,7 +286,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return the diagonal vector for the box (an FXVec3d instance).</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the diagonal vector for the box (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instance).</p></div></span>
   
 </li>
 
@@ -382,7 +382,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(sphere)  &#x21d2; FXRanged </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXRanged </a>
     
 
     
@@ -398,7 +398,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Initialize box to fully contain the given sphere (an FXSphered instance).</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXRanged.</p></div></span>
   
 </li>
 
@@ -464,7 +464,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Return true if the ray from <em>u</em> to <em>v</em> (both FXVec3d instances representing the ray endpoints) intersects this box.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Return true if the ray from <em>u</em> to <em>v</em> (both <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instances representing the ray endpoints) intersects this box.</p></div></span>
   
 </li>
 
@@ -611,7 +611,13 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(sphere)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRanged (class)">FXRanged</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>(xlo = 0.0, xhi = 0.0, ylo = 0.0, yhi = 0.0, zlo = 0.0, zhi = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRanged (class)">FXRanged</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(bounds)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRanged (class)">FXRanged</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(sphere)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRanged (class)">FXRanged</a></span></tt> </span>
+    
   
 
   
@@ -619,12 +625,62 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Initialize box to fully contain the given sphere (an FXSphered instance)</p>
+    <p>Returns a new instance of FXRanged.</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(xlo = 0.0, xhi = 0.0, ylo = 0.0, yhi = 0.0, zlo = 0.0, zhi = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRanged (class)">FXRanged</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Default constructor</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(bounds)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRanged (class)">FXRanged</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Initialize this FXRanged instance from another instance</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(sphere)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRanged (class)">FXRanged</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Initialize box to fully contain the given sphere (an <span class='object_link'><a href="FXSphered.html" title="Fox::FXSphered (class)">Fox::FXSphered</a></span> instance)</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -632,12 +688,12 @@
       <pre class="lines">
 
 
-14</pre>
+21</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 14</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 21</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_xlo'>xlo</span><span class='op'>=</span><span class='float'>0.0</span><span class='comma'>,</span> <span class='id identifier rubyid_xhi'>xhi</span><span class='op'>=</span><span class='float'>0.0</span><span class='comma'>,</span> <span class='id identifier rubyid_ylo'>ylo</span><span class='op'>=</span><span class='float'>0.0</span><span class='comma'>,</span> <span class='id identifier rubyid_yhi'>yhi</span><span class='op'>=</span><span class='float'>0.0</span><span class='comma'>,</span> <span class='id identifier rubyid_zlo'>zlo</span><span class='op'>=</span><span class='float'>0.0</span><span class='comma'>,</span> <span class='id identifier rubyid_zhi'>zhi</span><span class='op'>=</span><span class='float'>0.0</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -748,7 +804,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Return the center of the box (a point, as an FXVec3d instance).</p>
+    <p>Return the center of the box (a point, as an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance).</p>
 
   </div>
 </div>
@@ -761,10 +817,10 @@
       <pre class="lines">
 
 
-47</pre>
+48</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 47</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 48</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_center'>center</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -775,7 +831,15 @@
       <div class="method_details ">
   <h3 class="signature " id="contains?-instance_method">
   
-    #<strong>contains?</strong>(aSphere)  &#x21d2; <tt>Boolean</tt> 
+    
+      <span class="overload">#<strong>contains?</strong>(x, y, z)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(p)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(aRange)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(aSphere)  &#x21d2; <tt>Boolean</tt> </span>
+    
   
 
   
@@ -783,13 +847,79 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Returns <code>true</code> if this box properly contains <em>aSphere</em> (an FXSphered
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(x, y, z)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Returns <code>true</code> if this range contains the point (<em>x</em>, <em>y</em>, <em>z</em>).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(p)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Returns <code>true</code> if this range contains the point <em>p</em> (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance)</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(aRange)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Returns <code>true</code> if this box properly contains <em>aRange</em> (another FXRanged
 instance)</p>
 
   </div>
 </div>
 <div class="tags">
   
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(aSphere)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Returns <code>true</code> if this box properly contains <em>aSphere</em> (an <span class='object_link'><a href="FXSphered.html" title="Fox::FXSphered (class)">Fox::FXSphered</a></span>
+instance)</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 <p class="tag_title">Returns:</p>
 <ul class="return">
   
@@ -810,12 +940,12 @@ instance)</p>
       <pre class="lines">
 
 
-54</pre>
+67</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 54</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 67</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -832,7 +962,7 @@ instance)</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Return the _c_th corner of this box (an FXVec3d instance).
+    <p>Return the _c_th corner of this box (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance).
 Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
 
   </div>
@@ -846,10 +976,10 @@ Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
       <pre class="lines">
 
 
-90</pre>
+92</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 90</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 92</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_corner'>corner</span><span class='lparen'>(</span><span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -881,10 +1011,10 @@ Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
       <pre class="lines">
 
 
-29</pre>
+30</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 29</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 30</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_depth'>depth</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -903,7 +1033,7 @@ Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Return the diagonal vector for the box (an FXVec3d instance).</p>
+    <p>Return the diagonal vector for the box (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance).</p>
 
   </div>
 </div>
@@ -916,10 +1046,10 @@ Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
       <pre class="lines">
 
 
-44</pre>
+45</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 44</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 45</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_diagonal'>diagonal</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -951,10 +1081,10 @@ Raises IndexError if <em>c</em> is less than zero or greater than 7.</p>
       <pre class="lines">
 
 
-38</pre>
+39</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 38</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 39</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_diameter'>diameter</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1000,10 +1130,10 @@ lengths is zero or less).</p>
       <pre class="lines">
 
 
-51</pre>
+52</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 51</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 52</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_empty?'>empty?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1035,10 +1165,10 @@ lengths is zero or less).</p>
       <pre class="lines">
 
 
-26</pre>
+27</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 26</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 27</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_height'>height</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1075,10 +1205,10 @@ range.include!(sphere)  -&gt; range</code></pre>
       <pre class="lines">
 
 
-76</pre>
+78</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 76</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 78</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_include!'>include!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1110,10 +1240,10 @@ range.include!(sphere)  -&gt; range</code></pre>
       <pre class="lines">
 
 
-79</pre>
+81</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 79</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 81</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_intersect'>intersect</span><span class='lparen'>(</span><span class='id identifier rubyid_plane'>plane</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1146,10 +1276,10 @@ and another box.</p>
       <pre class="lines">
 
 
-98</pre>
+100</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 98</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 100</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_intersection'>intersection</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1168,7 +1298,7 @@ and another box.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Return true if the ray from <em>u</em> to <em>v</em> (both FXVec3d instances
+    <p>Return true if the ray from <em>u</em> to <em>v</em> (both <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instances
 representing the ray endpoints) intersects this box.</p>
 
   </div>
@@ -1195,10 +1325,10 @@ representing the ray endpoints) intersects this box.</p>
       <pre class="lines">
 
 
-83</pre>
+85</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 83</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 85</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_intersects?'>intersects?</span><span class='lparen'>(</span><span class='id identifier rubyid_u'>u</span><span class='comma'>,</span> <span class='id identifier rubyid_v'>v</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1230,10 +1360,10 @@ representing the ray endpoints) intersects this box.</p>
       <pre class="lines">
 
 
-32</pre>
+33</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 32</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 33</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_longest'>longest</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1278,10 +1408,10 @@ representing the ray endpoints) intersects this box.</p>
       <pre class="lines">
 
 
-86</pre>
+88</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 86</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 88</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_overlaps?'>overlaps?</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1313,10 +1443,10 @@ representing the ray endpoints) intersects this box.</p>
       <pre class="lines">
 
 
-41</pre>
+42</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 41</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 42</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_radius'>radius</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1348,10 +1478,10 @@ representing the ray endpoints) intersects this box.</p>
       <pre class="lines">
 
 
-35</pre>
+36</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 35</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 36</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shortest'>shortest</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1384,10 +1514,10 @@ another box.</p>
       <pre class="lines">
 
 
-94</pre>
+96</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 94</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 96</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_union'>union</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1419,10 +1549,10 @@ another box.</p>
       <pre class="lines">
 
 
-23</pre>
+24</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 23</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRanged.rb', line 24</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_width'>width</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1435,9 +1565,9 @@ another box.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:26 2027 by
+  Generated on Fri Jan  1 20:49:53 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

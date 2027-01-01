@@ -121,4 +121,8 @@ class TC_FXApp2 < Fox::TestCase
   def test_exit_with_registry_used
     assert_clean_exit("app.reg")
   end
+
+  def test_modalModality
+    assert_equal MODAL_FOR_NONE, app.modalModality
+  end
 end

@@ -2,6 +2,8 @@ module Fox
   #
   # MDI Delete button
   #
+  # ![FXMDIDeleteButton](../images/FXMDIDeleteButton.png)
+  #
   class FXMDIDeleteButton < FXButton
     #
     # Constructor
@@ -12,6 +14,8 @@ module Fox
 
   #
   # MDI Restore button
+  #
+  # ![FXMDIRestoreButton](../images/FXMDIRestoreButton.png)
   #
   class FXMDIRestoreButton < FXButton
     #
@@ -24,6 +28,8 @@ module Fox
   #
   # MDI Maximize button
   #
+  # ![FXMDIMaximizeButton](../images/FXMDIMaximizeButton.png)
+  #
   class FXMDIMaximizeButton < FXButton
     #
     # Constructor
@@ -34,6 +40,8 @@ module Fox
 
   #
   # MDI Minimize button
+  #
+  # ![FXMDIMinimizeButton](../images/FXMDIMinimizeButton.png)
   #
   class FXMDIMinimizeButton < FXButton
     #
@@ -46,6 +54,8 @@ module Fox
   #
   # MDI Window button
   #
+  # ![FXMDIWindowButton](../images/FXMDIWindowButton.png)
+  #
   class FXMDIWindowButton < FXMenuButton
     #
     # Constructor
@@ -56,6 +66,8 @@ module Fox
 
   #
   # MDI Window Menu
+  #
+  # ![FXMDIMenu](../images/FXMDIMenu.png)
   #
   class FXMDIMenu < FXMenuPane
     #

@@ -59,7 +59,7 @@
         <div class="clear"></div>
       </div>
 
-      <div id="content"><div id='filecontents'><h2 id="1_6_52___unreleased">1.6.52 / unreleased</h2>
+      <div id="content"><div id='filecontents'><h2 id="1_6_52___2027_01_01">1.6.52 / 2027-01-01</h2>
 <ul>
 <li>Add missing functions of libfox-1.6 to the Ruby implementation of FXUndoList:
 <ul>
@@ -83,6 +83,32 @@ The block is no longer called in this case and <code>false</code> is returned.</
 <li>Prevent drawable, font, tile and stipple from being garbage collected while they are used by a FXDCWindow.</li>
 <li>Use the block form of <code>FXDCWindow.new</code> in all examples and in <code>Canvas::ShapeCanvas</code>, so that the DC is ended even if an exception is raised.</li>
 <li>Document how FXDCWindow and FXDCPrint objects must be finished and make printing in <code>dctest.rb</code> exception-safe.</li>
+<li>Allow calling <code>setFocus</code> of FXTextField and FXText before <code>create</code> on X11, as it is already possible on Windows.
+So far the process was aborted with &quot;FXComposeContext: illegal window parameter&quot;, if a X input method was active.</li>
+<li>Fix many mismatches between the API documentation and the sources.
+Class methods like <code>FXMessageBox.error</code> or <code>FXApp.instance</code> are shown in the YARD documentation again.
+All variants of overloaded methods are listed per <code>@overload</code> tags instead of only the last one.</li>
+<li>Add example images of all visible widgets to the API documentation. They can be updated per <code>rake docs:images</code>.</li>
+<li>Add documented but missing or unusable methods:
+<ul>
+<li><code>FXApp#modalModality</code>, <code>FXBitmap#data</code>, <code>#options</code>, <code>#options=</code>, <code>FXCursor#hotX=</code>, <code>#hotY=</code>, <code>FXDC#fillEllipse</code></li>
+<li><code>FXFileDict#settings</code>, <code>#iconDict</code>, <code>#iconPath</code> and their setters, <code>FXFileSelector#matchMode</code>, <code>#matchMode=</code>, <code>#filenames</code></li>
+<li><code>FXFont#angle=</code>, <code>#font=</code>, <code>#fontMono?</code>, <code>FXGradientBar#gradients</code>, <code>#gradients=</code>, <code>FXHeader#position=</code></li>
+<li><code>FXKnob#value</code>, <code>#range</code>, <code>#range=</code>, <code>#getLimits</code>, <code>FXListItem#focus=</code>, <code>FXTableItem#focus=</code></li>
+<li><code>#hasFocus?</code> of <code>FXListItem</code>, <code>FXTreeItem</code> and <code>FXFoldingItem</code></li>
+<li><code>FXTranslator#app</code>, <code>FXTreeListBox#itemCurrent?</code>, <code>#itemLeaf?</code></li>
+<li><code>maybeText</code>, <code>maybeIcon</code>, <code>maybeHelpText</code> and <code>maybeTipText</code> of <code>FXTriStateButton</code></li>
+<li><code>supported?</code> of JPG, PNG and TIF icon and image classes</li>
+<li><code>FXExtent[df]#contains?(x, y)</code>, <code>#include!(x, y)</code>, <code>FXRanged#contains?(x, y, z)</code>, <code>#include!</code>, <code>FXRange[df]#intersects?</code></li>
+</ul>
+</li>
+<li>Fix <code>FXDict#marked?</code> raising an ArgumentError and remove the unusable 2nd parameter of <code>FXApp#readWindow</code>.</li>
+<li>Fix segfault in <code>FXFileDict.new</code> without a settings database.</li>
+<li>Fix <code>FXGLVisual#accumAlphaSize=</code> raising an ArgumentError.</li>
+<li>Fix <code>FXHeader#position</code> which couldn't be called without arguments.</li>
+<li>Fix <code>FXRuler</code> and <code>FXRulerView</code> raising an ArgumentError when they are laid out.</li>
+<li>Fix process abort when a <code>FXColorRing</code> is shown.</li>
+<li>Add constants <code>FXGradientBar::GRIP_*</code>.</li>
 </ul>
 <h2 id="1_6_51___2026_11_12">1.6.51 / 2026-11-12</h2>
 <ul>
@@ -1815,9 +1841,9 @@ FXScintilla version 1.57.</p>
 </ul></div></div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:20 2027 by
+  Generated on Fri Jan  1 20:49:49 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

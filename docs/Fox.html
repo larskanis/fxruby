@@ -6979,28 +6979,6 @@ DO NOT MODIFY</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#fxsaveXPM-instance_method" title="#fxsaveXPM (instance method)">#<strong>fxsaveXPM</strong>(store, data, transp, width, height, fast = true)  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'><p>Save an XPM image to <em>store</em> (an FXStream instance).</p></div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
       <a href="#parseAccel-instance_method" title="#parseAccel (instance method)">#<strong>parseAccel</strong>(string)  &#x21d2; Object </a>
     
 
@@ -7123,63 +7101,12 @@ index!</p>
       <pre class="lines">
 
 
-76</pre>
+71</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 76</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 71</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_findHotKey'>findHotKey</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="fxsaveXPM-instance_method">
-  
-    #<strong>fxsaveXPM</strong>(store, data, transp, width, height, fast = true)  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    <p>Save an XPM image to <em>store</em> (an FXStream instance).
-Returns <code>true</code> on success, <code>false</code> on failure.</p>
-<h4 id="Parameters_">Parameters:</h4>
-<dl>
-<dt><code>store</code></dt>
-<dd><p>stream to which to write the file data <span class='object_link'><a href="Fox/FXStream.html" title="Fox::FXStream (class)">FXStream</a></span></p></dd>
-<dt><code>data</code></dt>
-<dd><p>the image pixel data, an array of FXColor values</p></dd>
-<dt><code>transp</code></dt>
-<dd><p>transparency color <span class='object_link'><a href="Fox/FXColor.html" title="Fox::FXColor (class)">FXColor</a></span></p></dd>
-<dt><code>width</code></dt>
-<dd><p>width [Integer]</p></dd>
-<dt><code>height</code></dt>
-<dd><p>height [Integer]</p></dd>
-<dt><code>fast</code></dt>
-<dd><p>if <code>true</code>, use fast something</p></dd>
-</dl>
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-58</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXXPMIcon.rb', line 58</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_fxsaveXPM'>fxsaveXPM</span><span class='lparen'>(</span><span class='id identifier rubyid_store'>store</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_transp'>transp</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_fast'>fast</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_findHotKey'><span class='object_link'><a href="Fox/Fox.html#findHotKey-class_method" title="Fox.findHotKey (method)">findHotKey</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -7211,10 +7138,10 @@ yields MKUINT(KEY_X,CONTROLMASK|SHIFTMASK).</p>
       <pre class="lines">
 
 
-55</pre>
+50</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 55</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 50</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_parseAccel'>parseAccel</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7248,10 +7175,10 @@ yields MKUINT(KEY_p,ALTMASK).</p>
       <pre class="lines">
 
 
-68</pre>
+63</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 68</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 63</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_parseHotKey'>parseHotKey</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7285,10 +7212,10 @@ yield &quot;Salt &amp; Pepper&quot;.</p>
       <pre class="lines">
 
 
-83</pre>
+78</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 83</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 78</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_stripHotKey'>stripHotKey</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7321,10 +7248,10 @@ into a string suitable for parsing with <span class='object_link'><a href="#pars
       <pre class="lines">
 
 
-61</pre>
+56</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 61</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXAccelTable.rb', line 56</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_unparseAccel'>unparseAccel</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7337,9 +7264,9 @@ into a string suitable for parsing with <span class='object_link'><a href="#pars
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:20 2027 by
+  Generated on Fri Jan  1 20:49:49 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

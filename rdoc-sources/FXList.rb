@@ -73,18 +73,20 @@ module Fox
   # In each of these cases, the index to the item, if any, is passed in the
   # 3rd argument of the message.
   #
+  # ![FXList](../images/FXList.png)
+  #
   # === Events
   #
   # The following messages are sent by FXList to its target:
   #
   # +SEL_CHANGED+::  sent when the current list item changes; the message data is an Integer indicating the index of the current item.
   # +SEL_COMMAND+::  sent when the current list item changes; the message data is an Integer indicating the index of the current item.
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_CLICKED+::  sent when a list item is single-clicked; the message data is an Integer indicating the index of the current item.
   # +SEL_DOUBLECLICKED+:: sent when a list item is double-clicked; the message data is an Integer indicating the index of the current item.
   # +SEL_TRIPLECLICKED+:: sent when a list item is triple-clicked; the message data is an Integer indicating the index of the current item.
@@ -147,29 +149,30 @@ module Fox
     def initialize(p, target=nil, selector=0, opts=LIST_NORMAL, x=0, y=0, width=0, height=0) # :yields: theList
     end
 
-    # Return the item at the given _index_; returns a reference to an FXListItem instance.
+    # Return the item at the given _index_; returns a reference to an {FXListItem} instance.
     # Raises IndexError if _index_ is out of bounds.
     def getItem(index) ; end
 
-    # Replace the item at _index_ with a (possibly subclassed) _item_, e.g.
+    # @overload setItem(index, item, notify=false)
+    #   Replace the item at _index_ with a (possibly subclassed) _item_, e.g.
     #
-    #   list.setItem(0, FXListItem.new("inky"))
+    #     list.setItem(0, FXListItem.new("inky"))
     #
-    # If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
-    # before the item is replaced.
-    # Raises IndexError if _index_ is out of bounds.
-    # Returns the integer index of the replaced item.
-    def setItem(index, item, notify=false) ; end
-
-    # Replace the _text_, _icon_, and user _data_ for the item at _index_, e.g.
+    #   If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
+    #   before the item is replaced.
+    #   Raises IndexError if _index_ is out of bounds.
+    #   Returns the integer index of the replaced item.
     #
-    #   list.setItem(0, "inky")
+    # @overload setItem(index, text, icon=nil, data=nil, notify=false)
+    #   Replace the _text_, _icon_, and user _data_ for the item at _index_, e.g.
     #
-    # If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
-    # before the item is replaced.
-    # Raises IndexError if _index_ is out of bounds.
-    # Returns the integer index of the replaced item.
-    def setItem(index, text, icon=nil, data=nil, notify=false) ; end
+    #     list.setItem(0, "inky")
+    #
+    #   If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the list's message target
+    #   before the item is replaced.
+    #   Raises IndexError if _index_ is out of bounds.
+    #   Returns the integer index of the replaced item.
+    def setItem(*args); end
 
     #
     # Fill list by appending items from array of strings, and return the number
@@ -179,65 +182,68 @@ module Fox
     #
     def fillItems(strings, icon=nil, ptr=nil, notify=false); end
 
-    # Insert a new (possibly subclassed) _item_ at the given _index_, e.g.
+    # @overload insertItem(index, item, notify=false)
+    #   Insert a new (possibly subclassed) _item_ at the given _index_, e.g.
     #
-    #   list.insertItem(1, FXListItem.new("blinky"))
+    #     list.insertItem(1, FXListItem.new("blinky"))
     #
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is inserted.
-    # Raises IndexError if _index_ is out of bounds.
-    # Returns the integer index of the inserted item.
-    def insertItem(index, item, notify=false) ; end
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is inserted.
+    #   Raises IndexError if _index_ is out of bounds.
+    #   Returns the integer index of the inserted item.
+    #
+    # @overload insertItem(index, text, icon=nil, data=nil, notify=false)
+    #   Insert item at _index_ with given _text_, _icon_, and user _data_, e.g.
+    #
+    #     list.insertItem(1, "blinky")
+    #
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is inserted.
+    #   Raises IndexError if _index_ is out of bounds.
+    #   Returns the integer index of the inserted item.
+    def insertItem(*args); end
 
-    # Insert item at _index_ with given _text_, _icon_, and user _data_, e.g.
+    # @overload appendItem(item, notify=false)
+    #   Append a (possibly subclassed) _item_ to the list, e.g.
     #
-    #   list.insertItem(1, "blinky")
+    #     list.appendItem(FXListItem.new("pinky"))
     #
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is inserted.
-    # Raises IndexError if _index_ is out of bounds.
-    # Returns the integer index of the inserted item.
-    def insertItem(index, text, icon=nil, data=nil, notify=false) ; end
-
-    # Append a (possibly subclassed) _item_ to the list, e.g.
+    #   If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is appended.
+    #   Returns the integer index of the newly appended item.
     #
-    #   list.appendItem(FXListItem.new("pinky"))
+    # @overload appendItem(text, icon=nil, data=nil, notify=false)
+    #   Append a new item with given _text_ and optional _icon_ and user _data_, e.g.
     #
-    # If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is appended.
-    # Returns the integer index of the newly appended item.
-    def appendItem(item, notify=false) ; end
-
-    # Append a new item with given _text_ and optional _icon_ and user _data_, e.g.
+    #     list.appendItem("pinky")
     #
-    #   list.appendItem("pinky")
-    #
-    # If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is appended.
-    # Returns the integer index of the newly appended item.
-    def appendItem(text, icon=nil, data=nil, notify=false) ; end
+    #   If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is appended.
+    #   Returns the integer index of the newly appended item.
+    def appendItem(*args); end
 
     alias << appendItem
 
-    # Prepend a (possibly subclassed) _item_ to the list, e.g.
+    # @overload prependItem(item, notify=false)
+    #   Prepend a (possibly subclassed) _item_ to the list, e.g.
     #
-    #   list.prependItem(FXListItem.new("clyde"))
+    #     list.prependItem(FXListItem.new("clyde"))
     #
-    # If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is prepended.
-    # Returns the integer index of the newly prepended item (which should
-    # always be zero, by definition).
-    def prependItem(item, notify=false) ; end
-
-    # Prepend a new item with given _text_ and optional _icon_ and user _data_, e.g.
+    #   If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is prepended.
+    #   Returns the integer index of the newly prepended item (which should
+    #   always be zero, by definition).
     #
-    #   list.prependItem("clyde")
+    # @overload prependItem(text, icon=nil, data=nil, notify=false)
+    #   Prepend a new item with given _text_ and optional _icon_ and user _data_, e.g.
     #
-    # If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
-    # after the item is prepended.
-    # Returns the integer index of the newly prepended item (which should
-    # always be zero, by definition).
-    def prependItem(text, icon=nil, data=nil, notify=false) ; end
+    #     list.prependItem("clyde")
+    #
+    #   If _notify_ is  +true+, a +SEL_INSERTED+ message is sent to the list's message target
+    #   after the item is prepended.
+    #   Returns the integer index of the newly prepended item (which should
+    #   always be zero, by definition).
+    def prependItem(*args); end
 
     #
     # Move item from _oldIndex_ to _newIndex_ and return the new index of the
@@ -304,7 +310,7 @@ module Fox
 
     #
     # Scroll to bring item into view. The argument is either a reference to
-    # an FXListItem instance, or the integer index of an item in the list.
+    # an {FXListItem} instance, or the integer index of an item in the list.
     # For the latter case, {#makeItemVisible} raises IndexError if the index
     # is out of bounds.
     #

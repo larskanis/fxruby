@@ -6,7 +6,7 @@ module Fox
     #
     # Return the suggested file extension for this image type ("gif").
     #
-    def FXGIFCursor.fileExt; end
+    def self.fileExt; end
 
     #
     # Return an initialized FXGIFCursor instance.
@@ -24,7 +24,7 @@ module Fox
   # ==== Parameters:
   #
   # +store+:: stream to which to write the image data {FXStream}
-  # +data+:: the image pixel data [Array of FXColor]
+  # +data+:: the image pixel data [Array of {FXColor}]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   # +fast+:: if +true+, use faster Floyd-Steinberg algorithm [Boolean]
@@ -44,7 +44,7 @@ module Fox
   def Fox.fxloadGIF(store); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a GIF image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a GIF image.
   #
   def Fox.fxcheckGIF(store); end
 end

@@ -4,7 +4,7 @@ module Fox
 
     #
     # Add an accelerator to the table. The _hotKey_ is a code returned
-    # by the Fox.fxparseAccel method.
+    # by the {Fox.fxparseAccel} method.
     #
     # There are several forms for _addAccel_; the original form (from FOX)
     # takes either three or four arguments. For example, to associate the

@@ -7,6 +7,8 @@ module Fox
   # by the icon relationship options.  A large number of arrangements is
   # possible.
   #
+  # ![FXLabel](../images/FXLabel.png)
+  #
   # === Justification modes
   #
   # +JUSTIFY_NORMAL+::      Default justification is centered text

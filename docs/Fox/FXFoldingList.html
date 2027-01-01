@@ -123,88 +123,7 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p>An FXFoldingList widget resembles an FXTreeList, but it supports a
-header control to provide each item with multiple columns of text.
-Subtrees can be collapsed or expanded by double-clicking on an item
-or by clicking on the optional plus button in front of the item.
-Each item may have a text and optional open-icon as well as a closed-icon.
-The items may be connected by optional lines to show the hierarchical
-relationship.
-When an item's selected state changes, the folding list emits a <code>SEL_SELECTED</code>
-or <code>SEL_DESELECTED</code> message. If an item is opened or closed, a message
-of type <code>SEL_OPENED</code> or <code>SEL_CLOSED</code> is sent. When the subtree under an
-item is expanded, a <code>SEL_EXPANDED</code> or <code>SEL_COLLAPSED</code> message is issued.
-A change of the current item is signified by the <code>SEL_CHANGED</code> message.
-In addition, the folding list sends <code>SEL_COMMAND</code> messages when the user
-clicks on an item, and <code>SEL_CLICKED</code>, <code>SEL_DOUBLECLICKED</code>, and <code>SEL_TRIPLECLICKED</code>
-when the user clicks once, twice, or thrice, respectively.
-When items are added or removed, the folding list sends messages of the
-type <code>SEL_INSERTED</code> or <code>SEL_DELETED</code>.
-In each of these cases, a pointer to the item, if any, is passed in the
-3rd argument of the message.</p>
-<h3 id="Events">Events</h3>
-<p>The following messages are sent by FXFoldingList to its target:</p>
-<dl>
-<dt><code>SEL_KEYPRESS</code></dt>
-<dd><p>sent when a key goes down; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_KEYRELEASE</code></dt>
-<dd><p>sent when a key goes up; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_LEFTBUTTONPRESS</code></dt>
-<dd><p>sent when the left mouse button goes down; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_LEFTBUTTONRELEASE</code></dt>
-<dd><p>sent when the left mouse button goes up; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_RIGHTBUTTONPRESS</code></dt>
-<dd><p>sent when the right mouse button goes down; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_RIGHTBUTTONRELEASE</code></dt>
-<dd><p>sent when the right mouse button goes up; the message data is an FXEvent instance.</p></dd>
-<dt><code>SEL_COMMAND</code></dt>
-<dd><p>sent when a list item is clicked on; the message data is a reference to the item (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_CLICKED</code></dt>
-<dd><p>sent when the left mouse button is single-clicked in the list; the message data is a reference to the item clicked (an FXFoldingItem instance) or <code>nil</code> if no item was clicked.</p></dd>
-<dt><code>SEL_DOUBLECLICKED</code></dt>
-<dd><p>sent when the left mouse button is double-clicked in the list; the message data is a reference to the item clicked (an FXFoldingItem instance) or <code>nil</code> if no item was clicked.</p></dd>
-<dt><code>SEL_TRIPLECLICKED</code></dt>
-<dd><p>sent when the left mouse button is triple-clicked in the list; the message data is a reference to the item clicked (an FXFoldingItem instance) or <code>nil</code> if no item was clicked.</p></dd>
-<dt><code>SEL_OPENED</code></dt>
-<dd><p>sent when an item is opened; the message data is a reference to the item (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_CLOSED</code></dt>
-<dd><p>sent when an item is closed; the message data is a reference to the item (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_EXPANDED</code></dt>
-<dd><p>sent when a sub-tree is expanded; the message data is a reference to the root item for the sub-tree (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_COLLAPSED</code></dt>
-<dd><p>sent when a sub-tree is collapsed; the message data is a reference to the root item for the sub-tree (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_SELECTED</code></dt>
-<dd><p>sent when an item is selected; the message data is a reference to the item (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_DESELECTED</code></dt>
-<dd><p>sent when an item is deselected; the message data is a reference to the item (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_CHANGED</code></dt>
-<dd><p>sent when the current item changes; the message data is a reference to the current item (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_INSERTED</code></dt>
-<dd><p>sent after an item is added to the list; the message data is a reference to the item (an FXFoldingItem instance).</p></dd>
-<dt><code>SEL_DELETED</code></dt>
-<dd><p>sent before an item is removed from the list; the message data is a reference to the item (an FXFoldingItem instance).</p></dd>
-</dl>
-<h3 id="Folding_list_styles">Folding list styles</h3>
-<dl>
-<dt><code>FOLDINGLIST_EXTENDEDSELECT</code></dt>
-<dd><p>Extended selection mode allows for drag-selection of ranges of items</p></dd>
-<dt><code>FOLDINGLIST_SINGLESELECT</code></dt>
-<dd><p>Single selection mode allows up to one item to be selected</p></dd>
-<dt><code>FOLDINGLIST_BROWSESELECT</code></dt>
-<dd><p>Browse selection mode enforces one single item to be selected at all times</p></dd>
-<dt><code>FOLDINGLIST_MULTIPLESELECT</code></dt>
-<dd><p>Multiple selection mode is used for selection of individual items</p></dd>
-<dt><code>FOLDINGLIST_AUTOSELECT</code></dt>
-<dd><p>Automatically select under cursor</p></dd>
-<dt><code>FOLDINGLIST_SHOWS_LINES</code></dt>
-<dd><p>Lines shown</p></dd>
-<dt><code>FOLDINGLIST_SHOWS_BOXES</code></dt>
-<dd><p>Boxes to expand shown</p></dd>
-<dt><code>FOLDINGLIST_ROOT_BOXES</code></dt>
-<dd><p>Display root boxes also</p></dd>
-<dt><code>FOLDINGLIST_NORMAL</code></dt>
-<dd><p>same as <code>FOLDINGLIST_EXTENDEDSELECT</code></p></dd>
-</dl>
+    <p><img src="../images/FXFoldingList.png" alt="FXFoldingList" /></p>
 
   </div>
 </div>
@@ -713,7 +632,7 @@ In each of these cases, a pointer to the item, if any, is passed in the
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#appendItem-instance_method" title="#appendItem (instance method)">#<strong>appendItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; Object </a>
+      <a href="#appendItem-instance_method" title="#appendItem (instance method)">#<strong>appendItem</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -727,7 +646,7 @@ In each of these cases, a pointer to the item, if any, is passed in the
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Append a new item with given <em>text</em> and optional <em>openIcon</em>, <em>closedIcon</em> and user <em>data</em> as last child of <em>father</em>.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -1265,7 +1184,7 @@ In each of these cases, a pointer to the item, if any, is passed in the
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#insertItem-instance_method" title="#insertItem (instance method)">#<strong>insertItem</strong>(other, father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; Object </a>
+      <a href="#insertItem-instance_method" title="#insertItem (instance method)">#<strong>insertItem</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -1279,7 +1198,7 @@ In each of these cases, a pointer to the item, if any, is passed in the
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Insert item with given text and optional icons, and user-data pointer under <em>father</em> before <em>other</em> item..</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -1529,7 +1448,7 @@ In each of these cases, a pointer to the item, if any, is passed in the
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#prependItem-instance_method" title="#prependItem (instance method)">#<strong>prependItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; Object </a>
+      <a href="#prependItem-instance_method" title="#prependItem (instance method)">#<strong>prependItem</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -1543,7 +1462,7 @@ In each of these cases, a pointer to the item, if any, is passed in the
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Prepend a new item with given <em>text</em> and optional icons and user data as first child of <em>father</em>.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -1984,7 +1903,7 @@ In each of these cases, a pointer to the item, if any, is passed in the
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
   
   
@@ -2079,11 +1998,11 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-256
-257</pre>
+257
+258</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 256</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 257</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='id identifier rubyid_target'>target</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_selector'>selector</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='op'>=</span><span class='const'>TREELIST_NORMAL</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span> <span class='comment'># :yields: theFoldingList
 </span><span class='kw'>end</span></pre>
@@ -2123,12 +2042,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-213
 214
-215</pre>
+215
+216</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 213</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 214</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_anchorItem'>anchorItem</span>
   <span class='ivar'>@anchorItem</span>
@@ -2164,12 +2083,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-210
 211
-212</pre>
+212
+213</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 210</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 211</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_currentItem'>currentItem</span>
   <span class='ivar'>@currentItem</span>
@@ -2205,12 +2124,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-216
 217
-218</pre>
+218
+219</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 216</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 217</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cursorItem'>cursorItem</span>
   <span class='ivar'>@cursorItem</span>
@@ -2246,12 +2165,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-204
 205
-206</pre>
+206
+207</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 204</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 205</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_firstItem'>firstItem</span>
   <span class='ivar'>@firstItem</span>
@@ -2287,12 +2206,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-219
 220
-221</pre>
+221
+222</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 219</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 220</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
   <span class='ivar'>@font</span>
@@ -2328,12 +2247,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-192
 193
-194</pre>
+194
+195</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 192</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 193</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_header'>header</span>
   <span class='ivar'>@header</span>
@@ -2369,12 +2288,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-240
 241
-242</pre>
+242
+243</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 240</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 241</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_helpText'>helpText</span>
   <span class='ivar'>@helpText</span>
@@ -2410,12 +2329,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-222
 223
-224</pre>
+224
+225</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 222</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 223</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_indent'>indent</span>
   <span class='ivar'>@indent</span>
@@ -2451,12 +2370,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-207
 208
-209</pre>
+209
+210</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 207</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 208</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lastItem'>lastItem</span>
   <span class='ivar'>@lastItem</span>
@@ -2492,12 +2411,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-234
 235
-236</pre>
+236
+237</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 234</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 235</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineColor'>lineColor</span>
   <span class='ivar'>@lineColor</span>
@@ -2533,12 +2452,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-237
 238
-239</pre>
+239
+240</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 237</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 238</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_listStyle'>listStyle</span>
   <span class='ivar'>@listStyle</span>
@@ -2574,12 +2493,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-195
 196
-197</pre>
+197
+198</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 195</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 196</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numHeaders'>numHeaders</span>
   <span class='ivar'>@numHeaders</span>
@@ -2615,12 +2534,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-198
 199
-200</pre>
+200
+201</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 198</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 199</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numItems'>numItems</span>
   <span class='ivar'>@numItems</span>
@@ -2656,12 +2575,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-201
 202
-203</pre>
+203
+204</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 201</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 202</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numVisible'>numVisible</span>
   <span class='ivar'>@numVisible</span>
@@ -2697,12 +2616,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-228
 229
-230</pre>
+230
+231</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 228</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 229</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selBackColor'>selBackColor</span>
   <span class='ivar'>@selBackColor</span>
@@ -2738,12 +2657,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-231
 232
-233</pre>
+233
+234</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 231</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 232</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selTextColor'>selTextColor</span>
   <span class='ivar'>@selTextColor</span>
@@ -2779,12 +2698,12 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-225
 226
-227</pre>
+227
+228</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 225</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 226</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_textColor'>textColor</span>
   <span class='ivar'>@textColor</span>
@@ -2825,10 +2744,10 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <pre class="lines">
 
 
-263</pre>
+264</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 263</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 264</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_appendHeader'>appendHeader</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='op'>=</span><span class='int'>1</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2839,7 +2758,11 @@ In each of these cases, a pointer to the item, if any, is passed in the
       <div class="method_details ">
   <h3 class="signature " id="appendItem-instance_method">
   
-    #<strong>appendItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>appendItem</strong>(father, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>appendItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -2847,9 +2770,22 @@ In each of these cases, a pointer to the item, if any, is passed in the
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Append a new item with given <em>text</em> and optional <em>openIcon</em>, <em>closedIcon</em> and user <em>data</em>
-as last child of <em>father</em>.
-Returns a reference to the newly added item (an FXFoldingItem instance).
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>appendItem</strong>(father, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Append (possibly subclassed) <em>item</em> as last child of <em>father</em>..
+Returns a reference to the newly added item (an <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span> instance).
 If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message
 target after the item is added.</p>
 
@@ -2858,18 +2794,43 @@ target after the item is added.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>appendItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Append a new item with given <em>text</em> and optional <em>openIcon</em>, <em>closedIcon</em> and user <em>data</em>
+as last child of <em>father</em>.
+Returns a reference to the newly added item (an <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span> instance).
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message
+target after the item is added.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-308</pre>
+318</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 308</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 318</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_appendItem'>appendItem</span><span class='lparen'>(</span><span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_appendItem'>appendItem</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -2901,10 +2862,10 @@ target before each item is removed.</p>
       <pre class="lines">
 
 
-356</pre>
+360</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 356</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 360</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearItems'>clearItems</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2938,10 +2899,10 @@ message target after the item is closed.</p>
       <pre class="lines">
 
 
-467</pre>
+471</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 467</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 471</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_closeItem'>closeItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2975,10 +2936,10 @@ message target after the sub-tree is collapsed.</p>
       <pre class="lines">
 
 
-472</pre>
+476</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 472</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 476</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_collapseTree'>collapseTree</span><span class='lparen'>(</span><span class='id identifier rubyid_tree'>tree</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3012,10 +2973,10 @@ message target after the item is deselected.</p>
       <pre class="lines">
 
 
-452</pre>
+456</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 452</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 456</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_deselectItem'>deselectItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3047,10 +3008,10 @@ message target after the item is deselected.</p>
       <pre class="lines">
 
 
-442</pre>
+446</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 442</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 446</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_disableItem'>disableItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3134,10 +3095,10 @@ reference to that item as a parameter.</p>
       <pre class="lines">
 
 
-439</pre>
+443</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 439</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 443</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_enableItem'>enableItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3171,10 +3132,10 @@ message target after the sub-tree is expanded.</p>
       <pre class="lines">
 
 
-477</pre>
+481</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 477</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 481</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_expandTree'>expandTree</span><span class='lparen'>(</span><span class='id identifier rubyid_tree'>tree</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3208,10 +3169,10 @@ messages may be sent to the list's message target, indicating the changes.</p>
       <pre class="lines">
 
 
-487</pre>
+491</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 487</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 491</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_extendSelection'>extendSelection</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3247,10 +3208,10 @@ also be sent to the message target.</p>
       <pre class="lines">
 
 
-339</pre>
+343</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 339</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 343</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_extractItem'>extractItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3285,10 +3246,10 @@ target after each item is added.</p>
       <pre class="lines">
 
 
-290</pre>
+291</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 290</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 291</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillItems'>fillItems</span><span class='lparen'>(</span><span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_strings'>strings</span><span class='comma'>,</span> <span class='id identifier rubyid_oi'>oi</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_ci'>ci</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_ptr'>ptr</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3327,10 +3288,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-372</pre>
+376</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 372</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 376</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_findItem'>findItem</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='comma'>,</span> <span class='id identifier rubyid_start'>start</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_flags'>flags</span><span class='op'>=</span><span class='const'>SEARCH_FORWARD</span><span class='op'>|</span><span class='const'>SEARCH_WRAP</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3367,10 +3328,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-380</pre>
+384</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 380</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 384</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_findItemByData'>findItemByData</span><span class='lparen'>(</span><span class='id identifier rubyid_ptr'>ptr</span><span class='comma'>,</span> <span class='id identifier rubyid_start'>start</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_flags'>flags</span><span class='op'>=</span><span class='const'>SEARCH_FORWARD</span><span class='op'>|</span><span class='const'>SEARCH_WRAP</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3402,10 +3363,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-278</pre>
+279</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 278</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 279</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getHeaderIcon'>getHeaderIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3437,10 +3398,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-284</pre>
+285</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 284</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 285</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getHeaderSize'>getHeaderSize</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3472,10 +3433,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-272</pre>
+273</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 272</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 273</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getHeaderText'>getHeaderText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3507,10 +3468,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-403</pre>
+407</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 403</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 407</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemClosedIcon'>getItemClosedIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3542,10 +3503,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-409</pre>
+413</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 409</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 413</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemData'>getItemData</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3577,10 +3538,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-362</pre>
+366</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 362</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 366</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemHeight'>getItemHeight</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3612,10 +3573,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-396</pre>
+400</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 396</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 400</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemOpenIcon'>getItemOpenIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3647,10 +3608,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-389</pre>
+393</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 389</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 393</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemText'>getItemText</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3682,10 +3643,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-359</pre>
+363</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 359</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 363</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getItemWidth'>getItemWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3717,10 +3678,10 @@ Returns <code>nil</code> if no matching item is found.</p>
       <pre class="lines">
 
 
-433</pre>
+437</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 433</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 437</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hitItem'>hitItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3731,7 +3692,11 @@ Returns <code>nil</code> if no matching item is found.</p>
       <div class="method_details ">
   <h3 class="signature " id="insertItem-instance_method">
   
-    #<strong>insertItem</strong>(other, father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>insertItem</strong>(other, father, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>insertItem</strong>(other, father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -3739,8 +3704,22 @@ Returns <code>nil</code> if no matching item is found.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Insert item with given text and optional icons, and user-data pointer under <em>father</em> before <em>other</em> item..
-Returns a reference to the newly added item (an FXFoldingItem instance).
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>insertItem</strong>(other, father, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Insert a (possibly subclassed) <em>item</em> under <em>father</em>, before <em>other</em>.
+Returns a reference to the newly added item (an <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span> instance).
 If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message
 target after the item is added.</p>
 
@@ -3749,18 +3728,42 @@ target after the item is added.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>insertItem</strong>(other, father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Insert item with given text and optional icons, and user-data pointer under <em>father</em> before <em>other</em> item..
+Returns a reference to the newly added item (an <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span> instance).
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message
+target after the item is added.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-296</pre>
+304</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 296</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 304</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_insertItem'>insertItem</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='comma'>,</span> <span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_insertItem'>insertItem</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -3803,10 +3806,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-415</pre>
+419</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 415</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 419</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemCurrent?'>itemCurrent?</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3851,10 +3854,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-430</pre>
+434</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 430</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 434</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemEnabled?'>itemEnabled?</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3899,10 +3902,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-424</pre>
+428</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 424</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 428</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemExpanded?'>itemExpanded?</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3947,10 +3950,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-427</pre>
+431</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 427</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 431</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemLeaf?'>itemLeaf?</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3995,10 +3998,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-421</pre>
+425</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 421</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 425</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemOpened?'>itemOpened?</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4043,10 +4046,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-412</pre>
+416</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 412</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 416</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemSelected?'>itemSelected?</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4091,10 +4094,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-418</pre>
+422</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 418</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 422</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemVisible?'>itemVisible?</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4128,10 +4131,10 @@ message target indicating the affected items.</p>
       <pre class="lines">
 
 
-492</pre>
+496</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 492</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 496</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_killSelection'>killSelection</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4163,10 +4166,10 @@ message target indicating the affected items.</p>
       <pre class="lines">
 
 
-383</pre>
+387</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 383</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 387</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_makeItemVisible'>makeItemVisible</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4198,10 +4201,10 @@ message target indicating the affected items.</p>
       <pre class="lines">
 
 
-330</pre>
+334</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 330</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 334</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_moveItem'>moveItem</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='comma'>,</span> <span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4235,10 +4238,10 @@ message target after the item is opened.</p>
       <pre class="lines">
 
 
-462</pre>
+466</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 462</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 466</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_openItem'>openItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4249,7 +4252,11 @@ message target after the item is opened.</p>
       <div class="method_details ">
   <h3 class="signature " id="prependItem-instance_method">
   
-    #<strong>prependItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>prependItem</strong>(father, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>prependItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -4257,8 +4264,22 @@ message target after the item is opened.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Prepend a new item with given <em>text</em> and optional icons and user data as first child of <em>father</em>.
-Returns a reference to the newly added item (an FXFoldingItem instance).
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>prependItem</strong>(father, item, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Prepend (possibly subclassed) <em>item</em> as first child of <em>father</em>.
+Returns a reference to the newly added item (an <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span> instance).
 If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message
 target after the item is added.</p>
 
@@ -4267,18 +4288,42 @@ target after the item is added.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>prependItem</strong>(father, text, oi = nil, ci = nil, ptr = nil, notify = false)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Prepend a new item with given <em>text</em> and optional icons and user data as first child of <em>father</em>.
+Returns a reference to the newly added item (an <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span> instance).
+If <em>notify</em> is <code>true</code>, a <code>SEL_INSERTED</code> message is sent to the list's message
+target after the item is added.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-321</pre>
+331</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 321</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 331</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_prependItem'>prependItem</span><span class='lparen'>(</span><span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_prependItem'>prependItem</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -4308,10 +4353,10 @@ target after the item is added.</p>
       <pre class="lines">
 
 
-266</pre>
+267</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 266</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 267</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeHeader'>removeHeader</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4345,10 +4390,10 @@ target before the item is removed.</p>
       <pre class="lines">
 
 
-346</pre>
+350</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 346</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 350</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeItem'>removeItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4382,10 +4427,10 @@ target before each item is removed.</p>
       <pre class="lines">
 
 
-351</pre>
+355</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 351</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 355</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeItems'>removeItems</span><span class='lparen'>(</span><span class='id identifier rubyid_fromItem'>fromItem</span><span class='comma'>,</span> <span class='id identifier rubyid_toItem'>toItem</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4419,10 +4464,10 @@ message target after the item is selected.</p>
       <pre class="lines">
 
 
-447</pre>
+451</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 447</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 451</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selectItem'>selectItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4456,10 +4501,10 @@ message target after the current item changes.</p>
       <pre class="lines">
 
 
-482</pre>
+486</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 482</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 486</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setCurrentItem'>setCurrentItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4491,10 +4536,10 @@ message target after the current item changes.</p>
       <pre class="lines">
 
 
-275</pre>
+276</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 275</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 276</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setHeaderIcon'>setHeaderIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_icon'>icon</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4526,10 +4571,10 @@ message target after the current item changes.</p>
       <pre class="lines">
 
 
-260</pre>
+261</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 260</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 261</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setHeaders'>setHeaders</span><span class='lparen'>(</span><span class='id identifier rubyid_headers'>headers</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='op'>=</span><span class='int'>1</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4561,10 +4606,10 @@ message target after the current item changes.</p>
       <pre class="lines">
 
 
-281</pre>
+282</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 281</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 282</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setHeaderSize'>setHeaderSize</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4596,10 +4641,10 @@ message target after the current item changes.</p>
       <pre class="lines">
 
 
-269</pre>
+270</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 269</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 270</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setHeaderText'>setHeaderText</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4632,10 +4677,10 @@ If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this foldi
       <pre class="lines">
 
 
-400</pre>
+404</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 400</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 404</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemClosedIcon'>setItemClosedIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_icn'>icn</span><span class='comma'>,</span> <span class='id identifier rubyid_owned'>owned</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4667,10 +4712,10 @@ If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this foldi
       <pre class="lines">
 
 
-406</pre>
+410</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 406</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 410</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemData'>setItemData</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4703,10 +4748,10 @@ If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this foldi
       <pre class="lines">
 
 
-393</pre>
+397</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 393</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 397</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemOpenIcon'>setItemOpenIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_icn'>icn</span><span class='comma'>,</span> <span class='id identifier rubyid_owned'>owned</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4738,10 +4783,10 @@ If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this foldi
       <pre class="lines">
 
 
-386</pre>
+390</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 386</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 390</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setItemText'>setItemText</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4773,10 +4818,10 @@ If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this foldi
       <pre class="lines">
 
 
-501</pre>
+505</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 501</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 505</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sortChildItems'>sortChildItems</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4808,10 +4853,10 @@ If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this foldi
       <pre class="lines">
 
 
-495</pre>
+499</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 495</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 499</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sortItems'>sortItems</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4843,10 +4888,10 @@ If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this foldi
       <pre class="lines">
 
 
-498</pre>
+502</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 498</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 502</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sortRootItems'>sortRootItems</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4880,10 +4925,10 @@ sent to the list's message target to indicate the change.</p>
       <pre class="lines">
 
 
-457</pre>
+461</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 457</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 461</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_toggleItem'>toggleItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4915,10 +4960,10 @@ sent to the list's message target to indicate the change.</p>
       <pre class="lines">
 
 
-436</pre>
+440</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 436</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFoldingList.rb', line 440</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_updateItem'>updateItem</span><span class='lparen'>(</span><span class='id identifier rubyid_item'>item</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4931,9 +4976,9 @@ sent to the list's message target to indicate the change.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:49 2027 by
+  Generated on Fri Jan  1 20:50:10 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -1,5 +1,5 @@
 module Fox
-  # Module to include in FXDialogBox to provide an easy nonmodal version
+  # Module to include in {FXDialogBox} to provide an easy nonmodal version
   # of execute.
   module FTNonModal
 

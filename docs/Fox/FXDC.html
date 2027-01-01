@@ -109,13 +109,13 @@
     <p>A device context is used to maintain the state of the graphics drawing system.
 Defining your drawing code in terms of the Abstract Device Context allows the
 drawing commands to be rendered on different types of surfaces, such as windows
-and images (FXDCWindow), or on paper (FXDCPrint).
+and images (<span class='object_link'><a href="FXDCWindow.html" title="Fox::FXDCWindow (class)">FXDCWindow</a></span>), or on paper (<span class='object_link'><a href="FXDCPrint.html" title="Fox::FXDCPrint (class)">FXDCPrint</a></span>).
 WYSYWYG may be obtained by using the same identical drawing code in your
 application regardless of the actual device surface being utilized.</p>
 <p>A device context which draws to a real surface must be finished explicitly and must not be
 left to the garbage collector.
-Use the block form of FXDCWindow.new or call FXDCWindow#end for windows and images.
-Use the block form of FXDCPrint#beginPrint or call FXDCPrint#endPrint for print jobs.
+Use the block form of <span class='object_link'><a href="FXDCWindow.html#initialize-instance_method" title="Fox::FXDCWindow#initialize (method)">FXDCWindow.new</a></span> or call <span class='object_link'><a href="FXDCWindow.html#end-instance_method" title="Fox::FXDCWindow#end (method)">Fox::FXDCWindow#end</a></span> for windows and images.
+Use the block form of <span class='object_link'><a href="FXDCPrint.html#beginPrint-instance_method" title="Fox::FXDCPrint#beginPrint (method)">Fox::FXDCPrint#beginPrint</a></span> or call <span class='object_link'><a href="FXDCPrint.html#endPrint-instance_method" title="Fox::FXDCPrint#endPrint (method)">Fox::FXDCPrint#endPrint</a></span> for print jobs.
 FXDC itself has nothing to be finished.</p>
 <h3 id="Drawing__BITBLT__functions">Drawing (BITBLT) functions</h3>
 <dl>
@@ -490,33 +490,6 @@ FXDC itself has nothing to be finished.</p>
       <li class="public ">
   <span class="summary_signature">
     
-      <a href="#dashLength-instance_method" title="#dashLength (instance method)">#<strong>dashLength</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-    
-      <span class="note title readonly">readonly</span>
-    
-    
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'><p>Dash length [Integer].</p></div></span>
-  
-</li>
-
-    
-      <li class="public ">
-  <span class="summary_signature">
-    
       <a href="#dashOffset-instance_method" title="#dashOffset (instance method)">#<strong>dashOffset</strong>  &#x21d2; Object </a>
     
 
@@ -813,7 +786,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Stipple pattern [FXBitmap or Integer].</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Stipple pattern [<span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">FXBitmap</a></span> or Integer].</p></div></span>
   
 </li>
 
@@ -961,7 +934,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Draw arcs, where <em>arcs</em> is an array of FXArc instances.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw arcs, where <em>arcs</em> is an array of <span class='object_link'><a href="FXArc.html" title="Fox::FXArc (class)">FXArc</a></span> instances.</p></div></span>
   
 </li>
 
@@ -969,7 +942,7 @@ FXDC itself has nothing to be finished.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#drawArea-instance_method" title="#drawArea (instance method)">#<strong>drawArea</strong>(source, sx, sy, sw, sh, dx, dy, dw, dh)  &#x21d2; Object </a>
+      <a href="#drawArea-instance_method" title="#drawArea (instance method)">#<strong>drawArea</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -983,7 +956,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Copy some rectangular area from <em>source</em> into the drawable attached to this device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -1269,7 +1242,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Draw mutiple, unconnected lines (i.e. line segments), where <em>segments</em> is an array of FXSegment instances.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw mutiple, unconnected lines (i.e. line segments), where <em>segments</em> is an array of <span class='object_link'><a href="FXSegment.html" title="Fox::FXSegment (class)">FXSegment</a></span> instances.</p></div></span>
   
 </li>
 
@@ -1401,7 +1374,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Draw multiple rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw multiple rectangles, where <em>rectangles</em> is an array of <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">FXRectangle</a></span> instances.</p></div></span>
   
 </li>
 
@@ -1489,7 +1462,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Draw filled arcs, where <em>arcs</em> is an array of FXArc instances.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled arcs, where <em>arcs</em> is an array of <span class='object_link'><a href="FXArc.html" title="Fox::FXArc (class)">FXArc</a></span> instances.</p></div></span>
   
 </li>
 
@@ -1753,7 +1726,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Draw filled rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw filled rectangles, where <em>rectangles</em> is an array of <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">FXRectangle</a></span> instances.</p></div></span>
   
 </li>
 
@@ -1821,7 +1794,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Returns a color value (i.e. an FXColor) for the pixel at (<em>x</em>, <em>y</em>).</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a color value (i.e. an <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>) for the pixel at (<em>x</em>, <em>y</em>).</p></div></span>
   
 </li>
 
@@ -1851,7 +1824,7 @@ FXDC itself has nothing to be finished.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#setClipRectangle-instance_method" title="#setClipRectangle (instance method)">#<strong>setClipRectangle</strong>(rectangle)  &#x21d2; Object </a>
+      <a href="#setClipRectangle-instance_method" title="#setClipRectangle (instance method)">#<strong>setClipRectangle</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -1865,7 +1838,7 @@ FXDC itself has nothing to be finished.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Set clip rectangle.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -1923,10 +1896,10 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-205</pre>
+202</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 205</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 202</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_app'>app</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2047,12 +2020,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-199
-200
-201</pre>
+196
+197
+198</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 199</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 196</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipHeight'>clipHeight</span>
   <span class='ivar'>@clipHeight</span>
@@ -2088,12 +2061,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-187
-188
-189</pre>
+184
+185
+186</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 187</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 184</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipRectangle'>clipRectangle</span>
   <span class='ivar'>@clipRectangle</span>
@@ -2129,12 +2102,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-184
-185
-186</pre>
+181
+182
+183</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 184</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 181</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipRegion='>clipRegion=</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='ivar'>@clipRegion</span> <span class='op'>=</span> <span class='id identifier rubyid_value'>value</span>
@@ -2170,12 +2143,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-196
-197
-198</pre>
+193
+194
+195</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 196</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 193</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipWidth'>clipWidth</span>
   <span class='ivar'>@clipWidth</span>
@@ -2211,12 +2184,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-190
-191
-192</pre>
+187
+188
+189</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 190</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 187</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipX'>clipX</span>
   <span class='ivar'>@clipX</span>
@@ -2252,56 +2225,15 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-193
-194
-195</pre>
+190
+191
+192</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 193</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 190</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipY'>clipY</span>
   <span class='ivar'>@clipY</span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      
-      <span id=""></span>
-      <div class="method_details ">
-  <h3 class="signature " id="dashLength-instance_method">
-  
-    #<strong>dashLength</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    <p>Dash length [Integer]</p>
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-154
-155
-156</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 154</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_dashLength'>dashLength</span>
-  <span class='ivar'>@dashLength</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -2416,12 +2348,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-172
-173
-174</pre>
+169
+170
+171</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 172</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 169</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRule'>fillRule</span>
   <span class='ivar'>@fillRule</span>
@@ -2457,12 +2389,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-169
-170
-171</pre>
+166
+167
+168</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 169</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 166</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillStyle'>fillStyle</span>
   <span class='ivar'>@fillStyle</span>
@@ -2498,12 +2430,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-202
-203
-204</pre>
+199
+200
+201</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 202</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 199</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
   <span class='ivar'>@font</span>
@@ -2580,12 +2512,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-175
-176
-177</pre>
+172
+173
+174</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 175</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 172</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_function'>function</span>
   <span class='ivar'>@function</span>
@@ -2621,12 +2553,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-160
-161
-162</pre>
+157
+158
+159</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 160</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 157</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineCap'>lineCap</span>
   <span class='ivar'>@lineCap</span>
@@ -2662,12 +2594,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-163
-164
-165</pre>
+160
+161
+162</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 163</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 160</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineJoin'>lineJoin</span>
   <span class='ivar'>@lineJoin</span>
@@ -2703,12 +2635,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-166
-167
-168</pre>
+163
+164
+165</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 166</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 163</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineStyle'>lineStyle</span>
   <span class='ivar'>@lineStyle</span>
@@ -2744,12 +2676,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-157
-158
-159</pre>
+154
+155
+156</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 157</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 154</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lineWidth'>lineWidth</span>
   <span class='ivar'>@lineWidth</span>
@@ -2772,7 +2704,7 @@ FXDC itself has nothing to be finished.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Stipple pattern [FXBitmap or Integer]</p>
+    <p>Stipple pattern [<span class='object_link'><a href="FXBitmap.html" title="Fox::FXBitmap (class)">Fox::FXBitmap</a></span> or Integer]</p>
 
   </div>
 </div>
@@ -2785,12 +2717,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-181
-182
-183</pre>
+178
+179
+180</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 181</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 178</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_stipple'>stipple</span>
   <span class='ivar'>@stipple</span>
@@ -2826,12 +2758,12 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-178
-179
-180</pre>
+175
+176
+177</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 178</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 175</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tile'>tile</span>
   <span class='ivar'>@tile</span>
@@ -2872,10 +2804,10 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-709</pre>
+700</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 709</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 700</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearClipMask'>clearClipMask</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2907,10 +2839,10 @@ FXDC itself has nothing to be finished.</p>
       <pre class="lines">
 
 
-691</pre>
+682</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 691</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 682</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clearClipRectangle'>clearClipRectangle</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2952,10 +2884,10 @@ be clipped).</p>
       <pre class="lines">
 
 
-723</pre>
+714</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 723</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 714</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clipChildren'>clipChildren</span><span class='lparen'>(</span><span class='id identifier rubyid_yes'>yes</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3009,10 +2941,10 @@ of the arc.</p>
       <pre class="lines">
 
 
-364</pre>
+361</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 364</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 361</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawArc'>drawArc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_start'>start</span><span class='comma'>,</span> <span class='id identifier rubyid_extent'>extent</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3031,11 +2963,11 @@ of the arc.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Draw arcs, where <em>arcs</em> is an array of FXArc instances.</p>
+    <p>Draw arcs, where <em>arcs</em> is an array of <span class='object_link'><a href="FXArc.html" title="Fox::FXArc (class)">Fox::FXArc</a></span> instances.</p>
 <h3 id="Parameters_">Parameters:</h3>
 <dl>
 <dt><code>arcs</code></dt>
-<dd><p>an array of FXArc instances [Array]</p></dd>
+<dd><p>an array of <span class='object_link'><a href="FXArc.html" title="Fox::FXArc (class)">Fox::FXArc</a></span> instances [Array]</p></dd>
 </dl>
 <p>See also <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>, <span class='object_link'><a href="#fillArc-instance_method" title="Fox::FXDC#fillArc (method)">#fillArc</a></span> and <span class='object_link'><a href="#fillArcs-instance_method" title="Fox::FXDC#fillArcs (method)">#fillArcs</a></span>.</p>
 
@@ -3050,10 +2982,10 @@ of the arc.</p>
       <pre class="lines">
 
 
-375</pre>
+372</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 375</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 372</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawArcs'>drawArcs</span><span class='lparen'>(</span><span class='id identifier rubyid_arcs'>arcs</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3064,13 +2996,64 @@ of the arc.</p>
       <div class="method_details ">
   <h3 class="signature " id="drawArea-instance_method">
   
-    #<strong>drawArea</strong>(source, sx, sy, sw, sh, dx, dy, dw, dh)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>drawArea</strong>(source, sx, sy, sw, sh, dx, dy)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>drawArea</strong>(source, sx, sy, sw, sh, dx, dy, dw, dh)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>drawArea</strong>(source, sx, sy, sw, sh, dx, dy)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Copy some rectangular area from <em>source</em> into the drawable attached to this
+device context.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>source</code></dt>
+<dd><p>the source drawable from which to copy <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">Fox::FXDrawable</a></span></p></dd>
+<dt><code>sx</code></dt>
+<dd><p>x-coordinate of the upper left corner of the source rectangle [Integer]</p></dd>
+<dt><code>sy</code></dt>
+<dd><p>y-coordinate of the upper left corner of the source rectangle [Integer]</p></dd>
+<dt><code>sw</code></dt>
+<dd><p>width of the source rectangle, in pixels [Integer]</p></dd>
+<dt><code>sh</code></dt>
+<dd><p>height of the source rectangle, in pixels [Integer]</p></dd>
+<dt><code>dx</code></dt>
+<dd><p>x-coordinate of the the destination point in this drawable [Integer]</p></dd>
+<dt><code>dy</code></dt>
+<dd><p>y-coordinate of the the destination point in this drawable [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>drawArea</strong>(source, sx, sy, sw, sh, dx, dy, dw, dh)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Copy some rectangular area from <em>source</em> into the drawable attached to this
 device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
@@ -3101,18 +3084,24 @@ device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-547</pre>
+559</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 547</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 559</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_drawArea'>drawArea</span><span class='lparen'>(</span><span class='id identifier rubyid_source'>source</span><span class='comma'>,</span> <span class='id identifier rubyid_sx'>sx</span><span class='comma'>,</span> <span class='id identifier rubyid_sy'>sy</span><span class='comma'>,</span> <span class='id identifier rubyid_sw'>sw</span><span class='comma'>,</span> <span class='id identifier rubyid_sh'>sh</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_drawArea'>drawArea</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -3151,10 +3140,10 @@ device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
       <pre class="lines">
 
 
-587</pre>
+581</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 587</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 581</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawBitmap'>drawBitmap</span><span class='lparen'>(</span><span class='id identifier rubyid_bitmap'>bitmap</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3183,7 +3172,7 @@ device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
 <dt><code>r</code></dt>
 <dd><p>radius of the circle, in pixels [Integer]</p></dd>
 </dl>
-<p>See also #fillCircle.</p>
+<p>See also <span class='object_link'><a href="#fillCircle-instance_method" title="Fox::FXDC#fillCircle (method)">#fillCircle</a></span>.</p>
 
   </div>
 </div>
@@ -3235,10 +3224,10 @@ device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
       <pre class="lines">
 
 
-380</pre>
+377</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 380</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 377</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawEllipse'>drawEllipse</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3281,10 +3270,10 @@ device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
       <pre class="lines">
 
 
-531</pre>
+528</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 531</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 528</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawFocusRectangle'>drawFocusRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3329,10 +3318,10 @@ device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
       <pre class="lines">
 
 
-519</pre>
+516</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 519</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 516</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawHashBox'>drawHashBox</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='op'>=</span><span class='int'>1</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3373,10 +3362,10 @@ device context, stretching it to width <em>dw</em> and height <em>dh</em>.</p>
       <pre class="lines">
 
 
-598</pre>
+592</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 598</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 592</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawIcon'>drawIcon</span><span class='lparen'>(</span><span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3418,10 +3407,10 @@ This is typically used for drawing disabled labels and buttons.</p>
       <pre class="lines">
 
 
-610</pre>
+604</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 610</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 604</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawIconShaded'>drawIconShaded</span><span class='lparen'>(</span><span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3462,10 +3451,10 @@ This is typically used for drawing disabled labels and buttons.</p>
       <pre class="lines">
 
 
-621</pre>
+615</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 621</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 615</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawIconSunken'>drawIconSunken</span><span class='lparen'>(</span><span class='id identifier rubyid_icon'>icon</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3506,10 +3495,10 @@ This is typically used for drawing disabled labels and buttons.</p>
       <pre class="lines">
 
 
-576</pre>
+570</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 576</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 570</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawImage'>drawImage</span><span class='lparen'>(</span><span class='id identifier rubyid_image'>image</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3551,10 +3540,10 @@ This is typically used for drawing disabled labels and buttons.</p>
       <pre class="lines">
 
 
-647</pre>
+641</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 647</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 641</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawImageText'>drawImageText</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3598,10 +3587,10 @@ This is typically used for drawing disabled labels and buttons.</p>
       <pre class="lines">
 
 
-266</pre>
+263</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 266</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 263</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLine'>drawLine</span><span class='lparen'>(</span><span class='id identifier rubyid_x1'>x1</span><span class='comma'>,</span> <span class='id identifier rubyid_y1'>y1</span><span class='comma'>,</span> <span class='id identifier rubyid_x2'>x2</span><span class='comma'>,</span> <span class='id identifier rubyid_y2'>y2</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3642,10 +3631,10 @@ Treats all points' coordinates as relative to the origin.</p>
       <pre class="lines">
 
 
-280</pre>
+277</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 280</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 277</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLines'>drawLines</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3665,11 +3654,11 @@ Treats all points' coordinates as relative to the origin.</p>
 </h3><div class="docstring">
   <div class="discussion">
     <p>Draw mutiple, unconnected lines (i.e. line segments), where <em>segments</em> is
-an array of FXSegment instances.</p>
+an array of <span class='object_link'><a href="FXSegment.html" title="Fox::FXSegment (class)">Fox::FXSegment</a></span> instances.</p>
 <h3 id="Parameters_">Parameters:</h3>
 <dl>
 <dt><code>segments</code></dt>
-<dd><p>an array of FXSegment instances [Array]</p></dd>
+<dd><p>an array of <span class='object_link'><a href="FXSegment.html" title="Fox::FXSegment (class)">Fox::FXSegment</a></span> instances [Array]</p></dd>
 </dl>
 
   </div>
@@ -3683,10 +3672,10 @@ an array of FXSegment instances.</p>
       <pre class="lines">
 
 
-305</pre>
+302</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 305</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 302</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLineSegments'>drawLineSegments</span><span class='lparen'>(</span><span class='id identifier rubyid_segments'>segments</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3728,10 +3717,10 @@ the previous point.</p>
       <pre class="lines">
 
 
-295</pre>
+292</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 295</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 292</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawLinesRel'>drawLinesRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3771,10 +3760,10 @@ the previous point.</p>
       <pre class="lines">
 
 
-227</pre>
+224</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 227</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 224</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawPoint'>drawPoint</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3812,10 +3801,10 @@ the previous point.</p>
       <pre class="lines">
 
 
-238</pre>
+235</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 238</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 235</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawPoints'>drawPoints</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3856,10 +3845,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-252</pre>
+249</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 252</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 249</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawPointsRel'>drawPointsRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3903,10 +3892,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-319</pre>
+316</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 319</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 316</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawRectangle'>drawRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3925,11 +3914,11 @@ to the previous point.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Draw multiple rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
+    <p>Draw multiple rectangles, where <em>rectangles</em> is an array of <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span> instances.</p>
 <h3 id="Parameters_">Parameters:</h3>
 <dl>
 <dt><code>rectangles</code></dt>
-<dd><p>an array of FXRectangle instances [Array]</p></dd>
+<dd><p>an array of <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span> instances [Array]</p></dd>
 </dl>
 <p>See also <span class='object_link'><a href="#drawRectangle-instance_method" title="Fox::FXDC#drawRectangle (method)">#drawRectangle</a></span>, <span class='object_link'><a href="#fillRectangle-instance_method" title="Fox::FXDC#fillRectangle (method)">#fillRectangle</a></span> and <span class='object_link'><a href="#fillRectangles-instance_method" title="Fox::FXDC#fillRectangles (method)">#fillRectangles</a></span>.</p>
 
@@ -3944,10 +3933,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-330</pre>
+327</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 330</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 327</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawRectangles'>drawRectangles</span><span class='lparen'>(</span><span class='id identifier rubyid_rectangles'>rectangles</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -3990,10 +3979,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-342</pre>
+339</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 342</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 339</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawRoundRectangle'>drawRoundRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_ew'>ew</span><span class='comma'>,</span> <span class='id identifier rubyid_eh'>eh</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4035,10 +4024,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-634</pre>
+628</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 634</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 628</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawText'>drawText</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4086,10 +4075,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-436</pre>
+433</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 436</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 433</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillArc'>fillArc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_start'>start</span><span class='comma'>,</span> <span class='id identifier rubyid_extent'>extent</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4108,11 +4097,11 @@ to the previous point.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Draw filled arcs, where <em>arcs</em> is an array of FXArc instances.</p>
+    <p>Draw filled arcs, where <em>arcs</em> is an array of <span class='object_link'><a href="FXArc.html" title="Fox::FXArc (class)">Fox::FXArc</a></span> instances.</p>
 <h3 id="Parameters_">Parameters:</h3>
 <dl>
 <dt><code>arcs</code></dt>
-<dd><p>an array of FXArc instances [Array]</p></dd>
+<dd><p>an array of <span class='object_link'><a href="FXArc.html" title="Fox::FXArc (class)">Fox::FXArc</a></span> instances [Array]</p></dd>
 </dl>
 <p>See also <span class='object_link'><a href="#drawArc-instance_method" title="Fox::FXDC#drawArc (method)">#drawArc</a></span>, <span class='object_link'><a href="#drawArcs-instance_method" title="Fox::FXDC#drawArcs (method)">#drawArcs</a></span> and <span class='object_link'><a href="#fillArc-instance_method" title="Fox::FXDC#fillArc (method)">#fillArc</a></span>.</p>
 
@@ -4127,10 +4116,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-447</pre>
+444</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 447</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 444</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillArcs'>fillArcs</span><span class='lparen'>(</span><span class='id identifier rubyid_arcs'>arcs</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4153,10 +4142,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-419</pre>
+416</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 419</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 416</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillChord'>fillChord</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_ang1'>ang1</span><span class='comma'>,</span> <span class='id identifier rubyid_ang2'>ang2</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4179,10 +4168,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-420</pre>
+417</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 420</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 417</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillChords'>fillChords</span><span class='lparen'>(</span><span class='id identifier rubyid_chords'>chords</span><span class='comma'>,</span> <span class='id identifier rubyid_nchords'>nchords</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4211,7 +4200,7 @@ to the previous point.</p>
 <dt><code>r</code></dt>
 <dd><p>radius of the circle, in pixels [Integer]</p></dd>
 </dl>
-<p>See also #drawCircle.</p>
+<p>See also <span class='object_link'><a href="#drawCircle-instance_method" title="Fox::FXDC#drawCircle (method)">#drawCircle</a></span>.</p>
 
   </div>
 </div>
@@ -4268,10 +4257,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-479</pre>
+476</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 479</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 476</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillComplexPolygon'>fillComplexPolygon</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4308,10 +4297,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-506</pre>
+503</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 506</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 503</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillComplexPolygonRel'>fillComplexPolygonRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4348,10 +4337,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-470</pre>
+467</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 470</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 467</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillConcavePolygon'>fillConcavePolygon</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4388,10 +4377,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-497</pre>
+494</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 497</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 494</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillConcavePolygonRel'>fillConcavePolygonRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4423,10 +4412,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-452</pre>
+449</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 452</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 449</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillEllipse'>fillEllipse</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4463,10 +4452,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-461</pre>
+458</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 461</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 458</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillPolygon'>fillPolygon</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4503,10 +4492,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-488</pre>
+485</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 488</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 485</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillPolygonRel'>fillPolygonRel</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4550,10 +4539,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-394</pre>
+391</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 394</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 391</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRectangle'>fillRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4572,11 +4561,11 @@ to the previous point.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Draw filled rectangles, where <em>rectangles</em> is an array of FXRectangle instances.</p>
+    <p>Draw filled rectangles, where <em>rectangles</em> is an array of <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span> instances.</p>
 <h3 id="Parameters_">Parameters:</h3>
 <dl>
 <dt><code>rectangles</code></dt>
-<dd><p>an array of FXRectangle instances [Array]</p></dd>
+<dd><p>an array of <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span> instances [Array]</p></dd>
 </dl>
 <p>See also <span class='object_link'><a href="#drawRectangle-instance_method" title="Fox::FXDC#drawRectangle (method)">#drawRectangle</a></span>, <span class='object_link'><a href="#drawRectangles-instance_method" title="Fox::FXDC#drawRectangles (method)">#drawRectangles</a></span> and <span class='object_link'><a href="#fillRectangle-instance_method" title="Fox::FXDC#fillRectangle (method)">#fillRectangle</a></span>.</p>
 
@@ -4591,10 +4580,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-405</pre>
+402</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 405</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 402</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRectangles'>fillRectangles</span><span class='lparen'>(</span><span class='id identifier rubyid_rectangles'>rectangles</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4637,10 +4626,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-417</pre>
+414</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 417</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 414</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillRoundRectangle'>fillRoundRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_ew'>ew</span><span class='comma'>,</span> <span class='id identifier rubyid_eh'>eh</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4659,7 +4648,7 @@ to the previous point.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Returns a color value (i.e. an FXColor) for the pixel at (<em>x</em>, <em>y</em>).</p>
+    <p>Returns a color value (i.e. an <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span>) for the pixel at (<em>x</em>, <em>y</em>).</p>
 <h4 id="Parameters_">Parameters:</h4>
 <dl>
 <dt><code>x</code></dt>
@@ -4679,10 +4668,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-215</pre>
+212</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 215</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 212</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readPixel'>readPixel</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4724,10 +4713,10 @@ to the previous point.</p>
       <pre class="lines">
 
 
-704</pre>
+695</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 704</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 695</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setClipMask'>setClipMask</span><span class='lparen'>(</span><span class='id identifier rubyid_bitmap'>bitmap</span><span class='comma'>,</span> <span class='id identifier rubyid_dx'>dx</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4738,13 +4727,58 @@ to the previous point.</p>
       <div class="method_details ">
   <h3 class="signature " id="setClipRectangle-instance_method">
   
-    #<strong>setClipRectangle</strong>(rectangle)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>setClipRectangle</strong>(x, y, w, h)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>setClipRectangle</strong>(rectangle)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
 
   
 </h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>setClipRectangle</strong>(x, y, w, h)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Set clip rectangle.</p>
+<h3 id="Parameters_">Parameters:</h3>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x-coordinate of the upper left corner of the clip rectangle [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y-coordinate of the upper left corner of the clip rectangle [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>width of the clip rectangle, in pixels [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>height of the clip rectangle, in pixels [Integer]</p></dd>
+</dl>
+<p>See also <span class='object_link'><a href="#setClipMask-instance_method" title="Fox::FXDC#setClipMask (method)">#setClipMask</a></span>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>setClipRectangle</strong>(rectangle)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
   <div class="discussion">
     <p>Set clip rectangle.</p>
 <h3 id="Parameters_">Parameters:</h3>
@@ -4759,18 +4793,24 @@ to the previous point.</p>
 <div class="tags">
   
 
+</div>
+      </li>
+    
+  </ul>
+
+
 </div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
-675</pre>
+677</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 675</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 677</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_setClipRectangle'>setClipRectangle</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_setClipRectangle'>setClipRectangle</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -4811,10 +4851,10 @@ The maximum length of the dash pattern array is 32 elements.</p>
       <pre class="lines">
 
 
-661</pre>
+655</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 661</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXDC.rb', line 655</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDashes'>setDashes</span><span class='lparen'>(</span><span class='id identifier rubyid_dashOffset'>dashOffset</span><span class='comma'>,</span> <span class='id identifier rubyid_dashPattern'>dashPattern</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -4827,9 +4867,9 @@ The maximum length of the dash pattern array is 32 elements.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:21 2027 by
+  Generated on Fri Jan  1 20:49:49 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

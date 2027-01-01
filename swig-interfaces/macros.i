@@ -212,6 +212,9 @@
   virtual void fillChord(FXint x,FXint y,FXint w,FXint h,FXint ang1,FXint ang2);
   virtual void fillChords(const FXArc* chord,FXuint nchords);
 
+  /// Draw filled ellipse
+  virtual void fillEllipse(FXint x,FXint y,FXint w,FXint h);
+
   /// Draw arcs
   virtual void fillArc(FXint x,FXint y,FXint w,FXint h,FXint ang1,FXint ang2);
   virtual void fillArcs(const FXArc* arcs,FXuint narcs);

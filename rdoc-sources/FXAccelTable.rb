@@ -12,14 +12,9 @@ module Fox
     end
 
     #
-    # Remove an accelerator from the table.
-    #
-    def removeAccel(hotKey) ; end
-
-    #
     # Return +true+ if accelerator specified.
     # Here, _hotKey_ is a code representing an accelerator key as returned
-    # by the Fox.fxparseAccel method. For example,
+    # by the {Fox.fxparseAccel} method. For example,
     #
     #   if accelTable.hasAccel?(fxparseAccel("Ctrl+S"))
     #     ...
@@ -31,7 +26,7 @@ module Fox
     # Return the target object of the given accelerator, or +nil+ if
     # the accelerator is not present in this accelerator table.
     # Here, _hotKey_ is a code representing an accelerator key as returned
-    # by the Fox.fxparseAccel method. For example,
+    # by the {Fox.fxparseAccel} method. For example,
     #
     #   doc = accelTable.targetofAccel(fxparseAccel("Ctrl+S"))
     #
@@ -40,7 +35,7 @@ module Fox
     #
     # Remove mapping for specified hot key.
     # Here, _hotKey_ is a code representing an accelerator key as returned
-    # by the Fox.fxparseAccel method. For example,
+    # by the {Fox.fxparseAccel} method. For example,
     #
     #   accelTable.removeAccel(fxparseAccel("Ctrl+S"))
     #

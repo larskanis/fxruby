@@ -104,8 +104,8 @@ module Fox
   #
   # Postscript Printer Device Context
   #
-  # Each print job started by #beginPrint must be finished, either by using the block form
-  # of #beginPrint or by calling {#endPrint}.
+  # Each print job started by {#beginPrint} must be finished, either by using the block form
+  # of {#beginPrint} or by calling {#endPrint}.
   # Otherwise the output is incomplete, the printer or file is not closed and a warning is printed.
   #
   #   dc = FXDCPrint.new(app)
@@ -115,7 +115,7 @@ module Fox
   #     end
   #   end
   #
-  # #beginPrint returns +false+ if the printer or file can not be opened.
+  # {#beginPrint} returns +false+ if the printer or file can not be opened.
   # The block is not called in this case.
   # Without a block nothing may be drawn and {#endPrint} must not be called then.
   #

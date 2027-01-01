@@ -1,6 +1,6 @@
 module Fox
   #
-  # Each item in an FXTreeList is an instance of FXTreeItem.
+  # Each item in an {FXTreeList} is an instance of FXTreeItem.
   #
   # A tree item can contain zero or more child items, and those items are arranged
   # as a linked list. The {FXTreeItem#first} method returns the a reference to the
@@ -25,19 +25,19 @@ module Fox
     # Set the item text for this tree item.
     def text=(txt); end
 
-    # Return a reference to the opened-state icon (an FXIcon instance) for
+    # Return a reference to the opened-state icon (an {FXIcon} instance) for
     # this tree item, or +nil+ if none was specified.
     def openIcon; end
 
-    # Set the opened-state icon (an FXIcon instance) for this tree item,
+    # Set the opened-state icon (an {FXIcon} instance) for this tree item,
     # or +nil+ if no icon should be used.
     def setOpenIcon(oi, owned=false); end
 
-    # Return a reference to the closed-state icon (an FXIcon instance) for
+    # Return a reference to the closed-state icon (an {FXIcon} instance) for
     # this tree item, or +nil+ if none was specified.
     def closedIcon; end
 
-    # Set the closed-state icon (an FXIcon instance) for this tree item,
+    # Set the closed-state icon (an {FXIcon} instance) for this tree item,
     # or +nil+ if no icon should be used.
     def setClosedIcon(ci, owned=false); end
 
@@ -174,25 +174,25 @@ module Fox
   #
   # The following messages are sent by FXTreeList to its target:
   #
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_COMMAND+::  sent when a list item is clicked on; the message data is a reference to the item (an FXTreeItem instance).
-  # +SEL_CLICKED+::  sent when the left mouse button is single-clicked in the list; the message data is a reference to the item clicked (an FXTreeItem instance) or +nil+ if no item was clicked.
-  # +SEL_DOUBLECLICKED+:: sent when the left mouse button is double-clicked in the list; the message data is a reference to the item clicked (an FXTreeItem instance) or +nil+ if no item was clicked.
-  # +SEL_TRIPLECLICKED+:: sent when the left mouse button is triple-clicked in the list; the message data is a reference to the item clicked (an FXTreeItem instance) or +nil+ if no item was clicked.
-  # +SEL_OPENED+::  sent when an item is opened; the message data is a reference to the item (an FXTreeItem instance).
-  # +SEL_CLOSED+::  sent when an item is closed; the message data is a reference to the item (an FXTreeItem instance).
-  # +SEL_EXPANDED+::  sent when a sub-tree is expanded; the message data is a reference to the root item for the sub-tree (an FXTreeItem instance).
-  # +SEL_COLLAPSED+::  sent when a sub-tree is collapsed; the message data is a reference to the root item for the sub-tree (an FXTreeItem instance).
-  # +SEL_SELECTED+::  sent when an item is selected; the message data is a reference to the item (an FXTreeItem instance).
-  # +SEL_DESELECTED+::  sent when an item is deselected; the message data is a reference to the item (an FXTreeItem instance).
-  # +SEL_CHANGED+::  sent when the current item changes; the message data is a reference to the current item (an FXTreeItem instance).
-  # +SEL_INSERTED+::  sent after an item is added to the list; the message data is a reference to the item (an FXTreeItem instance).
-  # +SEL_DELETED+::  sent before an item is removed from the list; the message data is a reference to the item (an FXTreeItem instance).
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_COMMAND+::  sent when a list item is clicked on; the message data is a reference to the item (an {FXTreeItem} instance).
+  # +SEL_CLICKED+::  sent when the left mouse button is single-clicked in the list; the message data is a reference to the item clicked (an {FXTreeItem} instance) or +nil+ if no item was clicked.
+  # +SEL_DOUBLECLICKED+:: sent when the left mouse button is double-clicked in the list; the message data is a reference to the item clicked (an {FXTreeItem} instance) or +nil+ if no item was clicked.
+  # +SEL_TRIPLECLICKED+:: sent when the left mouse button is triple-clicked in the list; the message data is a reference to the item clicked (an {FXTreeItem} instance) or +nil+ if no item was clicked.
+  # +SEL_OPENED+::  sent when an item is opened; the message data is a reference to the item (an {FXTreeItem} instance).
+  # +SEL_CLOSED+::  sent when an item is closed; the message data is a reference to the item (an {FXTreeItem} instance).
+  # +SEL_EXPANDED+::  sent when a sub-tree is expanded; the message data is a reference to the root item for the sub-tree (an {FXTreeItem} instance).
+  # +SEL_COLLAPSED+::  sent when a sub-tree is collapsed; the message data is a reference to the root item for the sub-tree (an {FXTreeItem} instance).
+  # +SEL_SELECTED+::  sent when an item is selected; the message data is a reference to the item (an {FXTreeItem} instance).
+  # +SEL_DESELECTED+::  sent when an item is deselected; the message data is a reference to the item (an {FXTreeItem} instance).
+  # +SEL_CHANGED+::  sent when the current item changes; the message data is a reference to the current item (an {FXTreeItem} instance).
+  # +SEL_INSERTED+::  sent after an item is added to the list; the message data is a reference to the item (an {FXTreeItem} instance).
+  # +SEL_DELETED+::  sent before an item is removed from the list; the message data is a reference to the item (an {FXTreeItem} instance).
   #
   # === Tree list styles
   #
@@ -204,8 +204,9 @@ module Fox
   # +TREELIST_SHOWS_LINES+::  Lines shown
   # +TREELIST_SHOWS_BOXES+::  Boxes to expand shown
   # +TREELIST_ROOT_BOXES+::  Display root boxes also
-  # +TREELIST_NORMAL+::   same as +TREELIST_EXTENDEDLIST+
+  # +TREELIST_NORMAL+::   same as +TREELIST_EXTENDEDSELECT+
 
+  # ![FXTreeList](../images/FXTreeList.png)
   class FXTreeList < FXScrollArea
 
     # Number of items [Integer]
@@ -278,41 +279,44 @@ module Fox
     #
     def fillItems(father, strings, oi=nil, ci=nil, ptr=nil, notify=false); end
 
-    # Insert a new (possibly subclassed) _item_ under _father_ before _other_ item
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def insertItem(other, father, item, notify=false); end
+    # @overload insertItem(other, father, item, notify=false)
+    #   Insert a new (possibly subclassed) _item_ under _father_ before _other_ item
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    #
+    # @overload insertItem(other, father, text, oi=nil, ci=nil, ptr=nil, notify=false)
+    #   Insert item with given text and optional icons, and user-data pointer under _father_ before _other_ item.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    def insertItem(*args); end
 
-    # Insert item with given text and optional icons, and user-data pointer under _father_ before _other_ item.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def insertItem(other, father, text, oi=nil, ci=nil, ptr=nil, notify=false); end
+    # @overload appendItem(father, item, notify=false)
+    #   Append a new (possibly subclassed) _item_ as last child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    #
+    # @overload appendItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false)
+    #   Append item with given text and optional icons, and user-data pointer as last child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    def appendItem(*args); end
 
-    # Append a new (possibly subclassed) _item_ as last child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def appendItem(father, item, notify=false); end
-
-    # Append item with given text and optional icons, and user-data pointer as last child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def appendItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false); end
-
-    # Prepend a new (possibly subclassed) _item_ as first child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def prependItem(father, item, notify=false); end
-
-    # Prepend item with given text and optional icons, and user-data pointer as first child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def prependItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false); end
+    # @overload prependItem(father, item, notify=false)
+    #   Prepend a new (possibly subclassed) _item_ as first child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    #
+    # @overload prependItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false)
+    #   Prepend item with given text and optional icons, and user-data pointer as first child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    def prependItem(*args); end
 
     #
     # Move _item_ under _father_ before _other_ item and return a reference to
@@ -353,7 +357,7 @@ module Fox
     def getItemAt(x, y); end
 
     #
-    # Search items by _text_, beginning from item _start_ (an FXTreeItem instance).
+    # Search items by _text_, beginning from item _start_ (an {FXTreeItem} instance).
     # If the start item is +nil+, the search will start at the first, top-most
     # item in the list.
     # Flags may be +SEARCH_FORWARD+ or +SEARCH_BACKWARD+ to control the search
@@ -367,7 +371,7 @@ module Fox
 
     #
     # Search items by associated user _data_, beginning from item _start_
-    # (an FXTreeItem instance).
+    # (an {FXTreeItem} instance).
     # If the start item is +nil+ the search will start at the first, top-most item
     # in the list.
     # Flags may be +SEARCH_FORWARD+ or +SEARCH_BACKWARD+ to control the search

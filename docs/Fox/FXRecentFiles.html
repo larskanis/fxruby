@@ -357,7 +357,7 @@ The message data is a String containing the name of the file.</p></dd>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(a, gp, target = nil, selector = 0)  &#x21d2; FXRecentFiles </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXRecentFiles </a>
     
 
     
@@ -373,7 +373,7 @@ The message data is a String containing the name of the file.</p></dd>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Make new recent files group with groupname gp.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXRecentFiles.</p></div></span>
   
 </li>
 
@@ -434,7 +434,13 @@ The message data is a String containing the name of the file.</p></dd>
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(a, gp, target = nil, selector = 0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong> {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, gp, target = nil, selector = 0) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+    
   
 
   
@@ -442,12 +448,101 @@ The message data is a String containing the name of the file.</p></dd>
   
 </h3><div class="docstring">
   <div class="discussion">
+    <p>Returns a new instance of FXRecentFiles.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong> {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct a new FXRecentFiles group, using the global application instance.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theRecentFiles</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Make new recent files group with default groupname</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theRecentFiles</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, gp, target = nil, selector = 0) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
     <p>Make new recent files group with groupname gp</p>
 
   </div>
 </div>
 <div class="tags">
   
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theRecentFiles</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -455,13 +550,13 @@ The message data is a String containing the name of the file.</p></dd>
       <pre class="lines">
 
 
-56
-57</pre>
+64
+65</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRecentFiles.rb', line 56</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRecentFiles.rb', line 64</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span> <span class='comment'># :yields: theRecentFiles
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='comment'># :yields: theRecentFiles
 </span><span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -795,9 +890,9 @@ The message data is a String containing the name of the file.</p></dd>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:52 2027 by
+  Generated on Fri Jan  1 20:50:11 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

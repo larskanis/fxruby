@@ -5,6 +5,8 @@ module Fox
   # the state of the application by graying out or becoming hidden.
   # When activated, a menu command sends a +SEL_COMMAND+ to its target.
   #
+  # ![FXMenuCommand](../images/FXMenuCommand.png)
+  #
   # === Events
   #
   # The following messages are sent by FXMenuCommand to its target:

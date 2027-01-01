@@ -2,7 +2,7 @@ module Fox
   #
   # An FXPseudoKeyboard object provides a simple means to operate widgets
   # programmatically, to aid test driven design. An FXPseudoKeyboard instance
-  # can be pointed at an FXObject and will manage the sending of events to
+  # can be pointed at an {FXObject} and will manage the sending of events to
   # it.
   #
   # For example:

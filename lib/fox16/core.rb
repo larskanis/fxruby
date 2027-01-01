@@ -186,9 +186,9 @@ module Fox
   class FXHiliteStyle
     #
     # Construct a new FXHiliteStyle instance, with fields initialized from
-    # an FXText instance.
+    # an {FXText} instance.
     #
-    def FXHiliteStyle.from_text(textw)
+    def self.from_text(textw)
       hs = new
       hs.activeBackColor = textw.activeBackColor
       hs.hiliteBackColor = textw.hiliteBackColor
@@ -203,7 +203,7 @@ module Fox
   end
 
   class FXScrollArea
-    # Returns a reference to the scroll corner (an FXScrollCorner instance) for this window.
+    # Returns a reference to the scroll corner (an {FXScrollCorner} instance) for this window.
     def scrollCorner
       verticalScrollBar.next
     end
@@ -365,7 +365,7 @@ module Fox
     # Iterate over the child windows for this window.
     # Note that this only reaches the direct child windows for this window
     # and no deeper descendants. To traverse the entire widget tree,
-    # use #each_child_recursive.
+    # use {#each_child_recursive}.
     #
     def each_child # :yields: child
       child = self.first
@@ -417,7 +417,7 @@ module Fox
       reparent(self.parent, other.next)
     end
 
-    # Setting visible to +true+ calls #show, setting it to +false+ calls #hide.
+    # Setting visible to +true+ calls {#show}, setting it to +false+ calls {#hide}.
     def visible=(vis)
       if vis
         show
@@ -451,7 +451,7 @@ module Fox
 
   #
   # The drag-and-drop data used for clipboard strings (i.e. when the
-  # drag type is FXWindow.stringType) is either a null-terminated
+  # drag type is {FXWindow.stringType}) is either a null-terminated
   # string (for Microsoft Windows) or a non-null terminated string
   # (for X11). Use this method to convert string data from the
   # clipboard back into a Ruby string.
@@ -466,7 +466,7 @@ module Fox
 
   #
   # The drag-and-drop data used for clipboard strings (i.e. when the
-  # drag type is FXWindow.stringType) is either a null-terminated
+  # drag type is {FXWindow.stringType}) is either a null-terminated
   # string (for Microsoft Windows) or a non-null terminated string
   # (for X11). Use this method to convert Ruby strings into a format
   # appropriate for the current platform.
@@ -481,14 +481,14 @@ module Fox
 
   #
   # FXStreamError is the base class for exceptions which can occur when
-  # working with FXStream and its subclasses.
+  # working with {FXStream} and its subclasses.
   #
   class FXStreamError < StandardError
     #
     # This is a factory method that takes an FXStreamStatus code
     # as its input and returns the appropriate exception class.
     #
-    def FXStreamError.makeStreamError(status)
+    def self.makeStreamError(status)
       case status
       when FXStreamEnd
         FXStreamEndError
@@ -672,7 +672,7 @@ module Fox
     # +y+::	y-coordinate of the circle's center [Integer]
     # +r+::	radius of the circle, in pixels [Integer]
     #
-    # See also #fillCircle.
+    # See also {#fillCircle}.
     #
     def drawCircle(x, y, r)
       drawArc(x-r, y-r, 2*r, 2*r, 0, 360*64)
@@ -687,7 +687,7 @@ module Fox
     # +y+::	y-coordinate of the circle's center [Integer]
     # +r+::	radius of the circle, in pixels [Integer]
     #
-    # See also #drawCircle.
+    # See also {#drawCircle}.
     #
     def fillCircle(x, y, r)
       fillArc(x-r, y-r, 2*r, 2*r, 0, 360*64)

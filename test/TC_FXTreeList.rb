@@ -97,4 +97,10 @@ class TC_FXTreeList < Fox::TestCase
     assert_equal(4, count, "count didn't match expected number of items")
   end
 
+  def test_item_focus
+    item = FXTreeItem.new("item")
+    assert_false item.hasFocus?
+    item.setFocus(true)
+    assert_true item.hasFocus?
+  end
 end

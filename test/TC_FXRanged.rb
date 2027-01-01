@@ -39,4 +39,26 @@ class TC_FXRanged < Test::Unit::TestCase
   def test_shortest
     assert_equal([@range.width, @range.height, @range.depth].min, @range.shortest)
   end
+
+  def test_contains
+    assert_true @range.contains?(0.5, 0.5, 0.5)
+    assert_false @range.contains?(3.0, 0.5, 0.5)
+    assert_true @range.contains?(FXVec3d.new(0.5, 0.5, 0.5))
+    # name of previous versions
+    assert_true @range.contains(0.5, 0.5, 0.5)
+  end
+
+  def test_include
+    @range.include!(3.0, 0.5, 0.5)
+    @range.include!(FXVec3d.new(0.5, 5.0, 0.5))
+    assert_true @range.contains?(3.0, 5.0, 0.5)
+    # name of previous versions
+    @range.include(4.0, 0.5, 0.5)
+    assert_true @range.contains?(4.0, 5.0, 0.5)
+  end
+
+  def test_intersects
+    assert_true @range.intersects?(FXVec3d.new(-1.0, 0.5, 0.5), FXVec3d.new(3.0, 0.5, 0.5))
+    assert_false @range.intersects?(FXVec3d.new(-1.0, 5.0, 0.5), FXVec3d.new(3.0, 5.0, 0.5))
+  end
 end

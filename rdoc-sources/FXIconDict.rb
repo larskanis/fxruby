@@ -15,7 +15,7 @@ module Fox
   class FXIconDict < FXDict
 
     # Return the default icon search path (as a string)
-    def FXIconDict.defaultIconPath; end
+    def self.defaultIconPath; end
 
     #
     # Construct icon dictionary, and set initial search path; also
@@ -24,7 +24,7 @@ module Fox
     def initialize(app, path=FXIconDict.defaultIconPath);
     end
 
-    # Change icon source to _src_ (an FXIconSource instance).
+    # Change icon source to _src_ (an {FXIconSource} instance).
     def iconSource=(src); end
 
     # Return icon source
@@ -36,7 +36,7 @@ module Fox
     # Return current icon search path
     def iconPath; end
 
-    # Insert unique icon loaded from _filename_ into dictionary, and return a reference to the icon (an FXIcon instance).
+    # Insert unique icon loaded from _filename_ into dictionary, and return a reference to the icon (an {FXIcon} instance).
     def insert(filename); end
 
     # Remove icon from dictionary; returns a reference to the icon.

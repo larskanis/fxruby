@@ -79,13 +79,13 @@ module Fox
     #
     # Return an array with the following 3 elements: [supported, major, minor]
     #
-    def FXGLVisual.supported(app); end
+    def self.supported(app); end
 
     # Test if OpenGL is possible.
     #
     # Same as {FXGLVisual.supported}, but returns the first element (true/false) only.
     #
-    def FXGLVisual.supported?(app); end
+    def self.supported?(app); end
 
     # Return +true+ if double-buffered
     def doubleBuffered?; end

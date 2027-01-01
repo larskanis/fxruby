@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("pcx").
     #
-    def FXPCXImage.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXPCXImage.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXPCXImage instance.

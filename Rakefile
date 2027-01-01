@@ -364,6 +364,11 @@ namespace :fxruby do
 end
 
 namespace :docs do
+  desc "Update the example images of all widgets in rdoc-sources/images"
+  task :images do
+    ruby '-Ilib', 'scripts/generate_widget_images.rb'
+  end
+
   desc "Update the docs in git for github pages"
   task :update do
     rm_rf 'docs'

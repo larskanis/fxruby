@@ -112,7 +112,7 @@
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
     <p>The undo list manages a list of undoable (and redoable) commands for a FOX
-application; it works hand-in-hand with subclasses of FXCommand and is
+application; it works hand-in-hand with subclasses of <span class='object_link'><a href="FXCommand.html" title="Fox::FXCommand (class)">FXCommand</a></span> and is
 an application of the well-known <em>Command</em> pattern. Your application
 code should implement any number of command classes and then add then to an
 FXUndoList instance. For an example of how this works, see the textedit
@@ -143,10 +143,10 @@ the <code>SEL_COMMAND</code> and <code>SEL_UPDATE</code> messages for this messa
 identifier.</p>
 <p>[FXUndoList::ID_UNDO_COUNT]	Message identifier for the number of undo records. FXUndoList handles
 the <code>SEL_UPDATE</code> message for this identifier, by setting the value
-of the sender to #undoCount.</p>
+of the sender to <span class='object_link'><a href="#undoCount-instance_method" title="Fox::FXUndoList#undoCount (method)">#undoCount</a></span>.</p>
 <p>[FXUndoList::ID_REDO_COUNT]	Message identifier for the number of redo records. FXUndoList handles
 the <code>SEL_UPDATE</code> message for this identifier, by setting the value
-of the sender to #redoCount.</p>
+of the sender to <span class='object_link'><a href="#redoCount-instance_method" title="Fox::FXUndoList#redoCount (method)">#redoCount</a></span>.</p>
 
   </div>
 </div>
@@ -207,7 +207,7 @@ of the sender to #redoCount.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Add new <em>command</em> (an FXCommand instance) to the list.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Add new <em>command</em> (an <span class='object_link'><a href="FXCommand.html" title="Fox::FXCommand (class)">FXCommand</a></span> instance) to the list.</p></div></span>
   
 </li>
 
@@ -1171,7 +1171,7 @@ of the sender to #redoCount.</p>
     <p>Abort the current command sub-group being compiled. All commands
 already added to the sub-group's undo list will be discarded, without
 being undone. Enclosing command groups will be left intact.
-A matching #begin must have been called previously.</p>
+A matching <span class='object_link'><a href="#begin-instance_method" title="Fox::FXUndoList#begin (method)">#begin</a></span> must have been called previously.</p>
 
   </div>
 </div>
@@ -1218,17 +1218,17 @@ A matching #begin must have been called previously.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Add new <em>command</em> (an FXCommand instance) to the list.
+    <p>Add new <em>command</em> (an <span class='object_link'><a href="FXCommand.html" title="Fox::FXCommand (class)">Fox::FXCommand</a></span> instance) to the list.
 If <em>doit</em> is <code>true</code>, the command is also executed.</p>
 <p>The new command is merged with the previous command if <em>merge</em> is <code>true</code>,
 we're not at a marked position and the commands are mergeable (see
-FXCommand#canMerge? and FXCommand#mergeWith). Otherwise the new command
+<span class='object_link'><a href="FXCommand.html#canMerge%3F-instance_method" title="Fox::FXCommand#canMerge? (method)">Fox::FXCommand#canMerge?</a></span> and <span class='object_link'><a href="FXCommand.html#mergeWith-instance_method" title="Fox::FXCommand#mergeWith (method)">Fox::FXCommand#mergeWith</a></span>). Otherwise the new command
 is appended after the last undo command in the currently active undo
-group (see #begin).</p>
+group (see <span class='object_link'><a href="#begin-instance_method" title="Fox::FXUndoList#begin (method)">#begin</a></span>).</p>
 <p>All redo commands are deleted, since it is no longer possible to redo
 from this point.</p>
 <p>Raises a RuntimeError when called while an undo or redo operation is in
-progress. Use #busy? to check for this.</p>
+progress. Use <span class='object_link'><a href="#busy%3F-instance_method" title="Fox::FXUndoList#busy? (method)">#busy?</a></span> to check for this.</p>
 
   </div>
 </div>
@@ -1321,9 +1321,9 @@ progress. Use #busy? to check for this.</p>
   <div class="discussion">
     <p>Begin undo command sub-group. This begins a new group of commands that
 are treated as a single command. Must eventually be followed by a
-matching #end (or #abort) after recording the sub-commands. The new
-sub-group <em>command</em> (an FXCommandGroup instance) will be appended to its
-parent group's undo list when #end is called.</p>
+matching <span class='object_link'><a href="#end-instance_method" title="Fox::FXUndoList#end (method)">#end</a></span> (or <span class='object_link'><a href="#abort-instance_method" title="Fox::FXUndoList#abort (method)">#abort</a></span>) after recording the sub-commands. The new
+sub-group <em>command</em> (an <span class='object_link'><a href="FXCommandGroup.html" title="Fox::FXCommandGroup (class)">Fox::FXCommandGroup</a></span> instance) will be appended to its
+parent group's undo list when <span class='object_link'><a href="#end-instance_method" title="Fox::FXUndoList#end (method)">#end</a></span> is called.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_undoList'>undoList</span><span class='period'>.</span><span class='id identifier rubyid_begin'>begin</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="FXCommandGroup.html" title="Fox::FXCommandGroup (class)">FXCommandGroup</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="FXCommandGroup.html#initialize-instance_method" title="Fox::FXCommandGroup#initialize (method)">new</a></span></span><span class='rparen'>)</span>
 <span class='id identifier rubyid_undoList'>undoList</span><span class='period'>.</span><span class='id identifier rubyid_add'>add</span><span class='lparen'>(</span><span class='id identifier rubyid_command1'>command1</span><span class='rparen'>)</span>
 <span class='id identifier rubyid_undoList'>undoList</span><span class='period'>.</span><span class='id identifier rubyid_add'>add</span><span class='lparen'>(</span><span class='id identifier rubyid_command2'>command2</span><span class='rparen'>)</span>
@@ -1733,7 +1733,7 @@ All undo and redo information as well as open command groups are dropped.</p>
     <p>End undo command sub-group. If the sub-group is still empty, it will be
 dropped; otherwise, the sub-group will be added as a new command into the
 parent group.
-A matching #begin must have been called previously.</p>
+A matching <span class='object_link'><a href="#begin-instance_method" title="Fox::FXUndoList#begin (method)">#begin</a></span> must have been called previously.</p>
 
   </div>
 </div>
@@ -1823,7 +1823,7 @@ A matching #begin must have been called previously.</p>
   <div class="discussion">
     <p>Return <code>true</code> if the current state was marked, i.e. if the application
 has returned to the previously marked state. This is never the case
-between #begin and #end.</p>
+between <span class='object_link'><a href="#begin-instance_method" title="Fox::FXUndoList#begin (method)">#begin</a></span> and <span class='object_link'><a href="#end-instance_method" title="Fox::FXUndoList#end (method)">#end</a></span>.</p>
 
   </div>
 </div>
@@ -2400,7 +2400,7 @@ between #begin and #end.</p>
 </h3><div class="docstring">
   <div class="discussion">
     <p>Redo next command. This will move the command back to the undo list.</p>
-<p>Raises a RuntimeError when called between #begin and #end.</p>
+<p>Raises a RuntimeError when called between <span class='object_link'><a href="#begin-instance_method" title="Fox::FXUndoList#begin (method)">#begin</a></span> and <span class='object_link'><a href="#end-instance_method" title="Fox::FXUndoList#end (method)">#end</a></span>.</p>
 
   </div>
 </div>
@@ -2778,7 +2778,7 @@ If no redo command is available, returns <code>nil</code>.</p>
 </h3><div class="docstring">
   <div class="discussion">
     <p>Undo last command. This will move the command to the redo list.</p>
-<p>Raises a RuntimeError when called between #begin and #end.</p>
+<p>Raises a RuntimeError when called between <span class='object_link'><a href="#begin-instance_method" title="Fox::FXUndoList#begin (method)">#begin</a></span> and <span class='object_link'><a href="#end-instance_method" title="Fox::FXUndoList#end (method)">#end</a></span>.</p>
 
   </div>
 </div>
@@ -2998,9 +2998,9 @@ If no undo command is available, returns <code>nil</code>.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Jan  1 17:49:58 2027 by
+  Generated on Fri Jan  1 20:50:15 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.49 (ruby-4.1.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

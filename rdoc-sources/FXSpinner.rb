@@ -2,12 +2,14 @@ module Fox
   #
   # Spinner control
   #
+  # ![FXSpinner](../images/FXSpinner.png)
+  #
   # === Events
   #
   # The following messages are sent by FXSpinner to its target:
   #
-  # +SEL_KEYPRESS+:: sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+:: sent when a key goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+:: sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+:: sent when a key goes up; the message data is an {FXEvent} instance.
   # +SEL_COMMAND+::
   #   sent whenever the spinner's value changes; the message data is an integer
   #   indicating the new spinner value.

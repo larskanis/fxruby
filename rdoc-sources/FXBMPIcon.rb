@@ -11,12 +11,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("bmp").
     #
-    def FXBMPIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXBMPIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXBMPIcon instance.
@@ -53,15 +53,14 @@ module Fox
   # ==== Parameters:
   #
   # +store+:: stream to which to write the image data {FXStream}
-  # +data+:: the image pixel data [String]
-  # +transp+:: transparency color {FXColor}
+  # +data+:: the image pixel data, an array of {FXColor} values [Array]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   #
-  def Fox.fxsaveBMP(store, data, transp, width, height); end
+  def Fox.fxsaveBMP(store, data, width, height); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a BMP image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a BMP image.
   #
   def Fox.fxcheckBMP(store); end
 end

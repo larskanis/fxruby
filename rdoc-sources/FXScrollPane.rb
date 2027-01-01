@@ -4,6 +4,8 @@ module Fox
   # It is useful when menus are populated programmatically and it is not
   # known in advance how many entries will be added.
   #
+  # ![FXScrollPane](../images/FXScrollPane.png)
+  #
   class FXScrollPane < FXMenuPane
 
     # Index of top-most menu item [Integer]

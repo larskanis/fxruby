@@ -4,6 +4,8 @@ module Fox
   # keep a user informed of the progress of a lengthy operation
   # in a program and that the program is in fact still working.
   #
+  # ![FXProgressDialog](../images/FXProgressDialog.png)
+  #
   # === Options
   #
   # +PROGRESSDIALOG_NOCANCEL+::  Default is no cancel button

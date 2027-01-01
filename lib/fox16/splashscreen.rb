@@ -8,6 +8,8 @@ module Fox
   #
   # The FXSplashScreen window...
   #
+  # ![FXSplashScreen](../images/FXSplashScreen.png)
+  #
   class FXSplashScreen < FXDialogBox
 
     #
@@ -15,7 +17,7 @@ module Fox
     #
     # ==== Parameters:
     #
-    # +owner+::	Owner window for this dialog box [FXWindow]
+    # +owner+::	Owner window for this dialog box {FXWindow}
     # +title+::	Title string for this dialog box [String]
     # +text+::	   Message text for this dialog box [String]
     # +action+::	The action

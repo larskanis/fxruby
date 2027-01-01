@@ -5,6 +5,8 @@ module Fox
   # used as the shape of the window if +SPLASH_SHAPED+ is passed;
   # with the +SPLASH_SIMPLE+ option the window will be simply rectangular.
   #
+  # ![FXSplashWindow](../images/FXSplashWindow.png)
+  #
   # === Splash window options
   #
   # +SPLASH_SIMPLE+::  Simple rectangular splash window
