@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("xbm").
     #
-    def FXXBMIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXXBMIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXXBMIcon instance.
@@ -31,7 +31,7 @@ module Fox
   end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains an XBM image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains an XBM image.
   #
   def Fox.fxcheckXBM(store); end
 end

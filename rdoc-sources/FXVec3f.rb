@@ -5,15 +5,12 @@ module Fox
     attr_accessor :y
     attr_accessor :z
 
+    # @overload initialize()
+    #   Return an FXVec3f instance with _x_, _y_ and _z_ initialized to zeroes.
     #
-    # Return an FXVec3f instance with _x_, _y_ and _z_ initialized to zeroes.
-    #
-    def initialize; end
-
-    #
-    # Return an FXVec3f instance initialized with specified component values.
-    #
-    def initialize(xx, yy, zz=1.0); end
+    # @overload initialize(xx, yy, zz=1.0)
+    #   Return an FXVec3f instance initialized with specified component values.
+    def initialize(*args); end
 
     #
     # Returns the element at _index_, where _index_ is 0, 1 or 2.
@@ -103,16 +100,13 @@ module Fox
     #
     def hi(other); end
 
+    # @overload normal(a, b, c)
+    #   Compute normal vector from points _a_, _b_ and _c_ (each of which is
+    #   an FXVec3f instance).
     #
-    # Compute normal vector from points _a_, _b_ and _c_ (each of which is
-    # an FXVec3f instance).
-    #
-    def FXVec3f.normal(a, b, c); end
-
-    #
-    # Compute approximate normal from four points _a_, _b_, _c_ and _d_.
-    #
-    def FXVec3f.normal(a, b, c, d); end
+    # @overload normal(a, b, c, d)
+    #   Compute approximate normal from four points _a_, _b_, _c_ and _d_.
+    def self.normal(*args); end
   end
 end
 

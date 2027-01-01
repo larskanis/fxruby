@@ -7,15 +7,15 @@ module Fox
     #
     # Return the suggested file extension for this image type ("jpg").
     #
-    def FXJPGIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXJPGIcon.mimeType; end
+    def self.mimeType; end
 
     # Return +true+ if JPEG image file format is supported.
-    def FXJPGIcon.supported? ; end
+    def self.supported? ; end
 
     # Image quality setting [Integer]
     attr_accessor :quality
@@ -55,16 +55,15 @@ module Fox
   # ==== Parameters:
   #
   # +store+:: stream to which to write the image data {FXStream}
-  # +data+:: the image pixel data [String]
-  # +transp+:: transparency color {FXColor}
+  # +data+:: the image pixel data, an array of {FXColor} values [Array]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   # +quality+:: image quality [Integer]
   #
-  def Fox.fxsaveJPG(store, data, transp, width, height, quality); end
+  def Fox.fxsaveJPG(store, data, width, height, quality); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a JPEG image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a JPEG image.
   #
   def Fox.fxcheckJPG(store); end
 end

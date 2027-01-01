@@ -93,23 +93,23 @@ module Fox
   #
   # The following messages are sent by FXGLViewer to its message target:
   #
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_MOTION+::  sent when the mouse pointer is moved; the message data is an FXEvent instance.
-  # +SEL_MOUSEWHEEL+::  sent when the mouse wheel is spun; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_MOTION+::  sent when the mouse pointer is moved; the message data is an {FXEvent} instance.
+  # +SEL_MOUSEWHEEL+::  sent when the mouse wheel is spun; the message data is an {FXEvent} instance.
   # +SEL_CLICKED+::  sent when the mouse is single-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly +nil+)
   # +SEL_DOUBLECLICKED+:: sent when the mouse is double-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly +nil+)
   # +SEL_TRIPLECLICKED+:: sent when the mouse is triple-clicked somewhere in the widget; the message data is a reference to the clicked object (possibly +nil+)
-  # +SEL_PICKED+::  sent when an object is picked; the message data is an FXEvent instance.
+  # +SEL_PICKED+::  sent when an object is picked; the message data is an {FXEvent} instance.
   # +SEL_SELECTED+::  sent when object(s) are selected in the viewer; the message data is an array of references to the selected objects.
   # +SEL_DESELECTED+::  sent when object(s) are deselected in the viewer; the message data is an array of references to the deselected objects.
-  # +SEL_LASSOED+::  sent when a lasso-selection has been completed; the message data is an FXEvent instance.
+  # +SEL_LASSOED+::  sent when a lasso-selection has been completed; the message data is an {FXEvent} instance.
   # +SEL_INSERTED+::  sent when the viewer receives a +SEL_INSERTED+ message.
   # +SEL_DELETED+::  sent when the viewer receives a +SEL_COMMAND+ message with the +ID_DELETE_SEL+ identifier; the message data is an array of references to the selected object(s).
   # +SEL_DRAGGED+::  sent when the selected object is dragged around in the viewer; the message data is a reference to the selected object.
@@ -243,22 +243,20 @@ module Fox
     # Light source settings {FXLight}
     attr_accessor :light
 
-    # Returns the FXDragType for FXGLObject
-    def FXGLViewer.objectType; end
+    # Returns the FXDragType for {FXGLObject}
+    def self.objectType; end
 
     # Returns the drag type name
-    def FXGLViewer.objectTypeName; end
+    def self.objectTypeName; end
 
+    # @overload initialize(p, vis, target=nil, selector=0, opts=0, x=0, y=0, width=0, height=0)
+    #   Construct GL viewer widget
+    #   @yield [theGLViewer]
     #
-    # Construct GL viewer widget
-    #
-    def initialize(p, vis, target=nil, selector=0, opts=0, x=0, y=0, width=0, height=0) # :yields: theGLViewer
-    end
-
-    #
-    # Construct GL viewer widget sharing display list with another GL viewer
-    #
-    def initialize(p, vis, sharegroup, target=nil, selector=0, opts=0, x=0, y=0, width=0, height=0) # :yields: theGLViewer
+    # @overload initialize(p, vis, sharegroup, target=nil, selector=0, opts=0, x=0, y=0, width=0, height=0)
+    #   Construct GL viewer widget sharing display list with another GL viewer
+    #   @yield [theGLViewer]
+    def initialize(*args) # :yields: theGLViewer
     end
 
     # Return an array of all objects in the given rectangle
@@ -300,9 +298,6 @@ module Fox
     # Return boresight vector (an array of two arrays)
     def getBoreVector(sx, sy); end
 
-    # Returns +true+ if the viewer is locked
-    def locked?; end
-
     # Read the pixels off the screen as R,G,B tuples.
     def readPixels(x, y, w, h); end
 
@@ -318,7 +313,7 @@ module Fox
     def doesTurbo?; end
 
     # Returns +true+ if turbo mode is enabled
-    def turboMode?; end
+    def turboMode; end
 
     #
     # Change top, bottom or both background colors.

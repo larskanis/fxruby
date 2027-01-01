@@ -12,7 +12,7 @@ module Fox
 
     #
     # Create an icon with an initial pixel buffer _pix_, a transparent color _clr_,
-    # and _opts_ as in FXImage.  The transparent color is used to determine which
+    # and _opts_ as in {FXImage}.  The transparent color is used to determine which
     # pixel values are transparent, i.e. need to be masked out in the absence of
     # a true alpha channel.
     # If the flag +IMAGE_OPAQUE+ is passed, the shape and etch bitmaps are generated

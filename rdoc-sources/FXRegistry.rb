@@ -18,7 +18,7 @@ module Fox
   # in the system-group only get written during installation and configuration
   # of the application.
   # The registry is read when FXApp::init() is called, and written back to the
-  # system when FXApp::exit() is called.
+  # system when {FXApp#exit} is called.
   #
   class FXRegistry < FXSettings
 

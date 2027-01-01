@@ -82,56 +82,41 @@ module Fox
     #
     def fillItems(father, strings, oi=nil, ci=nil, ptr=nil); end
 
-    # Insert a new (possibly subclassed) _item_ under _father_ before _other_ item.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def insertItem(other, father, item, notify=false); end
+    # @overload insertItem(other, father, item)
+    #   Insert a new (possibly subclassed) _item_ under _father_ before _other_ item.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #
+    # @overload insertItem(other, father, text, openIcon=nil, closedIcon=nil, data=nil)
+    #   Insert item with given text and optional icons, and user-data pointer under _father_ before _other_ item.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    def insertItem(*args); end
 
-    # Insert item with given text and optional icons, and user-data pointer under _father_ before _other_ item.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def insertItem(other, father, text, openIcon=nil, closedIcon=nil, data=nil, notify=false); end
+    # @overload appendItem(father, item)
+    #   Append a new (possibly subclassed) _item_ as last child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #
+    # @overload appendItem(father, text, openIcon=nil, closedIcon=nil, data=nil)
+    #   Append item with given text and optional icons, and user-data pointer as last child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    def appendItem(*args); end
 
-    # Append a new (possibly subclassed) _item_ as last child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def appendItem(father, item, notify=false); end
-
-    # Append item with given text and optional icons, and user-data pointer as last child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def appendItem(father, text, openIcon=nil, closedIcon=nil, data=nil, notify=false); end
-
-    # Prepend a new (possibly subclassed) _item_ as first child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def prependItem(father, item, notify=false); end
-
-    # Prepend item with given text and optional icons, and user-data pointer as first child of _father_.
-    # Returns a reference to the newly added item (an FXTreeItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def prependItem(father, text, openIcon=nil, closedIcon=nil, data=nil, notify=false); end
+    # @overload prependItem(father, item)
+    #   Prepend a new (possibly subclassed) _item_ as first child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    #
+    # @overload prependItem(father, text, openIcon=nil, closedIcon=nil, data=nil)
+    #   Prepend item with given text and optional icons, and user-data pointer as first child of _father_.
+    #   Returns a reference to the newly added item (an {FXTreeItem} instance).
+    def prependItem(*args); end
 
     # Remove item.
-    # If _notify_ is +true+, a +SEL_DELETED+ message is sent to the list's message
-    # target before the item is removed.
-    def removeItem(item, notify=false); end
+    def removeItem(item); end
 
     # Remove items in range [_fromItem_, _toItem_] inclusively.
-    # If _notify_ is +true+, a +SEL_DELETED+ message is sent to the list's message
-    # target before each item is removed.
-    def removeItems(fromItem, toItem, notify=false); end
+    def removeItems(fromItem, toItem); end
 
     # Remove all items from the list.
-    # If _notify_ is +true+, a +SEL_DELETED+ message is sent to the list's message
-    # target before each item is removed.
-    def clearItems(notify=false); end
+    def clearItems(); end
 
     #
     # Move _item_ under _father_ before _other_ item and return a reference to
@@ -194,14 +179,16 @@ module Fox
     # Return item's text
     def getItemText(item); end
 
-    # Change item's open icon
-    def setItemOpenIcon(item, openIcon); end
+    # Change item's open icon.
+    # If _owned_ is +true+, the item takes ownership of the icon.
+    def setItemOpenIcon(item, openIcon, owned=false); end
 
     # Return item's open icon
     def getItemOpenIcon(item); end
 
-    # Change item's closed icon
-    def setItemClosedIcon(item, closedIcon); end
+    # Change item's closed icon.
+    # If _owned_ is +true+, the item takes ownership of the icon.
+    def setItemClosedIcon(item, closedIcon, owned=false); end
 
     # Return item's closed icon
     def getItemClosedIcon(item); end

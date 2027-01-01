@@ -8,26 +8,26 @@ module Fox
   # Return the message identifier for a selector
   def Fox.FXSELID(sel); end
 
-  # Construct an FXColor value from its red, green and blue components
+  # Construct an {FXColor} value from its red, green and blue components
   def Fox.FXRGB(r, g, b); end
 
-  # Construct an FXColor value from its red, green, blue and alpha (transparency) components
+  # Construct an {FXColor} value from its red, green, blue and alpha (transparency) components
   def Fox.FXRGBA(r, g, b, a); end
 
-  # Return the red value from an FXColor value
+  # Return the red value from an {FXColor} value
   def Fox.FXREDVAL(color); end
 
-  # Return the red value from an FXColor value
+  # Return the red value from an {FXColor} value
   def Fox.FXGREENVAL(color); end
 
-  # Return the red value from an FXColor value
+  # Return the red value from an {FXColor} value
   def Fox.FXBLUEVAL(color); end
 
-  # Return the red value from an FXColor value
+  # Return the red value from an {FXColor} value
   def Fox.FXALPHAVAL(color); end
 
   #
-  # Return the specified component value for this FXColor value,
+  # Return the specified component value for this {FXColor} value,
   # where _component_ is either 0, 1, 2 or 3.
   #
   def Fox.FXRGBACOMPVAL(color, component); end
@@ -45,8 +45,8 @@ module Fox
   #
   # Return a hot key value that represents the hot key described in
   # the string _str_. This method is less flexible than the similar
-  # Fox.fxparseAccel, and is mainly used internally for parsing the
-  # labels for FXButton and FXMenuCommand widgets. For example, this:
+  # {Fox.fxparseAccel}, and is mainly used internally for parsing the
+  # labels for {FXButton} and {FXMenuCommand} widgets. For example, this:
   #
   #   fxparseHotKey("&File")
   #
@@ -57,7 +57,7 @@ module Fox
   def Fox.fxparseHotKey(s); end
 
   # Locate hot key underline offset from begin of string
-  def Fox.fxfindhotkeyoffset(s); end
+  def Fox.findHotKey(s); end
 
   # Get highlight color
   def Fox.makeHiliteColor(clr); end

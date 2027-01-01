@@ -66,4 +66,20 @@ class TC_FXFont < Test::Unit::TestCase
     assert_raises(ArgumentError) { @app.normalFont.hasChar? "" }
     assert_raises(ArgumentError) { @app.normalFont.hasChar? "ab" }
   end
+
+  def test_angle
+    font = FXFont.new(@app, "helvetica", 10)
+    font.angle = 90*64
+    assert_equal 90*64, font.angle
+  end
+
+  def test_font
+    font = FXFont.new(@app, "helvetica", 10)
+    font.font = "courier,120"
+    assert_match(/courier/, font.font)
+  end
+
+  def test_fontMono
+    assert_boolean @app.normalFont.fontMono?
+  end
 end

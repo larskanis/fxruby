@@ -171,14 +171,14 @@ module Fox
     # If the parentheses are not found then returns the entire
     # input pattern.
     #
-    def FXFileSelector.patternFromText(pattern) ; end
+    def self.patternFromText(pattern) ; end
 
     #
     # Given a pattern of the form "*.gif,*.GIF", return
     # the first extension of the pattern, i.e. "gif" in this
     # example. Returns empty string if it doesn't work out.
     #
-    def FXFileSelector.extensionFromPattern(pattern) ; end
+    def self.extensionFromPattern(pattern) ; end
   end
 end
 

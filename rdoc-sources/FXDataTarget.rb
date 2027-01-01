@@ -1,6 +1,6 @@
 module Fox
   #
-  # A data target allows a valuator widget such as an FXSlider or FXTextField
+  # A data target allows a valuator widget such as an {FXSlider} or {FXTextField}
   # to be directly connected with a variable in the program.
   # Whenever the valuator control changes, the variable connected through
   # the data target is automatically updated; conversely, whenever the program
@@ -10,8 +10,8 @@ module Fox
   #     data = FXDataTarget.new("Some Text")
   #     textfield = FXTextField.new(p, 12, data, FXDataTarget::ID_VALUE)
   #
-  # Data targets also allow connecting other kinds of widgets (like FXRadioButton and
-  # FXMenuCommand) to a variable. In this case, the new value of the connected variable
+  # Data targets also allow connecting other kinds of widgets (like {FXRadioButton} and
+  # {FXMenuCommand}) to a variable. In this case, the new value of the connected variable
   # is computed by subtracting <code>FXDataTarget::ID_OPTION</code> from the message
   # identifier. For example, to tie a group of radio buttons to a single data target's
   # value (so that the buttons are mutually exclusive), use code like this:

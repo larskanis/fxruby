@@ -87,6 +87,15 @@ struct FXGradient {
 */
 class FXGradientBar : public FXFrame {
 public:
+  enum {
+    GRIP_NONE,
+    GRIP_LOWER,
+    GRIP_SEG_LOWER,
+    GRIP_MIDDLE,
+    GRIP_SEG_UPPER,
+    GRIP_UPPER
+    };
+public:
   long onPaint(FXObject*,FXSelector,void* PTR_EVENT);
   long onLeftBtnPress(FXObject*,FXSelector,void* PTR_EVENT);
   long onLeftBtnRelease(FXObject*,FXSelector,void* PTR_EVENT);
@@ -156,10 +165,42 @@ public:
    * Replace the current gradient segments.
    * The gradient bar makes a copy of the input segments array.
    */
-  void setGradients(const FXGradient *segments,FXint nsegments); // FIXME
+  %extend {
+    void setGradients(VALUE segments){
+      Check_Type(segments,T_ARRAY);
+      long n=RARRAY_LEN(segments);
+      if(n<1) rb_raise(rb_eArgError,"at least one gradient segment is required");
+      // Convert all elements before allocating memory, since this can raise an exception
+      for(long i=0; i<n; i++){
+        void *ptr=NULL;
+        if(!SWIG_IsOK(SWIG_ConvertPtr(rb_ary_entry(segments,i),&ptr,SWIGTYPE_p_FXGradient,0)) || !ptr)
+          rb_raise(rb_eTypeError,"gradient segments must be FXGradient instances");
+        }
+      FXGradient *grads=NULL;
+      if(!FXMALLOC(&grads,FXGradient,n)) rb_raise(rb_eNoMemError,"out of memory");
+      for(long i=0; i<n; i++){
+        void *ptr=NULL;
+        SWIG_ConvertPtr(rb_ary_entry(segments,i),&ptr,SWIGTYPE_p_FXGradient,0);
+        grads[i]=*reinterpret_cast<FXGradient*>(ptr);
+        }
+      self->setGradients(grads,static_cast<FXint>(n));
+      FXFREE(&grads);
+      }
+  }
 
   /// Return the gradient segments
-  void getGradients(FXGradient*& segments,FXint& nsegments) const; // FIXME
+  %extend {
+    VALUE getGradients() const {
+      FXGradient *grads=NULL;
+      FXint n=0;
+      self->getGradients(grads,n);
+      VALUE ary=rb_ary_new();
+      for(FXint i=0; i<n; i++)
+        rb_ary_push(ary,SWIG_NewPointerObj(new FXGradient(grads[i]),SWIGTYPE_p_FXGradient,SWIG_POINTER_OWN));
+      FXFREE(&grads);
+      return ary;
+      }
+  }
 
   /// Change current segment
   void setCurrentSegment(FXint SEG,FXbool notify=FALSE);

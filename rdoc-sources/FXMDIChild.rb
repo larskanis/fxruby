@@ -26,12 +26,12 @@ module Fox
   #
   # The following messages are sent by FXMDIChild to its target:
   #
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_SELECTED+::
   #   sent when the window is selected; the message data is a reference to the MDI client's previous active
   #   child window, or +nil+ if there was no active child window.
@@ -141,7 +141,7 @@ module Fox
     def minimized? ; end
 
     # Set tracking instead of just outline
-    def setTracking(tracking); end
+    def setTracking(tracking=true); end
 
     alias tracking= setTracking
 
@@ -149,7 +149,7 @@ module Fox
     def getTracking(); end
 
     alias isTracking? getTracking
-    alias tracking    getTracking
+    alias tracking?   getTracking
 
   end
 end

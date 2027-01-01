@@ -26,7 +26,7 @@ module Fox
     def unparseFile(filename) ; end
 
     #
-    # Obtain the string dictionary (an FXStringDict instance) for the requested section number.
+    # Obtain the string dictionary (an {FXStringDict} instance) for the requested section number.
     #
     # ==== Parameters:
     #
@@ -36,7 +36,7 @@ module Fox
 
     #
     # Find a section given its name.
-    # Returns the section (an FXStringDict instance) if found,
+    # Returns the section (an {FXStringDict} instance) if found,
     # otherwise returns nil.
     #
     # ==== Parameters:

@@ -116,4 +116,18 @@ class TC_FXDCWindow < Fox::TestCase
     EOT
     assert_no_match(/warning: FXDCWindow/, out)
   end
+
+  def test_fillEllipse
+    img = FXImage.new(app, nil, IMAGE_KEEP|IMAGE_OWNED, 20, 20)
+    img.create
+    FXDCWindow.new(img) do |dc|
+      dc.foreground = FXRGB(0, 0, 0)
+      dc.fillRectangle(0, 0, 20, 20)
+      dc.foreground = FXRGB(255, 255, 255)
+      dc.fillEllipse(0, 0, 20, 20)
+    end
+    img.restore
+    assert_equal FXRGB(255, 255, 255), img.getPixel(10, 10)
+    assert_equal FXRGB(0, 0, 0), img.getPixel(0, 0)
+  end
 end

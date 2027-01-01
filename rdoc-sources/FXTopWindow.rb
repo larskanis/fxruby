@@ -156,7 +156,7 @@ module Fox
     # will receive a +SEL_CLOSE+ message to determine if it is OK to close the window.
     # If the target ignores the +SEL_CLOSE+ message or returns 0, the window will
     # be closed, and subsequently deleted. When the last main window has been
-    # closed, the application will receive an +ID_QUIT+ message and will be closed.
+    # closed, the application will receive an FXApp::ID_QUIT message and will be closed.
     #
     def close(notify=false); end
   end

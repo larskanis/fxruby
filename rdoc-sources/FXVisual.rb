@@ -1,6 +1,6 @@
 module Fox
   #
-  # An FXVisual instance describes the pixel format for a drawable (i.e. an FXDrawable instance).
+  # An FXVisual instance describes the pixel format for a drawable (i.e. an {FXDrawable} instance).
   #
   # === Construction options for FXVisual
   #
@@ -14,7 +14,7 @@ module Fox
   # +VISUAL_DOUBLEBUFFER+:: Double-buffered {FXGLVisual}
   # +VISUAL_STEREO+::  Stereo {FXGLVisual}
   # +VISUAL_NOACCEL+::  No hardware acceleration [for broken h/w]
-  # +VISUAL_SWAP_COPY+:: Buffer swap by copying (for FXGLVisual)
+  # +VISUAL_SWAP_COPY+:: Buffer swap by copying (for {FXGLVisual})
   #
   # === Visual type
   #

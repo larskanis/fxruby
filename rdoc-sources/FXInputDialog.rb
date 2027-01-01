@@ -40,41 +40,32 @@ module Fox
     #
     def getLimits(); end
 
+    # @overload getString(initial, owner, caption, label, ic=nil)
+    #   Prompt the user for a string, with the text field initialized
+    #   to the specified _initial_ value. Return the input value if the
+    #   user clicks *OK*, else return +nil+.
     #
-    # Prompt the user for a string, with the text field initialized
-    # to the specified _initial_ value. Return the input value if the
-    # user clicks *OK*, else return +nil+.
-    #
-    def FXInputDialog.getString(initial, owner, caption, label, ic=nil); end
+    # @overload getString(initial, app, caption, label, ic=nil)
+    #   Prompt for a string, in a free-floating window..
+    def self.getString(*args); end
 
+    # @overload getInteger(initial, owner, caption, label, ic=nil, lo=-2147483647, hi=2147483647)
+    #   Prompt the user for an integer number, starting from the specified _initial_ value.
+    #   Return the input value if the user clicks *OK*, else return +nil+.
+    #   The input is constrained between _lo_ and _hi_.
     #
-    # Prompt for a string, in a free-floating window..
-    #
-    def FXInputDialog.getString(initial, app, caption, label, ic=nil); end
+    # @overload getInteger(initial, app, caption, label, ic=nil, lo=-2147483647, hi=2147483647)
+    #   Prompt for an integer, in a free-floating window..
+    def self.getInteger(*args); end
 
+    # @overload getReal(initial, owner, caption, label, ic=nil, lo=-1.797693134862315e+308, hi=1.797693134862315e+308)
+    #   Prompt the user for a real number, starting from the specified _initial_ value.
+    #   Return the input value if the user clicks *OK*, else return +nil+.
+    #   The input is constrained between _lo_ and _hi_.
     #
-    # Prompt the user for an integer number, starting from the specified _initial_ value.
-    # Return the input value if the user clicks *OK*, else return +nil+.
-    # The input is constrained between _lo_ and _hi_.
-    #
-    def FXInputDialog.getInteger(initial, owner, caption, label, ic=nil, lo=-2147483647, hi=2147483647); end
-
-    #
-    # Prompt for an integer, in a free-floating window..
-    #
-    def FXInputDialog.getInteger(initial, app, caption, label, ic=nil, lo=-2147483647, hi=2147483647); end
-
-    #
-    # Prompt the user for a real number, starting from the specified _initial_ value.
-    # Return the input value if the user clicks *OK*, else return +nil+.
-    # The input is constrained between _lo_ and _hi_.
-    #
-    def FXInputDialog.getReal(initial, owner, caption, label, ic=nil, lo=-1.797693134862315e+308, hi=1.797693134862315e+308); end
-
-    #
-    # Prompt for a real number, in a free-floating window..
-    #
-    def FXInputDialog.getReal(initial, owner, caption, label, ic=nil, lo=-1.797693134862315e+308, hi=1.797693134862315e+308); end
+    # @overload getReal(initial, app, caption, label, ic=nil, lo=-1.797693134862315e+308, hi=1.797693134862315e+308)
+    #   Prompt for a real number, in a free-floating window..
+    def self.getReal(*args); end
   end
 end
 

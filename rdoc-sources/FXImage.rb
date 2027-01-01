@@ -2,7 +2,7 @@ module Fox
   #
   # An Image is a rectangular array of pixels.  It supports two representations
   # of these pixels: a client-side pixel buffer which is stored as an array of
-  # FXColor, and a server-side pixmap which is stored in an organization directly
+  # {FXColor}, and a server-side pixmap which is stored in an organization directly
   # compatible with the screen, for fast drawing onto the device.
   # The server-side representation is not directly accessible from the current
   # process as it lives in the process of the X Server or GDI.
@@ -69,7 +69,7 @@ module Fox
     # ==== Parameters:
     #
     # +a+::  an application instance {FXApp}
-    # +pixels+:: pixels [Array of FXColor values or string of raw [RGBA] values]
+    # +pixels+:: pixels [Array of {FXColor} values or string of raw [RGBA] values]
     # +opts+::  image options [Integer]
     # +width+::  image width [Integer]
     # +height+::  image height [Integer]
@@ -90,7 +90,7 @@ module Fox
     #
     # ==== Parameters:
     #
-    # +pixels+::  pixels [Array of FXColor values or string of raw [RGBA] values]
+    # +pixels+::  pixels [Array of {FXColor} values or string of raw [RGBA] values]
     # +opts+::    image options [Integer]
     # +width+::   image width [Integer]
     # +height+::    image height [Integer]
@@ -303,7 +303,7 @@ module Fox
     # without an alpha channel (and thus only the red, green and blue
     # channels) the total number of bytes written to the stream will be
     # 1024*768*3*8. The behavior of {#savePixels} is different for subclasses
-    # such as FXPNGImage, where {#savePixels} will instead save the image
+    # such as {FXPNGImage}, where {#savePixels} will instead save the image
     # data in a specific image file format (i.e. the PNG file format).
     #
     # ==== Parameters:
@@ -321,7 +321,7 @@ module Fox
     # you have a 1024x768 image without an alpha channel (and thus only the
     # red, green and blue channels), {#loadPixels} will attempt to read a total
     # of 1024*768*3*8 bytes from the stream. The behavior of {#loadPixels} is
-    # different for subclasses such as FXPNGImage, where {#loadPixels} will instead
+    # different for subclasses such as {FXPNGImage}, where {#loadPixels} will instead
     # expects to read the image data in a specific image file format (i.e. the
     # PNG file format).
     #

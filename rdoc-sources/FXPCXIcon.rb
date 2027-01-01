@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("pcx").
     #
-    def FXPCXIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXPCXIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXPCXIcon instance.
@@ -48,15 +48,14 @@ module Fox
   # ==== Parameters:
   #
   # +store+:: stream to which to write the image data {FXStream}
-  # +data+:: the image pixel data [String]
-  # +transp+:: transparency color {FXColor}
+  # +data+:: the image pixel data, an array of {FXColor} values [Array]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   #
-  def Fox.fxsavePCX(store, data, transp, width, height); end
+  def Fox.fxsavePCX(store, data, width, height); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a PCX image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a PCX image.
   #
   def Fox.fxcheckPCX(store); end
 end

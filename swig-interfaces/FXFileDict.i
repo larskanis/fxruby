@@ -70,9 +70,10 @@ public:
     /**
     * Construct a dictionary mapping file-extension to file associations,
     * using the specified settings database as a source for the bindings.
+    * The application registry settings are used, if db is NULL.
     */
     FXFileDict(FXApp* a,FXSettings* db){
-      return new FXRbFileDict(a,db);
+      return db ? new FXRbFileDict(a,db) : new FXRbFileDict(a);
       }
     }
 

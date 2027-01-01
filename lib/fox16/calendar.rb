@@ -45,7 +45,7 @@ module Fox
     # Currently selected date [Time]
     attr_reader :selected
 
-    # Font used for days [FXFont]
+    # Font used for days {FXFont}
     attr_reader :dayLabelFont
 
     #

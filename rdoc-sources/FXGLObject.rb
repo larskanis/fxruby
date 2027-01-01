@@ -15,7 +15,7 @@ module Fox
     def copy; end
 
     #
-    # Return a bounding box (an FXRangef instance) for this object.
+    # Return a bounding box (an {FXRangef} instance) for this object.
     #
     def bounds; end
 

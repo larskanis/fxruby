@@ -6,15 +6,15 @@ module Fox
     #
     # Return the suggested file extension for this image type ("png").
     #
-    def FXPNGImage.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXPNGImage.mimeType; end
+    def self.mimeType; end
 
     # Return +true+ if PNG image file format is supported.
-    def FXPNGImage.supported? ; end
+    def self.supported? ; end
 
     #
     # Return an initialized FXPNGImage instance.

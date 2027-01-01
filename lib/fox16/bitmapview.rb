@@ -14,8 +14,8 @@ module Fox
   #
   # === Events
   #
-  # +SEL_RIGHTBUTTONPRESS+::	sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+::	sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_RIGHTBUTTONPRESS+::	sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+::	sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   #
   class FXBitmapView < FXScrollArea
 
@@ -161,7 +161,7 @@ module Fox
 
     #
     # Set the bitmap for this FXBitmapView, where _bmp_ is either +nil+ or
-    # a reference to an FXBitmap instance.
+    # a reference to an {FXBitmap} instance.
     #
     def bitmap=(bmp)
       @bitmap = bmp
@@ -170,7 +170,7 @@ module Fox
     end
 
     #
-    # Return a reference to the bitmap (an FXBitmap instance) for this FXBitmapView,
+    # Return a reference to the bitmap (an {FXBitmap} instance) for this FXBitmapView,
     # or +nil+ if no bitmap has been set.
     #
     def bitmap; @bitmap; end

@@ -6,20 +6,15 @@ module Fox
     attr_accessor :z
     attr_accessor :w
 
+    # @overload initialize()
+    #   Return an FXVec4f instance with _x_, _y_, _z_ and _w_ initialized to zeroes.
     #
-    # Return an FXVec4f instance with _x_, _y_, _z_ and _w_ initialized to zeroes.
+    # @overload initialize(xx, yy, zz, ww=1.0)
+    #   Return an FXVec4f instance initialized from specified component values.
     #
-    def initialize; end
-
-    #
-    # Return an FXVec4f instance initialized from specified component values.
-    #
-    def initialize(xx, yy, zz, ww=1.0); end
-
-    #
-    # Return an FXVec4f instance initialized from an FXVec3f instance and optional scalar.
-    #
-    def initialize(vec3f, ww=1.0); end
+    # @overload initialize(vec3f, ww=1.0)
+    #   Return an FXVec4f instance initialized from an {FXVec3f} instance and optional scalar.
+    def initialize(*args); end
 
     #
     # Returns the element at _index_, where _index_ is 0, 1, 2 or 3.
@@ -70,9 +65,6 @@ module Fox
     #
     def dot(other); end
 
-    # Return the cross product of this vector and _other_.
-    def cross(other); end
-
     # Return +true+ if this vector is equal to _other_.
     def ==(other); end
 
@@ -109,25 +101,18 @@ module Fox
     #
     def hi(other); end
 
+    # @overload plane(vec)
+    #   Compute normalized plane equation ax + by + cz + d = 0.
     #
-    # Compute normalized plane equation ax + by + cz + d = 0.
+    # @overload plane(vec3f, dist)
+    #   Compute normalized plane equation ax + by + cz + d = 0.
     #
-    def FXVec4f.plane(vec); end
-
+    # @overload plane(vec3f, p3f)
+    #   Compute normalized plane equation ax + by + cz + d = 0.
     #
-    # Compute normalized plane equation ax + by + cz + d = 0.
-    #
-    def FXVec4f.plane(vec3f, dist); end
-
-    #
-    # Compute normalized plane equation ax + by + cz + d = 0.
-    #
-    def FXVec4f.plane(vec3f, p3f); end
-
-    #
-    # Compute normalized plane equation ax + by + cz + d = 0.
-    #
-    def FXVec4f.plane(a, b, c); end
+    # @overload plane(a, b, c)
+    #   Compute normalized plane equation ax + by + cz + d = 0.
+    def self.plane(*args); end
 
     # Signed distance normalized plane and point
     def distance(p); end

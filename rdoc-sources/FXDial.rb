@@ -13,10 +13,10 @@ module Fox
   #
   # The following messages are sent by FXDial to its target:
   #
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_CHANGED+::             sent when the dial's value changes; the message data is the new value (an integer).
   # +SEL_COMMAND+::  sent when the user stops changing the dial's value and releases the mouse button; the message data is the new value (an integer).
   #

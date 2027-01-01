@@ -74,7 +74,7 @@ module Fox
     # Return the text of the item at the given index.
     # Raises IndexError if _index_ is out of bounds.
     #
-    def retrieveItem(index); end
+    def getItem(index); end
 
     #
     # Replace the item at _index_ with a new item with the specified _text_,

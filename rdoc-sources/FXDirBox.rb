@@ -42,12 +42,12 @@ module Fox
     def getDirectory(); end
 
     #
-    # Change file associations, where _assoc_ is an FXFileDict instance.
+    # Change file associations, where _assoc_ is an {FXFileDict} instance.
     #
     def setAssociations(assoc); end
 
     #
-    # Return file associations (an FXFileDict instance).
+    # Return file associations (an {FXFileDict} instance).
     #
     def getAssociations(); end
   end

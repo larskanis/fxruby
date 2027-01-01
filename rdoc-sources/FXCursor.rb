@@ -32,23 +32,19 @@ module Fox
     # Hotspot y-coordinate (returns zero for stock cursors) [Integer]
     attr_accessor :hotY
 
+    # @overload initialize(a, curid=CURSOR_ARROW)
+    #   Make stock cursor, where _curid_ is one of the stock cursors
+    #   (+CURSOR_ARROW+, +CURSOR_RARROW+, etc.)
+    #   @yield [theCursor]
     #
-    # Make stock cursor, where _stockCursorId_ is one of the stock cursors
-    # (+CURSOR_ARROW+, +CURSOR_RARROW+, etc.)
+    # @overload initialize(a, src, msk, width=32, height=32, hotX=0, hotY=0)
+    #   Make cursor from _src_ and _msk_; cursor size should be 32x32 for portability!
+    #   @yield [theCursor]
     #
-    def initialize(a, curid=CURSOR_ARROW) # :yields: theCursor
-    end
-
-    #
-    # Make cursor from _src_ and _msk_; cursor size should be 32x32 for portability!
-    #
-    def initialize(a, pix, width=32, height=32, hotX=-1, hotY=-1) # :yields: theCursor
-    end
-
-    #
-    # Make cursor from FXColor pixels; cursor size should be 32x32 for portability!
-    #
-    def initialize(a, pixels, width=32, height=32, hotX=-1, hotY=-1) # :yields: theCursor
+    # @overload initialize(a, pixels, width=32, height=32, hotX=0, hotY=0)
+    #   Make cursor from {FXColor} pixels; cursor size should be 32x32 for portability!
+    #   @yield [theCursor]
+    def initialize(*args) # :yields: theCursor
     end
 
     #

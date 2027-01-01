@@ -1,6 +1,6 @@
 module Fox
   #
-  # An FXGradientBar widget is defined in part by its array of "segments",
+  # An {FXGradientBar} widget is defined in part by its array of "segments",
   # each of which is an FXGradient instance. An FXGradient instance defines
   # the properties of one segment, namely, the lower, middle and upper
   # values (all Floats); the lower and upper color values; and the blending
@@ -34,8 +34,8 @@ module Fox
   #
   # The following messages are sent by FXGradientBar to its target:
   #
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_CHANGED+::  sent when anything about a segment changes; the message data is an integer indicating the segment number
   # +SEL_SELECTED+::  sent when one or more segments are selected.
   # +SEL_DESELECTED+::  sent when one or more segments are deselected.
@@ -105,8 +105,8 @@ module Fox
 
     #
     # Return the grip in segment _seg_ which is closest to location (_x_, _y_),
-    # one of +GRIP_LOWER+, +GRIP_SEG_LOWER+, +GRIP_MIDDLE+, +GRIP_SEG_UPPER+,
-    # +GRIP_UPPER+ or +GRIP_NONE+.
+    # one of FXGradientBar::GRIP_LOWER, FXGradientBar::GRIP_SEG_LOWER, FXGradientBar::GRIP_MIDDLE,
+    # FXGradientBar::GRIP_SEG_UPPER, FXGradientBar::GRIP_UPPER or FXGradientBar::GRIP_NONE.
     #
     def getGrip(seg, x, y); end
 
@@ -115,13 +115,13 @@ module Fox
 
     #
     # Replace the current gradient segments with _segments_, an array of
-    # FXGradient instances.
+    # {FXGradient} instances.
     #
     def gradients=(segments); end
 
     #
     # Return a reference to the array of gradient segments (an array of
-    # FXGradient instances).
+    # {FXGradient} instances).
     #
     def gradients(); end
 

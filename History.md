@@ -21,6 +21,24 @@
 * Document how FXDCWindow and FXDCPrint objects must be finished and make printing in `dctest.rb` exception-safe.
 * Allow calling `setFocus` of FXTextField and FXText before `create` on X11, as it is already possible on Windows.
   So far the process was aborted with "FXComposeContext: illegal window parameter", if a X input method was active.
+* Fix many mismatches between the API documentation and the sources.
+  Class methods like `FXMessageBox.error` or `FXApp.instance` are shown in the YARD documentation again.
+  All variants of overloaded methods are listed per `@overload` tags instead of only the last one.
+* Add documented but missing or unusable methods:
+  - `FXApp#modalModality`, `FXBitmap#data`, `#options`, `#options=`, `FXCursor#hotX=`, `#hotY=`, `FXDC#fillEllipse`
+  - `FXFileDict#settings`, `#iconDict`, `#iconPath` and their setters, `FXFileSelector#matchMode`, `#matchMode=`, `#filenames`
+  - `FXFont#angle=`, `#font=`, `#fontMono?`, `FXGradientBar#gradients`, `#gradients=`, `FXHeader#position=`
+  - `FXKnob#value`, `#range`, `#range=`, `#getLimits`, `FXListItem#focus=`, `FXTableItem#focus=`
+  - `#hasFocus?` of `FXListItem`, `FXTreeItem` and `FXFoldingItem`
+  - `FXTranslator#app`, `FXTreeListBox#itemCurrent?`, `#itemLeaf?`
+  - `maybeText`, `maybeIcon`, `maybeHelpText` and `maybeTipText` of `FXTriStateButton`
+  - `supported?` of JPG, PNG and TIF icon and image classes
+  - `FXExtent[df]#contains?(x, y)`, `#include!(x, y)`, `FXRanged#contains?(x, y, z)`, `#include!`, `FXRange[df]#intersects?`
+* Fix `FXDict#marked?` raising an ArgumentError and remove the unusable 2nd parameter of `FXApp#readWindow`.
+* Fix segfault in `FXFileDict.new` without a settings database.
+* Fix `FXGLVisual#accumAlphaSize=` raising an ArgumentError.
+* Fix `FXHeader#position` which couldn't be called without arguments.
+* Add constants `FXGradientBar::GRIP_*`.
 
 ## 1.6.51 / 2026-11-12
 

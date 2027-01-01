@@ -17,7 +17,7 @@ module Fox
   #
   # === Message identifiers
   #
-  # +ID_COLORSELECTOR+:: used internally to identify messages from the FXColorSelector
+  # +ID_COLORSELECTOR+:: used internally to identify messages from the {FXColorSelector}
 
   class FXColorDialog < FXDialogBox
 

@@ -7,15 +7,15 @@ module Fox
     #
     # Return the suggested file extension for this image type ("jpg").
     #
-    def FXJPGImage.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXJPGImage.mimeType; end
+    def self.mimeType; end
 
     # Return +true+ if JPEG image file format is supported.
-    def FXJPGImage.supported? ; end
+    def self.supported? ; end
 
     # Image quality
     attr_accessor :quality

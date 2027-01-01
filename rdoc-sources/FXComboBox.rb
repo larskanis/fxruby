@@ -8,10 +8,10 @@ module Fox
   # current one in the list, or be added before or after the current entry, or to be added at
   # the beginning or end of the list.
   # FXComboBox is intended to enter text; if you need to enter a choice from a list of
-  # options, it is recommended that the FXListBox widget is used instead.
+  # options, it is recommended that the {FXListBox} widget is used instead.
   # When the text in the field is changed, a +SEL_COMMAND+ will be send to the target.
   # The FXComboBox can also receive +ID_GETSTRINGVALUE+ and +ID_SETSTRINGVALUE+ and so
-  # on, which will behave similar to FXTextField in that they will retrieve or update
+  # on, which will behave similar to {FXTextField} in that they will retrieve or update
   # the value of the field.
   #
   # === Events
@@ -34,8 +34,8 @@ module Fox
   #
   # === Message identifiers
   #
-  # +ID_LIST+::   identifier associated with the embedded FXList instance
-  # +ID_TEXT+::   identifier associated with the embedded FXTextField instance
+  # +ID_LIST+::   identifier associated with the embedded {FXList} instance
+  # +ID_TEXT+::   identifier associated with the embedded {FXTextField} instance
   #
   class FXComboBox < FXPacker
 
@@ -118,7 +118,7 @@ module Fox
 
     # Return the text of the item at the given _index_.
     # Raises IndexError if _index_ is out of bounds.
-    def retrieveItem(index) ; end
+    def getItem(index) ; end
 
     # Replace the item at _index_ with a new item with the specified _text_ and user _data_.
     # Raises IndexError if _index_ is out of bounds.

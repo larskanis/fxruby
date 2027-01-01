@@ -119,7 +119,7 @@ module Fox
     def allowsPatternEntry? ; end
 
     # Set visibility of the read-only button, where _shown_ is either +true+ or +false+
-    def showReadOnly=(shown); end
+    def readOnlyShown=(shown); end
 
     # Return +true+ if read-only button is shown
     def readOnlyShown?; end
@@ -169,7 +169,7 @@ module Fox
     # +patterns+:: the pattern list [String]
     # +initial+:: the initial pattern to be used (an index into the pattern list) [Integer]
     #
-    def FXFileDialog.getOpenFilename(owner, caption, path, patterns="*", initial=0); end
+    def self.getOpenFilename(owner, caption, path, patterns="*", initial=0); end
 
     #
     # Display a dialog box that allows the user to select multiple existing file names
@@ -184,7 +184,7 @@ module Fox
     # +patterns+:: the pattern list [String]
     # +initial+:: the initial pattern to be used (an index into the pattern list) [Integer]
     #
-    def FXFileDialog.getOpenFilenames(owner, caption, path, patterns="*", initial=0); end
+    def self.getOpenFilenames(owner, caption, path, patterns="*", initial=0); end
 
     #
     # Display a dialog box that allows the user to select an existing file name, or
@@ -199,7 +199,7 @@ module Fox
     # +patterns+:: the pattern list [String]
     # +initial+:: the initial pattern to be used (an index into the pattern list) [Integer]
     #
-    def FXFileDialog.getSaveFilename(owner, caption, path, patterns="*", initial=0); end
+    def self.getSaveFilename(owner, caption, path, patterns="*", initial=0); end
 
     #
     # Display a dialog box that allows the user to select a directory.
@@ -211,7 +211,7 @@ module Fox
     # +caption+:: the caption for the dialog box [String]
     # +path+::  the initial directory path [String]
     #
-    def FXFileDialog.getOpenDirectory(owner, caption, path); end
+    def self.getOpenDirectory(owner, caption, path); end
   end
 end
 

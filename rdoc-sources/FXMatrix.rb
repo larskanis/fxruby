@@ -13,7 +13,7 @@ module Fox
   # Within each cell of the matrix, all other layout hints are observed.
   # For example, a child having +LAYOUT_CENTER_Y+ and +LAYOUT_FILL_X+ hints will
   # be centered in the Y-direction, while being stretched in the X-direction.
-  # Empty cells can be obtained by simply placing a borderless FXFrame widget
+  # Empty cells can be obtained by simply placing a borderless {FXFrame} widget
   # as a space-holder.
   #
   # === Matrix packing options

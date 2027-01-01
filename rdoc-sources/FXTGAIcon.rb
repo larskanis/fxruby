@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("tga").
     #
-    def FXTGAIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXTGAIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXTGAIcon instance.
@@ -48,15 +48,14 @@ module Fox
   # ==== Parameters:
   #
   # +store+::  stream to which to write the image data {FXStream}
-  # +data+::  the image pixel data [String]
-  # +channels+:: number of channels in the image pixel data: 3 for RGB data, or 4 for RGBA data [Integer]
+  # +data+::  the image pixel data, an array of {FXColor} values [Array]
   # +width+::  width [Integer]
   # +height+::  height [Integer]
   #
-  def Fox.fxsaveTGA(store, data, channels, width, height); end
+  def Fox.fxsaveTGA(store, data, width, height); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a TGA image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a TGA image.
   #
   def Fox.fxcheckTGA(store); end
 end

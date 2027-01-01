@@ -37,5 +37,14 @@ class TC_FXTreeListBox < Fox::TestCase
     assert_equal(4, count, "count didn't match expected number of items")
   end
 
+  def test_itemCurrent_and_itemLeaf
+    root = @treeListBox.appendItem(nil, "root")
+    child = @treeListBox.appendItem(root, "child")
+    @treeListBox.currentItem = child
+    assert_true @treeListBox.itemCurrent?(child)
+    assert_false @treeListBox.itemCurrent?(root)
+    assert_true @treeListBox.itemLeaf?(child)
+    assert_false @treeListBox.itemLeaf?(root)
+  end
 end
 

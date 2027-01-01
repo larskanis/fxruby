@@ -18,12 +18,12 @@ module Fox
   #
   # The following messages are sent by FXScrollBar to its target:
   #
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_CHANGED+::
   #   sent continuously while the scroll bar is moving; the message data is an integer
   #   indicating the current position of the scroll bar.
@@ -39,12 +39,7 @@ module Fox
   # === Message identifiers
   #
   # +ID_TIMEWHEEL+:: x
-  # +ID_AUTOINC_LINE+:: x
-  # +ID_AUTODEC_LINE+:: x
-  # +ID_AUTOINC_PAGE+:: x
-  # +ID_AUTODEC_PAGE+:: x
-  # +ID_AUTOINC_PIX+:: x
-  # +ID_AUTODEC_PIX+:: x
+  # +ID_AUTOSCROLL+:: x
   #
   class FXScrollBar < FXWindow
     # Content size range [Integer]
@@ -98,7 +93,7 @@ module Fox
   class FXScrollCorner < FXWindow
     #
     # Return an initialized FXScrollCorner instance, where _p_ is the
-    # parent window (an FXComposite instance).
+    # parent window (an {FXComposite} instance).
     #
     def initialize(p) # :yields: theScrollCorner
     end

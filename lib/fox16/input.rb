@@ -24,7 +24,7 @@ module Fox
     #
     # For this form, _aMethod_ should have the standard argument list
     # for a FOX message handler. That is, the method should take three
-    # arguments, for the message _sender_ (an FXObject), the message _selector_,
+    # arguments, for the message _sender_ (an {FXObject}), the message _selector_,
     # and the message _data_ (if any).
     #
     # The last form of #addInput takes a block:

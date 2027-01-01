@@ -16,8 +16,8 @@ module Fox
   #
   # The following messages are sent by FXToolBarTab to its target:
   #
-  # +SEL_KEYPRESS+:: Sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+:: Sent when a key goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+:: Sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+:: Sent when a key goes up; the message data is an {FXEvent} instance.
   # +SEL_COMMAND+:: Sent after the toolbar tab is collapsed (or uncollapsed). The message data indicates the new collapsed state (i.e. it's +true+ if the toolbar tab is now collapsed, +false+ if it is now uncollapsed).
   #
   # === Toolbar tab styles

@@ -29,8 +29,8 @@ module Fox
   class FXDialogBox < FXTopWindow
     #
     # Construct an empty dialog box.
-    # If the _owner_ is an FXWindow instance, the dialog will always float over that window.
-    # If the _owner_ is an FXApp instance, it will be a free-floating dialog.
+    # If the _owner_ is an {FXWindow} instance, the dialog will always float over that window.
+    # If the _owner_ is an {FXApp} instance, it will be a free-floating dialog.
     #
     def initialize(owner, title, opts=DECOR_TITLE|DECOR_BORDER, x=0, y=0, width=0, height=0, padLeft=10, padRight=10, padTop=10, padBottom=10, hSpacing=4, vSpacing=4) # :yields: theDialogBox
     end

@@ -54,7 +54,7 @@ module Fox
     alias each each_child
 
     #
-    # Return bounding box for this group (an FXRangef instance)
+    # Return bounding box for this group (an {FXRangef} instance)
     #
     def bounds
       box = nil
@@ -68,14 +68,14 @@ module Fox
     end
 
     #
-    # Draw this group into _viewer_ (an FXGLViewer instance).
+    # Draw this group into _viewer_ (an {FXGLViewer} instance).
     #
     def draw(viewer)
       @list.each { |obj| obj.draw(viewer) }
     end
 
     #
-    # Perform hit test in _viewer_ (an FXGLViewer instance).
+    # Perform hit test in _viewer_ (an {FXGLViewer} instance).
     #
     def hit(viewer)
 #     GL.PushName(0xffffffff)
@@ -103,7 +103,7 @@ module Fox
     end
 
     #
-    # Drag group object around in _viewer_ (an FXGLViewer instance),
+    # Drag group object around in _viewer_ (an {FXGLViewer} instance),
     # from (_fx_, _fy_) to (_tx_, _ty_).
     #
     def drag(viewer, fx, fy, tx, ty)
@@ -141,7 +141,7 @@ module Fox
     end
 
     #
-    # If _obj_ is a reference to an FXGLObject in this group, remove the
+    # If _obj_ is a reference to an {FXGLObject} in this group, remove the
     # child object from the list. If _obj_ is an integer, remove the child
     # object at that position from the list.
     #

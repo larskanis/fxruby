@@ -11,19 +11,19 @@ module Fox
     attr_accessor :size
 
     # Font weight, such as +FONTWEIGHT_NORMAL+ or +FONTWEIGHT_BOLD+ [Integer].
-    # See FXFont documentation for the complete list of font weight values.
+    # See {FXFont} documentation for the complete list of font weight values.
     attr_accessor :weight
 
     # Font slant, such as +FONTSLANT_REGULAR+ or +FONTSLANT_ITALIC+ [Integer].
-    # See FXFont documentation for the complete list of font slant values.
+    # See {FXFont} documentation for the complete list of font slant values.
     attr_accessor :slant
 
     # Character set encoding, such as <tt>FONTENCODING_ISO_8859_1</tt> or <tt>FONTENCODING_LATIN1</tt> [Integer].
-    # See FXFont documentation for the complete list of character set encoding values.
+    # See {FXFont} documentation for the complete list of character set encoding values.
     attr_accessor :encoding
 
     # Font set width, such as +FONTSETWIDTH_CONDENSED+ or +FONTSETWIDTH_WIDE+ [Integer].
-    # See FXFont documentation for the complete list of font set width values.
+    # See {FXFont} documentation for the complete list of font set width values.
     attr_accessor :setwidth
 
     # Flags [Integer]
@@ -222,8 +222,8 @@ module Fox
     # The angle, in degrees*64 relative to positive x axis
     attr_accessor :angle
 
-    # Font description as a string [String]
-    attr_accessor :font.
+    # Font description as a string suitable for parsing with {#setFont} [String]
+    attr_accessor :font
 
     # First character glyph in font [Integer]
     attr_reader :minChar
@@ -249,67 +249,57 @@ module Fox
     # Font line spacing [Integer]
     attr_reader :fontSpacing
 
+    # @overload initialize(a, fontDesc)
+    #   Return an FXFont instance, initialized from a font description.
     #
-    # Return an FXFont instance, initialized from a font description.
+    #   ==== Parameters:
     #
-    # ==== Parameters:
+    #   +a+::  an application instance {FXApp}
+    #   +fontDesc+:: a font description {FXFontDesc}
+    #   @yield [theFont]
     #
-    # +a+::  an application instance {FXApp}
-    # +fontDesc+:: a font description {FXFontDesc}
+    # @overload initialize(a, face, size, weight=FXFont::Normal, slant=FXFont::Straight, encoding=FONTENCODING_DEFAULT, setWidth=FXFont::NonExpanded, hints=0)
+    #   Return an FXFont instance initialized with the given face name, size in
+    #   points (pixels), weight, slant, character set encoding, set width, and hints.
+    #   The font name may be comprised of a family name and optional foundry name enclosed in
+    #   square brackets, for example, "helvetica [bitstream]".
     #
-    def initialize(a, fontDesc) # :yields: theFont
-    end
-
+    #   ==== Parameters:
     #
-    # Return an FXFont instance initialized with the given face name, size in
-    # points (pixels), weight, slant, character set encoding, set width, and hints.
-    # The font name may be comprised of a family name and optional foundry name enclosed in
-    # square brackets, for example, "helvetica [bitstream]".
+    #   +a+::  an application instance {FXApp}
+    #   +face+::  font face name [String]
+    #   +size+::  requested font size, in points [Integer]
+    #   +weight+:: requested font weight [Integer]
+    #   +slant+:: requested font slant [Integer]
+    #   +encoding+:: requested font encoding [Integer]
+    #   +setWidth+:: requested font set width [Integer]
+    #   +hints+::  font construction hints for font matching algorithm [Integer]
+    #   @yield [theFont]
     #
-    # ==== Parameters:
+    # @overload initialize(a, string)
+    #    Construct a font with given font description of the form:
     #
-    # +a+::  an application instance {FXApp}
-    # +face+::  font face name [String]
-    # +size+::  requested font size, in points [Integer]
-    # +weight+:: requested font weight [Integer]
-    # +encoding+:: requested font encoding [Integer]
-    # +setWidth+:: requested font set width [Integer]
-    # +hints+::  font construction hints for font matching algorithm [Integer]
+    #        fontname [ "[" foundry "]" ] ["," size ["," weight ["," slant ["," setwidth ["," encoding ["," hints]]]]]]
     #
-    def initialize(a, face, size, weight=FXFont::Normal, slant=Font::Straight, encoding=FONTENCODING_DEFAULT, setWidth=FXFont::NonExpanded, hints=0) # :yields: theFont
-    end
-
+    #    For example:
     #
-    #  Construct a font with given font description of the form:
+    #        "helvetica [bitstream],120,bold,italic,normal,iso8859-1,0"
     #
-    #      fontname [ "[" foundry "]" ] ["," size ["," weight ["," slant ["," setwidth ["," encoding ["," hints]]]]]]
+    #    Typically, at least the font name, and size must be given for
+    #    normal font matching.  As a special case, raw X11 fonts can also be
+    #    passed, for example:
     #
-    #  For example:
+    #        "9x15bold"
     #
-    #      "helvetica [bitstream],120,bold,italic,normal,iso8859-1,0"
-    #
-    #  Typically, at least the font name, and size must be given for
-    #  normal font matching.  As a special case, raw X11 fonts can also be
-    #  passed, for example:
-    #
-    #      "9x15bold"
-    #
-    # Note: use of the raw X11 fonts is stronly discouraged.
-    #
-    def initialize(a, string) # :yields: theFont
+    #   Note: use of the raw X11 fonts is stronly discouraged.
+    #   @yield [theFont]
+    def initialize(*args) # :yields: theFont
     end
 
     #
     # Change the font to the specified font description string.
-    # Returns +true+ on success.
     #
     def setFont(string); end
-
-    #
-    # Return the font description as a string suitable for
-    # parsing with {#setFont}, see above.
-    #
-    def getFont(); end
 
     #
     # Return +true+ if font is monospaced.
@@ -354,9 +344,9 @@ module Fox
     def getTextHeight(text) ; end
 
     #
-    # List all fonts matching hints. Returns an array of FXFontDesc objects.
+    # List all fonts matching hints. Returns an array of {FXFontDesc} objects.
     #
-    def FXFont.listFonts(face, weight=0, slant=0, setWidth=0, encoding=0, hints=0)
+    def self.listFonts(face, weight=0, slant=0, setWidth=0, encoding=0, hints=0)
     end
   end
 end

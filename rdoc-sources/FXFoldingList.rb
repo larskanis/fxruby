@@ -1,6 +1,6 @@
 module Fox
   #
-  # An FXFoldingItem is an item in an FXFoldingList widget.
+  # An FXFoldingItem is an item in an {FXFoldingList} widget.
   #
   class FXFoldingItem < FXObject
 
@@ -130,7 +130,7 @@ module Fox
   end
 
   #
-  # An FXFoldingList widget resembles an FXTreeList, but it supports a
+  # An FXFoldingList widget resembles an {FXTreeList}, but it supports a
   # header control to provide each item with multiple columns of text.
   # Subtrees can be collapsed or expanded by double-clicking on an item
   # or by clicking on the optional plus button in front of the item.
@@ -154,25 +154,25 @@ module Fox
   #
   # The following messages are sent by FXFoldingList to its target:
   #
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_COMMAND+::  sent when a list item is clicked on; the message data is a reference to the item (an FXFoldingItem instance).
-  # +SEL_CLICKED+::  sent when the left mouse button is single-clicked in the list; the message data is a reference to the item clicked (an FXFoldingItem instance) or +nil+ if no item was clicked.
-  # +SEL_DOUBLECLICKED+:: sent when the left mouse button is double-clicked in the list; the message data is a reference to the item clicked (an FXFoldingItem instance) or +nil+ if no item was clicked.
-  # +SEL_TRIPLECLICKED+:: sent when the left mouse button is triple-clicked in the list; the message data is a reference to the item clicked (an FXFoldingItem instance) or +nil+ if no item was clicked.
-  # +SEL_OPENED+::  sent when an item is opened; the message data is a reference to the item (an FXFoldingItem instance).
-  # +SEL_CLOSED+::  sent when an item is closed; the message data is a reference to the item (an FXFoldingItem instance).
-  # +SEL_EXPANDED+::  sent when a sub-tree is expanded; the message data is a reference to the root item for the sub-tree (an FXFoldingItem instance).
-  # +SEL_COLLAPSED+::  sent when a sub-tree is collapsed; the message data is a reference to the root item for the sub-tree (an FXFoldingItem instance).
-  # +SEL_SELECTED+::  sent when an item is selected; the message data is a reference to the item (an FXFoldingItem instance).
-  # +SEL_DESELECTED+::  sent when an item is deselected; the message data is a reference to the item (an FXFoldingItem instance).
-  # +SEL_CHANGED+::  sent when the current item changes; the message data is a reference to the current item (an FXFoldingItem instance).
-  # +SEL_INSERTED+::  sent after an item is added to the list; the message data is a reference to the item (an FXFoldingItem instance).
-  # +SEL_DELETED+::  sent before an item is removed from the list; the message data is a reference to the item (an FXFoldingItem instance).
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_COMMAND+::  sent when a list item is clicked on; the message data is a reference to the item (an {FXFoldingItem} instance).
+  # +SEL_CLICKED+::  sent when the left mouse button is single-clicked in the list; the message data is a reference to the item clicked (an {FXFoldingItem} instance) or +nil+ if no item was clicked.
+  # +SEL_DOUBLECLICKED+:: sent when the left mouse button is double-clicked in the list; the message data is a reference to the item clicked (an {FXFoldingItem} instance) or +nil+ if no item was clicked.
+  # +SEL_TRIPLECLICKED+:: sent when the left mouse button is triple-clicked in the list; the message data is a reference to the item clicked (an {FXFoldingItem} instance) or +nil+ if no item was clicked.
+  # +SEL_OPENED+::  sent when an item is opened; the message data is a reference to the item (an {FXFoldingItem} instance).
+  # +SEL_CLOSED+::  sent when an item is closed; the message data is a reference to the item (an {FXFoldingItem} instance).
+  # +SEL_EXPANDED+::  sent when a sub-tree is expanded; the message data is a reference to the root item for the sub-tree (an {FXFoldingItem} instance).
+  # +SEL_COLLAPSED+::  sent when a sub-tree is collapsed; the message data is a reference to the root item for the sub-tree (an {FXFoldingItem} instance).
+  # +SEL_SELECTED+::  sent when an item is selected; the message data is a reference to the item (an {FXFoldingItem} instance).
+  # +SEL_DESELECTED+::  sent when an item is deselected; the message data is a reference to the item (an {FXFoldingItem} instance).
+  # +SEL_CHANGED+::  sent when the current item changes; the message data is a reference to the current item (an {FXFoldingItem} instance).
+  # +SEL_INSERTED+::  sent after an item is added to the list; the message data is a reference to the item (an {FXFoldingItem} instance).
+  # +SEL_DELETED+::  sent before an item is removed from the list; the message data is a reference to the item (an {FXFoldingItem} instance).
   #
   # === Folding list styles
   #
@@ -289,42 +289,45 @@ module Fox
     # target after each item is added.
     def fillItems(father, strings, oi=nil, ci=nil, ptr=nil, notify=false); end
 
-    # Insert a (possibly subclassed) _item_ under _father_, before _other_.
-    # Returns a reference to the newly added item (an FXFoldingItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def insertItem(other, father, item, notify=false); end
+    # @overload insertItem(other, father, item, notify=false)
+    #   Insert a (possibly subclassed) _item_ under _father_, before _other_.
+    #   Returns a reference to the newly added item (an {FXFoldingItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    #
+    # @overload insertItem(other, father, text, oi=nil, ci=nil, ptr=nil, notify=false)
+    #   Insert item with given text and optional icons, and user-data pointer under _father_ before _other_ item..
+    #   Returns a reference to the newly added item (an {FXFoldingItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    def insertItem(*args); end
 
-    # Insert item with given text and optional icons, and user-data pointer under _father_ before _other_ item..
-    # Returns a reference to the newly added item (an FXFoldingItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def insertItem(other, father, text, oi=nil, ci=nil, ptr=nil, notify=false); end
+    # @overload appendItem(father, item, notify=false)
+    #   Append (possibly subclassed) _item_ as last child of _father_..
+    #   Returns a reference to the newly added item (an {FXFoldingItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    #
+    # @overload appendItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false)
+    #   Append a new item with given _text_ and optional _openIcon_, _closedIcon_ and user _data_
+    #   as last child of _father_.
+    #   Returns a reference to the newly added item (an {FXFoldingItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    def appendItem(*args); end
 
-    # Append (possibly subclassed) _item_ as last child of _father_..
-    # Returns a reference to the newly added item (an FXFoldingItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def appendItem(father, item, notify=false); end
-
-    # Append a new item with given _text_ and optional _openIcon_, _closedIcon_ and user _data_
-    # as last child of _father_.
-    # Returns a reference to the newly added item (an FXFoldingItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def appendItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false); end
-
-    # Prepend (possibly subclassed) _item_ as first child of _father_.
-    # Returns a reference to the newly added item (an FXFoldingItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def prependItem(father, item, notify=false); end
-
-    # Prepend a new item with given _text_ and optional icons and user data as first child of _father_.
-    # Returns a reference to the newly added item (an FXFoldingItem instance).
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
-    # target after the item is added.
-    def prependItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false); end
+    # @overload prependItem(father, item, notify=false)
+    #   Prepend (possibly subclassed) _item_ as first child of _father_.
+    #   Returns a reference to the newly added item (an {FXFoldingItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    #
+    # @overload prependItem(father, text, oi=nil, ci=nil, ptr=nil, notify=false)
+    #   Prepend a new item with given _text_ and optional icons and user data as first child of _father_.
+    #   Returns a reference to the newly added item (an {FXFoldingItem} instance).
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the list's message
+    #   target after the item is added.
+    def prependItem(*args); end
 
     # Move _item_ under _father_ before _other_ item.
     def moveItem(other, father, item); end

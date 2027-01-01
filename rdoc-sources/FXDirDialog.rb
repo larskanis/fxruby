@@ -41,7 +41,7 @@ module Fox
     # Return the selected directory name (a string) or +nil+ if the dialog
     # was cancelled.
     #
-    def FXDirDialog.getOpenDirectory(owner, caption, path); end
+    def self.getOpenDirectory(owner, caption, path); end
   end
 end
 

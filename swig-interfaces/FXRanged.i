@@ -25,12 +25,16 @@
 %rename("empty?") FXRanged::empty() const;
 %rename("overlaps?") FXRanged::overlaps(const FXRanged& box) const;
 
-%rename("contains?") FXRanged::contains(FXfloat x,FXfloat y,FXfloat z) const;
+%rename("contains?") FXRanged::contains(FXdouble x,FXdouble y,FXdouble z) const;
 %rename("contains?") FXRanged::contains(const FXVec3d& p) const;
 %rename("contains?") FXRanged::contains(const FXRanged& bounds) const;
 %rename("contains?") FXRanged::contains(const FXSphered& sphere) const;
 
-%rename("intersects?") FXRanged::intersect(const FXVec3d& u,const FXVec3d& v) const;
+%rename("include!") FXRanged::include(FXdouble x,FXdouble y,FXdouble z);
+%rename("include!") FXRanged::include(const FXVec3d& v);
+%rename("include!") FXRanged::include(const FXRanged& box);
+%rename("include!") FXRanged::include(const FXSphered& sphere);
+
 %rename("union") FXRanged::onion(const FXRanged& other) const;
 
 /// Range

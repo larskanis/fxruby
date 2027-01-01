@@ -48,32 +48,29 @@ module Fox
     #
     def moveToolBar(bar, barx, bary); end
 
+    # @overload dockToolBar(bar, before)
+    #   The dock site is notified that the given bar has been added
+    #   logically before the given window, and is to placed on a new
+    #   galley all by itself.  The default implementation adjusts
+    #   the layout options of the bars accordingly.
     #
-    # The dock site is notified that the given bar has been added
-    # logically before the given window, and is to placed on a new
-    # galley all by itself.  The default implementation adjusts
-    # the layout options of the bars accordingly.
+    #   ==== Parameters:
     #
-    # ==== Parameters:
+    #   +bar+::  a reference to the newly docked dockbar {FXDockBar}
+    #   +before+:: a reference to the window that the dockbar was added before {FXWindow}
     #
-    # +bar+::  a reference to the newly docked dockbar {FXDockBar}
-    # +before+:: a reference to the window that the dockbar was added before {FXWindow}
+    # @overload dockToolBar(bar, barx, bary)
+    #   The dock site is informed that the given bar has been docked
+    #   at the given coordinates.  The default implementation determines
+    #   where to insert the newly docked bar and adjusts the layout
+    #   options of the bars accordingly.
     #
-    def dockToolBar(bar, before); end
-
+    #   ==== Parameters:
     #
-    # The dock site is informed that the given bar has been docked
-    # at the given coordinates.  The default implementation determines
-    # where to insert the newly docked bar and adjusts the layout
-    # options of the bars accordingly.
-    #
-    # ==== Parameters:
-    #
-    # +bar+::  a reference to the newly docked dockbar {FXDockBar}{FXDockBar}
-    # +barx+::  x-coordinate of the docking position [Integer]
-    # +bary+::  y-coordinate of the docking position [Integer]
-    #
-    def dockToolBar(bar, barx, bary); end
+    #   +bar+::  a reference to the newly docked dockbar {FXDockBar}
+    #   +barx+::  x-coordinate of the docking position [Integer]
+    #   +bary+::  y-coordinate of the docking position [Integer]
+    def dockToolBar(*args); end
 
     #
     # The dock site is informed that the given bar has been removed.

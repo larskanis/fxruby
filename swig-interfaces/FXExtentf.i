@@ -21,10 +21,10 @@
  ***********************************************************************/
 
 %rename("empty?") FXExtentf::empty() const;
-%rename("contains?") FXExtentf::contains(FXdouble x,FXdouble y) const;
+%rename("contains?") FXExtentf::contains(FXfloat x,FXfloat y) const;
 %rename("contains?") FXExtentf::contains(const FXVec2f& p) const;
 %rename("contains?") FXExtentf::contains(const FXExtentf& ext) const;
-%rename("include!") FXExtentf::include(FXdouble x,FXdouble y);
+%rename("include!") FXExtentf::include(FXfloat x,FXfloat y);
 %rename("include!") FXExtentf::include(const FXVec2f& v);
 %rename("include!") FXExtentf::include(const FXExtentf& ext);
 %rename("overlap?") FXExtentf::overlap(const FXExtentf& other) const;

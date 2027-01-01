@@ -33,21 +33,18 @@ module Fox
     def initialize(app, pixels=nil, opts=0, width=1, height=1) # :yields: theBitmap
     end
 
+    # @overload setData(pix, opts=0)
+    #   Populate the bitmap with new pixel data of the same size; it will assume
+    #   ownership of the pixel data if the +BITMAP_OWNED+ option is passed in the _opts_.
+    #   The server-side representation of the image, if it exists, is not updated;
+    #   to update ther server-side representation, call {#render}.
     #
-    # Populate the bitmap with new pixel data of the same size; it will assume
-    # ownership of the pixel data if the +BITMAP_OWNED+ option is passed in the _opts_.
-    # The server-side representation of the image, if it exists, is not updated;
-    # to update ther server-side representation, call {#render}.
-    #
-    def setData(pix, opts=0); end
-
-    #
-    # Populate the bitmap with new pixel data of a new size; it will assume ownership
-    # of the pixel data if the +BITMAP_OWNED+ option is passed in the _opts_. The size of the server-
-    # side representation of the image, if it exists, is adjusted but the contents are
-    # not updated; to update the server-side representation, call {#render}.
-    #
-    def setData(pix, opts, w, h); end
+    # @overload setData(pix, opts, w, h)
+    #   Populate the bitmap with new pixel data of a new size; it will assume ownership
+    #   of the pixel data if the +BITMAP_OWNED+ option is passed in the _opts_. The size of the server-
+    #   side representation of the image, if it exists, is adjusted but the contents are
+    #   not updated; to update the server-side representation, call {#render}.
+    def setData(*args); end
 
     # Return the pixel data.
     def getData(); end

@@ -5,7 +5,7 @@ module Fox
     include Enumerable
 
     #
-    # Override Enumerable#first with FXWindow#first for backwards compatibility.
+    # Override Enumerable#first with {FXWindow#first} for backwards compatibility.
     #
     def first
       getFirst
@@ -66,7 +66,7 @@ module Fox
     include Enumerable
 
     #
-    # Override Enumerable#first with FXWindow#first for backwards compatibility.
+    # Override Enumerable#first with {FXWindow#first} for backwards compatibility.
     #
     def first
       getFirst
@@ -105,7 +105,7 @@ module Fox
     include Enumerable
 
     #
-    # Override Enumerable#first with FXWindow#first for backwards compatibility.
+    # Override Enumerable#first with {FXWindow#first} for backwards compatibility.
     #
     def first
       getFirst
@@ -128,7 +128,7 @@ module Fox
     include Enumerable
 
     #
-    # Override Enumerable#first with FXWindow#first for backwards compatibility.
+    # Override Enumerable#first with {FXWindow#first} for backwards compatibility.
     #
     def first
       getFirst
@@ -151,7 +151,7 @@ module Fox
     include Enumerable
 
     #
-    # Override Enumerable#first with FXWindow#first for backwards compatibility.
+    # Override Enumerable#first with {FXWindow#first} for backwards compatibility.
     #
     def first
       getFirst
@@ -214,7 +214,7 @@ module Fox
     include Enumerable
 
     #
-    # Override Enumerable#first with FXWindow#first for backwards compatibility.
+    # Override Enumerable#first with {FXWindow#first} for backwards compatibility.
     #
     def first
       getFirst
@@ -240,7 +240,7 @@ module Fox
     include Enumerable
 
     #
-    # Override Enumerable#first with FXWindow#first for backwards compatibility.
+    # Override Enumerable#first with {FXWindow#first} for backwards compatibility.
     #
     def first
       getFirst
@@ -274,13 +274,13 @@ module Fox
     # If no code block is provided, this method just returns the
     # new file stream in an opened state.
     #
-    # Raises FXStreamNoWriteError if <em>save_or_load</em> is +FXStreamSave+
-    # but the file cannot be opened for writing. Raises FXStreamNoReadError
+    # Raises {FXStreamNoWriteError} if <em>save_or_load</em> is +FXStreamSave+
+    # but the file cannot be opened for writing. Raises {FXStreamNoReadError}
     # if <em>save_or_load</em> is +FXStreamLoad+ but the file cannot be opened
     # for reading.
     #
 
-    def FXFileStream.open(filename, save_or_load, size=8192, container=nil) # :yields: theFileStream
+    def self.open(filename, save_or_load, size=8192, container=nil) # :yields: theFileStream
       fstream = FXFileStream.new(container)
       if fstream.open(filename, save_or_load, size)
       	if block_given?
@@ -309,16 +309,16 @@ module Fox
     # If no code block is provided, this method just returns the
     # new memory stream in an opened state.
     #
-    # Raises FXStreamAllocError if some kind of memory allocation failed
+    # Raises {FXStreamAllocError} if some kind of memory allocation failed
     # while initializing the stream.
     #
     # ==== Parameters:
     #
     # +save_or_load+::	access mode, either +FXStreamSave+ or +FXStreamLoad+ [Integer]
     # +data+::		memory buffer used for the stream, or +nil+ if the buffer is to be initially empty [String].
-    # +cont+::		the container object, or +nil+ if there is none [FXObject]
+    # +cont+::		the container object, or +nil+ if there is none {FXObject}
     #
-    def FXMemoryStream.open(save_or_load, data, cont=nil) # :yields: theMemoryStream
+    def self.open(save_or_load, data, cont=nil) # :yields: theMemoryStream
       stream = FXMemoryStream.new(cont)
       if stream.open(save_or_load, data)
       	if block_given?
@@ -345,17 +345,17 @@ module Fox
     # Changes the default application cursor to an hourglass shape,
     # to provide a visual cue to the user that it's time to wait.
     # To revert the default application cursor to its normal shape,
-    # call the #endWaitCursor method. For example,
+    # call the {#endWaitCursor} method. For example,
     #
     #    getApp().beginWaitCursor()
     #      ... time-consuming operation ...
     #    getApp().endWaitCursor()
     #
     # Invocations of #beginWaitCursor may be nested, and if so, the
-    # call to #endWaitCursor is matched with the most recent call to
+    # call to {#endWaitCursor} is matched with the most recent call to
     # #beginWaitCursor.
     #
-    # If an optional code block is provided, #endWaitCursor is
+    # If an optional code block is provided, {#endWaitCursor} is
     # automatically called after the block terminates, e.g.
     #
     #    getApp().beginWaitCursor() {
@@ -380,12 +380,12 @@ module Fox
     alias beginPrint0 beginPrint # :nodoc:
 
     #
-    # Begin print session described by _job_ (an FXPrinter instance).
-    # If an optional code block is provided, #endPrint is automatically
+    # Begin print session described by _job_ (an {FXPrinter} instance).
+    # If an optional code block is provided, {#endPrint} is automatically
     # called after the block terminates and the result of the block is returned.
     #
     # Returns +false+ if the printer or file can not be opened.
-    # The code block is not called and #endPrint must not be called in this case.
+    # The code block is not called and {#endPrint} must not be called in this case.
     #
     def beginPrint(job) # :yields: theDC
       result = beginPrint0(job)
@@ -404,7 +404,7 @@ module Fox
 
     #
     # Generate beginning of _page_ (the page number).
-    # If an optional code block is provided, #endPage is automatically
+    # If an optional code block is provided, {#endPage} is automatically
     # called after the block terminates.
     #
     def beginPage(page=1) # :yields: theDC

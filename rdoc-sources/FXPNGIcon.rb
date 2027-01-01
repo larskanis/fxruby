@@ -6,15 +6,15 @@ module Fox
     #
     # Return the suggested file extension for this image type ("png").
     #
-    def FXPNGIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXPNGIcon.mimeType; end
+    def self.mimeType; end
 
     # Return +true+ if PNG image file format is supported.
-    def FXPNGIcon.supported? ; end
+    def self.supported? ; end
 
     #
     # Return an initialized FXPNGIcon instance.
@@ -51,15 +51,14 @@ module Fox
   # ==== Parameters:
   #
   # +store+:: stream to which to write the image data {FXStream}
-  # +data+:: the image pixel data [String]
-  # +transp+:: transparency color {FXColor}
+  # +data+:: the image pixel data, an array of {FXColor} values [Array]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   #
-  def Fox.fxsavePNG(store, data, transp, width, height); end
+  def Fox.fxsavePNG(store, data, width, height); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a PNG image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a PNG image.
   #
   def Fox.fxcheckPNG(store); end
 end

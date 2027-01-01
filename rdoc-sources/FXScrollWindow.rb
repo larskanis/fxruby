@@ -30,7 +30,7 @@ module Fox
     end
 
     #
-    # Return a reference to the contents window (an FXWindow instance).
+    # Return a reference to the contents window (an {FXWindow} instance).
     #
     def contentWindow; end
   end

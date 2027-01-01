@@ -75,10 +75,10 @@ module Fox
 end # module Fox
 
 #
-# The Responder2 module provides the #connect method,
+# The Responder2 module provides the {#connect} method,
 # which is mixed-in to all classes that have a message
-# target (i.e. Fox::FXDataTarget, Fox::FXRecentFiles
-# and Fox::FXWindow).
+# target (i.e. {FXDataTarget}, {FXRecentFiles}
+# and {FXWindow}).
 #
 module Responder2
   #

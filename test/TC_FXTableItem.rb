@@ -45,4 +45,10 @@ class TC_FXTableItem < Fox::TestCase
       @table.getItemIcon(0, 0)
     }
   end
+
+  def test_focus
+    assert_false @tableItem.hasFocus?
+    @tableItem.focus = true
+    assert_true @tableItem.hasFocus?
+  end
 end
