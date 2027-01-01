@@ -39,6 +39,10 @@ See [issue 76](https://github.com/larskanis/fxruby/issues/76) for details.
 
 ## INSTALL:
 
+FXRuby requires the stable version 1.6.x of the [FOX toolkit](http://www.fox-toolkit.org/).
+The development version 1.7.x is not yet supported.
+There is an old port to FOX-1.7 in the `master` branch, but it has been unmaintained since 2012.
+
 FXRuby runs on Linux, Windows and OS-X with Ruby-2.5 or newer. Installation on Unix requires
 FOX development headers and libraries installed:
 * on Debian/Ubuntu: <tt>sudo apt-get install g++ libxrandr-dev libfox-1.6-dev</tt>
