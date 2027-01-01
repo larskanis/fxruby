@@ -118,6 +118,25 @@ void FXRbUnregisterRubyObj(const void* foxObj){
 }
 
 
+static void unregisterBorrowedChildren(FXWindow* window){
+  for(FXWindow* child=window->getFirst(); child; child=child->getNext()){
+    unregisterBorrowedChildren(child);
+    if(FXRbIsBorrowed(child)) FXRbUnregisterRubyObj(child);
+    }
+  }
+
+
+/**
+ * Children which are created by libfox (like the text field of a FXComboBox) don't
+ * unregister themselves in the destructor. So do it here, since otherwise their Ruby
+ * objects would refer to freed memory.
+ */
+void FXRbDeleteWindow(FXWindow* window){
+  unregisterBorrowedChildren(window);
+  delete window;
+  }
+
+
 /* We now have 3 types of FXObject wrappers:
  *
  * Own objects :

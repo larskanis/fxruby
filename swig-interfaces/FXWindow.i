@@ -404,7 +404,7 @@ public:
     // Remove specified child window
     FXbool removeChild(FXWindow* child){
       if(self->containsChild(child)){
-        delete child;
+        FXRbDeleteWindow(child);
         return TRUE;
         }
       else{

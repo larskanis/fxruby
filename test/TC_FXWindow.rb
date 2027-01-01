@@ -62,6 +62,18 @@ class TC_FXWindow < Fox::TestCase
     assert_equal(0, parent.numChildren)
   end
 
+  # The children of a combo box are created by libfox.
+  # Their Ruby objects must not refer to freed memory afterwards.
+  def test_remove_child_releases_children_created_by_fox
+    frame = FXVerticalFrame.new(mainWindow)
+    children = FXComboBox.new(frame, 5).children
+    assert_operator(children.size, :>, 0)
+    mainWindow.removeChild(frame)
+    children.each do |child|
+      assert_raise_kind_of(RuntimeError) { child.width }
+    end
+  end
+
   # On Windows menu panes are destroyed together with their owner window and receive SEL_DESTROY.
   # This must not call Ruby code, if the Ruby objects of the panes are freed before the app.
   def test_exit_with_menu_panes_freed_before_app
