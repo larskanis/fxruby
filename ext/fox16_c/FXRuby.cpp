@@ -32,6 +32,7 @@
 #include "swigruby.h"
 
 #include "FXRbCommon.h"
+#include "FXComposeContext.h"
 #include "FXRbObjRegistry.h"
 #include "impl.h"
 
@@ -99,6 +100,47 @@ int FXRbFreeGuard::depth = 0;
 bool FXRbIsInGC(const void* ptr){
   return rb_during_gc() || FXRbFreeGuard::depth>0;
 }
+
+
+#ifndef WIN32
+// Give access to the protected member FXWindow::composeContext
+struct ComposeContextAccess : public FXWindow {
+  static FXComposeContext* FXWindow::* member(){ return &ComposeContextAccess::composeContext; }
+  };
+#endif
+
+
+/**
+ * On X11 FXText and FXTextField create a compose context in setFocus(), which aborts if
+ * the window isn't created yet. They don't do so if there is already a context, so provide
+ * an unrealized one. It is realized in FXRbRealizeComposeContext().
+ */
+void FXRbPrepareComposeContext(FXWindow* window){
+#ifndef WIN32
+  if(!window->id() && !window->getComposeContext() && window->getApp()->hasInputMethod() &&
+     (window->isMemberOf(FXMETACLASS(FXTextField)) || window->isMemberOf(FXMETACLASS(FXText)))){
+    window->*ComposeContextAccess::member()=new FXComposeContext(window->getApp(),window,0);
+    }
+#endif
+  }
+
+
+/**
+ * Realize the compose context of the focused descendant after the window was created.
+ * Walking the focus chain covers text fields created by libfox (like in FXComboBox) too.
+ */
+void FXRbRealizeComposeContext(FXWindow* window){
+#ifndef WIN32
+  for(; window; window=window->getFocus()){
+    FXComposeContext* context=window->getComposeContext();
+    if(window->id() && context && !context->id() && window->getApp()->hasInputMethod()){
+      FXTRACE((100,"%s::create: realize compose context of %p\n",window->getClassName(),window));
+      context->create();
+      if(window->hasFocus()) context->focusIn();
+      }
+    }
+#endif
+  }
 
 
 // Register this Ruby class instance

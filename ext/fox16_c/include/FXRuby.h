@@ -87,6 +87,11 @@ FXInputHandle FXRbGetWriteFileHandle(VALUE obj,FXuint mode);
 void FXRbRemoveReadFileHandle(VALUE obj,FXuint mode);
 void FXRbRemoveWriteFileHandle(VALUE obj,FXuint mode);
 
+// Allow FXWindow::setFocus() to be called before create() on X11, like on Windows
+void FXRbPrepareComposeContext(FXWindow* window);
+void FXRbRealizeComposeContext(FXWindow* window);
+inline void FXRbRealizeComposeContext(FXId*){}
+
 // Register mapping from Ruby objects to FOX objects
 void FXRbRegisterRubyObj(VALUE rubyObj, const void* foxObj);
 

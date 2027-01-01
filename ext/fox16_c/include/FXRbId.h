@@ -30,6 +30,7 @@
 #define DECLARE_FXID_STUBS(klass) \
 inline void klass ## _create(klass* self){ \
   self->klass::create(); \
+  FXRbRealizeComposeContext(self); \
   } \
 inline void klass ## _detach(klass* self){ \
   self->klass::detach(); \

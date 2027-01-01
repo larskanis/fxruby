@@ -16,6 +16,8 @@
 * Prevent drawable, font, tile and stipple from being garbage collected while they are used by a FXDCWindow.
 * Use the block form of `FXDCWindow.new` in all examples and in `Canvas::ShapeCanvas`, so that the DC is ended even if an exception is raised.
 * Document how FXDCWindow and FXDCPrint objects must be finished and make printing in `dctest.rb` exception-safe.
+* Allow calling `setFocus` of FXTextField and FXText before `create` on X11, as it is already possible on Windows.
+  So far the process was aborted with "FXComposeContext: illegal window parameter", if a X input method was active.
 
 ## 1.6.51 / 2026-11-12
 
