@@ -21,7 +21,7 @@ def fxscintilla_support_suppressed?
 end
 
 LIBZ_VERSION = ENV['LIBZ_VERSION'] || '1.4'
-LIBZ_SOURCE_URI = "http://zlib.net/fossils/zlib-#{LIBZ_VERSION}.tar.gz"
+LIBZ_SOURCE_URI = "https://github.com/madler/zlib/releases/download/v#{LIBZ_VERSION}/zlib-#{LIBZ_VERSION}.tar.gz"
 
 LIBPNG_VERSION = ENV['LIBPNG_VERSION'] || '1.6.59'
 LIBPNG_SOURCE_URI = "http://prdownloads.sourceforge.net/libpng/libpng-#{LIBPNG_VERSION}.tar.gz"
