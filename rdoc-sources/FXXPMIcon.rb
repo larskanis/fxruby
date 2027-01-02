@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("xpm").
     #
-    def FXXPMIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXXPMIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXXPMIcon instance.
@@ -32,7 +32,7 @@ module Fox
   #
   # Load a XPM file from a stream.
   # If successful, returns an array containing the image pixel data (as an
-  # array of FXColor values), the transparency color (another FXColor) and the
+  # array of {FXColor} values), the transparency color (another {FXColor}) and the
   # image width and the image height.
   # If it fails, the function returns +nil+.
   #
@@ -43,22 +43,21 @@ module Fox
   def Fox.fxloadXPM(store); end
 
   #
-  # Save an XPM image to _store_ (an FXStream instance).
+  # Save an XPM image to _store_ (an {FXStream} instance).
   # Returns +true+ on success, +false+ on failure.
   #
   # ==== Parameters:
   #
   # +store+:: stream to which to write the file data {FXStream}
-  # +data+:: the image pixel data, an array of FXColor values
-  # +transp+:: transparency color {FXColor}
+  # +data+:: the image pixel data, an array of {FXColor} values [Array]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   # +fast+:: if +true+, use fast something
   #
-  def fxsaveXPM(store, data, transp, width, height, fast=true); end
+  def Fox.fxsaveXPM(store, data, width, height, fast=true); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains an XPM image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains an XPM image.
   #
   def Fox.fxcheckXPM(store); end
 end

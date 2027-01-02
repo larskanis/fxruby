@@ -50,10 +50,10 @@ module Fox
     # Vertical scrollbar {FXScrollBar}
     attr_reader :verticalScrollBar
 
-    # Current x-position [Integer]
+    # Current x-position, which is zero or negative (see {#setPosition}) [Integer]
     attr_reader :xPosition
 
-    # Current y-position [Integer]
+    # Current y-position, which is zero or negative (see {#setPosition}) [Integer]
     attr_reader :yPosition
 
     #
@@ -77,10 +77,19 @@ module Fox
     # Return +true+ if vertically scrollable
     def verticalScrollable?() ; end
 
-    # Set the current position to (_x_, _y_)
+    #
+    # Set the current position to (_x_, _y_).
+    #
+    # The position is the offset of the content relative to the viewport, so
+    # that _x_ and _y_ must be zero or negative. For example, to show
+    # the content starting 100 pixels from its left and 50 pixels from its top edge:
+    #
+    #   scrollArea.setPosition(-100, -50)
+    #
     def setPosition(x, y) ; end
 
-    # Get the current position as an array [x, y]
+    # Get the current position as an array [x, y].
+    # Both values are zero or negative (see {#setPosition}).
     def position() ; end
   end
 end

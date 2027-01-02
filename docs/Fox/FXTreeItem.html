@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXTreeItem";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -101,8 +103,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXTreeList.rb<span class="defines">,<br />
-  lib/fox16/core.rb,<br /> lib/fox16/iterators.rb</span>
+    <dd>rdoc-sources/FXTreeList.rb<span class="defines">,<br>
+  lib/fox16/core.rb,<br> lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -110,11 +113,11 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Each item in an FXTreeList is an instance of FXTreeItem.</p>
-
-<p>A tree item can contain zero or more child items, and those items are arranged as a linked list. The <span class='object_link'><a href="#first-instance_method" title="Fox::FXTreeItem#first (method)">#first</a></span> method returns the a reference to the first child item, if any, and the <span class='object_link'><a href="#last-instance_method" title="Fox::FXTreeItem#last (method)">#last</a></span> method returns a reference to the last child item.</p>
-
+    <p>Each item in an <span class='object_link'><a href="FXTreeList.html" title="Fox::FXTreeList (class)">FXTreeList</a></span> is an instance of FXTreeItem.</p>
+<p>A tree item can contain zero or more child items, and those items are arranged
+as a linked list. The <span class='object_link'><a href="#first-instance_method" title="Fox::FXTreeItem#first (method)">#first</a></span> method returns the a reference to the
+first child item, if any, and the <span class='object_link'><a href="#last-instance_method" title="Fox::FXTreeItem#last (method)">#last</a></span> method returns a reference to
+the last child item.</p>
 
   </div>
 </div>
@@ -179,9 +182,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the item that is “logically” above this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the item that is &quot;logically&quot; above this item.</p></div></span>
   
 </li>
 
@@ -203,9 +204,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the item that is “logically” below this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the item that is &quot;logically&quot; below this item.</p></div></span>
   
 </li>
 
@@ -227,9 +226,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p></div></span>
   
 </li>
 
@@ -251,9 +248,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the closed-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if none was specified.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the closed-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span> instance) for this tree item, or <code>nil</code> if none was specified.</p></div></span>
   
 </li>
 
@@ -275,9 +270,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create this tree item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create this tree item.</p></div></span>
   
 </li>
 
@@ -299,9 +292,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the user data for this tree item, or <code>nil</code> if no user data has been associated with this tree item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the user data for this tree item, or <code>nil</code> if no user data has been associated with this tree item.</p></div></span>
   
 </li>
 
@@ -323,9 +314,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the user data (a reference to any kind of object) for this tree item, or <code>nil</code> if no user data needs to be associated with this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the user data (a reference to any kind of object) for this tree item, or <code>nil</code> if no user data needs to be associated with this item.</p></div></span>
   
 </li>
 
@@ -347,9 +336,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Destroy this tree item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Destroy this tree item.</p></div></span>
   
 </li>
 
@@ -371,9 +358,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Detach this tree item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Detach this tree item.</p></div></span>
   
 </li>
 
@@ -395,9 +380,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set this item’s “draggable” state to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set this item's &quot;draggable&quot; state to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -419,9 +402,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is draggable.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is draggable.</p></div></span>
   
 </li>
 
@@ -443,9 +424,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calls block once for each child of this tree item, passing a reference to that child item as a parameter.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calls block once for each child of this tree item, passing a reference to that child item as a parameter.</p></div></span>
   
 </li>
 
@@ -467,9 +446,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set this item’s enabled state to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set this item's enabled state to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -491,9 +468,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is enabled.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is enabled.</p></div></span>
   
 </li>
 
@@ -515,9 +490,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set this item’s expanded state to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set this item's expanded state to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -539,9 +512,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is expanded.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is expanded.</p></div></span>
   
 </li>
 
@@ -563,9 +534,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the first child item for this tree item, or <code>nil</code> if this tree item has no child items.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the first child item for this tree item, or <code>nil</code> if this tree item has no child items.</p></div></span>
   
 </li>
 
@@ -587,9 +556,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get the height of this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get the height of this item.</p></div></span>
   
 </li>
 
@@ -611,9 +578,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get the width of this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get the width of this item.</p></div></span>
   
 </li>
 
@@ -635,9 +600,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item has the focus.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item has the focus.</p></div></span>
   
 </li>
 
@@ -659,9 +622,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change has items flag to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change has items flag to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -683,9 +644,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this items has subitems, real or imagined.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this items has subitems, real or imagined.</p></div></span>
   
 </li>
 
@@ -709,9 +668,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXTreeItem instance, initialized with the specified text, open-state icon, closed-state icon and user data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXTreeItem instance, initialized with the specified text, open-state icon, closed-state icon and user data.</p></div></span>
   
 </li>
 
@@ -733,9 +690,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the last child item for this tree item, or <code>nil</code> if this tree item has no child items.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the last child item for this tree item, or <code>nil</code> if this tree item has no child items.</p></div></span>
   
 </li>
 
@@ -757,9 +712,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the next sibling item for this tree item, or <code>nil</code> if this is the last item in the parent item’s list of child items.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the next sibling item for this tree item, or <code>nil</code> if this is the last item in the parent item's list of child items.</p></div></span>
   
 </li>
 
@@ -781,9 +734,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the number of child items for this tree item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the number of child items for this tree item.</p></div></span>
   
 </li>
 
@@ -805,9 +756,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set this item’s “opened” state to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set this item's &quot;opened&quot; state to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -829,9 +778,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is opened.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is opened.</p></div></span>
   
 </li>
 
@@ -853,9 +800,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the opened-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if none was specified.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the opened-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span> instance) for this tree item, or <code>nil</code> if none was specified.</p></div></span>
   
 </li>
 
@@ -877,9 +822,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the parent item for this tree item, or <code>nil</code> if this is a root-level item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the parent item for this tree item, or <code>nil</code> if this is a root-level item.</p></div></span>
   
 </li>
 
@@ -901,9 +844,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p></div></span>
   
 </li>
 
@@ -925,9 +866,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the previous sibling item for this tree item, or <code>nil</code> if this is the first item in the parent item’s list of child items.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the previous sibling item for this tree item, or <code>nil</code> if this is the first item in the parent item's list of child items.</p></div></span>
   
 </li>
 
@@ -949,9 +888,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set this item’s selected state to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set this item's selected state to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -973,9 +910,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is selected.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is selected.</p></div></span>
   
 </li>
 
@@ -997,9 +932,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the closed-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if no icon should be used.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the closed-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span> instance) for this tree item, or <code>nil</code> if no icon should be used.</p></div></span>
   
 </li>
 
@@ -1021,9 +954,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the focus on this tree item (<em>focus</em> is either <code>true</code> or <code>false</code>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the focus on this tree item (<em>focus</em> is either <code>true</code> or <code>false</code>).</p></div></span>
   
 </li>
 
@@ -1045,9 +976,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the opened-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if no icon should be used.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the opened-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span> instance) for this tree item, or <code>nil</code> if no icon should be used.</p></div></span>
   
 </li>
 
@@ -1069,9 +998,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the item text (a string) for this tree item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the item text (a string) for this tree item.</p></div></span>
   
 </li>
 
@@ -1093,9 +1020,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the item text for this tree item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the item text for this tree item.</p></div></span>
   
 </li>
 
@@ -1117,17 +1042,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the item’s text.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the item's text.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -1138,7 +1063,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -1153,9 +1078,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXTreeItem instance, initialized with the specified text, open-state icon, closed-state icon and user data.</p>
-
+    <p>Return a new FXTreeItem instance, initialized with the specified text,
+open-state icon, closed-state icon and user data.</p>
 
   </div>
 </div>
@@ -1229,9 +1153,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the item that is “logically” above this item.</p>
-
+    <p>Return a reference to the item that is &quot;logically&quot; above this item.</p>
 
   </div>
 </div>
@@ -1266,9 +1188,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the item that is “logically” below this item.</p>
-
+    <p>Return a reference to the item that is &quot;logically&quot; below this item.</p>
 
   </div>
 </div>
@@ -1303,9 +1223,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p>
-
+    <p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p>
 
   </div>
 </div>
@@ -1353,9 +1271,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the closed-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if none was specified.</p>
-
+    <p>Return a reference to the closed-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span> instance) for
+this tree item, or <code>nil</code> if none was specified.</p>
 
   </div>
 </div>
@@ -1390,9 +1307,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create this tree item</p>
-
+    <p>Create this tree item</p>
 
   </div>
 </div>
@@ -1427,9 +1342,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the user data for this tree item, or <code>nil</code> if no user data has been associated with this tree item.</p>
-
+    <p>Return a reference to the user data for this tree item, or <code>nil</code>
+if no user data has been associated with this tree item.</p>
 
   </div>
 </div>
@@ -1464,9 +1378,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the user data (a reference to any kind of object) for this tree item, or <code>nil</code> if no user data needs to be associated with this item.</p>
-
+    <p>Set the user data (a reference to any kind of object) for this tree item,
+or <code>nil</code> if no user data needs to be associated with this item.</p>
 
   </div>
 </div>
@@ -1501,9 +1414,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Destroy this tree item</p>
-
+    <p>Destroy this tree item</p>
 
   </div>
 </div>
@@ -1538,9 +1449,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Detach this tree item</p>
-
+    <p>Detach this tree item</p>
 
   </div>
 </div>
@@ -1575,9 +1484,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set this item’s “draggable” state to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set this item's &quot;draggable&quot; state to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -1612,9 +1519,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is draggable</p>
-
+    <p>Returns <code>true</code> if this item is draggable</p>
 
   </div>
 </div>
@@ -1662,9 +1567,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calls block once for each child of this tree item, passing a reference to that child item as a parameter.</p>
-
+    <p>Calls block once for each child of this tree item, passing a
+reference to that child item as a parameter.</p>
 
   </div>
 </div>
@@ -1715,9 +1619,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set this item’s enabled state to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set this item's enabled state to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -1752,9 +1654,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is enabled</p>
-
+    <p>Returns <code>true</code> if this item is enabled</p>
 
   </div>
 </div>
@@ -1802,9 +1702,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set this item’s expanded state to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set this item's expanded state to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -1839,9 +1737,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is expanded</p>
-
+    <p>Returns <code>true</code> if this item is expanded</p>
 
   </div>
 </div>
@@ -1889,9 +1785,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the first child item for this tree item, or <code>nil</code> if this tree item has no child items.</p>
-
+    <p>Return a reference to the first child item for this tree item,
+or <code>nil</code> if this tree item has no child items.</p>
 
   </div>
 </div>
@@ -1926,9 +1821,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get the height of this item</p>
-
+    <p>Get the height of this item</p>
 
   </div>
 </div>
@@ -1963,9 +1856,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get the width of this item</p>
-
+    <p>Get the width of this item</p>
 
   </div>
 </div>
@@ -2000,9 +1891,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item has the focus</p>
-
+    <p>Returns <code>true</code> if this item has the focus</p>
 
   </div>
 </div>
@@ -2050,9 +1939,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change has items flag to <code>true</code> or <code>false</code>.</p>
-
+    <p>Change has items flag to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -2087,9 +1974,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this items has subitems, real or imagined.</p>
-
+    <p>Return <code>true</code> if this items has subitems, real or imagined.</p>
 
   </div>
 </div>
@@ -2137,9 +2022,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the last child item for this tree item, or <code>nil</code> if this tree item has no child items.</p>
-
+    <p>Return a reference to the last child item for this tree item,
+or <code>nil</code> if this tree item has no child items.</p>
 
   </div>
 </div>
@@ -2174,9 +2058,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the next sibling item for this tree item, or <code>nil</code> if this is the last item in the parent item’s list of child items.</p>
-
+    <p>Return a reference to the next sibling item for this tree item,
+or <code>nil</code> if this is the last item in the parent item's list of
+child items.</p>
 
   </div>
 </div>
@@ -2211,9 +2095,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the number of child items for this tree item.</p>
-
+    <p>Return the number of child items for this tree item.</p>
 
   </div>
 </div>
@@ -2248,9 +2130,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set this item’s “opened” state to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set this item's &quot;opened&quot; state to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -2285,9 +2165,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is opened</p>
-
+    <p>Returns <code>true</code> if this item is opened</p>
 
   </div>
 </div>
@@ -2335,9 +2213,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the opened-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if none was specified.</p>
-
+    <p>Return a reference to the opened-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span> instance) for
+this tree item, or <code>nil</code> if none was specified.</p>
 
   </div>
 </div>
@@ -2372,9 +2249,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the parent item for this tree item, or <code>nil</code> if this is a root-level item.</p>
-
+    <p>Return a reference to the parent item for this tree item, or <code>nil</code>
+if this is a root-level item.</p>
 
   </div>
 </div>
@@ -2409,9 +2285,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p>
-
+    <p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p>
 
   </div>
 </div>
@@ -2459,9 +2333,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the previous sibling item for this tree item, or <code>nil</code> if this is the first item in the parent item’s list of child items.</p>
-
+    <p>Return a reference to the previous sibling item for this tree item,
+or <code>nil</code> if this is the first item in the parent item's list of
+child items.</p>
 
   </div>
 </div>
@@ -2496,9 +2370,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set this item’s selected state to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set this item's selected state to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -2533,9 +2405,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is selected</p>
-
+    <p>Returns <code>true</code> if this item is selected</p>
 
   </div>
 </div>
@@ -2583,9 +2453,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the closed-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if no icon should be used.</p>
-
+    <p>Set the closed-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span> instance) for this tree item,
+or <code>nil</code> if no icon should be used.</p>
 
   </div>
 </div>
@@ -2620,9 +2489,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the focus on this tree item (<em>focus</em> is either <code>true</code> or <code>false</code>)</p>
-
+    <p>Set the focus on this tree item (<em>focus</em> is either <code>true</code> or <code>false</code>)</p>
 
   </div>
 </div>
@@ -2657,9 +2524,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the opened-state icon (an FXIcon instance) for this tree item, or <code>nil</code> if no icon should be used.</p>
-
+    <p>Set the opened-state icon (an <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span> instance) for this tree item,
+or <code>nil</code> if no icon should be used.</p>
 
   </div>
 </div>
@@ -2694,9 +2560,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the item text (a string) for this tree item.</p>
-
+    <p>Return the item text (a string) for this tree item.</p>
 
   </div>
 </div>
@@ -2731,9 +2595,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the item text for this tree item.</p>
-
+    <p>Set the item text for this tree item.</p>
 
   </div>
 </div>
@@ -2768,9 +2630,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the item’s text</p>
-
+    <p>Returns the item's text</p>
 
   </div>
 </div>
@@ -2803,9 +2663,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:48 2026 by
+  Generated on Fri Jan  1 21:54:29 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXApp";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,8 +98,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXApp.rb<span class="defines">,<br />
-  lib/fox16/chore.rb,<br /> lib/fox16/input.rb,<br /> lib/fox16/signal.rb,<br /> lib/fox16/thread.rb,<br /> lib/fox16/timeout.rb,<br /> lib/fox16/iterators.rb</span>
+    <dd>rdoc-sources/FXApp.rb<span class="defines">,<br>
+  lib/fox16/chore.rb,<br> lib/fox16/input.rb,<br> lib/fox16/signal.rb,<br> lib/fox16/thread.rb,<br> lib/fox16/timeout.rb,<br> lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -105,148 +108,113 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Application Object</p>
-
-<h3 id="events">Events</h3>
-
-<p>The FXApp object itself doesn’t have a designated message target like other FOX objects, but it can send messages to objects for a few special events.</p>
-<dl class="rdoc-list label-list"><dt><strong>Timers</strong></dt>
-<dd>
-<p>When a timeout event is registered with the application using the addTimeout method, a <code>SEL_TIMEOUT</code> message is sent to the message target.</p>
-</dd><dt><strong>Chores</strong></dt>
-<dd>
-<p>When a chore event is registered with the application using the addChore method, a <code>SEL_CHORE</code> message is sent to the message target.</p>
-</dd><dt><strong>Inputs</strong></dt>
-<dd>
-<p>When an input event is registered with the application using the addInput method, a <code>SEL_IO_READ</code>, <code>SEL_IO_WRITE</code> or <code>SEL_IO_EXCEPT</code> message may be sent to the message target.</p>
-</dd><dt><strong>Signals</strong></dt>
-<dd>
-<p>When a signal handler object is registered with the application using the addSignal method, a <code>SEL_SIGNAL</code> message may be sent to the message target.</p>
-</dd></dl>
-
-<h3 id="file-input-modes-for-addinput">File input modes for <span class='object_link'><a href="#addInput-instance_method" title="Fox::FXApp#addInput (method)">#addInput</a></span></h3>
-<dl class="rdoc-list note-list"><dt><code>INPUT_NONE</code></dt>
-<dd>
-<p>inactive</p>
-</dd><dt><code>INPUT_READ</code></dt>
-<dd>
-<p>read input fd</p>
-</dd><dt><code>INPUT_WRITE</code></dt>
-<dd>
-<p>write input fd</p>
-</dd><dt><code>INPUT_EXCEPT</code></dt>
-<dd>
-<p>except input fd</p>
-</dd></dl>
-
-<h3 id="all-ways-of-being-modal">All ways of being modal</h3>
-<dl class="rdoc-list note-list"><dt><code>MODAL_FOR_NONE</code></dt>
-<dd>
-<p>Non modal event loop (dispatch normally)</p>
-</dd><dt><code>MODAL_FOR_WINDOW</code></dt>
-<dd>
-<p>Modal dialog (beep if outside of modal dialog)</p>
-</dd><dt><code>MODAL_FOR_POPUP</code></dt>
-<dd>
-<p>Modal for popup (always dispatch to popup)</p>
-</dd></dl>
-
-<h3 id="default-cursors-provided-by-the-application">Default cursors provided by the application</h3>
-
-<p>These constants symbolically represent the different cursor shapes used in FOX applications, and can be used as the <em>which</em> arguments for <span class='object_link'><a href="#getDefaultCursor-instance_method" title="Fox::FXApp#getDefaultCursor (method)">#getDefaultCursor</a></span> and <span class='object_link'><a href="#setDefaultCursor-instance_method" title="Fox::FXApp#setDefaultCursor (method)">#setDefaultCursor</a></span>.</p>
-<dl class="rdoc-list note-list"><dt><code>DEF_ARROW_CURSOR</code></dt>
-<dd>
-<p>Arrow cursor</p>
-</dd><dt><code>DEF_RARROW_CURSOR</code></dt>
-<dd>
-<p>Reverse arrow cursor</p>
-</dd><dt><code>DEF_TEXT_CURSOR</code></dt>
-<dd>
-<p>Text cursor</p>
-</dd><dt><code>DEF_HSPLIT_CURSOR</code></dt>
-<dd>
-<p>Horizontal split cursor</p>
-</dd><dt><code>DEF_VSPLIT_CURSOR</code></dt>
-<dd>
-<p>Vertical split cursor</p>
-</dd><dt><code>DEF_XSPLIT_CURSOR</code></dt>
-<dd>
-<p>Cross split cursor</p>
-</dd><dt><code>DEF_SWATCH_CURSOR</code></dt>
-<dd>
-<p>Color swatch drag cursor</p>
-</dd><dt><code>DEF_MOVE_CURSOR</code></dt>
-<dd>
-<p>Move cursor</p>
-</dd><dt><code>DEF_DRAGH_CURSOR</code></dt>
-<dd>
-<p>Resize horizontal edge</p>
-</dd><dt><code>DEF_DRAGV_CURSOR</code></dt>
-<dd>
-<p>Resize vertical edge</p>
-</dd><dt><code>DEF_DRAGTL_CURSOR</code></dt>
-<dd>
-<p>Resize upper-leftcorner</p>
-</dd><dt><code>DEF_DRAGBR_CURSOR</code></dt>
-<dd>
-<p>Resize bottom-right corner</p>
-</dd><dt><code>DEF_DRAGTR_CURSOR</code></dt>
-<dd>
-<p>Resize upper-right corner</p>
-</dd><dt><code>DEF_DRAGBL_CURSOR</code></dt>
-<dd>
-<p>Resize bottom-left corner</p>
-</dd><dt><code>DEF_DNDSTOP_CURSOR</code></dt>
-<dd>
-<p>Drag and drop stop</p>
-</dd><dt><code>DEF_DNDCOPY_CURSOR</code></dt>
-<dd>
-<p>Drag and drop copy</p>
-</dd><dt><code>DEF_DNDMOVE_CURSOR</code></dt>
-<dd>
-<p>Drag and drop move</p>
-</dd><dt><code>DEF_DNDLINK_CURSOR</code></dt>
-<dd>
-<p>Drag and drop link</p>
-</dd><dt><code>DEF_CROSSHAIR_CURSOR</code></dt>
-<dd>
-<p>Cross hair cursor</p>
-</dd><dt><code>DEF_CORNERNE_CURSOR</code></dt>
-<dd>
-<p>North-east cursor</p>
-</dd><dt><code>DEF_CORNERNW_CURSOR</code></dt>
-<dd>
-<p>North-west cursor</p>
-</dd><dt><code>DEF_CORNERSE_CURSOR</code></dt>
-<dd>
-<p>South-east cursor</p>
-</dd><dt><code>DEF_CORNERSW_CURSOR</code></dt>
-<dd>
-<p>South-west cursor</p>
-</dd><dt><code>DEF_HELP_CURSOR</code></dt>
-<dd>
-<p>Help arrow cursor</p>
-</dd><dt><code>DEF_HAND_CURSOR</code></dt>
-<dd>
-<p>Hand cursor</p>
-</dd><dt><code>DEF_ROTATE_CURSOR</code></dt>
-<dd>
-<p>Rotate cursor</p>
-</dd><dt><code>DEF_WAIT_CURSOR</code></dt>
-<dd>
-<p>Wait cursor</p>
-</dd></dl>
-
-<h3 id="messages-identifiers">Messages identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_QUIT</code></dt>
-<dd>
-<p>Terminate the application normally</p>
-</dd><dt><code>ID_DUMP</code></dt>
-<dd>
-<p>Dump the current widget tree</p>
-</dd></dl>
-
+    <p>Application Object</p>
+<h3 id="Events">Events</h3>
+<p>The FXApp object itself doesn't have a designated message target like
+other FOX objects, but it can send messages to objects for a few
+special events.</p>
+<p>[<em>Timers</em>]
+When a timeout event is registered with the application using the
+addTimeout method, a <code>SEL_TIMEOUT</code> message is sent to the message
+target.
+[<em>Chores</em>]
+When a chore event is registered with the application using the
+addChore method, a <code>SEL_CHORE</code> message is sent to the message target.
+[<em>Inputs</em>]
+When an input event is registered with the application using the
+addInput method, a <code>SEL_IO_READ</code>, <code>SEL_IO_WRITE</code> or <code>SEL_IO_EXCEPT</code>
+message may be sent to the message target.
+[<em>Signals</em>]
+When a signal handler object is registered with the application using
+the addSignal method, a <code>SEL_SIGNAL</code> message may be sent to the message
+target.</p>
+<h3 id="File_input_modes_for___addInput_">File input modes for <span class='object_link'><a href="#addInput-instance_method" title="Fox::FXApp#addInput (method)">#addInput</a></span></h3>
+<dl>
+<dt><code>INPUT_NONE</code></dt>
+<dd><p>inactive</p></dd>
+<dt><code>INPUT_READ</code></dt>
+<dd><p>read input fd</p></dd>
+<dt><code>INPUT_WRITE</code></dt>
+<dd><p>write input fd</p></dd>
+<dt><code>INPUT_EXCEPT</code></dt>
+<dd><p>except input fd</p></dd>
+</dl>
+<h3 id="All_ways_of_being_modal">All ways of being modal</h3>
+<dl>
+<dt><code>MODAL_FOR_NONE</code></dt>
+<dd><p>Non modal event loop (dispatch normally)</p></dd>
+<dt><code>MODAL_FOR_WINDOW</code></dt>
+<dd><p>Modal dialog (beep if outside of modal dialog)</p></dd>
+<dt><code>MODAL_FOR_POPUP</code></dt>
+<dd><p>Modal for popup (always dispatch to popup)</p></dd>
+</dl>
+<h3 id="Default_cursors_provided_by_the_application">Default cursors provided by the application</h3>
+<p>These constants symbolically represent the different cursor shapes used
+in FOX applications, and can be used as the <em>which</em> arguments for
+<span class='object_link'><a href="#getDefaultCursor-instance_method" title="Fox::FXApp#getDefaultCursor (method)">#getDefaultCursor</a></span> and <span class='object_link'><a href="#setDefaultCursor-instance_method" title="Fox::FXApp#setDefaultCursor (method)">#setDefaultCursor</a></span>.</p>
+<dl>
+<dt><code>DEF_ARROW_CURSOR</code></dt>
+<dd><p>Arrow cursor</p></dd>
+<dt><code>DEF_RARROW_CURSOR</code></dt>
+<dd><p>Reverse arrow cursor</p></dd>
+<dt><code>DEF_TEXT_CURSOR</code></dt>
+<dd><p>Text cursor</p></dd>
+<dt><code>DEF_HSPLIT_CURSOR</code></dt>
+<dd><p>Horizontal split cursor</p></dd>
+<dt><code>DEF_VSPLIT_CURSOR</code></dt>
+<dd><p>Vertical split cursor</p></dd>
+<dt><code>DEF_XSPLIT_CURSOR</code></dt>
+<dd><p>Cross split cursor</p></dd>
+<dt><code>DEF_SWATCH_CURSOR</code></dt>
+<dd><p>Color swatch drag cursor</p></dd>
+<dt><code>DEF_MOVE_CURSOR</code></dt>
+<dd><p>Move cursor</p></dd>
+<dt><code>DEF_DRAGH_CURSOR</code></dt>
+<dd><p>Resize horizontal edge</p></dd>
+<dt><code>DEF_DRAGV_CURSOR</code></dt>
+<dd><p>Resize vertical edge</p></dd>
+<dt><code>DEF_DRAGTL_CURSOR</code></dt>
+<dd><p>Resize upper-leftcorner</p></dd>
+<dt><code>DEF_DRAGBR_CURSOR</code></dt>
+<dd><p>Resize bottom-right corner</p></dd>
+<dt><code>DEF_DRAGTR_CURSOR</code></dt>
+<dd><p>Resize upper-right corner</p></dd>
+<dt><code>DEF_DRAGBL_CURSOR</code></dt>
+<dd><p>Resize bottom-left corner</p></dd>
+<dt><code>DEF_DNDSTOP_CURSOR</code></dt>
+<dd><p>Drag and drop stop</p></dd>
+<dt><code>DEF_DNDCOPY_CURSOR</code></dt>
+<dd><p>Drag and drop copy</p></dd>
+<dt><code>DEF_DNDMOVE_CURSOR</code></dt>
+<dd><p>Drag and drop move</p></dd>
+<dt><code>DEF_DNDLINK_CURSOR</code></dt>
+<dd><p>Drag and drop link</p></dd>
+<dt><code>DEF_CROSSHAIR_CURSOR</code></dt>
+<dd><p>Cross hair cursor</p></dd>
+<dt><code>DEF_CORNERNE_CURSOR</code></dt>
+<dd><p>North-east cursor</p></dd>
+<dt><code>DEF_CORNERNW_CURSOR</code></dt>
+<dd><p>North-west cursor</p></dd>
+<dt><code>DEF_CORNERSE_CURSOR</code></dt>
+<dd><p>South-east cursor</p></dd>
+<dt><code>DEF_CORNERSW_CURSOR</code></dt>
+<dd><p>South-west cursor</p></dd>
+<dt><code>DEF_HELP_CURSOR</code></dt>
+<dd><p>Help arrow cursor</p></dd>
+<dt><code>DEF_HAND_CURSOR</code></dt>
+<dd><p>Hand cursor</p></dd>
+<dt><code>DEF_ROTATE_CURSOR</code></dt>
+<dd><p>Rotate cursor</p></dd>
+<dt><code>DEF_WAIT_CURSOR</code></dt>
+<dd><p>Wait cursor</p></dd>
+</dl>
+<h3 id="Messages_identifiers">Messages identifiers</h3>
+<dl>
+<dt><code>ID_QUIT</code></dt>
+<dd><p>Terminate the application normally</p></dd>
+<dt><code>ID_DUMP</code></dt>
+<dd><p>Dump the current widget tree</p></dd>
+</dl>
 
   </div>
 </div>
@@ -282,9 +250,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The active top-level window, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The active top-level window, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -309,9 +275,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Animation speed, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Animation speed, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -338,9 +302,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Application name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Application name [String].</p></div></span>
   
 </li>
 
@@ -367,9 +329,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Argument count [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Argument count [Integer].</p></div></span>
   
 </li>
 
@@ -396,9 +356,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Argument vector [Array].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Argument vector [Array].</p></div></span>
   
 </li>
 
@@ -423,9 +381,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -450,9 +406,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Background color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Background color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -477,9 +431,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Blink speed, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Blink speed, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -504,9 +456,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -531,9 +481,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Click speed, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Click speed, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -560,9 +508,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The window under the cursor, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The window under the cursor, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -587,9 +533,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">FXVisual</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">FXVisual</a></span>.</p></div></span>
   
 </li>
 
@@ -616,9 +560,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Display [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Display [Integer].</p></div></span>
   
 </li>
 
@@ -643,9 +585,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Drag delta, in pixels [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Drag delta, in pixels [Integer].</p></div></span>
   
 </li>
 
@@ -672,9 +612,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The window at the end of the focus chain, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The window at the end of the focus chain, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -699,9 +637,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default foreground color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default foreground color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -726,9 +662,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Hilite color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Hilite color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -753,9 +687,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Menu pause, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Menu pause, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -782,9 +714,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Mode of current modal loop [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Mode of current modal loop [Integer].</p></div></span>
   
 </li>
 
@@ -811,9 +741,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The window of the current modal loop <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The window of the current modal loop <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -840,9 +768,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Monochrome visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">FXVisual</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Monochrome visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">FXVisual</a></span>.</p></div></span>
   
 </li>
 
@@ -867,9 +793,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -896,9 +820,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Root window <span class='object_link'><a href="FXRootWindow.html" title="Fox::FXRootWindow (class)">FXRootWindow</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Root window <span class='object_link'><a href="FXRootWindow.html" title="Fox::FXRootWindow (class)">FXRootWindow</a></span>.</p></div></span>
   
 </li>
 
@@ -923,9 +845,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Scroll bar size [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Scroll bar size [Integer].</p></div></span>
   
 </li>
 
@@ -950,9 +870,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Scroll delay time, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Scroll delay time, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -977,9 +895,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Scroll speed, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Scroll speed, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -1004,9 +920,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default background color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default background color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1031,9 +945,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default foreground color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default foreground color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1058,9 +970,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default background color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default background color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1085,9 +995,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default text color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default text color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1112,9 +1020,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Shadow color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Shadow color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1139,9 +1045,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Amount of time (in milliseconds) to yield to Ruby’s thread scheduler [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Amount of time (in milliseconds) to yield to Ruby's thread scheduler [Integer].</p></div></span>
   
 </li>
 
@@ -1166,9 +1070,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default background color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default background color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1193,9 +1095,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default foreground color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default foreground color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -1220,9 +1120,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Tooltip pause, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Tooltip pause, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -1247,9 +1145,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Tooltip time, in milliseconds [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Tooltip time, in milliseconds [Integer].</p></div></span>
   
 </li>
 
@@ -1274,9 +1170,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Message translator <span class='object_link'><a href="FXTranslator.html" title="Fox::FXTranslator (class)">FXTranslator</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Message translator <span class='object_link'><a href="FXTranslator.html" title="Fox::FXTranslator (class)">FXTranslator</a></span>.</p></div></span>
   
 </li>
 
@@ -1301,9 +1195,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Typing speed used for the FXIconList, FXList and FXTreeList widgets’ lookup features, in milliseconds.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Typing speed used for the <span class='object_link'><a href="FXIconList.html" title="Fox::FXIconList (class)">FXIconList</a></span>, <span class='object_link'><a href="FXList.html" title="Fox::FXList (class)">FXList</a></span> and <span class='object_link'><a href="FXTreeList.html" title="Fox::FXTreeList (class)">FXTreeList</a></span> widgets' lookup features, in milliseconds.</p></div></span>
   
 </li>
 
@@ -1330,9 +1222,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Vendor name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Vendor name [String].</p></div></span>
   
 </li>
 
@@ -1357,9 +1247,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Wait cursor <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">FXCursor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Wait cursor <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">FXCursor</a></span>.</p></div></span>
   
 </li>
 
@@ -1384,9 +1272,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of wheel lines [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of wheel lines [Integer].</p></div></span>
   
 </li>
 
@@ -1421,9 +1307,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Copyright notice for library.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Copyright notice for library.</p></div></span>
   
 </li>
 
@@ -1445,14 +1329,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return application instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return application instance.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
     <h2>
       Instance Method Summary
@@ -1478,9 +1361,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Add a idle processing message to be sent to a target object when the system becomes idle, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Add a idle processing message to be sent to a target object when the system becomes idle, i.e.</p></div></span>
   
 </li>
 
@@ -1502,9 +1383,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -1526,9 +1405,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Add an IO object as <em>io</em> to be watched for activity as determined by <em>mode</em>, where <em>mode</em> is a bitwise OR (<code>INPUT_READ</code>, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Add an IO object as <em>io</em> to be watched for activity as determined by <em>mode</em>, where <em>mode</em> is a bitwise OR (+INPUT_READ+, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>).</p></div></span>
   
 </li>
 
@@ -1550,9 +1427,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -1574,9 +1449,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Register a signal processing message to be sent to target object when the specified signal is raised.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Register a signal processing message to be sent to target object when the specified signal is raised.</p></div></span>
   
 </li>
 
@@ -1598,9 +1471,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Add signal processing message to be sent to target object when the signal <em>sig</em> is raised; flags are to be set as per POSIX definitions.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Add signal processing message to be sent to target object when the signal <em>sig</em> is raised; flags are to be set as per POSIX definitions.</p></div></span>
   
 </li>
 
@@ -1622,9 +1493,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Add a timeout message to be sent to target object in <em>ms</em> milliseconds.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Add a timeout message to be sent to target object in <em>ms</em> milliseconds.</p></div></span>
   
 </li>
 
@@ -1646,9 +1515,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -1670,9 +1537,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Beep.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Beep.</p></div></span>
   
 </li>
 
@@ -1694,9 +1559,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Changes the default application cursor to an hourglass shape, to provide a visual cue to the user that it’s time to wait.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Changes the default application cursor to an hourglass shape, to provide a visual cue to the user that it's time to wait.</p></div></span>
   
 </li>
 
@@ -1718,9 +1581,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -1742,9 +1603,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Close connection to the display.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Close connection to the display.</p></div></span>
   
 </li>
 
@@ -1766,9 +1625,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create application’s windows.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create application's windows.</p></div></span>
   
 </li>
 
@@ -1790,9 +1647,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Destroy application’s windows.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Destroy application's windows.</p></div></span>
   
 </li>
 
@@ -1814,9 +1669,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Detach application’s windows.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Detach application's windows.</p></div></span>
   
 </li>
 
@@ -1838,9 +1691,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Disable support for multithreaded applications.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Disable support for multithreaded applications.</p></div></span>
   
 </li>
 
@@ -1862,9 +1713,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Dump widget information.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Dump widget information.</p></div></span>
   
 </li>
 
@@ -1886,9 +1735,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Enable support for multithreaded applications.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Enable support for multithreaded applications.</p></div></span>
   
 </li>
 
@@ -1910,9 +1757,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>End the most deeply nested wait-cursor block.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>End the most deeply nested wait-cursor block.</p></div></span>
   
 </li>
 
@@ -1934,9 +1779,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Exit application.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Exit application.</p></div></span>
   
 </li>
 
@@ -1958,9 +1801,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Flush pending repaints.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Flush pending repaints.</p></div></span>
   
 </li>
 
@@ -1982,9 +1823,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Force GUI refresh.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Force GUI refresh.</p></div></span>
   
 </li>
 
@@ -2006,9 +1845,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to one of the default application cursors (an FXCursor instance), where <em>which</em> is one of the default cursor identifiers listed above, e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to one of the default application cursors (an <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">FXCursor</a></span> instance), where <em>which</em> is one of the default cursor identifiers listed above, e.g.</p></div></span>
   
 </li>
 
@@ -2030,9 +1867,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the name of a previously registered drag type, e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the name of a previously registered drag type, e.g.</p></div></span>
   
 </li>
 
@@ -2054,9 +1889,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return key state (either <code>true</code> or <code>false</code>) for <em>keysym</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return key state (either <code>true</code> or <code>false</code>) for <em>keysym</em>.</p></div></span>
   
 </li>
 
@@ -2078,9 +1911,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Process any timeouts due at this time.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Process any timeouts due at this time.</p></div></span>
   
 </li>
 
@@ -2102,9 +1933,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if given chore has been set, otherwise return <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if given chore has been set, otherwise return <code>false</code>.</p></div></span>
   
 </li>
 
@@ -2126,9 +1955,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -2150,9 +1977,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if input methods are supported.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if input methods are supported.</p></div></span>
   
 </li>
 
@@ -2174,9 +1999,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if given timeout has been set, otherwise return <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if given timeout has been set, otherwise return <code>false</code>.</p></div></span>
   
 </li>
 
@@ -2198,9 +2021,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -2222,9 +2043,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Initialize application.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Initialize application.</p></div></span>
   
 </li>
 
@@ -2248,9 +2067,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used as keys into the registry database for this application’s settings.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used as keys into the registry database for this application's settings.</p></div></span>
   
 </li>
 
@@ -2272,9 +2089,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used as keys into the registry database for this application’s settings.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used as keys into the registry database for this application's settings.</p></div></span>
   
 </li>
 
@@ -2296,9 +2111,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return true if the application has been initialized.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return true if the application has been initialized.</p></div></span>
   
 </li>
 
@@ -2320,9 +2133,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if the window is modal.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if the window is modal.</p></div></span>
   
 </li>
 
@@ -2344,9 +2155,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the application-wide mutex (an FXMutex instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the application-wide mutex (an FXMutex instance).</p></div></span>
   
 </li>
 
@@ -2368,9 +2177,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Open connection to display; this is called by <span class='object_link'><a href="#init-instance_method" title="Fox::FXApp#init (method)">#init</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Open connection to display; this is called by <span class='object_link'><a href="#init-instance_method" title="Fox::FXApp#init (method)">#init</a></span>.</p></div></span>
   
 </li>
 
@@ -2392,9 +2199,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Peek to determine if there’s an event.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Peek to determine if there's an event.</p></div></span>
   
 </li>
 
@@ -2416,9 +2221,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Read a window and its children from the stream store, and append it under father; note it is initially not created yet.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Read a window and its children from the stream store, and append it under father; note it is initially not created yet.</p></div></span>
   
 </li>
 
@@ -2440,9 +2243,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Schedule a refresh.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Schedule a refresh.</p></div></span>
   
 </li>
 
@@ -2464,9 +2265,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a reference to the registry (an FXRegistry instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a reference to the registry (an <span class='object_link'><a href="FXRegistry.html" title="Fox::FXRegistry (class)">FXRegistry</a></span> instance).</p></div></span>
   
 </li>
 
@@ -2488,9 +2287,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Register a drag type with the given name and return the drag drag type.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Register a drag type with the given name and return the drag drag type.</p></div></span>
   
 </li>
 
@@ -2512,9 +2309,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the time remaining (in milliseconds) until the given timer fires.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the time remaining (in milliseconds) until the given timer fires.</p></div></span>
   
 </li>
 
@@ -2536,9 +2331,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -2560,9 +2353,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove idle processing message identified by <em>tgt</em> and <em>sel</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove idle processing message identified by <em>tgt</em> and <em>sel</em>.</p></div></span>
   
 </li>
 
@@ -2584,9 +2375,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -2608,9 +2397,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove input message and target object for the specified file descriptor and mode, which is a bitwise OR of (<code>INPUT_READ</code>, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove input message and target object for the specified file descriptor and mode, which is a bitwise OR of (+INPUT_READ+, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>).</p></div></span>
   
 </li>
 
@@ -2632,9 +2419,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove signal message for signal <em>sig</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove signal message for signal <em>sig</em>.</p></div></span>
   
 </li>
 
@@ -2656,9 +2441,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove timeout previously registered using #addTimeout; returns <code>nil</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove timeout previously registered using <span class='object_link'><a href="#addTimeout-instance_method" title="Fox::FXApp#addTimeout (method)">#addTimeout</a></span>; returns <code>nil</code>.</p></div></span>
   
 </li>
 
@@ -2680,9 +2463,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>:nodoc:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p></div></span>
   
 </li>
 
@@ -2704,9 +2485,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Paint all windows marked for repainting.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Paint all windows marked for repainting.</p></div></span>
   
 </li>
 
@@ -2728,9 +2507,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run the main application event loop until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> is called, and return the exit code passed as argument to <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run the main application event loop until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> is called, and return the exit code passed as argument to <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span>.</p></div></span>
   
 </li>
 
@@ -2752,9 +2529,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run modal event loop, blocking keyboard and mouse events to all windows until <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run modal event loop, blocking keyboard and mouse events to all windows until <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p></div></span>
   
 </li>
 
@@ -2776,9 +2551,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run a modal event loop for the given window, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run a modal event loop for the given window, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p></div></span>
   
 </li>
 
@@ -2800,9 +2573,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run event loop while there are events are available in the queue.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run event loop while there are events are available in the queue.</p></div></span>
   
 </li>
 
@@ -2824,9 +2595,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run modal while window is shown, or until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run modal while window is shown, or until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p></div></span>
   
 </li>
 
@@ -2848,9 +2617,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Perform one event dispatch; return <code>true</code> if event was dispatched.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Perform one event dispatch; return <code>true</code> if event was dispatched.</p></div></span>
   
 </li>
 
@@ -2872,9 +2639,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Runs the specified block on the UI thread.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Runs the specified block on the UI thread.</p></div></span>
   
 </li>
 
@@ -2896,9 +2661,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run popup menu while shown, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run popup menu while shown, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p></div></span>
   
 </li>
 
@@ -2920,9 +2683,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run an event loop till some flag becomes non-zero, and then return.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run an event loop till some flag becomes non-zero, and then return.</p></div></span>
   
 </li>
 
@@ -2944,9 +2705,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Run event loop while events are available, non-modally.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Run event loop while events are available, non-modally.</p></div></span>
   
 </li>
 
@@ -2968,9 +2727,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Replace one of the default application cursors with <em>cursor</em>; e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Replace one of the default application cursors with <em>cursor</em>; e.g.</p></div></span>
   
 </li>
 
@@ -2992,9 +2749,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Terminate the outermost event loop, and all inner modal loops; All more deeper nested event loops will be terminated with code equal to 0, while the outermost event loop will return code equal to <em>value</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Terminate the outermost event loop, and all inner modal loops; All more deeper nested event loops will be terminated with code equal to 0, while the outermost event loop will return code equal to <em>value</em>.</p></div></span>
   
 </li>
 
@@ -3002,7 +2757,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#stopModal-instance_method" title="#stopModal (instance method)">#<strong>stopModal</strong>(value = 0)  &#x21d2; Object </a>
+      <a href="#stopModal-instance_method" title="#stopModal (instance method)">#<strong>stopModal</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -3016,9 +2771,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Break out of the innermost modal loop, returning code equal to <em>value</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -3040,9 +2793,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Check to see if multithreaded applications are supported.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Check to see if multithreaded applications are supported.</p></div></span>
   
 </li>
 
@@ -3064,9 +2815,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the number of existing windows.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the number of existing windows.</p></div></span>
   
 </li>
 
@@ -3088,17 +2837,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Write a window and its children, and all resources reachable from this window, into the stream <em>store</em> (an FXStream instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Write a window and its children, and all resources reachable from this window, into the stream <em>store</em> (an <span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">FXStream</a></span> instance).</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -3108,7 +2857,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -3123,9 +2872,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used as keys into the registry database for this application’s settings. Only one single application object can be constructed.</p>
-
+    <p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used
+as keys into the registry database for this application's settings.
+Only one single application object can be constructed.</p>
 
   </div>
 </div>
@@ -3138,11 +2887,11 @@
       <pre class="lines">
 
 
-283
-284</pre>
+295
+296</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 283</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 295</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_appName'>appName</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Application</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_vendorName'>vendorName</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>FoxDefault</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='comment'># :yields: theApp
 </span><span class='kw'>end</span></pre>
@@ -3169,9 +2918,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The active top-level window, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>The active top-level window, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -3184,12 +2931,12 @@
       <pre class="lines">
 
 
-224
-225
-226</pre>
+236
+237
+238</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 224</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 236</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_activeWindow'>activeWindow</span>
   <span class='ivar'>@activeWindow</span>
@@ -3212,9 +2959,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Animation speed, in milliseconds [Integer]</p>
-
+    <p>Animation speed, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -3227,12 +2972,12 @@
       <pre class="lines">
 
 
-249
-250
-251</pre>
+261
+262
+263</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 249</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 261</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_animSpeed'>animSpeed</span>
   <span class='ivar'>@animSpeed</span>
@@ -3255,9 +3000,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Application name [String]</p>
-
+    <p>Application name [String]</p>
 
   </div>
 </div>
@@ -3270,12 +3013,12 @@
       <pre class="lines">
 
 
-152
-153
-154</pre>
+164
+165
+166</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 152</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 164</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_appName'>appName</span>
   <span class='ivar'>@appName</span>
@@ -3298,9 +3041,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Argument count [Integer]</p>
-
+    <p>Argument count [Integer]</p>
 
   </div>
 </div>
@@ -3313,12 +3054,12 @@
       <pre class="lines">
 
 
-158
-159
-160</pre>
+170
+171
+172</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 158</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 170</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_argc'>argc</span>
   <span class='ivar'>@argc</span>
@@ -3341,9 +3082,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Argument vector [Array]</p>
-
+    <p>Argument vector [Array]</p>
 
   </div>
 </div>
@@ -3356,12 +3095,12 @@
       <pre class="lines">
 
 
-161
-162
-163</pre>
+173
+174
+175</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 161</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 173</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_argv'>argv</span>
   <span class='ivar'>@argv</span>
@@ -3384,9 +3123,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default background color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -3399,12 +3136,12 @@
       <pre class="lines">
 
 
-179
-180
-181</pre>
+191
+192
+193</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 179</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 191</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_backColor'>backColor</span>
   <span class='ivar'>@backColor</span>
@@ -3427,9 +3164,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Background color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Background color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -3442,12 +3177,12 @@
       <pre class="lines">
 
 
-170
-171
-172</pre>
+182
+183
+184</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 170</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 182</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_baseColor'>baseColor</span>
   <span class='ivar'>@baseColor</span>
@@ -3470,9 +3205,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Blink speed, in milliseconds [Integer]</p>
-
+    <p>Blink speed, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -3485,12 +3218,12 @@
       <pre class="lines">
 
 
-246
-247
-248</pre>
+258
+259
+260</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 246</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 258</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_blinkSpeed'>blinkSpeed</span>
   <span class='ivar'>@blinkSpeed</span>
@@ -3513,9 +3246,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Border color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -3528,12 +3259,12 @@
       <pre class="lines">
 
 
-167
-168
-169</pre>
+179
+180
+181</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 167</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 179</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_borderColor'>borderColor</span>
   <span class='ivar'>@borderColor</span>
@@ -3556,9 +3287,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Click speed, in milliseconds [Integer]</p>
-
+    <p>Click speed, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -3571,12 +3300,12 @@
       <pre class="lines">
 
 
-237
-238
-239</pre>
+249
+250
+251</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 237</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 249</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clickSpeed'>clickSpeed</span>
   <span class='ivar'>@clickSpeed</span>
@@ -3599,9 +3328,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The window under the cursor, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>The window under the cursor, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -3614,12 +3341,12 @@
       <pre class="lines">
 
 
-218
-219
-220</pre>
+230
+231
+232</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 218</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 230</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cursorWindow'>cursorWindow</span>
   <span class='ivar'>@cursorWindow</span>
@@ -3642,9 +3369,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">Fox::FXVisual</a></span></p>
-
+    <p>Default visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">Fox::FXVisual</a></span></p>
 
   </div>
 </div>
@@ -3657,12 +3382,12 @@
       <pre class="lines">
 
 
-203
-204
-205</pre>
+215
+216
+217</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 203</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 215</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_defaultVisual'>defaultVisual</span>
   <span class='ivar'>@defaultVisual</span>
@@ -3685,9 +3410,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Display [Integer]</p>
-
+    <p>Display [Integer]</p>
 
   </div>
 </div>
@@ -3700,12 +3423,12 @@
       <pre class="lines">
 
 
-164
-165
-166</pre>
+176
+177
+178</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 164</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 176</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_display'>display</span>
   <span class='ivar'>@display</span>
@@ -3728,9 +3451,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Drag delta, in pixels [Integer]</p>
-
+    <p>Drag delta, in pixels [Integer]</p>
 
   </div>
 </div>
@@ -3743,12 +3464,12 @@
       <pre class="lines">
 
 
-261
-262
-263</pre>
+273
+274
+275</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 261</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 273</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dragDelta'>dragDelta</span>
   <span class='ivar'>@dragDelta</span>
@@ -3771,9 +3492,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The window at the end of the focus chain, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>The window at the end of the focus chain, if any <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -3786,12 +3505,12 @@
       <pre class="lines">
 
 
-221
-222
-223</pre>
+233
+234
+235</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 221</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 233</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_focusWindow'>focusWindow</span>
   <span class='ivar'>@focusWindow</span>
@@ -3814,9 +3533,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default foreground color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default foreground color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -3829,12 +3546,12 @@
       <pre class="lines">
 
 
-182
-183
-184</pre>
+194
+195
+196</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 182</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 194</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_foreColor'>foreColor</span>
   <span class='ivar'>@foreColor</span>
@@ -3857,9 +3574,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Hilite color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Hilite color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -3872,12 +3587,12 @@
       <pre class="lines">
 
 
-173
-174
-175</pre>
+185
+186
+187</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 173</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 185</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hiliteColor'>hiliteColor</span>
   <span class='ivar'>@hiliteColor</span>
@@ -3900,9 +3615,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Menu pause, in milliseconds [Integer]</p>
-
+    <p>Menu pause, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -3915,12 +3628,12 @@
       <pre class="lines">
 
 
-252
-253
-254</pre>
+264
+265
+266</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 252</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 264</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_menuPause'>menuPause</span>
   <span class='ivar'>@menuPause</span>
@@ -3943,9 +3656,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Mode of current modal loop [Integer]</p>
-
+    <p>Mode of current modal loop [Integer]</p>
 
   </div>
 </div>
@@ -3958,12 +3669,12 @@
       <pre class="lines">
 
 
-230
-231
-232</pre>
+242
+243
+244</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 230</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 242</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_modalModality'>modalModality</span>
   <span class='ivar'>@modalModality</span>
@@ -3986,9 +3697,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The window of the current modal loop <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-
+    <p>The window of the current modal loop <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
 
   </div>
 </div>
@@ -4001,12 +3710,12 @@
       <pre class="lines">
 
 
-227
-228
-229</pre>
+239
+240
+241</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 227</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 239</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_modalWindow'>modalWindow</span>
   <span class='ivar'>@modalWindow</span>
@@ -4029,9 +3738,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Monochrome visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">Fox::FXVisual</a></span></p>
-
+    <p>Monochrome visual <span class='object_link'><a href="FXVisual.html" title="Fox::FXVisual (class)">Fox::FXVisual</a></span></p>
 
   </div>
 </div>
@@ -4044,12 +3751,12 @@
       <pre class="lines">
 
 
-212
-213
-214</pre>
+224
+225
+226</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 212</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 224</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_monoVisual'>monoVisual</span>
   <span class='ivar'>@monoVisual</span>
@@ -4072,9 +3779,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Default font <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -4087,12 +3792,12 @@
       <pre class="lines">
 
 
-206
-207
-208</pre>
+218
+219
+220</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 206</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 218</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_normalFont'>normalFont</span>
   <span class='ivar'>@normalFont</span>
@@ -4115,9 +3820,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Root window <span class='object_link'><a href="FXRootWindow.html" title="Fox::FXRootWindow (class)">Fox::FXRootWindow</a></span></p>
-
+    <p>Root window <span class='object_link'><a href="FXRootWindow.html" title="Fox::FXRootWindow (class)">Fox::FXRootWindow</a></span></p>
 
   </div>
 </div>
@@ -4130,12 +3833,12 @@
       <pre class="lines">
 
 
-215
-216
-217</pre>
+227
+228
+229</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 215</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 227</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rootWindow'>rootWindow</span>
   <span class='ivar'>@rootWindow</span>
@@ -4158,9 +3861,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Scroll bar size [Integer]</p>
-
+    <p>Scroll bar size [Integer]</p>
 
   </div>
 </div>
@@ -4173,12 +3874,12 @@
       <pre class="lines">
 
 
-267
-268
-269</pre>
+279
+280
+281</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 267</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 279</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_scrollBarSize'>scrollBarSize</span>
   <span class='ivar'>@scrollBarSize</span>
@@ -4201,9 +3902,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Scroll delay time, in milliseconds [Integer]</p>
-
+    <p>Scroll delay time, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -4216,12 +3915,12 @@
       <pre class="lines">
 
 
-243
-244
-245</pre>
+255
+256
+257</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 243</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 255</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_scrollDelay'>scrollDelay</span>
   <span class='ivar'>@scrollDelay</span>
@@ -4244,9 +3943,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Scroll speed, in milliseconds [Integer]</p>
-
+    <p>Scroll speed, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -4259,12 +3956,12 @@
       <pre class="lines">
 
 
-240
-241
-242</pre>
+252
+253
+254</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 240</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 252</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_scrollSpeed'>scrollSpeed</span>
   <span class='ivar'>@scrollSpeed</span>
@@ -4287,9 +3984,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default background color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default background color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4302,12 +3997,12 @@
       <pre class="lines">
 
 
-188
-189
-190</pre>
+200
+201
+202</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 188</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 200</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selbackColor'>selbackColor</span>
   <span class='ivar'>@selbackColor</span>
@@ -4330,9 +4025,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default foreground color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default foreground color for selected objects <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4345,12 +4038,12 @@
       <pre class="lines">
 
 
-185
-186
-187</pre>
+197
+198
+199</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 185</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 197</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selforeColor'>selforeColor</span>
   <span class='ivar'>@selforeColor</span>
@@ -4373,9 +4066,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default background color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default background color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4388,12 +4079,12 @@
       <pre class="lines">
 
 
-200
-201
-202</pre>
+212
+213
+214</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 200</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 212</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selMenuBackColor'>selMenuBackColor</span>
   <span class='ivar'>@selMenuBackColor</span>
@@ -4416,9 +4107,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default text color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default text color for selected menu items <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4431,12 +4120,12 @@
       <pre class="lines">
 
 
-197
-198
-199</pre>
+209
+210
+211</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 197</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 209</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selMenuTextColor'>selMenuTextColor</span>
   <span class='ivar'>@selMenuTextColor</span>
@@ -4459,9 +4148,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Shadow color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Shadow color of GUI controls <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4474,12 +4161,12 @@
       <pre class="lines">
 
 
-176
-177
-178</pre>
+188
+189
+190</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 176</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 188</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shadowColor'>shadowColor</span>
   <span class='ivar'>@shadowColor</span>
@@ -4502,9 +4189,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Amount of time (in milliseconds) to yield to Ruby’s thread scheduler [Integer]</p>
-
+    <p>Amount of time (in milliseconds) to yield to Ruby's thread scheduler [Integer]</p>
 
   </div>
 </div>
@@ -4517,12 +4202,12 @@
       <pre class="lines">
 
 
-270
-271
-272</pre>
+282
+283
+284</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 270</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 282</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sleepTime'>sleepTime</span>
   <span class='ivar'>@sleepTime</span>
@@ -4545,9 +4230,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default background color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default background color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4560,12 +4243,12 @@
       <pre class="lines">
 
 
-194
-195
-196</pre>
+206
+207
+208</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 194</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 206</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tipbackColor'>tipbackColor</span>
   <span class='ivar'>@tipbackColor</span>
@@ -4588,9 +4271,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Default foreground color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Default foreground color for tooltips <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -4603,12 +4284,12 @@
       <pre class="lines">
 
 
-191
-192
-193</pre>
+203
+204
+205</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 191</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 203</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tipforeColor'>tipforeColor</span>
   <span class='ivar'>@tipforeColor</span>
@@ -4631,9 +4312,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Tooltip pause, in milliseconds [Integer]</p>
-
+    <p>Tooltip pause, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -4646,12 +4325,12 @@
       <pre class="lines">
 
 
-255
-256
-257</pre>
+267
+268
+269</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 255</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 267</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tooltipPause'>tooltipPause</span>
   <span class='ivar'>@tooltipPause</span>
@@ -4674,9 +4353,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Tooltip time, in milliseconds [Integer]</p>
-
+    <p>Tooltip time, in milliseconds [Integer]</p>
 
   </div>
 </div>
@@ -4689,12 +4366,12 @@
       <pre class="lines">
 
 
-258
-259
-260</pre>
+270
+271
+272</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 258</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 270</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tooltipTime'>tooltipTime</span>
   <span class='ivar'>@tooltipTime</span>
@@ -4717,9 +4394,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Message translator <span class='object_link'><a href="FXTranslator.html" title="Fox::FXTranslator (class)">Fox::FXTranslator</a></span></p>
-
+    <p>Message translator <span class='object_link'><a href="FXTranslator.html" title="Fox::FXTranslator (class)">Fox::FXTranslator</a></span></p>
 
   </div>
 </div>
@@ -4732,12 +4407,12 @@
       <pre class="lines">
 
 
-273
-274
-275</pre>
+285
+286
+287</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 273</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 285</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_translator'>translator</span>
   <span class='ivar'>@translator</span>
@@ -4760,9 +4435,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Typing speed used for the FXIconList, FXList and FXTreeList widgets’ lookup features, in milliseconds. Default value is 1000 milliseconds.</p>
-
+    <p>Typing speed used for the <span class='object_link'><a href="FXIconList.html" title="Fox::FXIconList (class)">Fox::FXIconList</a></span>, <span class='object_link'><a href="FXList.html" title="Fox::FXList (class)">Fox::FXList</a></span> and <span class='object_link'><a href="FXTreeList.html" title="Fox::FXTreeList (class)">Fox::FXTreeList</a></span> widgets' lookup features,
+in milliseconds. Default value is 1000 milliseconds.</p>
 
   </div>
 </div>
@@ -4775,12 +4449,12 @@
       <pre class="lines">
 
 
-234
-235
-236</pre>
+246
+247
+248</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 234</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 246</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_typingSpeed'>typingSpeed</span>
   <span class='ivar'>@typingSpeed</span>
@@ -4803,9 +4477,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Vendor name [String]</p>
-
+    <p>Vendor name [String]</p>
 
   </div>
 </div>
@@ -4818,12 +4490,12 @@
       <pre class="lines">
 
 
-155
-156
-157</pre>
+167
+168
+169</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 155</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 167</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_vendorName'>vendorName</span>
   <span class='ivar'>@vendorName</span>
@@ -4846,9 +4518,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Wait cursor <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">Fox::FXCursor</a></span></p>
-
+    <p>Wait cursor <span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">Fox::FXCursor</a></span></p>
 
   </div>
 </div>
@@ -4861,12 +4531,12 @@
       <pre class="lines">
 
 
-209
-210
-211</pre>
+221
+222
+223</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 209</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 221</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_waitCursor'>waitCursor</span>
   <span class='ivar'>@waitCursor</span>
@@ -4889,9 +4559,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of wheel lines [Integer]</p>
-
+    <p>Number of wheel lines [Integer]</p>
 
   </div>
 </div>
@@ -4904,12 +4572,12 @@
       <pre class="lines">
 
 
-264
-265
-266</pre>
+276
+277
+278</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 264</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 276</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_wheelLines'>wheelLines</span>
   <span class='ivar'>@wheelLines</span>
@@ -4937,9 +4605,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Copyright notice for library</p>
-
+    <p>Copyright notice for library</p>
 
   </div>
 </div>
@@ -4952,12 +4618,12 @@
       <pre class="lines">
 
 
-276</pre>
+288</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 276</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 288</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_copyright'>copyright</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_copyright'>copyright</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -4974,9 +4640,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return application instance</p>
-
+    <p>Return application instance</p>
 
   </div>
 </div>
@@ -4989,12 +4653,12 @@
       <pre class="lines">
 
 
-463</pre>
+472</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 463</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 472</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXApp (class)">FXApp</a></span></span><span class='period'>.</span><span class='id identifier rubyid_instance'>instance</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_instance'>instance</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -5017,38 +4681,34 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Add a idle processing message to be sent to a target object when the system becomes idle, i.e. when there are no more events to be processed. There are several forms for #addChore; the original form (from FOX) takes two arguments, a target object and a message identifier:</p>
-
+    <p>Add a idle processing message to be sent to a target object when
+the system becomes idle, i.e. when there are no more events to be processed.
+There are several forms for #addChore; the original form (from FOX)
+takes two arguments, a target object and a message identifier:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_addChore'>addChore</span><span class='lparen'>(</span><span class='id identifier rubyid_tgt'>tgt</span><span class='comma'>,</span> <span class='id identifier rubyid_sel'>sel</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>If a chore with the same target and message already exists, it will be rescheduled.</p>
-
 <p>A second form takes a Method instance as its single argument:</p>
-
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_addChore'>addChore</span><span class='lparen'>(</span><span class='id identifier rubyid_mthd'>mthd</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>For this form, the method should have the standard argument list for a FOX message handler. That is, the method should take three arguments, for the message <em>sender</em> (an FXObject), the message <em>selector</em>, and the message <em>data</em> (if any).</p>
-
+<p>For this form, the method should have the standard argument list
+for a FOX message handler. That is, the method should take three
+arguments, for the message <em>sender</em> (an <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span>), the message <em>selector</em>,
+and the message <em>data</em> (if any).</p>
 <p>The last form takes a block:</p>
-
 <pre class="code ruby"><code class="ruby">app.addChore() do |sender, sel, data|
     ... handle the chore ...
 end
 </code></pre>
-
-<p>All of these return a reference to an opaque FXChore instance that can be passed to #removeChore if it is necessary to remove the chore before it fires.</p>
-
-<p>For the last two forms, you can pass in the optional <code>:repeat</code> parameter to cause the chore to be re-registered after it fires, e.g.</p>
-
+<p>All of these return a reference to an opaque FXChore instance that
+can be passed to <span class='object_link'><a href="#removeChore-instance_method" title="Fox::FXApp#removeChore (method)">#removeChore</a></span> if it is necessary to remove the chore
+before it fires.</p>
+<p>For the last two forms, you can pass in the optional <code>:repeat</code> parameter to
+cause the chore to be re-registered after it fires, e.g.</p>
 <pre class="code ruby"><code class="ruby">chore = app.addChore(:repeat =&gt; true) do |sender, sel, data|
     ... handle the chore ...
     ... re-add the chore ...
-end
-</code></pre>
-
+end</code></pre>
 
   </div>
 </div>
@@ -5121,9 +4781,7 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -5158,30 +4816,27 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Add an IO object as <em>io</em> to be watched for activity as determined by <em>mode</em>, where <em>mode</em> is a bitwise OR (<code>INPUT_READ</code>, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>). A message of type <code>SEL_IO_READ</code>, <code>SEL_IO_WRITE</code>, or <code>SEL_IO_EXCEPT</code> will be sent to the target when the specified activity is detected on the file descriptor.</p>
-
-<p>On POSIX operating systems all kinds of file descriptors can be watched. It works for <code>Socket.new</code>, <code>IO.popen</code>, <code>IO.pipe</code>, <code>IO.for_fd</code>, <code>File.open</code>, etc. Windows provides level triggered events only for network sockets. So on Windows only socket IO objects like <code>TCPSocket.new</code> and <code>TCPServer.new</code> are currently supported to be watched.</p>
-
-<p>There are several forms for #addInput; the original form (from FOX) takes four arguments:</p>
-
+    <p>Add an IO object as <em>io</em> to be watched for activity as determined by <em>mode</em>, where <em>mode</em> is a bitwise OR (+INPUT_READ+, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>).
+A message of type <code>SEL_IO_READ</code>, <code>SEL_IO_WRITE</code>, or <code>SEL_IO_EXCEPT</code> will be sent to the target when the specified activity is detected on the file descriptor.</p>
+<p>On POSIX operating systems all kinds of file descriptors can be watched.
+It works for <code>Socket.new</code>, <code>IO.popen</code>, <code>IO.pipe</code>, <code>IO.for_fd</code>, <code>File.open</code>, etc.
+Windows provides level triggered events only for network sockets.
+So on Windows only socket IO objects like <code>TCPSocket.new</code> and <code>TCPServer.new</code> are currently supported to be watched.</p>
+<p>There are several forms for #addInput; the original form (from FOX)
+takes four arguments:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_anApp'>anApp</span><span class='period'>.</span><span class='id identifier rubyid_addInput'>addInput</span><span class='lparen'>(</span><span class='id identifier rubyid_fileDesc'>fileDesc</span><span class='comma'>,</span> <span class='id identifier rubyid_mode'>mode</span><span class='comma'>,</span> <span class='id identifier rubyid_anObject'>anObject</span><span class='comma'>,</span> <span class='id identifier rubyid_aMessageId'>aMessageId</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>A second form takes three arguments:</p>
-
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_anApp'>anApp</span><span class='period'>.</span><span class='id identifier rubyid_addInput'>addInput</span><span class='lparen'>(</span><span class='id identifier rubyid_fileDesc'>fileDesc</span><span class='comma'>,</span> <span class='id identifier rubyid_mode'>mode</span><span class='comma'>,</span> <span class='id identifier rubyid_aMethod'>aMethod</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>For this form, <em>aMethod</em> should have the standard argument list for a FOX message handler. That is, the method should take three arguments, for the message <em>sender</em> (an FXObject), the message <em>selector</em>, and the message <em>data</em> (if any).</p>
-
+<p>For this form, <em>aMethod</em> should have the standard argument list
+for a FOX message handler. That is, the method should take three
+arguments, for the message <em>sender</em> (an <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span>), the message <em>selector</em>,
+and the message <em>data</em> (if any).</p>
 <p>The last form of #addInput takes a block:</p>
-
 <pre class="code ruby"><code class="ruby">anApp.addInput(fileDesc, mode) { |sender, sel, data|
-  ... handle the I/O event ...
-}
-</code></pre>
-
+... handle the I/O event ...
+}</code></pre>
 
   </div>
 </div>
@@ -5258,9 +4913,7 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -5295,30 +4948,31 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Register a signal processing message to be sent to target object when the specified signal is raised.</p>
-
-<p>There are several forms for #addSignal; the original form (from FOX) takes (up to) five arguments:</p>
-
+    <p>Register a signal processing message to be sent to target object when
+the specified signal is raised.</p>
+<p>There are several forms for #addSignal; the original form (from FOX)
+takes (up to) five arguments:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_anApp'>anApp</span><span class='period'>.</span><span class='id identifier rubyid_addSignal'>addSignal</span><span class='lparen'>(</span><span class='id identifier rubyid_aSignal'>aSignal</span><span class='comma'>,</span> <span class='id identifier rubyid_anObject'>anObject</span><span class='comma'>,</span> <span class='id identifier rubyid_aMessageId'>aMessageId</span><span class='comma'>,</span> <span class='id identifier rubyid_sendImmediately'>sendImmediately</span><span class='op'>=</span><span class='kw'>false</span><span class='comma'>,</span> <span class='id identifier rubyid_flags'>flags</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>Here, <em>aSignal</em> is a string indicating the operating system signal of interest (such as “SIGINT”). The second and third arguments are the target object and message identifier for the message to be sent when this signal is raised. If <em>sendImmediately</em> is <code>true</code>, the message will be sent to the target right away; this should be used with extreme care as the application is interrupted at an unknown point in its execution. The <em>flags</em> are to be set as per POSIX definitions.</p>
-
+<p>Here, <em>aSignal</em> is a string indicating the operating system signal of interest
+(such as &quot;SIGINT&quot;).
+The second and third arguments are the target object and message identifier for
+the message to be sent when this signal is raised.
+If <em>sendImmediately</em> is <code>true</code>, the message will be sent to the target right away;
+this should be used with extreme care as the application is interrupted
+at an unknown point in its execution.
+The <em>flags</em> are to be set as per POSIX definitions.</p>
 <p>A second form of #addSignal takes a Method instance as its second argument:</p>
-
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_anApp'>anApp</span><span class='period'>.</span><span class='id identifier rubyid_addSignal'>addSignal</span><span class='lparen'>(</span><span class='id identifier rubyid_aSignal'>aSignal</span><span class='comma'>,</span> <span class='id identifier rubyid_aMethod'>aMethod</span><span class='comma'>,</span> <span class='id identifier rubyid_sendImmediately'>sendImmediately</span><span class='op'>=</span><span class='kw'>false</span><span class='comma'>,</span> <span class='id identifier rubyid_flags'>flags</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>For this form, the method should have the standard argument list for a FOX message handler. That is, the method should take three arguments, for the message <em>sender</em> (an FXObject), the message <em>selector</em>, and the message <em>data</em> (if any).</p>
-
+<p>For this form, the method should have the standard argument list
+for a FOX message handler. That is, the method should take three
+arguments, for the message <em>sender</em> (an <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span>), the message <em>selector</em>,
+and the message <em>data</em> (if any).</p>
 <p>The last form of #addSignal takes a block:</p>
-
 <pre class="code ruby"><code class="ruby">anApp.addSignal(aSignal, sendImmediately=false, flags=0) { |sender, sel, data|
-  ... handle the signal ...
-}
-</code></pre>
-
+... handle the signal ...
+}</code></pre>
 
   </div>
 </div>
@@ -5331,10 +4985,10 @@ end
       <pre class="lines">
 
 
-312</pre>
+324</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 312</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 324</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_addSignal'>addSignal</span><span class='lparen'>(</span><span class='id identifier rubyid_sig'>sig</span><span class='comma'>,</span> <span class='id identifier rubyid_tgt'>tgt</span><span class='comma'>,</span> <span class='id identifier rubyid_sel'>sel</span><span class='comma'>,</span> <span class='id identifier rubyid_immediate'>immediate</span><span class='op'>=</span><span class='kw'>false</span><span class='comma'>,</span> <span class='id identifier rubyid_flags'>flags</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5353,9 +5007,12 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Add signal processing message to be sent to target object when the signal <em>sig</em> is raised; flags are to be set as per POSIX definitions. When <em>immediate</em> is <code>true</code>, the message will be sent to the target right away; this should be used with extreme care as the application is interrupted at an unknown point in its execution. :nodoc:</p>
-
+    <p>Add signal processing message to be sent to target object when
+the signal <em>sig</em> is raised; flags are to be set as per POSIX definitions.
+When <em>immediate</em> is <code>true</code>, the message will be sent to the target right away;
+this should be used with extreme care as the application is interrupted
+at an unknown point in its execution.
+:nodoc:</p>
 
   </div>
 </div>
@@ -5390,40 +5047,40 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Add a timeout message to be sent to target object in <em>ms</em> milliseconds. By default, the timer fires only once after the interval expires.  The last argument is optional user data which will be passed along as the <em>ptr</em> argument of the message handler. If a timer with the same target and message already exists, it will be rescheduled.</p>
-
-<p>There are several forms for #addTimeout; the original form (from FOX) takes three arguments:</p>
-
+    <p>Add a timeout message to be sent to target object in <em>ms</em> milliseconds.
+By default, the timer fires only once after the interval expires.  The last argument
+is optional user data which will be passed along as the <em>ptr</em> argument of
+the message handler. If a timer with the same target and message already exists,
+it will be rescheduled.</p>
+<p>There are several forms for #addTimeout; the original form (from FOX)
+takes three arguments:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_timeout'>timeout</span> <span class='op'>=</span> <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_addTimeout'>addTimeout</span><span class='lparen'>(</span><span class='id identifier rubyid_delay'>delay</span><span class='comma'>,</span> <span class='id identifier rubyid_tgt'>tgt</span><span class='comma'>,</span> <span class='id identifier rubyid_sel'>sel</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>Here, <em>delay</em> is the time interval (in milliseconds) to wait before firing this timeout. The second and third arguments are the target object and message identifier for the message to be sent when this timeout fires.</p>
-
+<p>Here, <em>delay</em> is the time interval (in milliseconds) to wait
+before firing this timeout. The second and third arguments are the
+target object and message identifier for the message to be sent when
+this timeout fires.</p>
 <p>A second form of #addTimeout takes a Method instance as its single argument:</p>
-
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_timeout'>timeout</span> <span class='op'>=</span> <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_addTimeout'>addTimeout</span><span class='lparen'>(</span><span class='id identifier rubyid_delay'>delay</span><span class='comma'>,</span> <span class='id identifier rubyid_mthd'>mthd</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>For this form, the method should have the standard argument list for a FOX message handler. That is, the method should take three arguments, for the message <em>sender</em> (an FXObject), the message <em>selector</em>, and the message <em>data</em> (if any).</p>
-
+<p>For this form, the method should have the standard argument list
+for a FOX message handler. That is, the method should take three
+arguments, for the message <em>sender</em> (an <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span>), the message <em>selector</em>,
+and the message <em>data</em> (if any).</p>
 <p>The last form of #addTimeout takes a block:</p>
-
 <pre class="code ruby"><code class="ruby">timeout = app.addTimeout(delay) do |sender, sel, data|
     ... handle the timeout ...
 end
 </code></pre>
-
-<p>All of these return a reference to an opaque object (actually, a hash) that can be passed to #removeTimeout if it is necessary to remove the timeout before it fires.</p>
-
-<p>For the last two forms, you can pass in the optional <code>:repeat</code> parameter to cause the timeout to be re-registered after it fires, e.g.</p>
-
+<p>All of these return a reference to an opaque object (actually, a hash) that
+can be passed to <span class='object_link'><a href="#removeTimeout-instance_method" title="Fox::FXApp#removeTimeout (method)">#removeTimeout</a></span> if it is necessary to remove the timeout
+before it fires.</p>
+<p>For the last two forms, you can pass in the optional <code>:repeat</code> parameter to
+cause the timeout to be re-registered after it fires, e.g.</p>
 <pre class="code ruby"><code class="ruby">timeout = app.addTimeout(delay, :repeat =&gt; true) do |sender, sel, data|
     ... handle the timeout ...
     ... re-add the timeout with the same delay ...
-end
-</code></pre>
-
+end</code></pre>
 
   </div>
 </div>
@@ -5500,9 +5157,7 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -5537,9 +5192,7 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Beep</p>
-
+    <p>Beep</p>
 
   </div>
 </div>
@@ -5552,10 +5205,10 @@ end
       <pre class="lines">
 
 
-460</pre>
+469</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 460</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 469</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_beep'>beep</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5574,24 +5227,23 @@ end
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Changes the default application cursor to an hourglass shape, to provide a visual cue to the user that it’s time to wait. To revert the default application cursor to its normal shape, call the #endWaitCursor method. For example,</p>
-
+    <p>Changes the default application cursor to an hourglass shape,
+to provide a visual cue to the user that it's time to wait.
+To revert the default application cursor to its normal shape,
+call the <span class='object_link'><a href="#endWaitCursor-instance_method" title="Fox::FXApp#endWaitCursor (method)">#endWaitCursor</a></span> method. For example,</p>
 <pre class="code ruby"><code class="ruby">getApp().beginWaitCursor()
-  ... time-consuming operation ...
+ ... time-consuming operation ...
 getApp().endWaitCursor()
 </code></pre>
-
-<p>Invocations of #beginWaitCursor may be nested, and if so, the call to #endWaitCursor is matched with the most recent call to #beginWaitCursor.</p>
-
-<p>If an optional code block is provided, #endWaitCursor is automatically called after the block terminates, e.g.</p>
-
+<p>Invocations of #beginWaitCursor may be nested, and if so, the
+call to <span class='object_link'><a href="#endWaitCursor-instance_method" title="Fox::FXApp#endWaitCursor (method)">#endWaitCursor</a></span> is matched with the most recent call to
+#beginWaitCursor.</p>
+<p>If an optional code block is provided, <span class='object_link'><a href="#endWaitCursor-instance_method" title="Fox::FXApp#endWaitCursor (method)">#endWaitCursor</a></span> is
+automatically called after the block terminates, e.g.</p>
 <pre class="code ruby"><code class="ruby">getApp().beginWaitCursor() {
-          ... time-consuming operation ...
-  ... endWaitCursor() is called automatically ...
-}
-</code></pre>
-
+         ... time-consuming operation ...
+ ... endWaitCursor() is called automatically ...
+}</code></pre>
 
   </div>
 </div>
@@ -5644,9 +5296,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -5681,9 +5331,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Close connection to the display</p>
-
+    <p>Close connection to the display</p>
 
   </div>
 </div>
@@ -5696,10 +5344,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-292</pre>
+304</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 292</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 304</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_closeDisplay'>closeDisplay</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5718,9 +5366,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create application’s windows</p>
-
+    <p>Create application's windows</p>
 
   </div>
 </div>
@@ -5733,10 +5379,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-326</pre>
+338</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 326</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 338</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_create'>create</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5755,9 +5401,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Destroy application’s windows</p>
-
+    <p>Destroy application's windows</p>
 
   </div>
 </div>
@@ -5770,10 +5414,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-329</pre>
+341</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 329</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 341</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_destroy'>destroy</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5792,9 +5436,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Detach application’s windows</p>
-
+    <p>Detach application's windows</p>
 
   </div>
 </div>
@@ -5807,10 +5449,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-332</pre>
+344</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 332</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 344</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_detach'>detach</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5829,9 +5471,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Disable support for multithreaded applications</p>
-
+    <p>Disable support for multithreaded applications</p>
 
   </div>
 </div>
@@ -5844,10 +5484,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-537</pre>
+546</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 537</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 546</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_disableThreads'>disableThreads</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5866,9 +5506,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Dump widget information</p>
-
+    <p>Dump widget information</p>
 
   </div>
 </div>
@@ -5881,10 +5519,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-528</pre>
+537</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 528</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 537</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dumpWidgets'>dumpWidgets</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5903,9 +5541,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Enable support for multithreaded applications</p>
-
+    <p>Enable support for multithreaded applications</p>
 
   </div>
 </div>
@@ -5918,10 +5554,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-534</pre>
+543</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 534</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 543</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_enableThreads'>enableThreads</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5940,9 +5576,8 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>End the most deeply nested wait-cursor block. See also <span class='object_link'><a href="#beginWaitCursor-instance_method" title="Fox::FXApp#beginWaitCursor (method)">#beginWaitCursor</a></span>.</p>
-
+    <p>End the most deeply nested wait-cursor block.
+See also <span class='object_link'><a href="#beginWaitCursor-instance_method" title="Fox::FXApp#beginWaitCursor (method)">#beginWaitCursor</a></span>.</p>
 
   </div>
 </div>
@@ -5955,10 +5590,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-467</pre>
+476</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 467</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 476</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_endWaitCursor'>endWaitCursor</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -5977,9 +5612,8 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Exit application. Closes the display and writes the registry.</p>
-
+    <p>Exit application.
+Closes the display and writes the registry.</p>
 
   </div>
 </div>
@@ -5992,10 +5626,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-437</pre>
+446</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 437</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 446</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_exit'>exit</span><span class='lparen'>(</span><span class='id identifier rubyid_code'>code</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6014,9 +5648,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Flush pending repaints</p>
-
+    <p>Flush pending repaints</p>
 
   </div>
 </div>
@@ -6029,10 +5661,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-416</pre>
+425</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 416</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 425</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_flush'>flush</span><span class='lparen'>(</span><span class='id identifier rubyid_sync'>sync</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6051,9 +5683,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Force GUI refresh</p>
-
+    <p>Force GUI refresh</p>
 
   </div>
 </div>
@@ -6066,10 +5696,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-410</pre>
+419</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 410</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 419</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_forceRefresh'>forceRefresh</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6088,14 +5718,12 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to one of the default application cursors (an FXCursor instance), where <em>which</em> is one of the default cursor identifiers listed above, e.g.</p>
-
+    <p>Return a reference to one of the default application cursors (an
+<span class='object_link'><a href="FXCursor.html" title="Fox::FXCursor (class)">Fox::FXCursor</a></span> instance), where <em>which</em> is one of the default cursor
+identifiers listed above, e.g.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_rotateCursor'>rotateCursor</span> <span class='op'>=</span> <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_getDefaultCursor'>getDefaultCursor</span><span class='lparen'>(</span><span class='const'>DEF_ROTATE_CURSOR</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>See also <span class='object_link'><a href="#setDefaultCursor-instance_method" title="Fox::FXApp#setDefaultCursor (method)">#setDefaultCursor</a></span>.</p>
-
 
   </div>
 </div>
@@ -6108,10 +5736,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-478</pre>
+487</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 478</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 487</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getDefaultCursor'>getDefaultCursor</span><span class='lparen'>(</span><span class='id identifier rubyid_which'>which</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6130,14 +5758,10 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the name of a previously registered drag type, e.g.</p>
-
+    <p>Return the name of a previously registered drag type, e.g.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_dragTypeName'>dragTypeName</span> <span class='op'>=</span> <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_getDragTypeName'>getDragTypeName</span><span class='lparen'>(</span><span class='id identifier rubyid_yamlDragType'>yamlDragType</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>See also <span class='object_link'><a href="#registerDragType-instance_method" title="Fox::FXApp#registerDragType (method)">#registerDragType</a></span>.</p>
-
 
   </div>
 </div>
@@ -6150,10 +5774,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-457</pre>
+466</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 457</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 466</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getDragTypeName'>getDragTypeName</span><span class='lparen'>(</span><span class='id identifier rubyid_dragType'>dragType</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6172,9 +5796,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return key state (either <code>true</code> or <code>false</code>) for <em>keysym</em>.</p>
-
+    <p>Return key state (either <code>true</code> or <code>false</code>) for <em>keysym</em>.</p>
 
   </div>
 </div>
@@ -6187,10 +5809,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-337</pre>
+349</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 337</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 349</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getKeyState'>getKeyState</span><span class='lparen'>(</span><span class='id identifier rubyid_keysym'>keysym</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6209,9 +5831,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Process any timeouts due at this time.</p>
-
+    <p>Process any timeouts due at this time.</p>
 
   </div>
 </div>
@@ -6224,10 +5844,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-303</pre>
+315</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 303</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 315</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_handleTimeouts'>handleTimeouts</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6246,21 +5866,14 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if given chore has been set, otherwise return <code>false</code>.</p>
-
+    <p>Return <code>true</code> if given chore has been set, otherwise return <code>false</code>.</p>
 <p>For example, you might set up a chore at some point in the execution:</p>
-
 <pre class="code ruby"><code class="ruby">chore = app.addChore { ... }
 </code></pre>
-
-<p>but decide that you want to “cancel” that chore later (before it’s had a chance to run):</p>
-
+<p>but decide that you want to &quot;cancel&quot; that chore later (before it's had a chance to run):</p>
 <pre class="code ruby"><code class="ruby"><span class='kw'>if</span> <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_hasChore?'>hasChore?</span><span class='lparen'>(</span><span class='id identifier rubyid_chore'>chore</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_removeChore'>removeChore</span><span class='lparen'>(</span><span class='id identifier rubyid_chore'>chore</span><span class='rparen'>)</span>
-<span class='kw'>end</span>
-</code></pre>
-
+<span class='kw'>end</span></code></pre>
 
   </div>
 </div>
@@ -6322,9 +5935,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -6359,9 +5970,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if input methods are supported.</p>
-
+    <p>Return <code>true</code> if input methods are supported.</p>
 
   </div>
 </div>
@@ -6387,10 +5996,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-298</pre>
+310</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 298</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 310</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasInputMethod?'>hasInputMethod?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6409,21 +6018,16 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if given timeout has been set, otherwise return <code>false</code>.</p>
-
-<p>For example, suppose you set up a timeout event to run ten seconds from now:</p>
-
+    <p>Return <code>true</code> if given timeout has been set, otherwise return <code>false</code>.</p>
+<p>For example, suppose you set up a timeout event to run ten seconds from
+now:</p>
 <pre class="code ruby"><code class="ruby">timeout = app.addTimeout(10*1000, ...)
 </code></pre>
-
-<p>but in the meantime, you decide that you want to cancel it if it hasn’t run yet:</p>
-
+<p>but in the meantime, you decide that you want to cancel it if it hasn't
+run yet:</p>
 <pre class="code ruby"><code class="ruby"><span class='kw'>if</span> <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_hasTimeout?'>hasTimeout?</span><span class='lparen'>(</span><span class='id identifier rubyid_timeout'>timeout</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_removeTimeout'>removeTimeout</span><span class='lparen'>(</span><span class='id identifier rubyid_timeout'>timeout</span><span class='rparen'>)</span>
-<span class='kw'>end</span>
-</code></pre>
-
+<span class='kw'>end</span></code></pre>
 
   </div>
 </div>
@@ -6485,9 +6089,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -6522,9 +6124,9 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Initialize application. Parses and removes common command line arguments, reads the registry. Finally, if <em>connect</em> is <code>true</code>, it opens the display.</p>
-
+    <p>Initialize application.
+Parses and removes common command line arguments, reads the registry.
+Finally, if <em>connect</em> is <code>true</code>, it opens the display.</p>
 
   </div>
 </div>
@@ -6537,10 +6139,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-433</pre>
+442</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 433</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 442</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_init'>init</span><span class='lparen'>(</span><span class='id identifier rubyid_argv'>argv</span><span class='comma'>,</span> <span class='id identifier rubyid_connect'>connect</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6559,9 +6161,10 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used as keys into the registry database for this application’s settings. Only one single application object can be constructed. :nodoc:</p>
-
+    <p>Construct application object; the <em>appName</em> and <em>vendorName</em> strings are used
+as keys into the registry database for this application's settings.
+Only one single application object can be constructed.
+:nodoc:</p>
 
   </div>
 </div>
@@ -6578,9 +6181,7 @@ getApp().endWaitCursor()
       
       
         &mdash;
-        <div class='inline'>
-<p>a new instance of FXApp</p>
-</div>
+        <div class='inline'><p>a new instance of FXApp</p></div>
       
     </li>
   
@@ -6616,9 +6217,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return true if the application has been initialized.</p>
-
+    <p>Return true if the application has been initialized.</p>
 
   </div>
 </div>
@@ -6644,10 +6243,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-295</pre>
+307</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 295</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 307</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialized?'>initialized?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6666,9 +6265,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if the window is modal</p>
-
+    <p>Returns <code>true</code> if the window is modal</p>
 
   </div>
 </div>
@@ -6694,10 +6291,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-391</pre>
+403</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 391</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 403</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_modal?'>modal?</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6716,9 +6313,16 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the application-wide mutex (an FXMutex instance). Normally, the main user interface thread holds this mutex, insuring that no other threads are modifying data during the processing of user interface messages. However, whenever the main user interface thread blocks for messages, it releases this mutex, to allow other threads to modify the same data. When a new message becomes available, the main user interface thread regains the mutex prior to dispatching the message. Other threads should hold this mutex only for short durations, so as to not starve the main user interface thread.</p>
-
+    <p>Return a reference to the application-wide mutex (an FXMutex instance).
+Normally, the main user interface thread holds this mutex,
+insuring that no other threads are modifying data during the
+processing of user interface messages. However, whenever the
+main user interface thread blocks for messages, it releases
+this mutex, to allow other threads to modify the same data.
+When a new message becomes available, the main user interface
+thread regains the mutex prior to dispatching the message.
+Other threads should hold this mutex only for short durations,
+so as to not starve the main user interface thread.</p>
 
   </div>
 </div>
@@ -6731,10 +6335,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-525</pre>
+534</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 525</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 534</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_mutex'>mutex</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6753,9 +6357,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Open connection to display; this is called by <span class='object_link'><a href="#init-instance_method" title="Fox::FXApp#init (method)">#init</a></span>.</p>
-
+    <p>Open connection to display; this is called by <span class='object_link'><a href="#init-instance_method" title="Fox::FXApp#init (method)">#init</a></span>.</p>
 
   </div>
 </div>
@@ -6768,10 +6370,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-289</pre>
+301</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 289</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 301</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_openDisplay'>openDisplay</span><span class='lparen'>(</span><span class='id identifier rubyid_dpyname'>dpyname</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6790,9 +6392,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Peek to determine if there’s an event.</p>
-
+    <p>Peek to determine if there's an event.</p>
 
   </div>
 </div>
@@ -6805,10 +6405,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-342</pre>
+354</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 342</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 354</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_peekEvent'>peekEvent</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6827,21 +6427,18 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Read a window and its children from the stream store, and append it under father; note it is initially not created yet. Return a reference to the new window.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>store</code></dt>
-<dd>
-<p><span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p>
-</dd><dt><code>father</code></dt>
-<dd>
-<p><span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-</dd><dt><code>owner</code></dt>
-<dd>
-<p><span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-</dd></dl>
-
+    <p>Read a window and its children from the stream store, and append
+it under father; note it is initially not created yet.
+Return a reference to the new window.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>store</code></dt>
+<dd><p><span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p></dd>
+<dt><code>father</code></dt>
+<dd><p><span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p></dd>
+<dt><code>owner</code></dt>
+<dd><p><span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -6854,10 +6451,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-511</pre>
+520</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 511</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 520</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readWindow'>readWindow</span><span class='lparen'>(</span><span class='id identifier rubyid_store'>store</span><span class='comma'>,</span> <span class='id identifier rubyid_father'>father</span><span class='comma'>,</span> <span class='id identifier rubyid_owner'>owner</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6876,9 +6473,7 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Schedule a refresh</p>
-
+    <p>Schedule a refresh</p>
 
   </div>
 </div>
@@ -6891,10 +6486,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-413</pre>
+422</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 413</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 422</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_refresh'>refresh</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6913,9 +6508,10 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a reference to the registry (an FXRegistry instance). The registry keeps settings and configuration information for an application, which are automatically loaded when the application starts up, and saved when the application terminates.</p>
-
+    <p>Return a reference to the registry (an <span class='object_link'><a href="FXRegistry.html" title="Fox::FXRegistry (class)">Fox::FXRegistry</a></span> instance).
+The registry keeps settings and configuration information for an application,
+which are automatically loaded when the application starts
+up, and saved when the application terminates.</p>
 
   </div>
 </div>
@@ -6928,10 +6524,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-428</pre>
+437</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 428</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 437</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_reg'>reg</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6950,14 +6546,12 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Register a drag type with the given name and return the drag drag type. If this drag type has already been registered, this method will return the previously returned drag type. For example,</p>
-
+    <p>Register a drag type with the given name and return the drag
+drag type. If this drag type has already been registered, this
+method will return the previously returned drag type. For example,</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_yamlDragType'>yamlDragType</span> <span class='op'>=</span> <span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_registerDragType'>registerDragType</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>application/x-yaml</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
 </code></pre>
-
 <p>See also <span class='object_link'><a href="#getDragTypeName-instance_method" title="Fox::FXApp#getDragTypeName (method)">#getDragTypeName</a></span>.</p>
-
 
   </div>
 </div>
@@ -6970,10 +6564,10 @@ getApp().endWaitCursor()
       <pre class="lines">
 
 
-448</pre>
+457</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 448</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 457</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_registerDragType'>registerDragType</span><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -6992,15 +6586,12 @@ getApp().endWaitCursor()
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the time remaining (in milliseconds) until the given timer fires. If the timer is past due, zero is returned. If there is no such timer, infinity (UINT_MAX) is returned.</p>
-
+    <p>Return the time remaining (in milliseconds) until the given timer fires.
+If the timer is past due, zero is returned. If there is no such
+timer, infinity (UINT_MAX) is returned.</p>
 <p>For example:</p>
-
 <pre class="code ruby"><code class="ruby">timeout = app.addTimeout(ms, ...)
-time_left = app.remainingTimeout(timeout)
-</code></pre>
-
+time_left = app.remainingTimeout(timeout)</code></pre>
 
   </div>
 </div>
@@ -7049,9 +6640,7 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -7086,9 +6675,9 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove idle processing message identified by <em>tgt</em> and <em>sel</em>. See the documentation for #hasChore? for an example of how to use the #removeChore method.</p>
-
+    <p>Remove idle processing message identified by <em>tgt</em> and <em>sel</em>.
+See the documentation for <span class='object_link'><a href="#hasChore%3F-instance_method" title="Fox::FXApp#hasChore? (method)">#hasChore?</a></span> for an example of how to use
+the #removeChore method.</p>
 
   </div>
 </div>
@@ -7137,9 +6726,7 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -7174,9 +6761,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove input message and target object for the specified file descriptor and mode, which is a bitwise OR of (<code>INPUT_READ</code>, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>).</p>
-
+    <p>Remove input message and target object for the specified file descriptor
+and mode, which is a bitwise OR of (+INPUT_READ+, <code>INPUT_WRITE</code>, <code>INPUT_EXCEPT</code>).</p>
 
   </div>
 </div>
@@ -7189,10 +6775,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-323</pre>
+335</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 323</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 335</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeInput'>removeInput</span><span class='lparen'>(</span><span class='id identifier rubyid_fd'>fd</span><span class='comma'>,</span> <span class='id identifier rubyid_mode'>mode</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7211,9 +6797,7 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove signal message for signal <em>sig</em>.</p>
-
+    <p>Remove signal message for signal <em>sig</em>.</p>
 
   </div>
 </div>
@@ -7226,10 +6810,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-317</pre>
+329</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 317</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 329</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_removeSignal'>removeSignal</span><span class='lparen'>(</span><span class='id identifier rubyid_sig'>sig</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7248,9 +6832,9 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove timeout previously registered using #addTimeout; returns <code>nil</code>. For an example of how to use #removeTimeout, see the documentation for the #hasTimeout? method.</p>
-
+    <p>Remove timeout previously registered using <span class='object_link'><a href="#addTimeout-instance_method" title="Fox::FXApp#addTimeout (method)">#addTimeout</a></span>; returns <code>nil</code>.
+For an example of how to use #removeTimeout, see the documentation for
+the <span class='object_link'><a href="#hasTimeout%3F-instance_method" title="Fox::FXApp#hasTimeout? (method)">#hasTimeout?</a></span> method.</p>
 
   </div>
 </div>
@@ -7299,9 +6883,7 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>:nodoc:</p>
-
+    <p>:nodoc:</p>
 
   </div>
 </div>
@@ -7336,9 +6918,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Paint all windows marked for repainting. On return all the applications windows have been painted.</p>
-
+    <p>Paint all windows marked for repainting.
+On return all the applications windows have been painted.</p>
 
   </div>
 </div>
@@ -7351,10 +6932,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-420</pre>
+429</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 420</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 429</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_repaint'>repaint</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7373,9 +6954,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run the main application event loop until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> is called, and return the exit code passed as argument to <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span>.</p>
-
+    <p>Run the main application event loop until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> is called,
+and return the exit code passed as argument to <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span>.</p>
 
   </div>
 </div>
@@ -7388,10 +6968,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-349</pre>
+361</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 349</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 361</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_run'>run</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7410,9 +6990,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run modal event loop, blocking keyboard and mouse events to all windows until <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p>
-
+    <p>Run modal event loop, blocking keyboard and mouse events to all windows
+until <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.</p>
 
   </div>
 </div>
@@ -7425,10 +7004,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-374</pre>
+386</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 374</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 386</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runModal'>runModal</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7447,9 +7026,9 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run a modal event loop for the given window, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called. Except for the modal window and its children, user input to all windows is blocked; if the modal window is <code>nil</code> all user input is blocked.</p>
-
+    <p>Run a modal event loop for the given window, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is
+called. Except for the modal window and its children, user input to all
+windows is blocked; if the modal window is <code>nil</code> all user input is blocked.</p>
 
   </div>
 </div>
@@ -7462,10 +7041,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-379</pre>
+391</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 379</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 391</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runModalFor'>runModalFor</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7484,9 +7063,11 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run event loop while there are events are available in the queue. Returns 1 when all events in the queue have been handled, and 0 when the event loop was terminated due to <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span>. Except for the modal window and its children, user input to all windows is blocked; if the modal window is <code>nil</code>, all user input is blocked.</p>
-
+    <p>Run event loop while there are events are available in the queue.
+Returns 1 when all events in the queue have been handled, and 0 when
+the event loop was terminated due to <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span>.
+Except for the modal window and its children, user input to all windows
+is blocked; if the modal window is <code>nil</code>, all user input is blocked.</p>
 
   </div>
 </div>
@@ -7499,10 +7080,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-370</pre>
+382</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 370</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 382</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runModalWhileEvents'>runModalWhileEvents</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7521,9 +7102,9 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run modal while window is shown, or until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called. Except for the modal window and its children, user input to all windows is blocked; if the modal window is <code>nil</code> all user input is blocked.</p>
-
+    <p>Run modal while window is shown, or until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.
+Except for the modal window and its children, user input to all windows
+is blocked; if the modal window is <code>nil</code> all user input is blocked.</p>
 
   </div>
 </div>
@@ -7536,10 +7117,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-384</pre>
+396</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 384</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 396</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runModalWhileShown'>runModalWhileShown</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7558,9 +7139,7 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Perform one event dispatch; return <code>true</code> if event was dispatched.</p>
-
+    <p>Perform one event dispatch; return <code>true</code> if event was dispatched.</p>
 
   </div>
 </div>
@@ -7573,10 +7152,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-345</pre>
+357</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 345</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 357</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runOneEvent'>runOneEvent</span><span class='lparen'>(</span><span class='id identifier rubyid_blocking'>blocking</span><span class='op'>=</span><span class='kw'>true</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7595,11 +7174,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Runs the specified block on the UI thread.</p>
-
+    <p>Runs the specified block on the UI thread.</p>
 <p>The block is posted to the event queue of the UI thread.</p>
-
 
   </div>
 </div>
@@ -7612,10 +7188,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-545</pre>
+554</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 545</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 554</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runOnUiThread'>runOnUiThread</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7634,9 +7210,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run popup menu while shown, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called. Also returns when entering previous cascading popup menu.</p>
-
+    <p>Run popup menu while shown, until <span class='object_link'><a href="#stop-instance_method" title="Fox::FXApp#stop (method)">#stop</a></span> or <span class='object_link'><a href="#stopModal-instance_method" title="Fox::FXApp#stopModal (method)">#stopModal</a></span> is called.
+Also returns when entering previous cascading popup menu.</p>
 
   </div>
 </div>
@@ -7649,10 +7224,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-388</pre>
+400</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 388</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 400</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runPopup'>runPopup</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7671,9 +7246,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run an event loop till some flag becomes non-zero, and then return.</p>
-
+    <p>Run an event loop till some flag becomes non-zero, and
+then return.</p>
 
   </div>
 </div>
@@ -7686,10 +7260,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-355</pre>
+367</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 355</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 367</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runUntil'>runUntil</span><span class='lparen'>(</span><span class='id identifier rubyid_condition'>condition</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7708,9 +7282,8 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Run event loop while events are available, non-modally. Return when no more events, timers, or chores are outstanding.</p>
-
+    <p>Run event loop while events are available, non-modally.
+Return when no more events, timers, or chores are outstanding.</p>
 
   </div>
 </div>
@@ -7723,10 +7296,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-361</pre>
+373</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 361</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 373</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_runWhileEvents'>runWhileEvents</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7745,14 +7318,10 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Replace one of the default application cursors with <em>cursor</em>; e.g</p>
-
+    <p>Replace one of the default application cursors with <em>cursor</em>; e.g</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_app'>app</span><span class='period'>.</span><span class='id identifier rubyid_setDefaultCursor'>setDefaultCursor</span><span class='lparen'>(</span><span class='const'>DEF_ROTATE_CURSOR</span><span class='comma'>,</span> <span class='id identifier rubyid_myRotateCursor'>myRotateCursor</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>See also <span class='object_link'><a href="#getDefaultCursor-instance_method" title="Fox::FXApp#getDefaultCursor (method)">#getDefaultCursor</a></span>.</p>
-
 
   </div>
 </div>
@@ -7765,10 +7334,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-487</pre>
+496</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 487</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 496</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setDefaultCursor'>setDefaultCursor</span><span class='lparen'>(</span><span class='id identifier rubyid_which'>which</span><span class='comma'>,</span> <span class='id identifier rubyid_cursor'>cursor</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7787,9 +7356,9 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Terminate the outermost event loop, and all inner modal loops; All more deeper nested event loops will be terminated with code equal to 0, while the outermost event loop will return code equal to <em>value</em>.</p>
-
+    <p>Terminate the outermost event loop, and all inner modal loops;
+All more deeper nested event loops will be terminated with code equal
+to 0, while the outermost event loop will return code equal to <em>value</em>.</p>
 
   </div>
 </div>
@@ -7802,10 +7371,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-396</pre>
+408</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 396</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 408</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_stop'>stop</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7816,7 +7385,11 @@ time_left = app.remainingTimeout(timeout)
       <div class="method_details ">
   <h3 class="signature " id="stopModal-instance_method">
   
-    #<strong>stopModal</strong>(value = 0)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>stopModal</strong>(window, value = 0)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>stopModal</strong>(value = 0)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -7825,13 +7398,47 @@ time_left = app.remainingTimeout(timeout)
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Break out of the innermost modal loop, returning code equal to <em>value</em>.</p>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>stopModal</strong>(window, value = 0)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Break out of the matching modal loop, returning code equal to <em>value</em>.
+All deeper nested event loops are terminated with code equal to 0.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>stopModal</strong>(value = 0)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Break out of the innermost modal loop, returning code equal to <em>value</em>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -7839,12 +7446,12 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-402</pre>
+416</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 402</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 416</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_stopModal'>stopModal</span><span class='lparen'>(</span><span class='id identifier rubyid_window'>window</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_stopModal'>stopModal</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -7861,9 +7468,7 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Check to see if multithreaded applications are supported</p>
-
+    <p>Check to see if multithreaded applications are supported</p>
 
   </div>
 </div>
@@ -7889,10 +7494,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-540</pre>
+549</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 540</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 549</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_threadsEnabled?'>threadsEnabled?</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7911,9 +7516,7 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the number of existing windows.</p>
-
+    <p>Return the number of existing windows.</p>
 
   </div>
 </div>
@@ -7926,10 +7529,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-531</pre>
+540</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 531</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 540</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_windowCount'>windowCount</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7948,18 +7551,15 @@ time_left = app.remainingTimeout(timeout)
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Write a window and its children, and all resources reachable from this window, into the stream <em>store</em> (an FXStream instance).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>store</code></dt>
-<dd>
-<p><span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p>
-</dd><dt><code>window</code></dt>
-<dd>
-<p><span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p>
-</dd></dl>
-
+    <p>Write a window and its children, and all resources reachable from this
+window, into the stream <em>store</em> (an <span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span> instance).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>store</code></dt>
+<dd><p><span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">Fox::FXStream</a></span></p></dd>
+<dt><code>window</code></dt>
+<dd><p><span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -7972,10 +7572,10 @@ time_left = app.remainingTimeout(timeout)
       <pre class="lines">
 
 
-498</pre>
+507</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 498</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXApp.rb', line 507</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_writeWindow'>writeWindow</span><span class='lparen'>(</span><span class='id identifier rubyid_store'>store</span><span class='comma'>,</span> <span class='id identifier rubyid_window'>window</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -7988,9 +7588,9 @@ time_left = app.remainingTimeout(timeout)
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:24 2026 by
+  Generated on Fri Jan  1 21:54:15 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

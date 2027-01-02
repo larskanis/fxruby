@@ -7,11 +7,13 @@ module Fox
   # a +SEL_FLOATED+ message. In either case the dock site involved is passed
   # as the message data.
   #
+  # ![FXDockBar](../images/FXDockBar.png)
+  #
   # === Events
   #
   # The following messages are sent by FXDockBar to its target:
   #
-  # +SEL_DOCKED+::  sent when the dock bar is docked; the message data is a reference to the new dock site (an FXDockSite instance).
+  # +SEL_DOCKED+::  sent when the dock bar is docked; the message data is a reference to the new dock site (an {FXDockSite} instance).
   # +SEL_FLOATED+::  sent when the dock bar is undocked; the message data is a reference to the previous dock site.
   #
   # === Dock Bar Options
@@ -27,57 +29,52 @@ module Fox
   #
   class FXDockBar < FXPacker
 
-    # Docking side, one of +LAYOUT_SIDE_LEFT+, +LAYOUT_SIDE_RIGHT+, +LAYOUT_SIDE_TOP+ or +LAYOUT_SIDE_BOTTOM+ [Integer]
-    attr_accessor :dockingSide
-
+    # @overload initialize(p, q, opts=LAYOUT_TOP|LAYOUT_LEFT|LAYOUT_FILL_X, x=0, y=0, width=0, height=0, padLeft=3, padRight=3, padTop=2, padBottom=2, hSpacing=DEFAULT_SPACING, vSpacing=DEFAULT_SPACING)
+    #   Construct a floatable dock bar, with a default parent _p_ and an
+    #   alternate parent _q_. To allow docking and dragging, the default parent
+    #   _p_ must be of type {FXDockSite}, and the alternate parent _q_ must be of
+    #   type {FXToolBarShell}.
+    #   Normally, the dock bar is docked under a window _p_ of type {FXDockSite}.
+    #   When floated, the toolbar can be docked under window _q_, which is
+    #   usually an kind of {FXToolBarShell} window.
     #
-    # Construct a floatable dock bar, with a default parent _p_ and an
-    # alternate parent _q_. To allow docking and dragging, the default parent
-    # _p_ must be of type FXDockSite, and the alternate parent _q_ must be of
-    # type FXToolBarShell.
-    # Normally, the dock bar is docked under a window _p_ of type FXDockSite.
-    # When floated, the toolbar can be docked under window _q_, which is
-    # usually an kind of FXToolBarShell window.
+    #   ==== Parameters:
     #
-    # ==== Parameters:
+    #   +p+:: the "dry dock" window for this dock bar {FXComposite}
+    #   +q+:: the "wet dock" window for this dock bar {FXComposite}
+    #   +opts+:: dock bar options [Integer]
+    #   +x+:: initial x-position [Integer]
+    #   +y+:: initial y-position [Integer]
+    #   +width+:: initial width [Integer]
+    #   +height+:: initial height [Integer]
+    #   +padLeft+:: internal padding on the left side, in pixels [Integer]
+    #   +padRight+:: internal padding on the right side, in pixels [Integer]
+    #   +padTop+:: internal padding on the top side, in pixels [Integer]
+    #   +padBottom+:: internal padding on the bottom side, in pixels [Integer]
+    #   +hSpacing+:: horizontal spacing between widgets, in pixels [Integer]
+    #   +vSpacing+:: vertical spacing between widgets, in pixels [Integer]
+    #   @yield [theDockBar]
     #
-    # +p+:: the "dry dock" window for this dock bar {FXComposite}
-    # +q+:: the "wet dock" window for this dock bar {FXComposite}
-    # +opts+:: dock bar options [Integer]
-    # +x+:: initial x-position [Integer]
-    # +y+:: initial y-position [Integer]
-    # +width+:: initial width [Integer]
-    # +height+:: initial height [Integer]
-    # +padLeft+:: internal padding on the left side, in pixels [Integer]
-    # +padRight+:: internal padding on the right side, in pixels [Integer]
-    # +padTop+:: internal padding on the top side, in pixels [Integer]
-    # +padBottom+:: internal padding on the bottom side, in pixels [Integer]
-    # +hSpacing+:: horizontal spacing between widgets, in pixels [Integer]
-    # +vSpacing+:: vertical spacing between widgets, in pixels [Integer]
+    # @overload initialize(p, opts=LAYOUT_TOP|LAYOUT_LEFT|LAYOUT_FILL_X, x=0, y=0, width=0, height=0, padLeft=3, padRight=3, padTop=2, padBottom=2, hSpacing=DEFAULT_SPACING, vSpacing=DEFAULT_SPACING)
+    #   Construct a non-floatable dock bar.
+    #   The dock bar can not be undocked.
     #
-    def initialize(p, q, opts=LAYOUT_TOP|LAYOUT_LEFT|LAYOUT_FILL_X, x=0, y=0, width=0, height=0, padLeft=3, padRight=3, padTop=2, padBottom=2, hSpacing=DEFAULT_SPACING, vSpacing=DEFAULT_SPACING) # :yields: theDockBar
-    end
-
+    #   ==== Parameters:
     #
-    # Construct a non-floatable dock bar.
-    # The dock bar can not be undocked.
-    #
-    # ==== Parameters:
-    #
-    # +p+:: the parent window for this dock bar {FXComposite}
-    # +opts+:: dock bar options [Integer]
-    # +x+:: initial x-position [Integer]
-    # +y+:: initial y-position [Integer]
-    # +width+:: initial width [Integer]
-    # +height+:: initial height [Integer]
-    # +padLeft+:: internal padding on the left side, in pixels [Integer]
-    # +padRight+:: internal padding on the right side, in pixels [Integer]
-    # +padTop+:: internal padding on the top side, in pixels [Integer]
-    # +padBottom+:: internal padding on the bottom side, in pixels [Integer]
-    # +hSpacing+:: horizontal spacing between widgets, in pixels [Integer]
-    # +vSpacing+:: vertical spacing between widgets, in pixels [Integer]
-    #
-    def initialize(p, opts=LAYOUT_TOP|LAYOUT_LEFT|LAYOUT_FILL_X, x=0, y=0, width=0, height=0, padLeft=3, padRight=3, padTop=2, padBottom=2, hSpacing=DEFAULT_SPACING, vSpacing=DEFAULT_SPACING) # :yields: theDockBar
+    #   +p+:: the parent window for this dock bar {FXComposite}
+    #   +opts+:: dock bar options [Integer]
+    #   +x+:: initial x-position [Integer]
+    #   +y+:: initial y-position [Integer]
+    #   +width+:: initial width [Integer]
+    #   +height+:: initial height [Integer]
+    #   +padLeft+:: internal padding on the left side, in pixels [Integer]
+    #   +padRight+:: internal padding on the right side, in pixels [Integer]
+    #   +padTop+:: internal padding on the top side, in pixels [Integer]
+    #   +padBottom+:: internal padding on the bottom side, in pixels [Integer]
+    #   +hSpacing+:: horizontal spacing between widgets, in pixels [Integer]
+    #   +vSpacing+:: vertical spacing between widgets, in pixels [Integer]
+    #   @yield [theDockBar]
+    def initialize(*args) # :yields: theDockBar
     end
 
     # Return +true+ if docked
@@ -116,18 +113,15 @@ module Fox
     #
     def findDockNear(root_x, root_y); end
 
+    # @overload dock(docksite, before=nil, notify=false)
+    #   Dock the bar against the given side, after some other widget.
+    #   However, if after is -1, it will be docked as the innermost bar just before
+    #   the work-area, while if after is 0, if will be docked as the outermost bar.
     #
-    # Dock the bar against the given side, after some other widget.
-    # However, if after is -1, it will be docked as the innermost bar just before
-    # the work-area, while if after is 0, if will be docked as the outermost bar.
-    #
-    def dock(docksite, before=nil, notify=false); end
-
-    #
-    # Dock the bar against the given side, near the given position relative
-    # to the toolbar dock's origin.
-    #
-    def dock(docksite, local_x, local_y, notify); end
+    # @overload dock(docksite, local_x, local_y, notify)
+    #   Dock the bar against the given side, near the given position relative
+    #   to the toolbar dock's origin.
+    def dock(*args); end
 
     #
     # Undock or float the bar.

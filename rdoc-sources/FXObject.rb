@@ -24,5 +24,15 @@ module Fox
     # Load object from _stream_.
     #
     def load(stream) ; end
+
+    #
+    # Return +true+ if the underlying FOX object was deleted, so that this object can not be
+    # used any longer. Calling any other method raises an exception in this case.
+    #
+    # This happens to windows, which are deleted by {FXWindow#delete}, by {FXWindow#removeChild} or
+    # together with their parent window, and to items, which are removed from their widget,
+    # for instance by {FXList#clearItems}.
+    #
+    def deleted?() ; end
   end
 end

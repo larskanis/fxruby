@@ -44,4 +44,8 @@ class TC_FXJPGImage < Fox::TestCase
     assert_equal 3000, img.height
     assert_operator(count, :>=, 500000)
   end
+
+  def test_supported?
+    assert_boolean FXJPGImage.supported?
+  end
 end

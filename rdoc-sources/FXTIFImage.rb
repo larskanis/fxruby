@@ -6,15 +6,15 @@ module Fox
     #
     # Return the suggested file extension for this image type ("tif").
     #
-    def FXTIFImage.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXTIFImage.mimeType; end
+    def self.mimeType; end
 
     # Return +true+ if TIF image file format is supported.
-    def FXTIFImage.supported? ; end
+    def self.supported? ; end
 
     # Codec setting [Integer]
     attr_accessor :codec

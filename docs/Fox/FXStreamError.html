@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXStreamError";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,16 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/core.rb</dd>
+    <dd>lib/fox16/core.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>FXStreamError is the base class for exceptions which can occur when working with FXStream and its subclasses.</p>
-
+    <p>FXStreamError is the base class for exceptions which can occur when
+working with <span class='object_link'><a href="FXStream.html" title="Fox::FXStream (class)">FXStream</a></span> and its subclasses.</p>
 
   </div>
 </div>
@@ -148,14 +150,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>This is a factory method that takes an FXStreamStatus code as its input and returns the appropriate exception class.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>This is a factory method that takes an FXStreamStatus code as its input and returns the appropriate exception class.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -176,9 +177,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>This is a factory method that takes an FXStreamStatus code as its input and returns the appropriate exception class.</p>
-
+    <p>This is a factory method that takes an FXStreamStatus code
+as its input and returns the appropriate exception class.</p>
 
   </div>
 </div>
@@ -191,33 +191,33 @@
       <pre class="lines">
 
 
-422
-423
-424
-425
-426
-427
-428
-429
-430
-431
-432
-433
-434
-435
-436
-437
-438
-439
-440
-441
-442
-443</pre>
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 422</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 491</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXStreamError (class)">FXStreamError</a></span></span><span class='period'>.</span><span class='id identifier rubyid_makeStreamError'>makeStreamError</span><span class='lparen'>(</span><span class='id identifier rubyid_status'>status</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_makeStreamError'>makeStreamError</span><span class='lparen'>(</span><span class='id identifier rubyid_status'>status</span><span class='rparen'>)</span>
   <span class='kw'>case</span> <span class='id identifier rubyid_status'>status</span>
   <span class='kw'>when</span> <span class='const'>FXStreamEnd</span>
     <span class='const'><span class='object_link'><a href="FXStreamEndError.html" title="Fox::FXStreamEndError (class)">FXStreamEndError</a></span></span>
@@ -249,9 +249,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:31 2026 by
+  Generated on Fri Jan  1 21:54:46 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

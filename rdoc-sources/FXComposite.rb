@@ -9,11 +9,11 @@ module Fox
   # +SEL_KEYPRESS+::
   #   sent when a key goes down, but only if there is no other widget with the
   #   focus (or if the focused widget doesn't handle this keypress). The message
-  #   data is an FXEvent instance.
+  #   data is an {FXEvent} instance.
   # +SEL_KEYRELEASE+::
   #   sent when a key goes up, but only if there is no other widget with the
   #   focus (or if the focused widget doesn't handle this key release). The message
-  #   data is an FXEvent instance.
+  #   data is an {FXEvent} instance.
   #
   class FXComposite < FXWindow
     # Constructor

@@ -89,7 +89,7 @@ module Fox
 
 	  attr_reader :input
 
-	  def FXIrb.init(p, tgt, sel, opts)
+	  def self.init(p, tgt, sel, opts)
 		  unless @__instance__
 			  Thread.critical = true
 			  begin

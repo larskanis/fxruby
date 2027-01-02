@@ -36,14 +36,14 @@ module Fox
     end
 
     #
-    # Return the bounding box (an FXRangef instance) for this point.
+    # Return the bounding box (an {FXRangef} instance) for this point.
     #
     def bounds
       FXRangef.new(@pos[0], @pos[0], @pos[1], @pos[1], @pos[2], @pos[2])
     end
 
     #
-    # Draw this point into _viewer_ (an FXGLViewer instance).
+    # Draw this point into _viewer_ (an {FXGLViewer} instance).
     #
     def draw(viewer)
       GL.Color3d(0.0, 0.0, 1.0)
@@ -54,7 +54,7 @@ module Fox
     end
 
     #
-    # Perform hit test for this point in _viewer_ (an FXGLViewer instance).
+    # Perform hit test for this point in _viewer_ (an {FXGLViewer} instance).
     #
     def hit(viewer)
       GL.Begin(GL::POINTS)
@@ -67,10 +67,10 @@ module Fox
   # OpenGL line object
   #
   class FXGLLine < FXGLObject
-    # Starting point for line [FXGLPoint]
+    # Starting point for line {FXGLPoint}
     attr_accessor :fm
 
-    # End point for line [FXGLPoint]
+    # End point for line {FXGLPoint}
     attr_accessor :to
 
     #
@@ -103,7 +103,7 @@ module Fox
     end
 
     #
-    # Return the bounding box (an FXRangef instance) for this line.
+    # Return the bounding box (an {FXRangef} instance) for this line.
     #
     def bounds
       FXRangef.new([@fm.pos[0], @to.pos[0]].min,
@@ -115,7 +115,7 @@ module Fox
     end
 
     #
-    # Draw this line into _viewer_ (an FXGLViewer instance).
+    # Draw this line into _viewer_ (an {FXGLViewer} instance).
     #
     def draw(viewer)
       GL.Color3d(1.0, 0.0, 0.0)
@@ -127,7 +127,7 @@ module Fox
     end
 
     #
-    # Perform hit-test for this line in _viewer_ (an FXGLViewer instance).
+    # Perform hit-test for this line in _viewer_ (an {FXGLViewer} instance).
     #
     def hit(viewer)
       GL.Begin(GL::LINES)
@@ -166,7 +166,7 @@ module Fox
     #
     #     aCube = FXGLCube.new(x, y, z, w, h, d, material)
     #
-    # where the _material_ is an FXMaterial instance.
+    # where the _material_ is an {FXMaterial} instance.
     #
     def initialize(*args)
       if args.length == 7
@@ -184,7 +184,7 @@ module Fox
     end
 
     #
-    # Draws this cube into _viewer_ (an FXGLViewer instance).
+    # Draws this cube into _viewer_ (an {FXGLViewer} instance).
     #
     def drawshape(viewer)
       xmin, xmax = -0.5*@width, 0.5*@width
@@ -286,7 +286,7 @@ module Fox
     #
     #     aCone = FXGLCone.new(x, y, z, h, r, material)
     #
-    # where the _material_ is an FXMaterial instance.
+    # where the _material_ is an {FXMaterial} instance.
     #
     def initialize(*args)
       if args.length == 5
@@ -304,7 +304,7 @@ module Fox
     end
 
     #
-    # Draw this cone into _viewer_ (an FXGLViewer instance).
+    # Draw this cone into _viewer_ (an {FXGLViewer} instance).
     #
     def drawshape(viewer)
       quad = GLU.NewQuadric()
@@ -358,7 +358,7 @@ module Fox
     #
     #     aCylinder = FXGLCylinder.new(x, y, z, h, r, material)
     #
-    # where the _material_ is an FXMaterial instance.
+    # where the _material_ is an {FXMaterial} instance.
     #
     def initialize(*args)
       if args.length == 5
@@ -376,7 +376,7 @@ module Fox
     end
 
     #
-    # Draw this cylinder into _viewer_ (an FXGLViewer instance).
+    # Draw this cylinder into _viewer_ (an {FXGLViewer} instance).
     #
     def drawshape(viewer)
       quad = GLU.NewQuadric()
@@ -426,7 +426,7 @@ module Fox
     #
     #     aSphere = FXGLSphere.new(x, y, z, r, material)
     #
-    # where the _material_ is an FXMaterial instance.
+    # where the _material_ is an {FXMaterial} instance.
     #
     def initialize(*args)
       if args.length == 4
@@ -442,7 +442,7 @@ module Fox
     end
 
     #
-    # Draw this sphere into _viewer_ (an FXGLViewer instance).
+    # Draw this sphere into _viewer_ (an {FXGLViewer} instance).
     #
     def drawshape(viewer)
       quad = GLU.NewQuadric()

@@ -1,25 +1,26 @@
 module Fox
   class FXExtentd
-    # Lower corner of this extent (an FXVec2d instance).
+    # Lower corner of this extent (an {FXVec2d} instance).
     attr_reader :lower
 
-    # Upper corner of this extent (an FXVec2d instance).
+    # Upper corner of this extent (an {FXVec2d} instance).
     attr_reader :upper
 
-    # Default constructor
-    def initialize; end
+    # @overload initialize()
+    #   Default constructor
+    #
+    # @overload initialize(ext)
+    #   Copy constructor
+    #
+    # @overload initialize(lo, hi)
+    #   Initialize from two vectors (where _lo_ and _hi_ are two
+    #   {FXVec2d} instances).
+    #
+    # @overload initialize(xlo, xhi, ylo, yhi)
+    #   Initialize from four numbers
+    def initialize(*args); end
 
-    # Copy constructor
-    def initialize(ext); end
-
-    # Initialize from two vectors (where _lo_ and _hi_ are two
-    # FXVec2d instances).
-    def initialize(lo, hi); end
-
-    # Initialize from four numbers
-    def initialize(xlo, xhi, ylo, yhi); end
-
-    # Indexing with 0..1 (returns an FXVec2d instance).
+    # Indexing with 0..1 (returns an {FXVec2d} instance).
     def [](i); end
 
     # Return width of box
@@ -40,39 +41,41 @@ module Fox
     # Return radius of box
     def radius; end
 
-    # Compute diagonal vector (returns an FXVec2d)
+    # Compute diagonal vector (returns an {FXVec2d})
     def diagonal; end
 
-    # Return center of box (as an FXVec2d)
+    # Return center of box (as an {FXVec2d})
     def center; end
 
     # Return +true+ if empty
     def empty?; end
 
-    # Return +true+ if box contains point (_x_, _y_)
-    def contains?(x, y); end
+    # @overload contains?(x, y)
+    #   Return +true+ if box contains point (_x_, _y_)
+    #
+    # @overload contains?(p)
+    #   Return +true+ if box contains point _p_ (an {FXVec2d} instance)
+    #
+    # @overload contains?(ext)
+    #   Return +true+ if box properly contains another box (where _ext_ is
+    #   another FXExtentd instance).
+    def contains?(*args); end
 
-    # Return +true+ if box contains point _p_ (an FXVec2d instance)
-    def contains?(p); end
-
-    # Return +true+ if box properly contains another box (where _ext_ is
-    # another FXExtentd instance).
-    def contains?(ext); end
-
-    # Include point (_x_, _y_) and return a reference to self.
-    def include!(x, y); end
-
-    # Include point _v_ (an FXVec2d instance) and return a reference to self.
-    def include!(v); end
-
-    # Include given range into extent (where _ext_ is another FXExtentd instance)
-    # and return a reference to self.
-    def include!(ext); end
+    # @overload include!(x, y)
+    #   Include point (_x_, _y_) and return a reference to self.
+    #
+    # @overload include!(v)
+    #   Include point _v_ (an {FXVec2d} instance) and return a reference to self.
+    #
+    # @overload include!(ext)
+    #   Include given range into extent (where _ext_ is another FXExtentd instance)
+    #   and return a reference to self.
+    def include!(*args); end
 
     # Return +true+ if this extent's bounds overlap with _other_ extent's bounds.
     def overlap?(other); end
 
-    # Return corner number 0, 1, 2 or 3 (as a FXVec2d instance).
+    # Return corner number 0, 1, 2 or 3 (as a {FXVec2d} instance).
     def corner(c); end
 
     # Return a new FXExtentd that is the union of this extent and _other_.

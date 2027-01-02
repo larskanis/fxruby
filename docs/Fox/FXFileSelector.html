@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXFileSelector";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -106,8 +108,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXFileSelector.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXFileSelector.rb<span class="defines">,<br>
   lib/fox16/core.rb</span>
+
 </dd>
   </dl>
   
@@ -115,104 +118,74 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>File selection widget</p>
-
-<h3 id="file-selection-modes">File selection modes</h3>
-<dl class="rdoc-list note-list"><dt><code>SELECTFILE_ANY</code></dt>
-<dd>
-<p>A single file, existing or not (to save to)</p>
-</dd><dt><code>SELECTFILE_EXISTING</code></dt>
-<dd>
-<p>An existing file (to load)</p>
-</dd><dt><code>SELECTFILE_MULTIPLE</code></dt>
-<dd>
-<p>Multiple existing files</p>
-</dd><dt><code>SELECTFILE_MULTIPLE_ALL</code></dt>
-<dd>
-<p>Multiple existing files or directories, but not ‘.’ and ‘..’</p>
-</dd><dt><code>SELECTFILE_DIRECTORY</code></dt>
-<dd>
-<p>Existing directory, including ‘.’ or ‘..’</p>
-</dd></dl>
-
-<h3 id="wildcard-matching-modes">Wildcard matching modes</h3>
-<dl class="rdoc-list note-list"><dt><code>FILEMATCH_FILE_NAME</code></dt>
-<dd>
-<p>No wildcard can ever match “/” (or “\”,“/” under Windows).</p>
-</dd><dt><code>FILEMATCH_NOESCAPE</code></dt>
-<dd>
-<p>Backslashes don’t quote special chars (“\” is treated as “\”).</p>
-</dd><dt><code>FILEMATCH_PERIOD</code></dt>
-<dd>
-<p>Leading “.” is matched only explicitly (Useful to match hidden files on Unix).</p>
-</dd><dt><code>FILEMATCH_LEADING_DIR</code></dt>
-<dd>
-<p>Ignore “/…” after a match.</p>
-</dd><dt><code>FILEMATCH_CASEFOLD</code></dt>
-<dd>
-<p>Compare without regard to case.</p>
-</dd></dl>
-
+    <p>File selection widget</p>
+<p><img src="../images/FXFileSelector.png" alt="FXFileSelector" /></p>
+<h3 id="File_selection_modes">File selection modes</h3>
+<dl>
+<dt><code>SELECTFILE_ANY</code></dt>
+<dd><p>A single file, existing or not (to save to)</p></dd>
+<dt><code>SELECTFILE_EXISTING</code></dt>
+<dd><p>An existing file (to load)</p></dd>
+<dt><code>SELECTFILE_MULTIPLE</code></dt>
+<dd><p>Multiple existing files</p></dd>
+<dt><code>SELECTFILE_MULTIPLE_ALL</code></dt>
+<dd><p>Multiple existing files or directories, but not '.' and '..'</p></dd>
+<dt><code>SELECTFILE_DIRECTORY</code></dt>
+<dd><p>Existing directory, including '.' or '..'</p></dd>
+</dl>
+<h3 id="Wildcard_matching_modes">Wildcard matching modes</h3>
+<dl>
+<dt><code>FILEMATCH_FILE_NAME</code></dt>
+<dd><p>No wildcard can ever match &quot;/&quot; (or &quot;&quot;,&quot;/&quot; under Windows).</p></dd>
+<dt><code>FILEMATCH_NOESCAPE</code></dt>
+<dd><p>Backslashes don't quote special chars (&quot;&quot; is treated as &quot;&quot;).</p></dd>
+<dt><code>FILEMATCH_PERIOD</code></dt>
+<dd><p>Leading &quot;.&quot; is matched only explicitly (Useful to match hidden files on Unix).</p></dd>
+<dt><code>FILEMATCH_LEADING_DIR</code></dt>
+<dd><p>Ignore &quot;/...&quot; after a match.</p></dd>
+<dt><code>FILEMATCH_CASEFOLD</code></dt>
+<dd><p>Compare without regard to case.</p></dd>
+</dl>
 <p>Note that under Windows, <code>FILEMATCH_NOESCAPE</code> must be passed.</p>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_FILEFILTER</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ACCEPT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILELIST</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DIRECTORY_UP</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DIRTREE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_NORMAL_SIZE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MEDIUM_SIZE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_GIANT_SIZE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_HOME</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_WORK</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_BOOKMARK</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_BOOKMENU</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_VISIT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_NEW</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DELETE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_MOVE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_COPY</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_LINK</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_FILEFILTER</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ACCEPT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_FILELIST</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DIRECTORY_UP</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DIRTREE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_NORMAL_SIZE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MEDIUM_SIZE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_GIANT_SIZE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_HOME</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_WORK</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_BOOKMARK</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_BOOKMENU</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_VISIT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_NEW</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DELETE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_MOVE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_COPY</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_LINK</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -248,9 +221,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The “Accept” button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">FXButton</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The &quot;Accept&quot; button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">FXButton</a></span>.</p></div></span>
   
 </li>
 
@@ -277,9 +248,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The “Cancel” button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">FXButton</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The &quot;Cancel&quot; button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">FXButton</a></span>.</p></div></span>
   
 </li>
 
@@ -304,9 +273,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Current pattern number [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Current pattern number [Integer].</p></div></span>
   
 </li>
 
@@ -331,9 +298,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Directory [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Directory [String].</p></div></span>
   
 </li>
 
@@ -358,9 +323,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change file list style [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change file list style [Integer].</p></div></span>
   
 </li>
 
@@ -385,9 +348,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>File name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>File name [String].</p></div></span>
   
 </li>
 
@@ -412,9 +373,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Image size for preview images [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Image size for preview images [Integer].</p></div></span>
   
 </li>
 
@@ -439,9 +398,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Inter-item spacing (in pixels) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Inter-item spacing (in pixels) [Integer].</p></div></span>
   
 </li>
 
@@ -466,9 +423,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Wildcard matching mode [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Wildcard matching mode [Integer].</p></div></span>
   
 </li>
 
@@ -493,9 +448,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>File pattern [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>File pattern [String].</p></div></span>
   
 </li>
 
@@ -520,9 +473,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change file selection mode [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change file selection mode [Integer].</p></div></span>
   
 </li>
 
@@ -577,9 +528,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Given a pattern of the form “<strong>.gif,</strong>.GIF”, return the first extension of the pattern, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Given a pattern of the form &quot;<em>.gif,</em>.GIF&quot;, return the first extension of the pattern, i.e.</p></div></span>
   
 </li>
 
@@ -601,14 +550,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Given filename pattern of the form “GIF Format (*.gif)”, returns the pattern only, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Given filename pattern of the form &quot;GIF Format (*.gif)&quot;, returns the pattern only, i.e.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
     <h2>
       Instance Method Summary
@@ -634,9 +582,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Allow navigation for this file selector.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Allow navigation for this file selector.</p></div></span>
   
 </li>
 
@@ -658,9 +604,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Disallow navigation for this file selector.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Disallow navigation for this file selector.</p></div></span>
   
 </li>
 
@@ -682,9 +626,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns an array of the selected file names.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns an array of the selected file names.</p></div></span>
   
 </li>
 
@@ -706,9 +648,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the list of patterns (an Array of Strings).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the list of patterns (an Array of Strings).</p></div></span>
   
 </li>
 
@@ -730,9 +670,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get pattern text for given pattern number.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get pattern text for given pattern number.</p></div></span>
   
 </li>
 
@@ -754,9 +692,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>If <em>state</em> is <code>true</code>, the file selector will show hidden files and directories; otherwise, it won’t.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>If <em>state</em> is <code>true</code>, the file selector will show hidden files and directories; otherwise, it won't.</p></div></span>
   
 </li>
 
@@ -778,9 +714,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if showing hidden files and directories.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if showing hidden files and directories.</p></div></span>
   
 </li>
 
@@ -802,9 +736,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>If <em>shown</em> is <code>true</code>, the file selector will show preview images; otherwise it won’t.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>If <em>shown</em> is <code>true</code>, the file selector will show preview images; otherwise it won't.</p></div></span>
   
 </li>
 
@@ -826,9 +758,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the file selector is showing preview images.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the file selector is showing preview images.</p></div></span>
   
 </li>
 
@@ -852,9 +782,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXFileSelector instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXFileSelector instance.</p></div></span>
   
 </li>
 
@@ -876,9 +804,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set navigation to allowed (<code>true</code>) or disallowed (<code>false</code>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set navigation to allowed (+true+) or disallowed (+false+).</p></div></span>
   
 </li>
 
@@ -900,9 +826,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if navigation allowed.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if navigation allowed.</p></div></span>
   
 </li>
 
@@ -924,9 +848,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return number of patterns.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return number of patterns.</p></div></span>
   
 </li>
 
@@ -948,9 +870,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set state of read-only button.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set state of read-only button.</p></div></span>
   
 </li>
 
@@ -972,9 +892,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if in read-only mode.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if in read-only mode.</p></div></span>
   
 </li>
 
@@ -996,9 +914,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Show read-only button.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Show read-only button.</p></div></span>
   
 </li>
 
@@ -1020,9 +936,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the read-only button is shown.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the read-only button is shown.</p></div></span>
   
 </li>
 
@@ -1044,9 +958,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change the list of file patterns shown in the file selector.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change the list of file patterns shown in the file selector.</p></div></span>
   
 </li>
 
@@ -1068,17 +980,18 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change pattern text for pattern number.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change pattern text for pattern number.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
+  
   
   
   
@@ -1104,9 +1017,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
+  
   
   
   
@@ -1126,9 +1041,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">FXDrawable</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXDrawable.html#resize-instance_method" title="Fox::FXDrawable#resize (method)">#resize</a></span></p>
 
+  
   
   
   
@@ -1148,8 +1065,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -1164,9 +1082,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXFileSelector instance.</p>
-
+    <p>Return an initialized FXFileSelector instance.</p>
 
   </div>
 </div>
@@ -1179,11 +1095,11 @@
       <pre class="lines">
 
 
-82
-83</pre>
+84
+85</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 82</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 84</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='id identifier rubyid_target'>target</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_selector'>selector</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span> <span class='comment'># :yields: theFileSelector
 </span><span class='kw'>end</span></pre>
@@ -1210,9 +1126,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The “Accept” button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">Fox::FXButton</a></span></p>
-
+    <p>The &quot;Accept&quot; button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">Fox::FXButton</a></span></p>
 
   </div>
 </div>
@@ -1225,12 +1139,12 @@
       <pre class="lines">
 
 
-47
-48
-49</pre>
+49
+50
+51</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 47</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 49</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_acceptButton'>acceptButton</span>
   <span class='ivar'>@acceptButton</span>
@@ -1253,9 +1167,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The “Cancel” button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">Fox::FXButton</a></span></p>
-
+    <p>The &quot;Cancel&quot; button <span class='object_link'><a href="FXButton.html" title="Fox::FXButton (class)">Fox::FXButton</a></span></p>
 
   </div>
 </div>
@@ -1268,12 +1180,12 @@
       <pre class="lines">
 
 
-50
-51
-52</pre>
+52
+53
+54</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 50</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 52</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cancelButton'>cancelButton</span>
   <span class='ivar'>@cancelButton</span>
@@ -1296,9 +1208,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Current pattern number [Integer]</p>
-
+    <p>Current pattern number [Integer]</p>
 
   </div>
 </div>
@@ -1311,12 +1221,12 @@
       <pre class="lines">
 
 
-62
-63
-64</pre>
+64
+65
+66</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 62</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 64</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_currentPattern'>currentPattern</span>
   <span class='ivar'>@currentPattern</span>
@@ -1339,9 +1249,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Directory [String]</p>
-
+    <p>Directory [String]</p>
 
   </div>
 </div>
@@ -1354,12 +1262,12 @@
       <pre class="lines">
 
 
-59
-60
-61</pre>
+61
+62
+63</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 59</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 61</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_directory'>directory</span>
   <span class='ivar'>@directory</span>
@@ -1382,9 +1290,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change file list style [Integer]</p>
-
+    <p>Change file list style [Integer]</p>
 
   </div>
 </div>
@@ -1397,12 +1303,12 @@
       <pre class="lines">
 
 
-68
-69
-70</pre>
+70
+71
+72</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 68</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 70</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fileBoxStyle'>fileBoxStyle</span>
   <span class='ivar'>@fileBoxStyle</span>
@@ -1425,9 +1331,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>File name [String]</p>
-
+    <p>File name [String]</p>
 
   </div>
 </div>
@@ -1440,12 +1344,12 @@
       <pre class="lines">
 
 
-53
-54
-55</pre>
+55
+56
+57</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 53</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 55</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_filename'>filename</span>
   <span class='ivar'>@filename</span>
@@ -1468,9 +1372,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Image size for preview images [Integer]</p>
-
+    <p>Image size for preview images [Integer]</p>
 
   </div>
 </div>
@@ -1483,12 +1385,12 @@
       <pre class="lines">
 
 
-77
-78
-79</pre>
+79
+80
+81</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 77</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 79</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_imageSize'>imageSize</span>
   <span class='ivar'>@imageSize</span>
@@ -1511,9 +1413,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Inter-item spacing (in pixels) [Integer]</p>
-
+    <p>Inter-item spacing (in pixels) [Integer]</p>
 
   </div>
 </div>
@@ -1526,12 +1426,12 @@
       <pre class="lines">
 
 
-65
-66
-67</pre>
+67
+68
+69</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 65</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 67</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_itemSpace'>itemSpace</span>
   <span class='ivar'>@itemSpace</span>
@@ -1554,9 +1454,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Wildcard matching mode [Integer]</p>
-
+    <p>Wildcard matching mode [Integer]</p>
 
   </div>
 </div>
@@ -1569,12 +1467,12 @@
       <pre class="lines">
 
 
-74
-75
-76</pre>
+76
+77
+78</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 74</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 76</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_matchMode'>matchMode</span>
   <span class='ivar'>@matchMode</span>
@@ -1597,9 +1495,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>File pattern [String]</p>
-
+    <p>File pattern [String]</p>
 
   </div>
 </div>
@@ -1612,12 +1508,12 @@
       <pre class="lines">
 
 
-56
-57
-58</pre>
+58
+59
+60</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 56</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 58</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_pattern'>pattern</span>
   <span class='ivar'>@pattern</span>
@@ -1640,9 +1536,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change file selection mode [Integer]</p>
-
+    <p>Change file selection mode [Integer]</p>
 
   </div>
 </div>
@@ -1655,12 +1549,12 @@
       <pre class="lines">
 
 
-71
-72
-73</pre>
+73
+74
+75</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 71</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 73</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selectMode'>selectMode</span>
   <span class='ivar'>@selectMode</span>
@@ -1688,9 +1582,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Given a pattern of the form “<strong>.gif,</strong>.GIF”, return the first extension of the pattern, i.e. “gif” in this example. Returns empty string if it doesn’t work out.</p>
-
+    <p>Given a pattern of the form &quot;<em>.gif,</em>.GIF&quot;, return
+the first extension of the pattern, i.e. &quot;gif&quot; in this
+example. Returns empty string if it doesn't work out.</p>
 
   </div>
 </div>
@@ -1703,12 +1597,12 @@
       <pre class="lines">
 
 
-181</pre>
+183</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 181</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 183</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileSelector (class)">FXFileSelector</a></span></span><span class='period'>.</span><span class='id identifier rubyid_extensionFromPattern'>extensionFromPattern</span><span class='lparen'>(</span><span class='id identifier rubyid_pattern'>pattern</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_extensionFromPattern'>extensionFromPattern</span><span class='lparen'>(</span><span class='id identifier rubyid_pattern'>pattern</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -1725,9 +1619,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Given filename pattern of the form “GIF Format (*.gif)”, returns the pattern only, i.e. “*.gif” in this case. If the parentheses are not found then returns the entire input pattern.</p>
-
+    <p>Given filename pattern of the form &quot;GIF Format (<em>.gif)&quot;,
+returns the pattern only, i.e. &quot;</em>.gif&quot; in this case.
+If the parentheses are not found then returns the entire
+input pattern.</p>
 
   </div>
 </div>
@@ -1740,12 +1635,12 @@
       <pre class="lines">
 
 
-174</pre>
+176</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 174</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 176</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileSelector (class)">FXFileSelector</a></span></span><span class='period'>.</span><span class='id identifier rubyid_patternFromText'>patternFromText</span><span class='lparen'>(</span><span class='id identifier rubyid_pattern'>pattern</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_patternFromText'>patternFromText</span><span class='lparen'>(</span><span class='id identifier rubyid_pattern'>pattern</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -1768,9 +1663,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Allow navigation for this file selector</p>
-
+    <p>Allow navigation for this file selector</p>
 
   </div>
 </div>
@@ -1809,9 +1702,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Disallow navigation for this file selector</p>
-
+    <p>Disallow navigation for this file selector</p>
 
   </div>
 </div>
@@ -1850,9 +1741,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns an array of the selected file names.</p>
-
+    <p>Returns an array of the selected file names.</p>
 
   </div>
 </div>
@@ -1865,10 +1754,10 @@
       <pre class="lines">
 
 
-88</pre>
+90</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 88</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 90</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_filenames'>filenames</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1887,9 +1776,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the list of patterns (an Array of Strings).</p>
-
+    <p>Returns the list of patterns (an Array of Strings).</p>
 
   </div>
 </div>
@@ -1902,10 +1789,10 @@
       <pre class="lines">
 
 
-119</pre>
+121</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 119</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 121</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getPatternList'>getPatternList</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1924,9 +1811,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get pattern text for given pattern number</p>
-
+    <p>Get pattern text for given pattern number</p>
 
   </div>
 </div>
@@ -1939,10 +1824,10 @@
       <pre class="lines">
 
 
-122</pre>
+124</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 122</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 124</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getPatternText'>getPatternText</span><span class='lparen'>(</span><span class='id identifier rubyid_patno'>patno</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1961,9 +1846,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>If <em>state</em> is <code>true</code>, the file selector will show hidden files and directories; otherwise, it won’t.</p>
-
+    <p>If <em>state</em> is <code>true</code>, the file selector will show hidden files and
+directories; otherwise, it won't.</p>
 
   </div>
 </div>
@@ -1976,10 +1860,10 @@
       <pre class="lines">
 
 
-149</pre>
+151</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 149</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 151</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hiddenFilesShown='>hiddenFilesShown=</span><span class='lparen'>(</span><span class='id identifier rubyid_state'>state</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1998,9 +1882,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if showing hidden files and directories</p>
-
+    <p>Return <code>true</code> if showing hidden files and directories</p>
 
   </div>
 </div>
@@ -2026,10 +1908,10 @@
       <pre class="lines">
 
 
-143</pre>
+145</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 143</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 145</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hiddenFilesShown?'>hiddenFilesShown?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2048,9 +1930,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>If <em>shown</em> is <code>true</code>, the file selector will show preview images; otherwise it won’t.</p>
-
+    <p>If <em>shown</em> is <code>true</code>, the file selector will show preview images;
+otherwise it won't.</p>
 
   </div>
 </div>
@@ -2063,10 +1944,10 @@
       <pre class="lines">
 
 
-155</pre>
+157</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 155</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 157</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_imagesShown='>imagesShown=</span><span class='lparen'>(</span><span class='id identifier rubyid_shown'>shown</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2085,9 +1966,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the file selector is showing preview images.</p>
-
+    <p>Return <code>true</code> if the file selector is showing preview images.</p>
 
   </div>
 </div>
@@ -2113,10 +1992,10 @@
       <pre class="lines">
 
 
-160</pre>
+162</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 160</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 162</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_imagesShown?'>imagesShown?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2135,9 +2014,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set navigation to allowed (<code>true</code>) or disallowed (<code>false</code>)</p>
-
+    <p>Set navigation to allowed (+true+) or disallowed (+false+)</p>
 
   </div>
 </div>
@@ -2150,10 +2027,10 @@
       <pre class="lines">
 
 
-166</pre>
+168</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 166</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 168</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_navigationAllowed='>navigationAllowed=</span><span class='lparen'>(</span><span class='id identifier rubyid_allowed'>allowed</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2172,9 +2049,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if navigation allowed.</p>
-
+    <p>Return <code>true</code> if navigation allowed.</p>
 
   </div>
 </div>
@@ -2200,10 +2075,10 @@
       <pre class="lines">
 
 
-163</pre>
+165</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 163</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 165</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_navigationAllowed?'>navigationAllowed?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2222,9 +2097,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return number of patterns.</p>
-
+    <p>Return number of patterns.</p>
 
   </div>
 </div>
@@ -2237,10 +2110,10 @@
       <pre class="lines">
 
 
-128</pre>
+130</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 128</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 130</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numPatterns'>numPatterns</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2259,9 +2132,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set state of read-only button.</p>
-
+    <p>Set state of read-only button.</p>
 
   </div>
 </div>
@@ -2274,10 +2145,10 @@
       <pre class="lines">
 
 
-137</pre>
+139</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 137</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 139</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readOnly='>readOnly=</span><span class='lparen'>(</span><span class='id identifier rubyid_state'>state</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2296,9 +2167,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if in read-only mode.</p>
-
+    <p>Return <code>true</code> if in read-only mode.</p>
 
   </div>
 </div>
@@ -2324,10 +2193,10 @@
       <pre class="lines">
 
 
-140</pre>
+142</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 140</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 142</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readOnly?'>readOnly?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2346,9 +2215,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Show read-only button.</p>
-
+    <p>Show read-only button.</p>
 
   </div>
 </div>
@@ -2361,10 +2228,10 @@
       <pre class="lines">
 
 
-131</pre>
+133</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 131</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 133</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readOnlyShown='>readOnlyShown=</span><span class='lparen'>(</span><span class='id identifier rubyid_shown'>shown</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2383,9 +2250,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the read-only button is shown.</p>
-
+    <p>Return <code>true</code> if the read-only button is shown.</p>
 
   </div>
 </div>
@@ -2411,10 +2276,10 @@
       <pre class="lines">
 
 
-134</pre>
+136</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 134</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 136</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readOnlyShown?'>readOnlyShown?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2433,27 +2298,24 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change the list of file patterns shown in the file selector. The <em>patterns</em> argument is an array of strings, and each string represents a different file pattern. A pattern consists of an optional name, followed by a pattern in parentheses. For example, this code:</p>
-
+    <p>Change the list of file patterns shown in the file selector.
+The <em>patterns</em> argument is an array of strings, and each string
+represents a different file pattern. A pattern consists of an
+optional name, followed by a pattern in parentheses. For example,
+this code:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_patterns'>patterns</span> <span class='op'>=</span> <span class='lbracket'>[</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>*</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>*.cpp,*.cc</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>*.hpp,*.hh,*.h</span><span class='tstring_end'>&quot;</span></span> <span class='rbracket'>]</span>
 <span class='id identifier rubyid_aFileSelector'>aFileSelector</span><span class='period'>.</span><span class='id identifier rubyid_setPatternList'>setPatternList</span><span class='lparen'>(</span><span class='id identifier rubyid_patterns'>patterns</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>and this code:</p>
-
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_patterns'>patterns</span> <span class='op'>=</span> <span class='lbracket'>[</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>All Files (*)</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>C++ Sources (*.cpp,*.cc)</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>C++ Headers (*.hpp,*.hh,*.h)</span><span class='tstring_end'>&quot;</span></span> <span class='rbracket'>]</span>
 <span class='id identifier rubyid_aFileSelector'>aFileSelector</span><span class='period'>.</span><span class='id identifier rubyid_setPatternList'>setPatternList</span><span class='lparen'>(</span><span class='id identifier rubyid_patterns'>patterns</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>will both set the same three patterns, but the former shows no pattern names.</p>
-
-<p>For compatibility with the FOX C++ library API of the same name, <span class='object_link'><a href="#setPatternList-instance_method" title="Fox::FXFileSelector#setPatternList (method)">#setPatternList</a></span> also accepts a <em>patterns</em> value that is a single string, with each pattern separated by newline characters, e.g.</p>
-
+<p>For compatibility with the FOX C++ library API of the same name, <span class='object_link'><a href="#setPatternList-instance_method" title="Fox::FXFileSelector#setPatternList (method)">#setPatternList</a></span>
+also accepts a <em>patterns</em> value that is a single string, with each pattern
+separated by newline characters, e.g.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_patterns'>patterns</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>All Files (*)\nC++ Sources (*.cpp,*.cc)\nC++ Headers (*.hpp,*.hh,*.h)</span><span class='tstring_end'>&quot;</span></span>
-<span class='id identifier rubyid_aFileSelector'>aFileSelector</span><span class='period'>.</span><span class='id identifier rubyid_setPatternList'>setPatternList</span><span class='lparen'>(</span><span class='id identifier rubyid_patterns'>patterns</span><span class='rparen'>)</span>
-</code></pre>
-
+<span class='id identifier rubyid_aFileSelector'>aFileSelector</span><span class='period'>.</span><span class='id identifier rubyid_setPatternList'>setPatternList</span><span class='lparen'>(</span><span class='id identifier rubyid_patterns'>patterns</span><span class='rparen'>)</span></code></pre>
 
   </div>
 </div>
@@ -2466,10 +2328,10 @@
       <pre class="lines">
 
 
-114</pre>
+116</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 114</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 116</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setPatternList'>setPatternList</span><span class='lparen'>(</span><span class='id identifier rubyid_patterns'>patterns</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2488,9 +2350,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change pattern text for pattern number</p>
-
+    <p>Change pattern text for pattern number</p>
 
   </div>
 </div>
@@ -2503,10 +2363,10 @@
       <pre class="lines">
 
 
-125</pre>
+127</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 125</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFileSelector.rb', line 127</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setPatternText'>setPatternText</span><span class='lparen'>(</span><span class='id identifier rubyid_patno'>patno</span><span class='comma'>,</span> <span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2519,9 +2379,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:24 2026 by
+  Generated on Fri Jan  1 21:54:43 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

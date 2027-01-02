@@ -2,6 +2,8 @@ module Fox
   #
   # Popup menu pane
   #
+  # ![FXMenuPane](../images/FXMenuPane.png)
+  #
   class FXMenuPane < FXPopup
     #
     # Construct menu pane

@@ -1157,3 +1157,5 @@ IMPLEMENT_FXID_STUBS(FXRbXPMImage)
 IMPLEMENT_FXDRAWABLE_STUBS(FXRbXPMImage)
 IMPLEMENT_FXIMAGE_STUBS(FXRbXPMImage)
 
+/* Start stub implementations for class FXRbStaticDialogGuard */
+

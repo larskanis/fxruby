@@ -1,7 +1,7 @@
 module Fox
   #
   # FXDrawable is an abstract base class for any surface that can be
-  # drawn upon, such as an FXWindow or an FXImage.
+  # drawn upon, such as an {FXWindow} or an {FXImage}.
   #
   class FXDrawable < FXId
 

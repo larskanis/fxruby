@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXSpinner";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -106,63 +108,52 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXSpinner.rb</dd>
+    <dd>rdoc-sources/FXSpinner.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Spinner control</p>
-
-<h3 id="events">Events</h3>
-
+    <p>Spinner control</p>
+<p><img src="../images/FXSpinner.png" alt="FXSpinner" /></p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXSpinner to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_KEYPRESS</code></dt>
-<dd>
-<p>sent when a key goes down; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_KEYRELEASE</code></dt>
-<dd>
-<p>sent when a key goes up; the message data is an FXEvent instance.</p>
-</dd><dt><code>SEL_COMMAND</code></dt>
-<dd>
-<p>sent whenever the spinner’s value changes; the message data is an integer indicating the new spinner value.</p>
-</dd><dt><code>SEL_CHANGED</code></dt>
-<dd>
-<p>sent whenever the text in the spinner’s text field changes; the message data is an integer indicating the new spinner value.</p>
-</dd></dl>
-
-<h3 id="spinner-options">Spinner options</h3>
-<dl class="rdoc-list note-list"><dt><code>SPIN_NORMAL</code></dt>
-<dd>
-<p>Normal, non-cyclic</p>
-</dd><dt><code>SPIN_CYCLIC</code></dt>
-<dd>
-<p>Cyclic spinner</p>
-</dd><dt><code>SPIN_NOTEXT</code></dt>
-<dd>
-<p>No text visible</p>
-</dd><dt><code>SPIN_NOMAX</code></dt>
-<dd>
-<p>Spin all the way up to infinity</p>
-</dd><dt><code>SPIN_NOMIN</code></dt>
-<dd>
-<p>Spin all the way down to -infinity</p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_INCREMENT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_DECREMENT</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_ENTRY</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_KEYPRESS</code></dt>
+<dd><p>sent when a key goes down; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_KEYRELEASE</code></dt>
+<dd><p>sent when a key goes up; the message data is an <span class='object_link'><a href="FXEvent.html" title="Fox::FXEvent (class)">FXEvent</a></span> instance.</p></dd>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent whenever the spinner's value changes; the message data is an integer
+indicating the new spinner value.</p></dd>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>sent whenever the text in the spinner's text field changes; the message
+data is an integer indicating the new spinner value.</p></dd>
+</dl>
+<h3 id="Spinner_options">Spinner options</h3>
+<dl>
+<dt><code>SPIN_NORMAL</code></dt>
+<dd><p>Normal, non-cyclic</p></dd>
+<dt><code>SPIN_CYCLIC</code></dt>
+<dd><p>Cyclic spinner</p></dd>
+<dt><code>SPIN_NOTEXT</code></dt>
+<dd><p>No text visible</p></dd>
+<dt><code>SPIN_NOMAX</code></dt>
+<dd><p>Spin all the way up to infinity</p></dd>
+<dt><code>SPIN_NOMIN</code></dt>
+<dd><p>Spin all the way down to -infinity</p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_INCREMENT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_DECREMENT</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_ENTRY</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -196,9 +187,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Cursor color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Cursor color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -223,9 +212,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Color of the “down” arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Color of the &quot;down&quot; arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -250,9 +237,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Text font for this spinner <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Text font for this spinner <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">FXFont</a></span>.</p></div></span>
   
 </li>
 
@@ -277,9 +262,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Status line help text for this spinner [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Status line help text for this spinner [String].</p></div></span>
   
 </li>
 
@@ -304,9 +287,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of columns (i.e. width of spinner’s text field, in terms of number of columns of ‘m’) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of columns (i.e. width of spinner's text field, in terms of number of columns of 'm') [Integer].</p></div></span>
   
 </li>
 
@@ -331,9 +312,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Spinner range (low and high values) [Range].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Spinner range (low and high values) [Range].</p></div></span>
   
 </li>
 
@@ -358,9 +337,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Background color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Background color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -385,9 +362,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Foreground color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Foreground color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -412,9 +387,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Spinner style [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Spinner style [Integer].</p></div></span>
   
 </li>
 
@@ -439,9 +412,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -466,9 +437,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Tool tip text for this spinner [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Tool tip text for this spinner [String].</p></div></span>
   
 </li>
 
@@ -493,9 +462,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Color of the “up” arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Color of the &quot;up&quot; arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span>.</p></div></span>
   
 </li>
 
@@ -520,9 +487,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Current value [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Current value [Integer].</p></div></span>
   
 </li>
 
@@ -577,9 +542,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set to cyclic mode, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set to cyclic mode, i.e.</p></div></span>
   
 </li>
 
@@ -601,9 +564,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the spinner is in cyclic mode.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the spinner is in cyclic mode.</p></div></span>
   
 </li>
 
@@ -625,9 +586,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Decrement spinner.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Decrement spinner.</p></div></span>
   
 </li>
 
@@ -649,9 +608,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Decrement spinner by certain amount.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Decrement spinner by certain amount.</p></div></span>
   
 </li>
 
@@ -673,9 +630,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the “editability” of this spinner’s text field.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the &quot;editability&quot; of this spinner's text field.</p></div></span>
   
 </li>
 
@@ -697,9 +652,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if the spinner’s text field is editable.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the spinner's text field is editable.</p></div></span>
   
 </li>
 
@@ -721,9 +674,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get the spinner increment value.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get the spinner increment value.</p></div></span>
   
 </li>
 
@@ -745,9 +696,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Increment spinner.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Increment spinner.</p></div></span>
   
 </li>
 
@@ -769,9 +718,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Increment spinner by certain amount.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Increment spinner by certain amount.</p></div></span>
   
 </li>
 
@@ -795,9 +742,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXSpinner instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXSpinner instance.</p></div></span>
   
 </li>
 
@@ -819,9 +764,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change the spinner increment value, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change the spinner increment value, i.e.</p></div></span>
   
 </li>
 
@@ -843,9 +786,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the visibility of this spinner’s text field.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the visibility of this spinner's text field.</p></div></span>
   
 </li>
 
@@ -867,17 +808,18 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this spinner’s text field is visible.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this spinner's text field is visible.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
+  
   
   
   
@@ -903,9 +845,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXWindow.html" title="Fox::FXWindow (class)">FXWindow</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXWindow.html#acceptDrop-instance_method" title="Fox::FXWindow#acceptDrop (method)">#acceptDrop</a></span>, <span class='object_link'><a href="FXWindow.html#acquireClipboard-instance_method" title="Fox::FXWindow#acquireClipboard (method)">#acquireClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#acquireSelection-instance_method" title="Fox::FXWindow#acquireSelection (method)">#acquireSelection</a></span>, <span class='object_link'><a href="FXWindow.html#active%3F-instance_method" title="Fox::FXWindow#active? (method)">#active?</a></span>, <span class='object_link'><a href="FXWindow.html#addHotKey-instance_method" title="Fox::FXWindow#addHotKey (method)">#addHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-class_method" title="Fox::FXWindow.after? (method)">after?</a></span>, <span class='object_link'><a href="FXWindow.html#after%3F-instance_method" title="Fox::FXWindow#after? (method)">#after?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-class_method" title="Fox::FXWindow.before? (method)">before?</a></span>, <span class='object_link'><a href="FXWindow.html#before%3F-instance_method" title="Fox::FXWindow#before? (method)">#before?</a></span>, <span class='object_link'><a href="FXWindow.html#beginDrag-instance_method" title="Fox::FXWindow#beginDrag (method)">#beginDrag</a></span>, <span class='object_link'><a href="FXWindow.html#canFocus%3F-instance_method" title="Fox::FXWindow#canFocus? (method)">#canFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#changeFocus-instance_method" title="Fox::FXWindow#changeFocus (method)">#changeFocus</a></span>, <span class='object_link'><a href="FXWindow.html#childAtIndex-instance_method" title="Fox::FXWindow#childAtIndex (method)">#childAtIndex</a></span>, <span class='object_link'><a href="FXWindow.html#childOf%3F-instance_method" title="Fox::FXWindow#childOf? (method)">#childOf?</a></span>, <span class='object_link'><a href="FXWindow.html#children-instance_method" title="Fox::FXWindow#children (method)">#children</a></span>, <span class='object_link'><a href="FXWindow.html#clearDragRectangle-instance_method" title="Fox::FXWindow#clearDragRectangle (method)">#clearDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#clearShape-instance_method" title="Fox::FXWindow#clearShape (method)">#clearShape</a></span>, <span class='object_link'><a href="FXWindow.html#colorType-class_method" title="Fox::FXWindow.colorType (method)">colorType</a></span>, <span class='object_link'><a href="FXWindow.html#colorTypeName-class_method" title="Fox::FXWindow.colorTypeName (method)">colorTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#commonAncestor-class_method" title="Fox::FXWindow.commonAncestor (method)">commonAncestor</a></span>, <span class='object_link'><a href="FXWindow.html#composeContext-instance_method" title="Fox::FXWindow#composeContext (method)">#composeContext</a></span>, <span class='object_link'><a href="FXWindow.html#composite%3F-instance_method" title="Fox::FXWindow#composite? (method)">#composite?</a></span>, <span class='object_link'><a href="FXWindow.html#contains%3F-instance_method" title="Fox::FXWindow#contains? (method)">#contains?</a></span>, <span class='object_link'><a href="FXWindow.html#containsChild%3F-instance_method" title="Fox::FXWindow#containsChild? (method)">#containsChild?</a></span>, <span class='object_link'><a href="FXWindow.html#create-instance_method" title="Fox::FXWindow#create (method)">#create</a></span>, <span class='object_link'><a href="FXWindow.html#createComposeContext-instance_method" title="Fox::FXWindow#createComposeContext (method)">#createComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#cursorPosition-instance_method" title="Fox::FXWindow#cursorPosition (method)">#cursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#default%3F-instance_method" title="Fox::FXWindow#default? (method)">#default?</a></span>, <span class='object_link'><a href="FXWindow.html#defaultHeight-instance_method" title="Fox::FXWindow#defaultHeight (method)">#defaultHeight</a></span>, <span class='object_link'><a href="FXWindow.html#defaultWidth-instance_method" title="Fox::FXWindow#defaultWidth (method)">#defaultWidth</a></span>, <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">#delete</a></span>, <span class='object_link'><a href="FXWindow.html#deleteType-class_method" title="Fox::FXWindow.deleteType (method)">deleteType</a></span>, <span class='object_link'><a href="FXWindow.html#deleteTypeName-class_method" title="Fox::FXWindow.deleteTypeName (method)">deleteTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#destroy-instance_method" title="Fox::FXWindow#destroy (method)">#destroy</a></span>, <span class='object_link'><a href="FXWindow.html#destroyComposeContext-instance_method" title="Fox::FXWindow#destroyComposeContext (method)">#destroyComposeContext</a></span>, <span class='object_link'><a href="FXWindow.html#detach-instance_method" title="Fox::FXWindow#detach (method)">#detach</a></span>, <span class='object_link'><a href="FXWindow.html#didAccept-instance_method" title="Fox::FXWindow#didAccept (method)">#didAccept</a></span>, <span class='object_link'><a href="FXWindow.html#disable-instance_method" title="Fox::FXWindow#disable (method)">#disable</a></span>, <span class='object_link'><a href="FXWindow.html#doesSaveUnder%3F-instance_method" title="Fox::FXWindow#doesSaveUnder? (method)">#doesSaveUnder?</a></span>, <span class='object_link'><a href="FXWindow.html#dragging%3F-instance_method" title="Fox::FXWindow#dragging? (method)">#dragging?</a></span>, <span class='object_link'><a href="FXWindow.html#dropDisable-instance_method" title="Fox::FXWindow#dropDisable (method)">#dropDisable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnable-instance_method" title="Fox::FXWindow#dropEnable (method)">#dropEnable</a></span>, <span class='object_link'><a href="FXWindow.html#dropEnabled%3F-instance_method" title="Fox::FXWindow#dropEnabled? (method)">#dropEnabled?</a></span>, <span class='object_link'><a href="FXWindow.html#dropFinished-instance_method" title="Fox::FXWindow#dropFinished (method)">#dropFinished</a></span>, <span class='object_link'><a href="FXWindow.html#dropTarget%3F-instance_method" title="Fox::FXWindow#dropTarget? (method)">#dropTarget?</a></span>, <span class='object_link'><a href="FXWindow.html#each_child-instance_method" title="Fox::FXWindow#each_child (method)">#each_child</a></span>, <span class='object_link'><a href="FXWindow.html#each_child_recursive-instance_method" title="Fox::FXWindow#each_child_recursive (method)">#each_child_recursive</a></span>, <span class='object_link'><a href="FXWindow.html#enable-instance_method" title="Fox::FXWindow#enable (method)">#enable</a></span>, <span class='object_link'><a href="FXWindow.html#enabled%3F-instance_method" title="Fox::FXWindow#enabled? (method)">#enabled?</a></span>, <span class='object_link'><a href="FXWindow.html#endDrag-instance_method" title="Fox::FXWindow#endDrag (method)">#endDrag</a></span>, <span class='object_link'><a href="FXWindow.html#forceRefresh-instance_method" title="Fox::FXWindow#forceRefresh (method)">#forceRefresh</a></span>, <span class='object_link'><a href="FXWindow.html#getChildAt-instance_method" title="Fox::FXWindow#getChildAt (method)">#getChildAt</a></span>, <span class='object_link'><a href="FXWindow.html#getDNDData-instance_method" title="Fox::FXWindow#getDNDData (method)">#getDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#getHeightForWidth-instance_method" title="Fox::FXWindow#getHeightForWidth (method)">#getHeightForWidth</a></span>, <span class='object_link'><a href="FXWindow.html#getWidthForHeight-instance_method" title="Fox::FXWindow#getWidthForHeight (method)">#getWidthForHeight</a></span>, <span class='object_link'><a href="FXWindow.html#grab-instance_method" title="Fox::FXWindow#grab (method)">#grab</a></span>, <span class='object_link'><a href="FXWindow.html#grabKeyboard-instance_method" title="Fox::FXWindow#grabKeyboard (method)">#grabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#grabbed%3F-instance_method" title="Fox::FXWindow#grabbed? (method)">#grabbed?</a></span>, <span class='object_link'><a href="FXWindow.html#grabbedKeyboard%3F-instance_method" title="Fox::FXWindow#grabbedKeyboard? (method)">#grabbedKeyboard?</a></span>, <span class='object_link'><a href="FXWindow.html#handleDrag-instance_method" title="Fox::FXWindow#handleDrag (method)">#handleDrag</a></span>, <span class='object_link'><a href="FXWindow.html#hasClipboard%3F-instance_method" title="Fox::FXWindow#hasClipboard? (method)">#hasClipboard?</a></span>, <span class='object_link'><a href="FXWindow.html#hasFocus%3F-instance_method" title="Fox::FXWindow#hasFocus? (method)">#hasFocus?</a></span>, <span class='object_link'><a href="FXWindow.html#hasSelection%3F-instance_method" title="Fox::FXWindow#hasSelection? (method)">#hasSelection?</a></span>, <span class='object_link'><a href="FXWindow.html#height-instance_method" title="Fox::FXWindow#height (method)">#height</a></span>, <span class='object_link'><a href="FXWindow.html#height=-instance_method" title="Fox::FXWindow#height= (method)">#height=</a></span>, <span class='object_link'><a href="FXWindow.html#hide-instance_method" title="Fox::FXWindow#hide (method)">#hide</a></span>, <span class='object_link'><a href="FXWindow.html#imageType-class_method" title="Fox::FXWindow.imageType (method)">imageType</a></span>, <span class='object_link'><a href="FXWindow.html#inFocusChain%3F-instance_method" title="Fox::FXWindow#inFocusChain? (method)">#inFocusChain?</a></span>, <span class='object_link'><a href="FXWindow.html#indexOfChild-instance_method" title="Fox::FXWindow#indexOfChild (method)">#indexOfChild</a></span>, <span class='object_link'><a href="FXWindow.html#initial%3F-instance_method" title="Fox::FXWindow#initial? (method)">#initial?</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDAction-instance_method" title="Fox::FXWindow#inquireDNDAction (method)">#inquireDNDAction</a></span>, <span class='object_link'><a href="FXWindow.html#inquireDNDTypes-instance_method" title="Fox::FXWindow#inquireDNDTypes (method)">#inquireDNDTypes</a></span>, <span class='object_link'><a href="FXWindow.html#killFocus-instance_method" title="Fox::FXWindow#killFocus (method)">#killFocus</a></span>, <span class='object_link'><a href="FXWindow.html#layout-instance_method" title="Fox::FXWindow#layout (method)">#layout</a></span>, <span class='object_link'><a href="FXWindow.html#linkAfter-instance_method" title="Fox::FXWindow#linkAfter (method)">#linkAfter</a></span>, <span class='object_link'><a href="FXWindow.html#linkBefore-instance_method" title="Fox::FXWindow#linkBefore (method)">#linkBefore</a></span>, <span class='object_link'><a href="FXWindow.html#lower-instance_method" title="Fox::FXWindow#lower (method)">#lower</a></span>, <span class='object_link'><a href="FXWindow.html#move-instance_method" title="Fox::FXWindow#move (method)">#move</a></span>, <span class='object_link'><a href="FXWindow.html#octetType-class_method" title="Fox::FXWindow.octetType (method)">octetType</a></span>, <span class='object_link'><a href="FXWindow.html#octetTypeName-class_method" title="Fox::FXWindow.octetTypeName (method)">octetTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#offeredDNDType%3F-instance_method" title="Fox::FXWindow#offeredDNDType? (method)">#offeredDNDType?</a></span>, <span class='object_link'><a href="FXWindow.html#position-instance_method" title="Fox::FXWindow#position (method)">#position</a></span>, <span class='object_link'><a href="FXWindow.html#raiseWindow-instance_method" title="Fox::FXWindow#raiseWindow (method)">#raiseWindow</a></span>, <span class='object_link'><a href="FXWindow.html#recalc-instance_method" title="Fox::FXWindow#recalc (method)">#recalc</a></span>, <span class='object_link'><a href="FXWindow.html#releaseClipboard-instance_method" title="Fox::FXWindow#releaseClipboard (method)">#releaseClipboard</a></span>, <span class='object_link'><a href="FXWindow.html#releaseSelection-instance_method" title="Fox::FXWindow#releaseSelection (method)">#releaseSelection</a></span>, <span class='object_link'><a href="FXWindow.html#remHotKey-instance_method" title="Fox::FXWindow#remHotKey (method)">#remHotKey</a></span>, <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">#removeChild</a></span>, <span class='object_link'><a href="FXWindow.html#repaint-instance_method" title="Fox::FXWindow#repaint (method)">#repaint</a></span>, <span class='object_link'><a href="FXWindow.html#reparent-instance_method" title="Fox::FXWindow#reparent (method)">#reparent</a></span>, <span class='object_link'><a href="FXWindow.html#resize-instance_method" title="Fox::FXWindow#resize (method)">#resize</a></span>, <span class='object_link'><a href="FXWindow.html#scroll-instance_method" title="Fox::FXWindow#scroll (method)">#scroll</a></span>, <span class='object_link'><a href="FXWindow.html#setCursorPosition-instance_method" title="Fox::FXWindow#setCursorPosition (method)">#setCursorPosition</a></span>, <span class='object_link'><a href="FXWindow.html#setDNDData-instance_method" title="Fox::FXWindow#setDNDData (method)">#setDNDData</a></span>, <span class='object_link'><a href="FXWindow.html#setDefault-instance_method" title="Fox::FXWindow#setDefault (method)">#setDefault</a></span>, <span class='object_link'><a href="FXWindow.html#setDragRectangle-instance_method" title="Fox::FXWindow#setDragRectangle (method)">#setDragRectangle</a></span>, <span class='object_link'><a href="FXWindow.html#setFocus-instance_method" title="Fox::FXWindow#setFocus (method)">#setFocus</a></span>, <span class='object_link'><a href="FXWindow.html#setInitial-instance_method" title="Fox::FXWindow#setInitial (method)">#setInitial</a></span>, <span class='object_link'><a href="FXWindow.html#setShape-instance_method" title="Fox::FXWindow#setShape (method)">#setShape</a></span>, <span class='object_link'><a href="FXWindow.html#shell%3F-instance_method" title="Fox::FXWindow#shell? (method)">#shell?</a></span>, <span class='object_link'><a href="FXWindow.html#show-instance_method" title="Fox::FXWindow#show (method)">#show</a></span>, <span class='object_link'><a href="FXWindow.html#shown%3F-instance_method" title="Fox::FXWindow#shown? (method)">#shown?</a></span>, <span class='object_link'><a href="FXWindow.html#stringType-class_method" title="Fox::FXWindow.stringType (method)">stringType</a></span>, <span class='object_link'><a href="FXWindow.html#textType-class_method" title="Fox::FXWindow.textType (method)">textType</a></span>, <span class='object_link'><a href="FXWindow.html#textTypeName-class_method" title="Fox::FXWindow.textTypeName (method)">textTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#tr-instance_method" title="Fox::FXWindow#tr (method)">#tr</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesFrom-instance_method" title="Fox::FXWindow#translateCoordinatesFrom (method)">#translateCoordinatesFrom</a></span>, <span class='object_link'><a href="FXWindow.html#translateCoordinatesTo-instance_method" title="Fox::FXWindow#translateCoordinatesTo (method)">#translateCoordinatesTo</a></span>, <span class='object_link'><a href="FXWindow.html#underCursor%3F-instance_method" title="Fox::FXWindow#underCursor? (method)">#underCursor?</a></span>, <span class='object_link'><a href="FXWindow.html#ungrab-instance_method" title="Fox::FXWindow#ungrab (method)">#ungrab</a></span>, <span class='object_link'><a href="FXWindow.html#ungrabKeyboard-instance_method" title="Fox::FXWindow#ungrabKeyboard (method)">#ungrabKeyboard</a></span>, <span class='object_link'><a href="FXWindow.html#update-instance_method" title="Fox::FXWindow#update (method)">#update</a></span>, <span class='object_link'><a href="FXWindow.html#urilistType-class_method" title="Fox::FXWindow.urilistType (method)">urilistType</a></span>, <span class='object_link'><a href="FXWindow.html#urilistTypeName-class_method" title="Fox::FXWindow.urilistTypeName (method)">urilistTypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf16Type-class_method" title="Fox::FXWindow.utf16Type (method)">utf16Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf16TypeName-class_method" title="Fox::FXWindow.utf16TypeName (method)">utf16TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#utf8Type-class_method" title="Fox::FXWindow.utf8Type (method)">utf8Type</a></span>, <span class='object_link'><a href="FXWindow.html#utf8TypeName-class_method" title="Fox::FXWindow.utf8TypeName (method)">utf8TypeName</a></span>, <span class='object_link'><a href="FXWindow.html#visible=-instance_method" title="Fox::FXWindow#visible= (method)">#visible=</a></span>, <span class='object_link'><a href="FXWindow.html#width-instance_method" title="Fox::FXWindow#width (method)">#width</a></span>, <span class='object_link'><a href="FXWindow.html#width=-instance_method" title="Fox::FXWindow#width= (method)">#width=</a></span></p>
 
+  
   
   
   
@@ -925,9 +869,11 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXDrawable.html" title="Fox::FXDrawable (class)">FXDrawable</a></span></h3>
   <p class="inherited"><span class='object_link'><a href="FXDrawable.html#resize-instance_method" title="Fox::FXDrawable#resize (method)">#resize</a></span></p>
 
+  
   
   
   
@@ -947,8 +893,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -963,51 +910,36 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXSpinner instance.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>p</code></dt>
-<dd>
-<p>the parent window for this spinner <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">Fox::FXComposite</a></span></p>
-</dd><dt><code>cols</code></dt>
-<dd>
-<p>number of columns to display in the text field [Integer]</p>
-</dd><dt><code>target</code></dt>
-<dd>
-<p>the message target, if any, for this spinner <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-</dd><dt><code>selector</code></dt>
-<dd>
-<p>the message identifier for this spinner [Integer]</p>
-</dd><dt><code>opts</code></dt>
-<dd>
-<p>the options [Integer]</p>
-</dd><dt><code>x</code></dt>
-<dd>
-<p>initial x-position [Integer]</p>
-</dd><dt><code>y</code></dt>
-<dd>
-<p>initial y-position [Integer]</p>
-</dd><dt><code>width</code></dt>
-<dd>
-<p>initial width [Integer]</p>
-</dd><dt><code>height</code></dt>
-<dd>
-<p>initial height [Integer]</p>
-</dd><dt><code>padLeft</code></dt>
-<dd>
-<p>internal padding on the left side, in pixels [Integer]</p>
-</dd><dt><code>padRight</code></dt>
-<dd>
-<p>internal padding on the right side, in pixels [Integer]</p>
-</dd><dt><code>padTop</code></dt>
-<dd>
-<p>internal padding on the top side, in pixels [Integer]</p>
-</dd><dt><code>padBottom</code></dt>
-<dd>
-<p>internal padding on the bottom side, in pixels [Integer]</p>
-</dd></dl>
-
+    <p>Return an initialized FXSpinner instance.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>p</code></dt>
+<dd><p>the parent window for this spinner <span class='object_link'><a href="FXComposite.html" title="Fox::FXComposite (class)">Fox::FXComposite</a></span></p></dd>
+<dt><code>cols</code></dt>
+<dd><p>number of columns to display in the text field [Integer]</p></dd>
+<dt><code>target</code></dt>
+<dd><p>the message target, if any, for this spinner <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p></dd>
+<dt><code>selector</code></dt>
+<dd><p>the message identifier for this spinner [Integer]</p></dd>
+<dt><code>opts</code></dt>
+<dd><p>the options [Integer]</p></dd>
+<dt><code>x</code></dt>
+<dd><p>initial x-position [Integer]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>initial y-position [Integer]</p></dd>
+<dt><code>width</code></dt>
+<dd><p>initial width [Integer]</p></dd>
+<dt><code>height</code></dt>
+<dd><p>initial height [Integer]</p></dd>
+<dt><code>padLeft</code></dt>
+<dd><p>internal padding on the left side, in pixels [Integer]</p></dd>
+<dt><code>padRight</code></dt>
+<dd><p>internal padding on the right side, in pixels [Integer]</p></dd>
+<dt><code>padTop</code></dt>
+<dd><p>internal padding on the top side, in pixels [Integer]</p></dd>
+<dt><code>padBottom</code></dt>
+<dd><p>internal padding on the bottom side, in pixels [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1020,11 +952,11 @@
       <pre class="lines">
 
 
-91
-92</pre>
+93
+94</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 91</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 93</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='id identifier rubyid_cols'>cols</span><span class='comma'>,</span> <span class='id identifier rubyid_target'>target</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_selector'>selector</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='op'>=</span><span class='const'>SPIN_NORMAL</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_padLeft'>padLeft</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='comma'>,</span> <span class='id identifier rubyid_padRight'>padRight</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='comma'>,</span> <span class='id identifier rubyid_padTop'>padTop</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='comma'>,</span> <span class='id identifier rubyid_padBottom'>padBottom</span><span class='op'>=</span><span class='const'>DEFAULT_PAD</span><span class='rparen'>)</span> <span class='comment'># :yields: theSpinner
 </span><span class='kw'>end</span></pre>
@@ -1051,9 +983,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Cursor color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Cursor color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1066,12 +996,12 @@
       <pre class="lines">
 
 
-67
-68
-69</pre>
+69
+70
+71</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 67</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 69</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cursorColor'>cursorColor</span>
   <span class='ivar'>@cursorColor</span>
@@ -1094,9 +1024,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Color of the “down” arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Color of the &quot;down&quot; arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1109,12 +1037,12 @@
       <pre class="lines">
 
 
-55
-56
-57</pre>
+57
+58
+59</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 55</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 57</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_downArrowColor'>downArrowColor</span>
   <span class='ivar'>@downArrowColor</span>
@@ -1137,9 +1065,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Text font for this spinner <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
-
+    <p>Text font for this spinner <span class='object_link'><a href="FXFont.html" title="Fox::FXFont (class)">Fox::FXFont</a></span></p>
 
   </div>
 </div>
@@ -1152,12 +1078,12 @@
       <pre class="lines">
 
 
-40
-41
-42</pre>
+42
+43
+44</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 40</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 42</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
   <span class='ivar'>@font</span>
@@ -1180,9 +1106,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Status line help text for this spinner [String]</p>
-
+    <p>Status line help text for this spinner [String]</p>
 
   </div>
 </div>
@@ -1195,12 +1119,12 @@
       <pre class="lines">
 
 
-43
-44
-45</pre>
+45
+46
+47</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 43</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 45</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_helpText'>helpText</span>
   <span class='ivar'>@helpText</span>
@@ -1223,9 +1147,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of columns (i.e. width of spinner’s text field, in terms of number of columns of ‘m’) [Integer]</p>
-
+    <p>Number of columns (i.e. width of spinner's text field, in terms of number of columns of 'm') [Integer]</p>
 
   </div>
 </div>
@@ -1238,12 +1160,12 @@
       <pre class="lines">
 
 
-70
-71
-72</pre>
+72
+73
+74</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 70</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 72</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numColumns'>numColumns</span>
   <span class='ivar'>@numColumns</span>
@@ -1266,9 +1188,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Spinner range (low and high values) [Range]</p>
-
+    <p>Spinner range (low and high values) [Range]</p>
 
   </div>
 </div>
@@ -1281,12 +1201,12 @@
       <pre class="lines">
 
 
-37
-38
-39</pre>
+39
+40
+41</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 37</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 39</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_range'>range</span>
   <span class='ivar'>@range</span>
@@ -1309,9 +1229,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Background color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Background color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1324,12 +1242,12 @@
       <pre class="lines">
 
 
-61
-62
-63</pre>
+63
+64
+65</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 61</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 63</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selBackColor'>selBackColor</span>
   <span class='ivar'>@selBackColor</span>
@@ -1352,9 +1270,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Foreground color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Foreground color for selected text <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1367,12 +1283,12 @@
       <pre class="lines">
 
 
-64
-65
-66</pre>
+66
+67
+68</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 64</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 66</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selTextColor'>selTextColor</span>
   <span class='ivar'>@selTextColor</span>
@@ -1395,9 +1311,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Spinner style [Integer]</p>
-
+    <p>Spinner style [Integer]</p>
 
   </div>
 </div>
@@ -1410,12 +1324,12 @@
       <pre class="lines">
 
 
-49
-50
-51</pre>
+51
+52
+53</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 49</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 51</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_spinnerStyle'>spinnerStyle</span>
   <span class='ivar'>@spinnerStyle</span>
@@ -1438,9 +1352,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Normal text color <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1453,12 +1365,12 @@
       <pre class="lines">
 
 
-58
-59
-60</pre>
+60
+61
+62</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 58</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 60</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_textColor'>textColor</span>
   <span class='ivar'>@textColor</span>
@@ -1481,9 +1393,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Tool tip text for this spinner [String]</p>
-
+    <p>Tool tip text for this spinner [String]</p>
 
   </div>
 </div>
@@ -1496,12 +1406,12 @@
       <pre class="lines">
 
 
-46
-47
-48</pre>
+48
+49
+50</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 46</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 48</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tipText'>tipText</span>
   <span class='ivar'>@tipText</span>
@@ -1524,9 +1434,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Color of the “up” arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
-
+    <p>Color of the &quot;up&quot; arrow <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span></p>
 
   </div>
 </div>
@@ -1539,12 +1447,12 @@
       <pre class="lines">
 
 
-52
-53
-54</pre>
+54
+55
+56</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 52</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 54</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_upArrowColor'>upArrowColor</span>
   <span class='ivar'>@upArrowColor</span>
@@ -1567,9 +1475,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Current value [Integer]</p>
-
+    <p>Current value [Integer]</p>
 
   </div>
 </div>
@@ -1582,12 +1488,12 @@
       <pre class="lines">
 
 
-34
-35
-36</pre>
+36
+37
+38</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 34</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 36</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_value'>value</span>
   <span class='ivar'>@value</span>
@@ -1615,9 +1521,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set to cyclic mode, i.e. wrap around at maximum/minimum.</p>
-
+    <p>Set to cyclic mode, i.e. wrap around at maximum/minimum.</p>
 
   </div>
 </div>
@@ -1630,10 +1534,10 @@
       <pre class="lines">
 
 
-112</pre>
+114</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 112</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 114</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cyclic='>cyclic=</span><span class='lparen'>(</span><span class='id identifier rubyid_cyc'>cyc</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1652,9 +1556,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the spinner is in cyclic mode.</p>
-
+    <p>Return <code>true</code> if the spinner is in cyclic mode.</p>
 
   </div>
 </div>
@@ -1680,10 +1582,10 @@
       <pre class="lines">
 
 
-107</pre>
+109</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 107</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 109</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cyclic?'>cyclic?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1702,9 +1604,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Decrement spinner</p>
-
+    <p>Decrement spinner</p>
 
   </div>
 </div>
@@ -1717,10 +1617,10 @@
       <pre class="lines">
 
 
-101</pre>
+103</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 101</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 103</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_decrement'>decrement</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='const'>FALSE</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1739,9 +1639,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Decrement spinner by certain amount</p>
-
+    <p>Decrement spinner by certain amount</p>
 
   </div>
 </div>
@@ -1754,10 +1652,10 @@
       <pre class="lines">
 
 
-104</pre>
+106</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 106</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_decrementByAmount'>decrementByAmount</span><span class='lparen'>(</span><span class='id identifier rubyid_amt'>amt</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1776,9 +1674,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the “editability” of this spinner’s text field.</p>
-
+    <p>Set the &quot;editability&quot; of this spinner's text field.</p>
 
   </div>
 </div>
@@ -1791,10 +1687,10 @@
       <pre class="lines">
 
 
-130</pre>
+132</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 130</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 132</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_editable='>editable=</span><span class='lparen'>(</span><span class='id identifier rubyid_ed'>ed</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1813,9 +1709,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if the spinner’s text field is editable.</p>
-
+    <p>Return <code>true</code> if the spinner's text field is editable.</p>
 
   </div>
 </div>
@@ -1841,10 +1735,10 @@
       <pre class="lines">
 
 
-133</pre>
+135</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 133</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 135</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_editable?'>editable?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1863,9 +1757,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get the spinner increment value.</p>
-
+    <p>Get the spinner increment value.</p>
 
   </div>
 </div>
@@ -1878,10 +1770,10 @@
       <pre class="lines">
 
 
-127</pre>
+129</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 127</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 129</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getIncrement'>getIncrement</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1900,9 +1792,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Increment spinner</p>
-
+    <p>Increment spinner</p>
 
   </div>
 </div>
@@ -1915,10 +1805,10 @@
       <pre class="lines">
 
 
-95</pre>
+97</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 95</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 97</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_increment'>increment</span><span class='lparen'>(</span><span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='const'>FALSE</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1937,9 +1827,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Increment spinner by certain amount</p>
-
+    <p>Increment spinner by certain amount</p>
 
   </div>
 </div>
@@ -1952,10 +1840,10 @@
       <pre class="lines">
 
 
-98</pre>
+100</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 98</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 100</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_incrementByAmount'>incrementByAmount</span><span class='lparen'>(</span><span class='id identifier rubyid_amt'>amt</span><span class='comma'>,</span> <span class='id identifier rubyid_notify'>notify</span><span class='op'>=</span><span class='kw'>false</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1974,9 +1862,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change the spinner increment value, i.e. the amount by which the spinner’s value increases when the up arrow is clicked.</p>
-
+    <p>Change the spinner increment value, i.e. the amount by which the spinner's
+value increases when the up arrow is clicked.</p>
 
   </div>
 </div>
@@ -1989,10 +1876,10 @@
       <pre class="lines">
 
 
-124</pre>
+126</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 124</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 126</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setIncrement'>setIncrement</span><span class='lparen'>(</span><span class='id identifier rubyid_inc'>inc</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2011,9 +1898,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the visibility of this spinner’s text field.</p>
-
+    <p>Set the visibility of this spinner's text field.</p>
 
   </div>
 </div>
@@ -2026,10 +1911,10 @@
       <pre class="lines">
 
 
-118</pre>
+120</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 118</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 120</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_textVisible='>textVisible=</span><span class='lparen'>(</span><span class='id identifier rubyid_shown'>shown</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2048,9 +1933,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this spinner’s text field is visible.</p>
-
+    <p>Return <code>true</code> if this spinner's text field is visible.</p>
 
   </div>
 </div>
@@ -2076,10 +1959,10 @@
       <pre class="lines">
 
 
-115</pre>
+117</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 115</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpinner.rb', line 117</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_textVisible?'>textVisible?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2092,9 +1975,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:40 2026 by
+  Generated on Fri Jan  1 21:54:21 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

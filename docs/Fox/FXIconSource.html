@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXIconSource";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,24 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXIconSource.rb</dd>
+    <dd>rdoc-sources/FXIconSource.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>An icon source is an object that loads an icon of any type. It exists purely for convenience, to make loading icons simpler by concentrating the knowledge of the supported icon formats in a single place. Needless to say, this class is subclassable, allowing users to add additional icon types and make them available to all widgets which deal with icons. Note, the icons are loaded, but <em>not</em> created (realized) yet; this allows users to manipulate the pixel data prior to realizing the icons.</p>
-
+    <p>An icon source is an object that loads an icon of any type.
+It exists purely for convenience, to make loading icons
+simpler by concentrating the knowledge of the supported
+icon formats in a single place.
+Needless to say, this class is subclassable, allowing users
+to add additional icon types and make them available to
+all widgets which deal with icons.
+Note, the icons are loaded, but <em>not</em> created (realized) yet;
+this allows users to manipulate the pixel data prior to
+realizing the icons.</p>
 
   </div>
 </div>
@@ -146,9 +156,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct an icon source, given a reference to the application object.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct an icon source, given a reference to the application object.</p></div></span>
   
 </li>
 
@@ -170,9 +178,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load an icon of a given type (e.g. “gif”) from reswrapped data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load an icon of a given type (e.g. &quot;gif&quot;) from reswrapped data.</p></div></span>
   
 </li>
 
@@ -194,9 +200,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load an icon from the file <em>filename</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load an icon from the file <em>filename</em>.</p></div></span>
   
 </li>
 
@@ -218,9 +222,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load an icon of a given type (e.g. “gif”) from an already open stream.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load an icon of a given type (e.g. &quot;gif&quot;) from an already open stream.</p></div></span>
   
 </li>
 
@@ -242,9 +244,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load an image of a given type (e.g. “gif”) from reswrapped data.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load an image of a given type (e.g. &quot;gif&quot;) from reswrapped data.</p></div></span>
   
 </li>
 
@@ -266,9 +266,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load an image from the file filename.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load an image from the file filename.</p></div></span>
   
 </li>
 
@@ -290,9 +288,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load an image of a given type (e.g. “gif”) from an already open stream.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load an image of a given type (e.g. &quot;gif&quot;) from an already open stream.</p></div></span>
   
 </li>
 
@@ -314,9 +310,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load icon and scale it such that its dimensions do not exceed given size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load icon and scale it such that its dimensions do not exceed given size.</p></div></span>
   
 </li>
 
@@ -338,9 +332,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load icon and scale it such that its dimensions do not exceed given size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load icon and scale it such that its dimensions do not exceed given size.</p></div></span>
   
 </li>
 
@@ -362,9 +354,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load icon and scale it such that its dimensions do not exceed given size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load icon and scale it such that its dimensions do not exceed given size.</p></div></span>
   
 </li>
 
@@ -386,9 +376,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load image and scale it such that its dimensions do not exceed given size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load image and scale it such that its dimensions do not exceed given size.</p></div></span>
   
 </li>
 
@@ -410,9 +398,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load image and scale it such that its dimensions do not exceed given size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load image and scale it such that its dimensions do not exceed given size.</p></div></span>
   
 </li>
 
@@ -434,17 +420,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load image and scale it such that its dimensions do not exceed given size.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load image and scale it such that its dimensions do not exceed given size.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -454,7 +440,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -469,9 +455,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct an icon source, given a reference to the application object.</p>
-
+    <p>Construct an icon source, given a reference to the application object.</p>
 
   </div>
 </div>
@@ -515,9 +499,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load an icon of a given type (e.g. “gif”) from reswrapped data. Returns <code>nil</code> if there’s some error loading the icon. (The optional <em>type</em> parameter is actually mandatory at the time of this writing; future versions will attempt to inspect the first few bytes of the stream to divine the icon format if the parameter is omitted). Returns a reference to the icon.</p>
-
+    <p>Load an icon of a given type (e.g. &quot;gif&quot;) from reswrapped data.
+Returns <code>nil</code> if there's some error loading the icon. (The optional
+<em>type</em> parameter is actually mandatory at the time of this writing; future
+versions will attempt to inspect the first few bytes of the stream
+to divine the icon format if the parameter is omitted).
+Returns a reference to the icon.</p>
 
   </div>
 </div>
@@ -552,9 +539,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load an icon from the file <em>filename</em>. By default, the file extension is stripped and used as the icon <em>type</em>; if an explicit icon type is forced, then that type is used and the extension is ignored. For example, loadIcon(“icon”, “gif”) will try to load a CompuServe GIF file, since the filename does not give any clue as to the type of the icon. Returns a reference to the icon.</p>
-
+    <p>Load an icon from the file <em>filename</em>. By default, the file extension is
+stripped and used as the icon <em>type</em>; if an explicit icon type is forced,
+then that type is used and the extension is ignored.
+For example, loadIcon(&quot;icon&quot;, &quot;gif&quot;) will try to load a CompuServe GIF
+file, since the filename does not give any clue as to the type of the
+icon.
+Returns a reference to the icon.</p>
 
   </div>
 </div>
@@ -589,9 +580,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load an icon of a given type (e.g. “gif”) from an already open stream. Returns <code>nil</code> if there’s some error loading the icon. (The optional <em>type</em> parameter is actually mandatory at the time of this writing; future versions will attempt to inspect the first few bytes of the stream to divine the icon format if the parameter is omitted). Returns a reference to the icon.</p>
-
+    <p>Load an icon of a given type (e.g. &quot;gif&quot;) from an already open stream.
+Returns <code>nil</code> if there's some error loading the icon. (The optional
+<em>type</em> parameter is actually mandatory at the time of this writing; future
+versions will attempt to inspect the first few bytes of the stream
+to divine the icon format if the parameter is omitted).
+Returns a reference to the icon.</p>
 
   </div>
 </div>
@@ -626,9 +620,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load an image of a given type (e.g. “gif”) from reswrapped data. Returns <code>nil</code> if there’s some error loading the icon. (The optional parameter is actually mandatory at the time of this writing; future versions will attempt to inspect the first few bytes of the stream to divine the icon format if the parameter is omitted).</p>
-
+    <p>Load an image of a given type (e.g. &quot;gif&quot;) from reswrapped data.
+Returns <code>nil</code> if there's some error loading the icon. (The optional
+parameter is actually mandatory at the time of this writing; future
+versions will attempt to inspect the first few bytes of the stream
+to divine the icon format if the parameter is omitted).</p>
 
   </div>
 </div>
@@ -663,9 +659,12 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load an image from the file filename. By default, the file extension is stripped and used as the image type; if an explicit image type is forced, then that type is used and the extension is ignored. For example, loadImage(“image”,“gif”) will try to load a CompuServe GIF file, since the filename does not give any clue as to the type of the image.</p>
-
+    <p>Load an image from the file filename. By default, the file extension is
+stripped and used as the image type; if an explicit image type is forced,
+then that type is used and the extension is ignored.
+For example, loadImage(&quot;image&quot;,&quot;gif&quot;) will try to load a CompuServe GIF
+file, since the filename does not give any clue as to the type of the
+image.</p>
 
   </div>
 </div>
@@ -700,9 +699,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load an image of a given type (e.g. “gif”) from an already open stream. Returns <code>nil</code> if there’s some error loading the image. (The optional parameter is actually mandatory at the time of this writing; future versions will attempt to inspect the first few bytes of the stream to divine the image format if the parameter is omitted).</p>
-
+    <p>Load an image of a given type (e.g. &quot;gif&quot;) from an already open stream.
+Returns <code>nil</code> if there's some error loading the image. (The optional
+parameter is actually mandatory at the time of this writing; future
+versions will attempt to inspect the first few bytes of the stream
+to divine the image format if the parameter is omitted).</p>
 
   </div>
 </div>
@@ -737,9 +738,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load icon and scale it such that its dimensions do not exceed given size</p>
-
+    <p>Load icon and scale it such that its dimensions do not exceed given size</p>
 
   </div>
 </div>
@@ -774,9 +773,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load icon and scale it such that its dimensions do not exceed given size</p>
-
+    <p>Load icon and scale it such that its dimensions do not exceed given size</p>
 
   </div>
 </div>
@@ -811,9 +808,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load icon and scale it such that its dimensions do not exceed given size</p>
-
+    <p>Load icon and scale it such that its dimensions do not exceed given size</p>
 
   </div>
 </div>
@@ -848,9 +843,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load image and scale it such that its dimensions do not exceed given size</p>
-
+    <p>Load image and scale it such that its dimensions do not exceed given size</p>
 
   </div>
 </div>
@@ -885,9 +878,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load image and scale it such that its dimensions do not exceed given size</p>
-
+    <p>Load image and scale it such that its dimensions do not exceed given size</p>
 
   </div>
 </div>
@@ -922,9 +913,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load image and scale it such that its dimensions do not exceed given size</p>
-
+    <p>Load image and scale it such that its dimensions do not exceed given size</p>
 
   </div>
 </div>
@@ -953,9 +942,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:10 2026 by
+  Generated on Fri Jan  1 21:54:38 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXMemoryBuffer";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,16 +96,16 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXMemoryBuffer.rb</dd>
+    <dd>rdoc-sources/FXMemoryBuffer.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>This class is deprecated. Use FXImage methods instead.</p>
-
+    <p>This class is deprecated. Use <span class='object_link'><a href="FXImage.html" title="Fox::FXImage (class)">FXImage</a></span> methods instead.
+Instances are returned by <span class='object_link'><a href="FXImage.html#data-instance_method" title="Fox::FXImage#data (method)">Fox::FXImage#data</a></span> and can not be created directly.</p>
 
   </div>
 </div>
@@ -142,9 +144,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the specified element (an FXColor value).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the specified element (an <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span> value).</p></div></span>
   
 </li>
 
@@ -166,9 +166,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the specified element to <em>clr</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the specified element to <em>clr</em>.</p></div></span>
   
 </li>
 
@@ -192,35 +190,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a copy of the pixel buffer, as an array of FXColor values [Array].</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(data)  &#x21d2; FXMemoryBuffer </a>
-    
-
-    
-  </span>
-  
-  
-    <span class="note title constructor">constructor</span>
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXMemoryBuffer instance, initialized with the provided array of FXColor values.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a copy of the pixel buffer, as an array of <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">FXColor</a></span> values [Array].</p></div></span>
   
 </li>
 
@@ -242,63 +212,15 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the size of the pixel buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the size of the pixel buffer.</p></div></span>
   
 </li>
 
       
     </ul>
-  
-
-<div id="constructor_details" class="method_details_list">
-  <h2>Constructor Details</h2>
-  
-    <div class="method_details first">
-  <h3 class="signature first" id="initialize-instance_method">
-  
-    #<strong>initialize</strong>(data)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXMemoryBuffer (class)">FXMemoryBuffer</a></span></tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
     
-<p>Return a new FXMemoryBuffer instance, initialized with the provided array of FXColor values.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>data</code></dt>
-<dd>
-<p>the initial array of FXColor values.</p>
-</dd></dl>
-
-
-  </div>
-</div>
-<div class="tags">
   
 
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-13</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 13</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-  
-</div>
 
 
   <div id="instance_method_details" class="method_details_list">
@@ -316,9 +238,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the specified element (an FXColor value)</p>
-
+    <p>Return the specified element (an <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span> value)</p>
 
   </div>
 </div>
@@ -331,10 +251,10 @@
       <pre class="lines">
 
 
-23</pre>
+14</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 23</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 14</span>
 
 <span class='kw'>def</span> <span class='op'>[]</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -353,9 +273,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the specified element to <em>clr</em>.</p>
-
+    <p>Set the specified element to <em>clr</em>.</p>
 
   </div>
 </div>
@@ -368,10 +286,10 @@
       <pre class="lines">
 
 
-26</pre>
+17</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 26</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 17</span>
 
 <span class='kw'>def</span> <span class='op'>[]=</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_clr'>clr</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -394,9 +312,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a copy of the pixel buffer, as an array of FXColor values [Array]</p>
-
+    <p>Return a copy of the pixel buffer, as an array of <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span> values [Array]</p>
 
   </div>
 </div>
@@ -409,10 +325,10 @@
       <pre class="lines">
 
 
-16</pre>
+7</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 16</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 7</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_data'>data</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -431,9 +347,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the size of the pixel buffer</p>
-
+    <p>Return the size of the pixel buffer</p>
 
   </div>
 </div>
@@ -446,10 +360,10 @@
       <pre class="lines">
 
 
-20</pre>
+11</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 20</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXMemoryBuffer.rb', line 11</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_size'>size</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -462,9 +376,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:24 2026 by
+  Generated on Fri Jan  1 21:54:43 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -50,18 +50,18 @@ module Fox
     # Message identifier [Integer]
     attr_accessor :selector
 
+    # @overload initialize()
+    #   Construct a new FXRecentFiles group, using the global application instance.
+    #   @yield [theRecentFiles]
     #
-    # Construct a new FXRecentFiles group, using the global application instance.
+    # @overload initialize(a)
+    #   Make new recent files group with default groupname
+    #   @yield [theRecentFiles]
     #
-    def initialize # :yields: theRecentFiles
-    end
-
-    # Make new recent files group with default groupname
-    def initialize(a) # :yields: theRecentFiles
-    end
-
-    # Make new recent files group with groupname gp
-    def initialize(a, gp, target=nil, selector=0) # :yields: theRecentFiles
+    # @overload initialize(a, gp, target=nil, selector=0)
+    #   Make new recent files group with groupname gp
+    #   @yield [theRecentFiles]
+    def initialize(*args) # :yields: theRecentFiles
     end
 
     # Append a file to the end of the list.

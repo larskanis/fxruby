@@ -3,6 +3,8 @@ module Fox
   # A drag corner widget may be placed in the bottom right corner
   # so as to allow the window to be resized more easily.
   #
+  # ![FXDragCorner](../images/FXDragCorner.png)
+  #
   class FXDragCorner < FXWindow
 
     # Highlight color {FXColor}

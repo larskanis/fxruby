@@ -98,6 +98,9 @@ public:
   /// Change knob value
   void setValue(FXint value,FXbool notify=FALSE);
 
+  /// Return knob value
+  FXint getValue() const;
+
   %extend {
     /// Change the knob's range
     void setRange(VALUE range,FXbool notify=FALSE){
@@ -120,8 +123,14 @@ public:
   */
   void setLimits(FXint start,FXint end,FXbool notify=FALSE);
 
-  /// Get the knob's current limits
-  void getLimits(FXint& start,FXint& end);
+  %extend {
+    /// Get the knob's current limits
+    VALUE getLimits() const {
+      FXint start,end;
+      const_cast<FXKnob*>(self)->getLimits(start,end);
+      return rb_ary_new3(2,INT2NUM(start),INT2NUM(end));
+      }
+  }
 
   /// Change the knob style
   FXuint getKnobStyle() const;

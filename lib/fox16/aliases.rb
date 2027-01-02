@@ -327,6 +327,9 @@ module Fox
     def windowCount # :nodoc:
       getWindowCount()
     end
+    def modalModality(*args) # :nodoc:
+      getModality(*args)
+    end
   end
   class FXArrowButton
     def state(*args) # :nodoc:
@@ -702,6 +705,12 @@ module Fox
     def color? # :nodoc:
       isColor()
     end
+    def hotX=(*args) # :nodoc:
+      setHotX(*args)
+    end
+    def hotY=(*args) # :nodoc:
+      setHotY(*args)
+    end
   end
   class FXDataTarget
     def target(*args) # :nodoc:
@@ -900,8 +909,8 @@ module Fox
     end
   end
   class FXDict
-    def marked? # :nodoc:
-      mark
+    def marked?(*args) # :nodoc:
+      mark(*args)
     end
     def size # :nodoc:
       length
@@ -1461,6 +1470,15 @@ module Fox
     def imageSize # :nodoc:
       getImageSize
     end
+    def matchMode=(*args) # :nodoc:
+      setMatchMode(*args)
+    end
+    def matchMode(*args) # :nodoc:
+      getMatchMode(*args)
+    end
+    def filenames(*args) # :nodoc:
+      getFilenames(*args)
+    end
   end
 
   class FXFoldingItem
@@ -1550,6 +1568,9 @@ module Fox
     end
     def parentOf?(*args) # :nodoc:
       isParentOf(*args)
+    end
+    def hasFocus?(*args) # :nodoc:
+      hasFocus(*args)
     end
   end
 
@@ -1732,6 +1753,15 @@ module Fox
       getFontSpacing(*args)
     end
     alias hasChar? hasChar
+    def angle=(*args) # :nodoc:
+      setAngle(*args)
+    end
+    def font=(*args) # :nodoc:
+      setFont(*args)
+    end
+    def fontMono?(*args) # :nodoc:
+      isFontMono(*args)
+    end
   end
   class FXFontDialog
     def fontSelection(*args) # :nodoc:
@@ -2036,7 +2066,7 @@ module Fox
       setAccumBlueSize(*args)
     end
     def accumAlphaSize=(*args) # :nodoc:
-      getAccumAlphaSize(*args)
+      setAccumAlphaSize(*args)
     end
     def actualRedSize(*args) # :nodoc:
       getActualRedSize(*args)
@@ -2252,6 +2282,15 @@ module Fox
     end
     def helpText=(*args) # :nodoc:
       setHelpText(*args)
+    end
+    alias move_and_resize position
+    private :move_and_resize
+    def position(*args) # :nodoc:
+      # Called with arguments it's FXWindow#position
+      args.empty? ? getPosition : move_and_resize(*args)
+    end
+    def position=(*args) # :nodoc:
+      setPosition(*args)
     end
   end
   class FXIconItem
@@ -2479,6 +2518,9 @@ module Fox
     def quality=(*args) # :nodoc:
       setQuality(*args)
     end
+    class << self
+      alias supported? supported_Sq_
+    end
   end
   class FXJPGImage
     def quality(*args) # :nodoc:
@@ -2486,6 +2528,9 @@ module Fox
     end
     def quality=(*args) # :nodoc:
       setQuality(*args)
+    end
+    class << self
+      alias supported? supported_Sq_
     end
   end
   class FXLabel
@@ -2580,6 +2625,12 @@ module Fox
     end
     def draggable?(*args) # :nodoc:
       isDraggable(*args)
+    end
+    def focus=(*args) # :nodoc:
+      setFocus(*args)
+    end
+    def hasFocus?(*args) # :nodoc:
+      hasFocus(*args)
     end
   end
   class FXList
@@ -3583,9 +3634,11 @@ module Fox
     def position=(*args) # :nodoc:
       setPosition(*args)
     end
-    undef_method(:position) if defined?(:position)
-    def position # :nodoc:
-      getPosition
+    alias move_and_resize position
+    private :move_and_resize
+    def position(*args) # :nodoc:
+      # Called with arguments it's FXWindow#position
+      args.empty? ? getPosition : move_and_resize(*args)
     end
     def contentSize=(*args) # :nodoc:
       setContentSize(*args)
@@ -4300,6 +4353,9 @@ module Fox
     def iconOwned?(*args) # :nodoc:
       isIconOwned(*args)
     end
+    def focus=(*args) # :nodoc:
+      setFocus(*args)
+    end
   end
   class FXTable
     def itemVisible?(*args) # :nodoc:
@@ -4888,6 +4944,9 @@ module Fox
     def codec(*args) # :nodoc:
       getCodec(*args)
     end
+    class << self
+      alias supported? supported_Sq_
+    end
   end
   class FXTIFImage
     def codec=(*args) # :nodoc:
@@ -4895,6 +4954,9 @@ module Fox
     end
     def codec(*args) # :nodoc:
       getCodec(*args)
+    end
+    class << self
+      alias supported? supported_Sq_
     end
   end
   class FXToggleButton
@@ -5204,6 +5266,9 @@ module Fox
     def parentOf?(*args) # :nodoc:
       isParentOf(*args)
     end
+    def hasFocus?(*args) # :nodoc:
+      hasFocus(*args)
+    end
   end
   class FXTreeList
     def itemSelected?(*args) # :nodoc:
@@ -5354,6 +5419,12 @@ module Fox
     end
     def tipText(*args) # :nodoc:
       getTipText(*args)
+    end
+    def itemCurrent?(*args) # :nodoc:
+      isItemCurrent(*args)
+    end
+    def itemLeaf?(*args) # :nodoc:
+      isItemLeaf(*args)
     end
   end
   class FXVec2d
@@ -5614,6 +5685,129 @@ module Fox
     end
     def currentPanel # :nodoc:
       getCurrentPanel
+    end
+  end
+
+  class FXBitmap
+    def data(*args) # :nodoc:
+      getData(*args)
+    end
+    def options=(*args) # :nodoc:
+      setOptions(*args)
+    end
+    def options(*args) # :nodoc:
+      getOptions(*args)
+    end
+  end
+
+  class FXTriStateButton
+    def maybeText=(*args) # :nodoc:
+      setMaybeText(*args)
+    end
+    def maybeText(*args) # :nodoc:
+      getMaybeText(*args)
+    end
+    def maybeIcon=(*args) # :nodoc:
+      setMaybeIcon(*args)
+    end
+    def maybeIcon(*args) # :nodoc:
+      getMaybeIcon(*args)
+    end
+    def maybeHelpText=(*args) # :nodoc:
+      setMaybeHelpText(*args)
+    end
+    def maybeHelpText(*args) # :nodoc:
+      getMaybeHelpText(*args)
+    end
+    def maybeTipText=(*args) # :nodoc:
+      setMaybeTipText(*args)
+    end
+    def maybeTipText(*args) # :nodoc:
+      getMaybeTipText(*args)
+    end
+  end
+
+  class FXFileDict
+    def settings=(*args) # :nodoc:
+      setSettings(*args)
+    end
+    def settings(*args) # :nodoc:
+      getSettings(*args)
+    end
+    def iconDict=(*args) # :nodoc:
+      setIconDict(*args)
+    end
+    def iconDict(*args) # :nodoc:
+      getIconDict(*args)
+    end
+    def iconPath=(*args) # :nodoc:
+      setIconPath(*args)
+    end
+    def iconPath(*args) # :nodoc:
+      getIconPath(*args)
+    end
+  end
+
+  class FXTranslator
+    def app(*args) # :nodoc:
+      getApp(*args)
+    end
+  end
+
+  class FXKnob
+    def range=(*args) # :nodoc:
+      setRange(*args)
+    end
+    def range(*args) # :nodoc:
+      getRange(*args)
+    end
+  end
+
+  class FXExtentd
+    def contains(*args) # :nodoc:
+      contains?(*args)
+    end
+    def include(*args) # :nodoc:
+      include!(*args)
+    end
+  end
+
+  class FXExtentf
+    def contains(*args) # :nodoc:
+      contains?(*args)
+    end
+    def include(*args) # :nodoc:
+      include!(*args)
+    end
+  end
+
+  class FXRanged
+    def contains(*args) # :nodoc:
+      contains?(*args)
+    end
+    def include(*args) # :nodoc:
+      include!(*args)
+    end
+    def intersects?(*args) # :nodoc:
+      intersect(*args)
+    end
+  end
+
+  class FXRangef
+    def intersects?(*args) # :nodoc:
+      intersect(*args)
+    end
+  end
+
+  class FXPNGIcon
+    class << self
+      alias supported? supported_Sq_
+    end
+  end
+
+  class FXPNGImage
+    class << self
+      alias supported? supported_Sq_
     end
   end
 

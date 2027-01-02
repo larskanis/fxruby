@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("bmp").
     #
-    def FXGIFIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the suggested MIME type for this image type
     #
-    def FXGIFIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXGIFIcon instance.

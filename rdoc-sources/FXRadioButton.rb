@@ -6,19 +6,21 @@ module Fox
   # When pressed, the radio button sets its state to +TRUE+ and sends a +SEL_COMMAND+
   # message to its target, with the message data set to the state of the radio button.
   # A group of radio buttons can be made mutually exclusive by linking them
-  # to a common data target (i.e. an instance of FXDataTarget).
+  # to a common data target (i.e. an instance of {FXDataTarget}).
   # Alternatively, an application can implement a common +SEL_UPDATE+ handler to
   # check and uncheck radio buttons as appropriate.
+  #
+  # ![FXRadioButton](../images/FXRadioButton.png)
   #
   # === Events
   #
   # The following messages are sent by FXRadioButton to its target:
   #
   # +SEL_COMMAND+::  sent when the radio button is pressed.
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   #
   # === RadioButton flags
   #

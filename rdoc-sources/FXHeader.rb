@@ -101,6 +101,8 @@ module Fox
   # the split to fit the contents displayed underneath it.
   # The contents may be scrolled by calling setPosition().
   #
+  # ![FXHeader](../images/FXHeader.png)
+  #
   # === Events
   #
   # The following messages are sent by FXHeader to its target:
@@ -116,8 +118,8 @@ module Fox
   # +SEL_CLICKED+::
   #   sent when a header item is clicked; the message data is an integer
   #   indicating the index of the current item.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_REPLACED+::  sent when a header item is about to be replaced; the message data is an Integer indicating the index of the item to be replaced.
   # +SEL_INSERTED+::  sent after a header item is inserted; the message data is an Integer indicating the index of the item that was inserted.
   # +SEL_DELETED+::  sent when a header item is about to be removed; the message data is an Integer indicating the index of the item to be removed.
@@ -165,7 +167,7 @@ module Fox
     end
 
     #
-    # Return the item (a FXHeaderItem instance) at the given index.
+    # Return the item (a {FXHeaderItem} instance) at the given index.
     # Raises IndexError if _index_ is out of bounds.
     #
     def getItem(index); end
@@ -178,24 +180,21 @@ module Fox
     #
     def getItemAt(coord); end
 
+    # @overload setItem(index, item, notify=false)
+    #   Replace the item at _index_ with a (possibly subclassed) item and return the index
+    #   of the replaced item.
+    #   If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the header's
+    #   message target before the item is replaced.
+    #   Raises IndexError if _index_ is out of bounds.
     #
-    # Replace the item at _index_ with a (possibly subclassed) item and return the index
-    # of the replaced item.
-    # If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the header's
-    # message target before the item is replaced.
-    # Raises IndexError if _index_ is out of bounds.
-    #
-    def setItem(index, item, notify=false); end
-
-    #
-    # Replace the item at _index_ with a new item with the specified
-    # text, icon, size and user data object, and return the index of the replaced
-    # item.
-    # If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the header's
-    # message target before the item is replaced.
-    # Raises IndexError if _index_ is out of bounds.
-    #
-    def setItem(index, text, icon=nil, size=0, data=nil, notify=false); end
+    # @overload setItem(index, text, icon=nil, size=0, data=nil, notify=false)
+    #   Replace the item at _index_ with a new item with the specified
+    #   text, icon, size and user data object, and return the index of the replaced
+    #   item.
+    #   If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the header's
+    #   message target before the item is replaced.
+    #   Raises IndexError if _index_ is out of bounds.
+    def setItem(*args); end
 
     #
     # Fill the header by appending items from an array of strings.
@@ -203,55 +202,46 @@ module Fox
     #
     def fillItems(strings, icon=nil, size=0, data=nil, notify=false); end
 
+    # @overload insertItem(index, item, notify=false)
+    #   Insert a new (possibly subclassed) item at the specified _index_ and return the
+    #   index of the inserted item.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
+    #   message target after the item is inserted.
+    #   Raises IndexError if _index_ is out of bounds.
     #
-    # Insert a new (possibly subclassed) item at the specified _index_ and return the
-    # index of the inserted item.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
-    # message target after the item is inserted.
-    # Raises IndexError if _index_ is out of bounds.
-    #
-    def insertItem(index, item, notify=false); end
+    # @overload insertItem(index, text, icon=nil, size=0, data=nil, notify=false)
+    #   Insert a new item at the specified _index_ with the specified text, icon, size
+    #   and user data object, and return the index of the inserted item.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
+    #   message target after the item is inserted.
+    #   Raises IndexError if _index_ is out of bounds.
+    def insertItem(*args); end
 
+    # @overload appendItem(item, notify=false)
+    #   Append a (possibly subclassed) item to the list and return the index
+    #   of the appended item.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
+    #   message target after the item is appended.
     #
-    # Insert a new item at the specified _index_ with the specified text, icon, size
-    # and user data object, and return the index of the inserted item.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
-    # message target after the item is inserted.
-    # Raises IndexError if _index_ is out of bounds.
-    #
-    def insertItem(index, text, icon=nil, size=0, data=nil, notify=false); end
+    # @overload appendItem(text, icon=nil, size=0, data=nil, notify=false)
+    #   Append a new item with the specified text, icon, size and user data object,
+    #   and return the index of the appended item.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
+    #   message target after the item is appended.
+    def appendItem(*args); end
 
+    # @overload prependItem(item, notify=false)
+    #   Prepend a (possibly subclassed) item to the list and return the index
+    #   of the prepended item.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
+    #   message target after the item is appended.
     #
-    # Append a (possibly subclassed) item to the list and return the index
-    # of the appended item.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
-    # message target after the item is appended.
-    #
-    def appendItem(item, notify=false); end
-
-    #
-    # Append a new item with the specified text, icon, size and user data object,
-    # and return the index of the appended item.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
-    # message target after the item is appended.
-    #
-    def appendItem(text, icon=nil, size=0, data=nil, notify=false); end
-
-    #
-    # Prepend a (possibly subclassed) item to the list and return the index
-    # of the prepended item.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
-    # message target after the item is appended.
-    #
-    def prependItem(item, notify=false); end
-
-    #
-    # Prepend a new item with the specified text, icon, size and user data object,
-    # and return the index of the appended item.
-    # If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
-    # message target after the item is appended.
-    #
-    def prependItem(text, icon=nil, size=0, data=nil, notify=false); end
+    # @overload prependItem(text, icon=nil, size=0, data=nil, notify=false)
+    #   Prepend a new item with the specified text, icon, size and user data object,
+    #   and return the index of the appended item.
+    #   If _notify_ is +true+, a +SEL_INSERTED+ message is sent to the header's
+    #   message target after the item is appended.
+    def prependItem(*args); end
 
     #
     # Extract item from list and return a reference to the item.
@@ -361,7 +351,8 @@ module Fox
 
     #
     # Return item justification for the item at _index_, one of
-    # +LEFT+, +RIGHT+, +CENTER_X+, +TOP+, +BOTTOM+ or +CENTER_Y+.
+    # FXHeaderItem::LEFT, FXHeaderItem::RIGHT, FXHeaderItem::CENTER_X, FXHeaderItem::TOP,
+    # FXHeaderItem::BOTTOM or FXHeaderItem::CENTER_Y.
     # Raises IndexError if _index_ is out of bounds.
     #
     def getItemJustify(index); end

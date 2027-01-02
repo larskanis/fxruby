@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXRecentFiles";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -101,8 +103,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXRecentFiles.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXRecentFiles.rb<span class="defines">,<br>
   lib/fox16/responder2.rb</span>
+
 </dd>
   </dl>
   
@@ -110,56 +113,50 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>The recent files object manages a most recently used file list by means of the standard system registry. When connected to a widget, like a menu command, the recent files object updates the menu commands label to the associated recent file name; when the menu command is invoked, the recent file object sends its target a <code>SEL_COMMAND</code> message with the message data set to the associated file name (a String). When adding or removing file names, the recent files object automatically updates the system registry to record these changes.</p>
-
-<h3 id="events">Events</h3>
-
+    <p>The recent files object manages a most recently used file list by
+means of the standard system registry.
+When connected to a widget, like a menu command, the recent files object
+updates the menu commands label to the associated recent file name; when
+the menu command is invoked, the recent file object sends its target a
+<code>SEL_COMMAND</code> message with the message data set to the associated file name
+(a String).
+When adding or removing file names, the recent files object automatically
+updates the system registry to record these changes.</p>
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXRecentFiles to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_COMMAND</code></dt>
-<dd>
-<p>sent when one of the recent files in this list is selected, usually as a result of being selected from a menu command. The message data is a String containing the name of the file.</p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_CLEAR</code></dt>
-<dd>
-<p>Clear the list of files</p>
-</dd><dt><code>ID_ANYFILES</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_1</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_2</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_3</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_4</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_5</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_6</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_7</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_8</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_9</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILE_10</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>sent when one of the recent files in this list is selected,
+usually as a result of being selected from a menu command.
+The message data is a String containing the name of the file.</p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><tt>ID_CLEAR</tt></dt>
+<dd><p>Clear the list of files</p></dd>
+<dt><tt>ID_ANYFILES</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_1</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_2</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_3</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_4</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_5</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_6</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_7</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_8</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_9</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>ID_FILE_10</tt></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -195,9 +192,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Application associated with this recent files group <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Application associated with this recent files group <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>.</p></div></span>
   
 </li>
 
@@ -222,9 +217,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Group name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Group name [String].</p></div></span>
   
 </li>
 
@@ -249,9 +242,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Maximum number of files to track [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Maximum number of files to track [Integer].</p></div></span>
   
 </li>
 
@@ -276,9 +267,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Message identifier [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Message identifier [Integer].</p></div></span>
   
 </li>
 
@@ -303,9 +292,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Message target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Message target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p></div></span>
   
 </li>
 
@@ -340,9 +327,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Append a file to the end of the list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Append a file to the end of the list.</p></div></span>
   
 </li>
 
@@ -364,9 +349,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clear the list of files.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clear the list of files.</p></div></span>
   
 </li>
 
@@ -374,7 +357,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(a, gp, target = nil, selector = 0)  &#x21d2; FXRecentFiles </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXRecentFiles </a>
     
 
     
@@ -390,9 +373,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Make new recent files group with groupname gp.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXRecentFiles.</p></div></span>
   
 </li>
 
@@ -414,17 +395,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove a file from the list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove a file from the list.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -444,15 +425,22 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(a, gp, target = nil, selector = 0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong> {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, gp, target = nil, selector = 0) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+    
   
 
   
@@ -460,14 +448,101 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Make new recent files group with groupname gp</p>
-
+    <p>Returns a new instance of FXRecentFiles.</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong> {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct a new FXRecentFiles group, using the global application instance.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theRecentFiles</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Make new recent files group with default groupname</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theRecentFiles</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, gp, target = nil, selector = 0) {|theRecentFiles| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Make new recent files group with groupname gp</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theRecentFiles</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -475,13 +550,13 @@
       <pre class="lines">
 
 
-56
-57</pre>
+64
+65</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRecentFiles.rb', line 56</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRecentFiles.rb', line 64</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span> <span class='comment'># :yields: theRecentFiles
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='comment'># :yields: theRecentFiles
 </span><span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -506,9 +581,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Application associated with this recent files group <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
-
+    <p>Application associated with this recent files group <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
 
   </div>
 </div>
@@ -549,9 +622,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Group name [String]</p>
-
+    <p>Group name [String]</p>
 
   </div>
 </div>
@@ -592,9 +663,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Maximum number of files to track [Integer]</p>
-
+    <p>Maximum number of files to track [Integer]</p>
 
   </div>
 </div>
@@ -635,9 +704,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Message identifier [Integer]</p>
-
+    <p>Message identifier [Integer]</p>
 
   </div>
 </div>
@@ -678,9 +745,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Message target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-
+    <p>Message target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
 
   </div>
 </div>
@@ -726,9 +791,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Append a file to the end of the list.</p>
-
+    <p>Append a file to the end of the list.</p>
 
   </div>
 </div>
@@ -763,9 +826,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clear the list of files.</p>
-
+    <p>Clear the list of files.</p>
 
   </div>
 </div>
@@ -800,9 +861,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove a file from the list.</p>
-
+    <p>Remove a file from the list.</p>
 
   </div>
 </div>
@@ -831,9 +890,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:22 2026 by
+  Generated on Fri Jan  1 21:54:42 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXGLGroup";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -103,16 +105,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/glgroup.rb</dd>
+    <dd>lib/fox16/glgroup.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A group of OpenGL objects</p>
-
+    <p>A group of OpenGL objects</p>
 
   </div>
 </div>
@@ -172,9 +173,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return child at position <em>pos</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return child at position <em>pos</em>.</p></div></span>
   
 </li>
 
@@ -196,9 +195,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set child at position <em>pos</em> to <em>obj</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set child at position <em>pos</em> to <em>obj</em>.</p></div></span>
   
 </li>
 
@@ -222,9 +219,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Append child object.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Append child object.</p></div></span>
   
 </li>
 
@@ -246,9 +241,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return bounding box for this group (an FXRangef instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return bounding box for this group (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">FXRangef</a></span> instance).</p></div></span>
   
 </li>
 
@@ -270,9 +263,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if group can be dragged.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if group can be dragged.</p></div></span>
   
 </li>
 
@@ -294,9 +285,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Remove all children from this group.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Remove all children from this group.</p></div></span>
   
 </li>
 
@@ -318,9 +307,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Drag group object around in <em>viewer</em> (an FXGLViewer instance), from (<em>fx</em>, <em>fy</em>) to (<em>tx</em>, <em>ty</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Drag group object around in <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">FXGLViewer</a></span> instance), from (<em>fx</em>, <em>fy</em>) to (<em>tx</em>, <em>ty</em>).</p></div></span>
   
 </li>
 
@@ -342,9 +329,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw this group into <em>viewer</em> (an FXGLViewer instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw this group into <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">FXGLViewer</a></span> instance).</p></div></span>
   
 </li>
 
@@ -368,9 +353,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Iterate over child objects.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Iterate over child objects.</p></div></span>
   
 </li>
 
@@ -392,9 +375,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Perform hit test in <em>viewer</em> (an FXGLViewer instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Perform hit test in <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">FXGLViewer</a></span> instance).</p></div></span>
   
 </li>
 
@@ -416,9 +397,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Identify object by means of <em>path</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Identify object by means of <em>path</em>.</p></div></span>
   
 </li>
 
@@ -442,9 +421,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns an initialized FXGLGroup instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns an initialized FXGLGroup instance.</p></div></span>
   
 </li>
 
@@ -466,9 +443,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Insert child object (<em>obj</em>) at position <em>pos</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Insert child object (<em>obj</em>) at position <em>pos</em>.</p></div></span>
   
 </li>
 
@@ -490,9 +465,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Prepend child object (<em>obj</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Prepend child object (<em>obj</em>).</p></div></span>
   
 </li>
 
@@ -516,9 +489,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>If <em>obj</em> is a reference to an FXGLObject in this group, remove the child object from the list.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>If <em>obj</em> is a reference to an <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">FXGLObject</a></span> in this group, remove the child object from the list.</p></div></span>
   
 </li>
 
@@ -540,9 +511,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Replace child object at position <em>pos</em> with <em>obj</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Replace child object at position <em>pos</em> with <em>obj</em>.</p></div></span>
   
 </li>
 
@@ -564,17 +533,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return number of objects in this group.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return number of objects in this group.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -595,8 +564,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -611,9 +581,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns an initialized FXGLGroup instance</p>
-
+    <p>Returns an initialized FXGLGroup instance</p>
 
   </div>
 </div>
@@ -661,9 +629,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return child at position <em>pos</em>.</p>
-
+    <p>Return child at position <em>pos</em>.</p>
 
   </div>
 </div>
@@ -702,9 +668,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set child at position <em>pos</em> to <em>obj</em>.</p>
-
+    <p>Set child at position <em>pos</em> to <em>obj</em>.</p>
 
   </div>
 </div>
@@ -747,9 +711,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Append child object</p>
-
+    <p>Append child object</p>
 
   </div>
 </div>
@@ -788,9 +750,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return bounding box for this group (an FXRangef instance)</p>
-
+    <p>Return bounding box for this group (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance)</p>
 
   </div>
 </div>
@@ -843,9 +803,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if group can be dragged.</p>
-
+    <p>Return <code>true</code> if group can be dragged.</p>
 
   </div>
 </div>
@@ -884,9 +842,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Remove all children from this group.</p>
-
+    <p>Remove all children from this group.</p>
 
   </div>
 </div>
@@ -925,9 +881,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Drag group object around in <em>viewer</em> (an FXGLViewer instance), from (<em>fx</em>, <em>fy</em>) to (<em>tx</em>, <em>ty</em>).</p>
-
+    <p>Drag group object around in <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span> instance),
+from (<em>fx</em>, <em>fy</em>) to (<em>tx</em>, <em>ty</em>).</p>
 
   </div>
 </div>
@@ -966,9 +921,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw this group into <em>viewer</em> (an FXGLViewer instance).</p>
-
+    <p>Draw this group into <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span> instance).</p>
 
   </div>
 </div>
@@ -1011,9 +964,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Iterate over child objects</p>
-
+    <p>Iterate over child objects</p>
 
   </div>
 </div>
@@ -1054,9 +1005,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Perform hit test in <em>viewer</em> (an FXGLViewer instance).</p>
-
+    <p>Perform hit test in <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span> instance).</p>
 
   </div>
 </div>
@@ -1107,9 +1056,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Identify object by means of <em>path</em>.</p>
-
+    <p>Identify object by means of <em>path</em>.</p>
 
   </div>
 </div>
@@ -1150,9 +1097,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Insert child object (<em>obj</em>) at position <em>pos</em>.</p>
-
+    <p>Insert child object (<em>obj</em>) at position <em>pos</em>.</p>
 
   </div>
 </div>
@@ -1204,9 +1149,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Prepend child object (<em>obj</em>).</p>
-
+    <p>Prepend child object (<em>obj</em>).</p>
 
   </div>
 </div>
@@ -1249,9 +1192,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>If <em>obj</em> is a reference to an FXGLObject in this group, remove the child object from the list. If <em>obj</em> is an integer, remove the child object at that position from the list.</p>
-
+    <p>If <em>obj</em> is a reference to an <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">Fox::FXGLObject</a></span> in this group, remove the
+child object from the list. If <em>obj</em> is an integer, remove the child
+object at that position from the list.</p>
 
   </div>
 </div>
@@ -1298,9 +1241,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Replace child object at position <em>pos</em> with <em>obj</em>.</p>
-
+    <p>Replace child object at position <em>pos</em> with <em>obj</em>.</p>
 
   </div>
 </div>
@@ -1339,9 +1280,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return number of objects in this group.</p>
-
+    <p>Return number of objects in this group.</p>
 
   </div>
 </div>
@@ -1374,9 +1313,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:32 2026 by
+  Generated on Fri Jan  1 21:54:46 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

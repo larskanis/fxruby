@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXFileStream";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,8 +98,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXFileStream.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXFileStream.rb<span class="defines">,<br>
   lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -105,9 +108,7 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>File Store Definition</p>
-
+    <p>File Store Definition</p>
 
   </div>
 </div>
@@ -143,9 +144,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the value of attribute position.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute position.</p></div></span>
   
 </li>
 
@@ -185,14 +184,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a new FXFileStream object with the specified data flow direction (<em>save_or_load</em>) and <em>container</em> object.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct a new FXFileStream object with the specified data flow direction (<em>save_or_load</em>) and <em>container</em> object.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
     <h2>
       Instance Method Summary
@@ -220,9 +218,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXFileStream instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXFileStream instance.</p></div></span>
   
 </li>
 
@@ -244,17 +240,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Open binary data file stream; allocate a buffer of the given <em>size</em> for the file I/O; the buffer must be at least 16 bytes.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Open binary data file stream; allocate a buffer of the given <em>size</em> for the file I/O; the buffer must be at least 16 bytes.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -279,9 +275,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXFileStream instance.</p>
-
+    <p>Return an initialized FXFileStream instance.</p>
 
   </div>
 </div>
@@ -325,9 +319,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the value of attribute position.</p>
-
+    <p>Returns the value of attribute position.</p>
 
   </div>
 </div>
@@ -373,11 +365,17 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a new FXFileStream object with the specified data flow direction (<em>save_or_load</em>) and <em>container</em> object. If an optional code block is given, it will be passed this file stream as an argument, and the file stream will automatically be closed when the block terminates. If no code block is provided, this method just returns the new file stream in an opened state.</p>
-
-<p>Raises FXStreamNoWriteError if <em>save_or_load</em> is <code>FXStreamSave</code> but the file cannot be opened for writing. Raises FXStreamNoReadError if <em>save_or_load</em> is <code>FXStreamLoad</code> but the file cannot be opened for reading.</p>
-
+    <p>Construct a new FXFileStream object with the specified data flow
+direction (<em>save_or_load</em>) and <em>container</em> object.
+If an optional code block is given, it will be passed this file
+stream as an argument, and the file stream will automatically be
+closed when the block terminates.
+If no code block is provided, this method just returns the
+new file stream in an opened state.</p>
+<p>Raises <span class='object_link'><a href="FXStreamNoWriteError.html" title="Fox::FXStreamNoWriteError (class)">Fox::FXStreamNoWriteError</a></span> if <em>save_or_load</em> is <code>FXStreamSave</code>
+but the file cannot be opened for writing. Raises <span class='object_link'><a href="FXStreamNoReadError.html" title="Fox::FXStreamNoReadError (class)">Fox::FXStreamNoReadError</a></span>
+if <em>save_or_load</em> is <code>FXStreamLoad</code> but the file cannot be opened
+for reading.</p>
 
   </div>
 </div>
@@ -411,7 +409,7 @@
     <td>
       <pre class="code"><span class="info file"># File 'lib/fox16/iterators.rb', line 283</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileStream (class)">FXFileStream</a></span></span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='comma'>,</span> <span class='id identifier rubyid_save_or_load'>save_or_load</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='op'>=</span><span class='int'>8192</span><span class='comma'>,</span> <span class='id identifier rubyid_container'>container</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span> <span class='comment'># :yields: theFileStream
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='comma'>,</span> <span class='id identifier rubyid_save_or_load'>save_or_load</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='op'>=</span><span class='int'>8192</span><span class='comma'>,</span> <span class='id identifier rubyid_container'>container</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span> <span class='comment'># :yields: theFileStream
 </span>  <span class='id identifier rubyid_fstream'>fstream</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFileStream (class)">FXFileStream</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Fox::FXFileStream#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_container'>container</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_fstream'>fstream</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='comma'>,</span> <span class='id identifier rubyid_save_or_load'>save_or_load</span><span class='comma'>,</span> <span class='id identifier rubyid_size'>size</span><span class='rparen'>)</span>
   	<span class='kw'>if</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
@@ -450,21 +448,18 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Open binary data file stream; allocate a buffer of the given <em>size</em> for the file I/O; the buffer must be at least 16 bytes. Returns <code>true</code> on success, <code>false</code> on failure.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>filename</code></dt>
-<dd>
-<p>name of the file to open [String]</p>
-</dd><dt><code>save_or_load</code></dt>
-<dd>
-<p>access mode, either <code>FXStreamSave</code> or <code>FXStreamLoad</code> [Integer]</p>
-</dd><dt><code>size</code></dt>
-<dd>
-<p>buffer size [Integer]</p>
-</dd></dl>
-
+    <p>Open binary data file stream; allocate a buffer of the given <em>size</em>
+for the file I/O; the buffer must be at least 16 bytes. Returns
+<code>true</code> on success, <code>false</code> on failure.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>filename</code></dt>
+<dd><p>name of the file to open [String]</p></dd>
+<dt><code>save_or_load</code></dt>
+<dd><p>access mode, either <code>FXStreamSave</code> or <code>FXStreamLoad</code> [Integer]</p></dd>
+<dt><code>size</code></dt>
+<dd><p>buffer size [Integer]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -493,9 +488,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:09 2026 by
+  Generated on Fri Jan  1 21:54:38 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

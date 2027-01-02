@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXCursor";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -98,52 +100,41 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXCursor.rb</dd>
+    <dd>rdoc-sources/FXCursor.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Cursor class</p>
-
-<h3 id="stock-cursors">Stock cursors</h3>
-<dl class="rdoc-list note-list"><dt><code>CURSOR_ARROW</code></dt>
-<dd>
-<p>Default left pointing arrow</p>
-</dd><dt><code>CURSOR_RARROW</code></dt>
-<dd>
-<p>Right arrow</p>
-</dd><dt><code>CURSOR_IBEAM</code></dt>
-<dd>
-<p>Text I-Beam</p>
-</dd><dt><code>CURSOR_WATCH</code></dt>
-<dd>
-<p>Stopwatch or hourglass</p>
-</dd><dt><code>CURSOR_CROSS</code></dt>
-<dd>
-<p>Crosshair</p>
-</dd><dt><code>CURSOR_UPDOWN</code></dt>
-<dd>
-<p>Move up, down</p>
-</dd><dt><code>CURSOR_LEFTRIGHT</code></dt>
-<dd>
-<p>Move left, right</p>
-</dd><dt><code>CURSOR_MOVE</code></dt>
-<dd>
-<p>Move up, down, left, right</p>
-</dd></dl>
-
-<h3 id="cursor-options">Cursor options</h3>
-<dl class="rdoc-list note-list"><dt><code>CURSOR_KEEP</code></dt>
-<dd>
-<p>Keep pixel data in client</p>
-</dd><dt><code>CURSOR_OWNED</code></dt>
-<dd>
-<p>Pixel data is owned by cursor</p>
-</dd></dl>
-
+    <p>Cursor class</p>
+<h3 id="Stock_cursors">Stock cursors</h3>
+<dl>
+<dt><code>CURSOR_ARROW</code></dt>
+<dd><p>Default left pointing arrow</p></dd>
+<dt><code>CURSOR_RARROW</code></dt>
+<dd><p>Right arrow</p></dd>
+<dt><code>CURSOR_IBEAM</code></dt>
+<dd><p>Text I-Beam</p></dd>
+<dt><code>CURSOR_WATCH</code></dt>
+<dd><p>Stopwatch or hourglass</p></dd>
+<dt><code>CURSOR_CROSS</code></dt>
+<dd><p>Crosshair</p></dd>
+<dt><code>CURSOR_UPDOWN</code></dt>
+<dd><p>Move up, down</p></dd>
+<dt><code>CURSOR_LEFTRIGHT</code></dt>
+<dd><p>Move left, right</p></dd>
+<dt><code>CURSOR_MOVE</code></dt>
+<dd><p>Move up, down, left, right</p></dd>
+</dl>
+<h3 id="Cursor_options">Cursor options</h3>
+<dl>
+<dt><code>CURSOR_KEEP</code></dt>
+<dd><p>Keep pixel data in client</p></dd>
+<dt><code>CURSOR_OWNED</code></dt>
+<dd><p>Pixel data is owned by cursor</p></dd>
+</dl>
 
   </div>
 </div>
@@ -183,9 +174,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Height of cursor, in pixels (returns zero for stock cursors) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Height of cursor, in pixels (returns zero for stock cursors) [Integer].</p></div></span>
   
 </li>
 
@@ -210,9 +199,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Hotspot x-coordinate (returns zero for stock cursors) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Hotspot x-coordinate (returns zero for stock cursors) [Integer].</p></div></span>
   
 </li>
 
@@ -237,9 +224,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Hotspot y-coordinate (returns zero for stock cursors) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Hotspot y-coordinate (returns zero for stock cursors) [Integer].</p></div></span>
   
 </li>
 
@@ -266,9 +251,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Width of cursor, in pixels (returns zero for stock cursors) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Width of cursor, in pixels (returns zero for stock cursors) [Integer].</p></div></span>
   
 </li>
 
@@ -308,9 +291,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if there is color in the cursor.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if there is color in the cursor.</p></div></span>
   
 </li>
 
@@ -318,7 +299,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(a, pixels, width = 32, height = 32, hotX = -1,, hotY = -1))  &#x21d2; FXCursor </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXCursor </a>
     
 
     
@@ -334,9 +315,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Make cursor from FXColor pixels; cursor size should be 32x32 for portability!.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXCursor.</p></div></span>
   
 </li>
 
@@ -358,9 +337,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load pixel data only.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load pixel data only.</p></div></span>
   
 </li>
 
@@ -382,17 +359,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Save pixel data only.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Save pixel data only.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -412,15 +389,22 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(a, pixels, width = 32, height = 32, hotX = -1,, hotY = -1))  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXCursor (class)">FXCursor</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>(a, curid = CURSOR_ARROW) {|theCursor| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXCursor (class)">FXCursor</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, src, msk, width = 32, height = 32, hotX = 0, hotY = 0) {|theCursor| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXCursor (class)">FXCursor</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, pixels, width = 32, height = 32, hotX = 0, hotY = 0) {|theCursor| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXCursor (class)">FXCursor</a></span></tt> </span>
+    
   
 
   
@@ -428,14 +412,102 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Make cursor from FXColor pixels; cursor size should be 32x32 for portability!</p>
-
+    <p>Returns a new instance of FXCursor.</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, curid = CURSOR_ARROW) {|theCursor| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXCursor (class)">FXCursor</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Make stock cursor, where <em>curid</em> is one of the stock cursors
+(+CURSOR_ARROW+, <code>CURSOR_RARROW</code>, etc.)</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theCursor</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, src, msk, width = 32, height = 32, hotX = 0, hotY = 0) {|theCursor| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXCursor (class)">FXCursor</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Make cursor from <em>src</em> and <em>msk</em>; cursor size should be 32x32 for portability!</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theCursor</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, pixels, width = 32, height = 32, hotX = 0, hotY = 0) {|theCursor| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXCursor (class)">FXCursor</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Make cursor from <span class='object_link'><a href="FXColor.html" title="Fox::FXColor (class)">Fox::FXColor</a></span> pixels; cursor size should be 32x32 for portability!</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theCursor</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -443,13 +515,13 @@
       <pre class="lines">
 
 
-39
-40</pre>
+47
+48</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 39</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 47</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_curid'>curid</span><span class='op'>=</span><span class='const'>CURSOR_ARROW</span><span class='rparen'>)</span> <span class='comment'># :yields: theCursor
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='comment'># :yields: theCursor
 </span><span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -474,9 +546,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Height of cursor, in pixels (returns zero for stock cursors) [Integer]</p>
-
+    <p>Height of cursor, in pixels (returns zero for stock cursors) [Integer]</p>
 
   </div>
 </div>
@@ -517,9 +587,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Hotspot x-coordinate (returns zero for stock cursors) [Integer]</p>
-
+    <p>Hotspot x-coordinate (returns zero for stock cursors) [Integer]</p>
 
   </div>
 </div>
@@ -560,9 +628,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Hotspot y-coordinate (returns zero for stock cursors) [Integer]</p>
-
+    <p>Hotspot y-coordinate (returns zero for stock cursors) [Integer]</p>
 
   </div>
 </div>
@@ -603,9 +669,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Width of cursor, in pixels (returns zero for stock cursors) [Integer]</p>
-
+    <p>Width of cursor, in pixels (returns zero for stock cursors) [Integer]</p>
 
   </div>
 </div>
@@ -651,9 +715,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if there is color in the cursor.</p>
-
+    <p>Return <code>true</code> if there is color in the cursor.</p>
 
   </div>
 </div>
@@ -679,10 +741,10 @@
       <pre class="lines">
 
 
-65</pre>
+61</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 65</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 61</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_color?'>color?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -701,9 +763,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load pixel data only.</p>
-
+    <p>Load pixel data only.</p>
 
   </div>
 </div>
@@ -716,10 +776,10 @@
       <pre class="lines">
 
 
-62</pre>
+58</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 62</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 58</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_loadPixels'>loadPixels</span><span class='lparen'>(</span><span class='id identifier rubyid_stream'>stream</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -738,9 +798,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Save pixel data only.</p>
-
+    <p>Save pixel data only.</p>
 
   </div>
 </div>
@@ -753,10 +811,10 @@
       <pre class="lines">
 
 
-57</pre>
+53</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 57</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXCursor.rb', line 53</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_savePixels'>savePixels</span><span class='lparen'>(</span><span class='id identifier rubyid_stream'>stream</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -769,9 +827,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:31 2026 by
+  Generated on Fri Jan  1 21:54:18 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

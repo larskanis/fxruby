@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXFont";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -98,355 +100,248 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXFont.rb</dd>
+    <dd>rdoc-sources/FXFont.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Font class</p>
-
-<h3 id="font-pitch-hints">Font pitch hints</h3>
-<dl class="rdoc-list note-list"><dt><code>Fixed</code></dt>
-<dd>
-<p>Fixed pitch, mono-spaced</p>
-</dd><dt><code>Variable</code></dt>
-<dd>
-<p>Variable pitch, proportional spacing</p>
-</dd></dl>
-
-<h3 id="font-style-hints">Font style hints</h3>
-<dl class="rdoc-list note-list"><dt><code>Decorative</code></dt>
-<dd>
-<p>Fancy fonts</p>
-</dd><dt><code>Modern</code></dt>
-<dd>
-<p>Monospace typewriter font</p>
-</dd><dt><code>Roman</code></dt>
-<dd>
-<p>Variable width times-like font, serif</p>
-</dd><dt><code>Script</code></dt>
-<dd>
-<p>Script or cursive</p>
-</dd><dt><code>Swiss</code></dt>
-<dd>
-<p>Helvetica/swiss type font, sans-serif</p>
-</dd><dt><code>System</code></dt>
-<dd>
-<p>System font</p>
-</dd><dt><code>X11</code></dt>
-<dd>
-<p>Raw X11 font string</p>
-</dd><dt><code>Scalable</code></dt>
-<dd>
-<p>Scalable fonts</p>
-</dd><dt><code>Polymorphic</code></dt>
-<dd>
-<p>Polymorphic fonts, e.g. parametric weight, slant, etc.</p>
-</dd><dt><code>Rotatable</code></dt>
-<dd>
-<p>Rotatable fonts</p>
-</dd></dl>
-
-<h3 id="font-slant-options">Font slant options</h3>
-<dl class="rdoc-list note-list"><dt><code>ReverseOblique</code></dt>
-<dd>
-<p>Reversed oblique</p>
-</dd><dt><code>ReverseItalic</code></dt>
-<dd>
-<p>Reversed italic</p>
-</dd><dt><code>Straight</code></dt>
-<dd>
-<p>Straight, not slanted</p>
-</dd><dt><code>Italic</code></dt>
-<dd>
-<p>Italics</p>
-</dd><dt><code>Oblique</code></dt>
-<dd>
-<p>Oblique slant</p>
-</dd></dl>
-
-<h3 id="font-weight-options">Font weight options</h3>
-<dl class="rdoc-list note-list"><dt><code>Thin</code></dt>
-<dd>
-<p>Thin</p>
-</dd><dt><code>ExtraLight</code></dt>
-<dd>
-<p>Extra light</p>
-</dd><dt><code>Light</code></dt>
-<dd>
-<p>Light</p>
-</dd><dt><code>Normal</code></dt>
-<dd>
-<p>Normal or regular weight</p>
-</dd><dt><code>Medium</code></dt>
-<dd>
-<p>Medium bold face</p>
-</dd><dt><code>DemiBold</code></dt>
-<dd>
-<p>Demi bold face</p>
-</dd><dt><code>Bold</code></dt>
-<dd>
-<p>Bold face</p>
-</dd><dt><code>ExtraBold</code></dt>
-<dd>
-<p>Extra</p>
-</dd><dt><code>Black</code></dt>
-<dd>
-<p>Black</p>
-</dd></dl>
-
-<h3 id="condensed-or-expanded-options">Condensed or expanded options</h3>
-<dl class="rdoc-list note-list"><dt><code>UltraCondensed</code></dt>
-<dd>
-<p>Ultra condensed printing</p>
-</dd><dt><code>ExtraCondensed</code></dt>
-<dd>
-<p>Extra condensed</p>
-</dd><dt><code>Condensed</code></dt>
-<dd>
-<p>Condensed</p>
-</dd><dt><code>SemiCondensed</code></dt>
-<dd>
-<p>Semi-condensed</p>
-</dd><dt><code>NonExpanded</code></dt>
-<dd>
-<p>Regular printing</p>
-</dd><dt><code>SemiExpanded</code></dt>
-<dd>
-<p>Semi expanded</p>
-</dd></dl>
-
+    <p>Font class</p>
+<h3 id="Font_pitch_hints">Font pitch hints</h3>
+<dl>
+<dt><code>Fixed</code></dt>
+<dd><p>Fixed pitch, mono-spaced</p></dd>
+<dt><code>Variable</code></dt>
+<dd><p>Variable pitch, proportional spacing</p></dd>
+</dl>
+<h3 id="Font_style_hints">Font style hints</h3>
+<dl>
+<dt><code>Decorative</code></dt>
+<dd><p>Fancy fonts</p></dd>
+<dt><code>Modern</code></dt>
+<dd><p>Monospace typewriter font</p></dd>
+<dt><code>Roman</code></dt>
+<dd><p>Variable width times-like font, serif</p></dd>
+<dt><code>Script</code></dt>
+<dd><p>Script or cursive</p></dd>
+<dt><code>Swiss</code></dt>
+<dd><p>Helvetica/swiss type font, sans-serif</p></dd>
+<dt><code>System</code></dt>
+<dd><p>System font</p></dd>
+<dt><code>X11</code></dt>
+<dd><p>Raw X11 font string</p></dd>
+<dt><code>Scalable</code></dt>
+<dd><p>Scalable fonts</p></dd>
+<dt><code>Polymorphic</code></dt>
+<dd><p>Polymorphic fonts, e.g. parametric weight, slant, etc.</p></dd>
+<dt><code>Rotatable</code></dt>
+<dd><p>Rotatable fonts</p></dd>
+</dl>
+<h3 id="Font_slant_options">Font slant options</h3>
+<dl>
+<dt><code>ReverseOblique</code></dt>
+<dd><p>Reversed oblique</p></dd>
+<dt><code>ReverseItalic</code></dt>
+<dd><p>Reversed italic</p></dd>
+<dt><code>Straight</code></dt>
+<dd><p>Straight, not slanted</p></dd>
+<dt><code>Italic</code></dt>
+<dd><p>Italics</p></dd>
+<dt><code>Oblique</code></dt>
+<dd><p>Oblique slant</p></dd>
+</dl>
+<h3 id="Font_weight_options">Font weight options</h3>
+<dl>
+<dt><code>Thin</code></dt>
+<dd><p>Thin</p></dd>
+<dt><code>ExtraLight</code></dt>
+<dd><p>Extra light</p></dd>
+<dt><code>Light</code></dt>
+<dd><p>Light</p></dd>
+<dt><code>Normal</code></dt>
+<dd><p>Normal or regular weight</p></dd>
+<dt><code>Medium</code></dt>
+<dd><p>Medium bold face</p></dd>
+<dt><code>DemiBold</code></dt>
+<dd><p>Demi bold face</p></dd>
+<dt><code>Bold</code></dt>
+<dd><p>Bold face</p></dd>
+<dt><code>ExtraBold</code></dt>
+<dd><p>Extra</p></dd>
+<dt><code>Black</code></dt>
+<dd><p>Black</p></dd>
+</dl>
+<h3 id="Condensed_or_expanded_options">Condensed or expanded options</h3>
+<dl>
+<dt><code>UltraCondensed</code></dt>
+<dd><p>Ultra condensed printing</p></dd>
+<dt><code>ExtraCondensed</code></dt>
+<dd><p>Extra condensed</p></dd>
+<dt><code>Condensed</code></dt>
+<dd><p>Condensed</p></dd>
+<dt><code>SemiCondensed</code></dt>
+<dd><p>Semi-condensed</p></dd>
+<dt><code>NonExpanded</code></dt>
+<dd><p>Regular printing</p></dd>
+<dt><code>SemiExpanded</code></dt>
+<dd><p>Semi expanded</p></dd>
+</dl>
 <p><code>Expanded</code>:; Expanded</p>
-<dl class="rdoc-list note-list"><dt><code>ExtraExpanded</code></dt>
-<dd>
-<p>Extra expanded</p>
-</dd><dt><code>UltraExpanded</code></dt>
-<dd>
-<p>Ultra expanded</p>
-</dd></dl>
-
-<h3 id="font-character-set-encoding">Font character set encoding</h3>
-<dl class="rdoc-list note-list"><dt><code>FONTENCODING_DEFAULT</code></dt>
-<dd>
-<p>Don’t care character encoding</p>
-</dd><dt><code>FONTENCODING_ISO_8859_1</code></dt>
-<dd>
-<p>West European (Latin1)</p>
-</dd><dt><code>FONTENCODING_ISO_8859_2</code></dt>
-<dd>
-<p>Central and East European (Latin2)</p>
-</dd><dt><code>FONTENCODING_ISO_8859_3</code></dt>
-<dd>
-<p>Esperanto (Latin3)</p>
-</dd><dt><code>FONTENCODING_ISO_8859_4</code></dt>
-<dd>
-<p>ISO-8859-4 character encoding</p>
-</dd><dt><code>FONTENCODING_ISO_8859_5</code></dt>
-<dd>
-<p>Cyrillic (almost obsolete)</p>
-</dd><dt><code>FONTENCODING_ISO_8859_6</code></dt>
-<dd>
-<p>Arabic</p>
-</dd><dt><code>FONTENCODING_ISO_8859_7</code></dt>
-<dd>
-<p>Greek</p>
-</dd><dt><code>FONTENCODING_ISO_8859_8</code></dt>
-<dd>
-<p>Hebrew</p>
-</dd><dt><code>FONTENCODING_ISO_8859_9</code></dt>
-<dd>
-<p>Turkish (Latin5)</p>
-</dd><dt><code>FONTENCODING_ISO_8859_10</code></dt>
-<dd>
-<p>ISO-8859-10 character encoding</p>
-</dd><dt><code>FONTENCODING_ISO_8859_11</code></dt>
-<dd>
-<p>Thai</p>
-</dd><dt><code>FONTENCODING_ISO_8859_13</code></dt>
-<dd>
-<p>Baltic</p>
-</dd><dt><code>FONTENCODING_ISO_8859_14</code></dt>
-<dd>
-<p>ISO-8859-14 character encoding</p>
-</dd><dt><code>FONTENCODING_ISO_8859_15</code></dt>
-<dd>
-<p>ISO-8859-15 character encoding</p>
-</dd><dt><code>FONTENCODING_ISO_8859_16</code></dt>
-<dd>
-<p>ISO-8859-16 character encoding</p>
-</dd><dt><code>FONTENCODING_KOI8</code></dt>
-<dd>
-<p>KOI-8 character encoding</p>
-</dd><dt><code>FONTENCODING_KOI8_R</code></dt>
-<dd>
-<p>Russian</p>
-</dd><dt><code>FONTENCODING_KOI8_U</code></dt>
-<dd>
-<p>Ukrainian</p>
-</dd><dt><code>FONTENCODING_KOI8_UNIFIED</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>FONTENCODING_CP437</code></dt>
-<dd>
-<p>IBM-PC code page</p>
-</dd><dt><code>FONTENCODING_CP850</code></dt>
-<dd>
-<p>IBM-PC Multilingual</p>
-</dd><dt><code>FONTENCODING_CP851</code></dt>
-<dd>
-<p>IBM-PC Greek</p>
-</dd><dt><code>FONTENCODING_CP852</code></dt>
-<dd>
-<p>IBM-PC Latin2</p>
-</dd><dt><code>FONTENCODING_CP855</code></dt>
-<dd>
-<p>IBM-PC Cyrillic</p>
-</dd><dt><code>FONTENCODING_CP856</code></dt>
-<dd>
-<p>IBM-PC Hebrew</p>
-</dd><dt><code>FONTENCODING_CP857</code></dt>
-<dd>
-<p>IBM-PC Turkish</p>
-</dd><dt><code>FONTENCODING_CP860</code></dt>
-<dd>
-<p>IBM-PC Portugese</p>
-</dd><dt><code>FONTENCODING_CP861</code></dt>
-<dd>
-<p>IBM-PC Iceland</p>
-</dd><dt><code>FONTENCODING_CP862</code></dt>
-<dd>
-<p>IBM-PC Israel</p>
-</dd><dt><code>FONTENCODING_CP863</code></dt>
-<dd>
-<p>IBM-PC Canadian/French</p>
-</dd><dt><code>FONTENCODING_CP864</code></dt>
-<dd>
-<p>IBM-PC Arabic</p>
-</dd><dt><code>FONTENCODING_CP865</code></dt>
-<dd>
-<p>IBM-PC Nordic</p>
-</dd><dt><code>FONTENCODING_CP866</code></dt>
-<dd>
-<p>IBM-PC Cyrillic #2</p>
-</dd><dt><code>FONTENCODING_CP869</code></dt>
-<dd>
-<p>IBM-PC Greek #2</p>
-</dd><dt><code>FONTENCODING_CP870</code></dt>
-<dd>
-<p>Latin-2 Multilingual</p>
-</dd><dt><code>FONTENCODING_CP1250</code></dt>
-<dd>
-<p>Windows Central European</p>
-</dd><dt><code>FONTENCODING_CP1251</code></dt>
-<dd>
-<p>Windows Russian</p>
-</dd><dt><code>FONTENCODING_CP1252</code></dt>
-<dd>
-<p>Windows Latin1</p>
-</dd><dt><code>FONTENCODING_CP1253</code></dt>
-<dd>
-<p>Windows Greek</p>
-</dd><dt><code>FONTENCODING_CP1254</code></dt>
-<dd>
-<p>Windows Turkish</p>
-</dd><dt><code>FONTENCODING_CP1255</code></dt>
-<dd>
-<p>Windows Hebrew</p>
-</dd><dt><code>FONTENCODING_CP1256</code></dt>
-<dd>
-<p>Windows Arabic</p>
-</dd><dt><code>FONTENCODING_CP1257</code></dt>
-<dd>
-<p>Windows Baltic</p>
-</dd><dt><code>FONTENCODING_CP1258</code></dt>
-<dd>
-<p>Windows Vietnam</p>
-</dd><dt><code>FONTENCODING_CP874</code></dt>
-<dd>
-<p>Windows Thai</p>
-</dd><dt><code>FONTENCODING_UNICODE</code></dt>
-<dd>
-<p>Unicode</p>
-</dd><dt><code>FONTENCODING_LATIN1</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_1</code>, Latin 1 (West European)</p>
-</dd><dt><code>FONTENCODING_LATIN2</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_2</code>, Latin 2 (East European)</p>
-</dd><dt><code>FONTENCODING_LATIN3</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_3</code>, Latin 3 (South European)</p>
-</dd><dt><code>FONTENCODING_LATIN4</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_4</code>, Latin 4 (North European)</p>
-</dd><dt><code>FONTENCODING_LATIN5</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_9</code>, Latin 5 (Turkish)</p>
-</dd><dt><code>FONTENCODING_LATIN6</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_10</code>, Latin 6 (Nordic)</p>
-</dd><dt><code>FONTENCODING_LATIN7</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_13</code>, Latin 7 (Baltic Rim)</p>
-</dd><dt><code>FONTENCODING_LATIN8</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_14</code>, Latin 8 (Celtic)</p>
-</dd><dt><code>FONTENCODING_LATIN9</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_15</code>, Latin 9 (a.k.a. Latin 0)</p>
-</dd><dt><code>FONTENCODING_LATIN10</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_16</code>, Latin 10</p>
-</dd><dt><code>FONTENCODING_USASCII</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_1</code>, Latin 1</p>
-</dd><dt><code>FONTENCODING_WESTEUROPE</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_1</code>, Latin 1 (West European)</p>
-</dd><dt><code>FONTENCODING_EASTEUROPE</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_2</code>, Latin 2 (East European)</p>
-</dd><dt><code>FONTENCODING_SOUTHEUROPE</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_3</code>, Latin 3 (South European)</p>
-</dd><dt><code>FONTENCODING_NORTHEUROPE</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_4</code>, Latin 4 (North European)</p>
-</dd><dt><code>FONTENCODING_CYRILLIC</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_5</code>, Cyrillic</p>
-</dd><dt><code>FONTENCODING_RUSSIAN</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_KOI8</code>, Cyrillic</p>
-</dd><dt><code>FONTENCODING_ARABIC</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_6</code>, Arabic</p>
-</dd><dt><code>FONTENCODING_GREEK</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_7</code>, Greek</p>
-</dd><dt><code>FONTENCODING_HEBREW</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_8</code>, Hebrew</p>
-</dd><dt><code>FONTENCODING_TURKISH</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_9</code>, Latin 5 (Turkish)</p>
-</dd><dt><code>FONTENCODING_NORDIC</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_10</code>, Latin 6 (Nordic)</p>
-</dd><dt><code>FONTENCODING_THAI</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_11</code>, Thai</p>
-</dd><dt><code>FONTENCODING_BALTIC</code></dt>
-<dd>
-<p>same as <code>FONTENCODING_ISO_8859_13</code>, Latin 7 (Baltic Rim)</p>
-</dd><dt><code>FONTENCODING_CELTIC</code></dt>
-<dd>
-<p>same as &lt;tt&gt;FONTENCODING_ISO_8859_14, Latin 8 (Celtic)</p>
-</dd></dl>
-
+<dl>
+<dt><code>ExtraExpanded</code></dt>
+<dd><p>Extra expanded</p></dd>
+<dt><code>UltraExpanded</code></dt>
+<dd><p>Ultra expanded</p></dd>
+</dl>
+<h3 id="Font_character_set_encoding">Font character set encoding</h3>
+<dl>
+<dt><tt>FONTENCODING_DEFAULT</tt></dt>
+<dd><p>Don't care character encoding</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_1</tt></dt>
+<dd><p>West European (Latin1)</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_2</tt></dt>
+<dd><p>Central and East European (Latin2)</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_3</tt></dt>
+<dd><p>Esperanto (Latin3)</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_4</tt></dt>
+<dd><p>ISO-8859-4 character encoding</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_5</tt></dt>
+<dd><p>Cyrillic (almost obsolete)</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_6</tt></dt>
+<dd><p>Arabic</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_7</tt></dt>
+<dd><p>Greek</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_8</tt></dt>
+<dd><p>Hebrew</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_9</tt></dt>
+<dd><p>Turkish (Latin5)</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_10</tt></dt>
+<dd><p>ISO-8859-10 character encoding</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_11</tt></dt>
+<dd><p>Thai</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_13</tt></dt>
+<dd><p>Baltic</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_14</tt></dt>
+<dd><p>ISO-8859-14 character encoding</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_15</tt></dt>
+<dd><p>ISO-8859-15 character encoding</p></dd>
+<dt><tt>FONTENCODING_ISO_8859_16</tt></dt>
+<dd><p>ISO-8859-16 character encoding</p></dd>
+<dt><tt>FONTENCODING_KOI8</tt></dt>
+<dd><p>KOI-8 character encoding</p></dd>
+<dt><tt>FONTENCODING_KOI8_R</tt></dt>
+<dd><p>Russian</p></dd>
+<dt><tt>FONTENCODING_KOI8_U</tt></dt>
+<dd><p>Ukrainian</p></dd>
+<dt><tt>FONTENCODING_KOI8_UNIFIED</tt></dt>
+<dd><p>x</p></dd>
+<dt><tt>FONTENCODING_CP437</tt></dt>
+<dd><p>IBM-PC code page</p></dd>
+<dt><tt>FONTENCODING_CP850</tt></dt>
+<dd><p>IBM-PC Multilingual</p></dd>
+<dt><tt>FONTENCODING_CP851</tt></dt>
+<dd><p>IBM-PC Greek</p></dd>
+<dt><tt>FONTENCODING_CP852</tt></dt>
+<dd><p>IBM-PC Latin2</p></dd>
+<dt><tt>FONTENCODING_CP855</tt></dt>
+<dd><p>IBM-PC Cyrillic</p></dd>
+<dt><tt>FONTENCODING_CP856</tt></dt>
+<dd><p>IBM-PC Hebrew</p></dd>
+<dt><tt>FONTENCODING_CP857</tt></dt>
+<dd><p>IBM-PC Turkish</p></dd>
+<dt><tt>FONTENCODING_CP860</tt></dt>
+<dd><p>IBM-PC Portugese</p></dd>
+<dt><tt>FONTENCODING_CP861</tt></dt>
+<dd><p>IBM-PC Iceland</p></dd>
+<dt><tt>FONTENCODING_CP862</tt></dt>
+<dd><p>IBM-PC Israel</p></dd>
+<dt><tt>FONTENCODING_CP863</tt></dt>
+<dd><p>IBM-PC Canadian/French</p></dd>
+<dt><tt>FONTENCODING_CP864</tt></dt>
+<dd><p>IBM-PC Arabic</p></dd>
+<dt><tt>FONTENCODING_CP865</tt></dt>
+<dd><p>IBM-PC Nordic</p></dd>
+<dt><tt>FONTENCODING_CP866</tt></dt>
+<dd><p>IBM-PC Cyrillic #2</p></dd>
+<dt><tt>FONTENCODING_CP869</tt></dt>
+<dd><p>IBM-PC Greek #2</p></dd>
+<dt><tt>FONTENCODING_CP870</tt></dt>
+<dd><p>Latin-2 Multilingual</p></dd>
+<dt><tt>FONTENCODING_CP1250</tt></dt>
+<dd><p>Windows Central European</p></dd>
+<dt><tt>FONTENCODING_CP1251</tt></dt>
+<dd><p>Windows Russian</p></dd>
+<dt><tt>FONTENCODING_CP1252</tt></dt>
+<dd><p>Windows Latin1</p></dd>
+<dt><tt>FONTENCODING_CP1253</tt></dt>
+<dd><p>Windows Greek</p></dd>
+<dt><tt>FONTENCODING_CP1254</tt></dt>
+<dd><p>Windows Turkish</p></dd>
+<dt><tt>FONTENCODING_CP1255</tt></dt>
+<dd><p>Windows Hebrew</p></dd>
+<dt><tt>FONTENCODING_CP1256</tt></dt>
+<dd><p>Windows Arabic</p></dd>
+<dt><tt>FONTENCODING_CP1257</tt></dt>
+<dd><p>Windows Baltic</p></dd>
+<dt><tt>FONTENCODING_CP1258</tt></dt>
+<dd><p>Windows Vietnam</p></dd>
+<dt><tt>FONTENCODING_CP874</tt></dt>
+<dd><p>Windows Thai</p></dd>
+<dt><tt>FONTENCODING_UNICODE</tt></dt>
+<dd><p>Unicode</p></dd>
+<dt><tt>FONTENCODING_LATIN1</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_1</tt>, Latin 1 (West European)</p></dd>
+<dt><tt>FONTENCODING_LATIN2</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_2</tt>, Latin 2 (East European)</p></dd>
+<dt><tt>FONTENCODING_LATIN3</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_3</tt>, Latin 3 (South European)</p></dd>
+<dt><tt>FONTENCODING_LATIN4</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_4</tt>, Latin 4 (North European)</p></dd>
+<dt><tt>FONTENCODING_LATIN5</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_9</tt>, Latin 5 (Turkish)</p></dd>
+<dt><tt>FONTENCODING_LATIN6</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_10</tt>, Latin 6 (Nordic)</p></dd>
+<dt><tt>FONTENCODING_LATIN7</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_13</tt>, Latin 7 (Baltic Rim)</p></dd>
+<dt><tt>FONTENCODING_LATIN8</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_14</tt>, Latin 8 (Celtic)</p></dd>
+<dt><tt>FONTENCODING_LATIN9</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_15</tt>, Latin 9 (a.k.a. Latin 0)</p></dd>
+<dt><tt>FONTENCODING_LATIN10</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_16</tt>, Latin 10</p></dd>
+<dt><tt>FONTENCODING_USASCII</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_1</tt>, Latin 1</p></dd>
+<dt><tt>FONTENCODING_WESTEUROPE</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_1</tt>, Latin 1 (West European)</p></dd>
+<dt><tt>FONTENCODING_EASTEUROPE</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_2</tt>, Latin 2 (East European)</p></dd>
+<dt><tt>FONTENCODING_SOUTHEUROPE</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_3</tt>, Latin 3 (South European)</p></dd>
+<dt><tt>FONTENCODING_NORTHEUROPE</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_4</tt>, Latin 4 (North European)</p></dd>
+<dt><tt>FONTENCODING_CYRILLIC</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_5</tt>, Cyrillic</p></dd>
+<dt><tt>FONTENCODING_RUSSIAN</tt></dt>
+<dd><p>same as <tt>FONTENCODING_KOI8</tt>, Cyrillic</p></dd>
+<dt><tt>FONTENCODING_ARABIC</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_6</tt>, Arabic</p></dd>
+<dt><tt>FONTENCODING_GREEK</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_7</tt>, Greek</p></dd>
+<dt><tt>FONTENCODING_HEBREW</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_8</tt>, Hebrew</p></dd>
+<dt><tt>FONTENCODING_TURKISH</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_9</tt>, Latin 5 (Turkish)</p></dd>
+<dt><tt>FONTENCODING_NORDIC</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_10</tt>, Latin 6 (Nordic)</p></dd>
+<dt><tt>FONTENCODING_THAI</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_11</tt>, Thai</p></dd>
+<dt><tt>FONTENCODING_BALTIC</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_13</tt>, Latin 7 (Baltic Rim)</p></dd>
+<dt><tt>FONTENCODING_CELTIC</tt></dt>
+<dd><p>same as <tt>FONTENCODING_ISO_8859_14, Latin 8 (Celtic)</p></dd>
+</dl>
 
   </div>
 </div>
@@ -482,9 +377,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Actual encoding [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Actual encoding [Integer].</p></div></span>
   
 </li>
 
@@ -511,9 +404,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Actual font family name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Actual font family name [String].</p></div></span>
   
 </li>
 
@@ -540,9 +431,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Actual set width [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Actual set width [Integer].</p></div></span>
   
 </li>
 
@@ -569,9 +458,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Actual size in deci-points [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Actual size in deci-points [Integer].</p></div></span>
   
 </li>
 
@@ -598,9 +485,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Actual slant [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Actual slant [Integer].</p></div></span>
   
 </li>
 
@@ -627,9 +512,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Actual font weight [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Actual font weight [Integer].</p></div></span>
   
 </li>
 
@@ -654,9 +537,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Font angle [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Font angle [Integer].</p></div></span>
   
 </li>
 
@@ -683,9 +564,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Encoding [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Encoding [Integer].</p></div></span>
   
 </li>
 
@@ -712,9 +591,32 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Family part of name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Family part of name [String].</p></div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#font-instance_method" title="#font (instance method)">#<strong>font</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Font description as a string suitable for parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span> [String].</p></div></span>
   
 </li>
 
@@ -741,9 +643,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Ascent from baseline [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Ascent from baseline [Integer].</p></div></span>
   
 </li>
 
@@ -768,9 +668,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Font description <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">FXFontDesc</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Font description <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">FXFontDesc</a></span>.</p></div></span>
   
 </li>
 
@@ -797,9 +695,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Descent from baseline [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Descent from baseline [Integer].</p></div></span>
   
 </li>
 
@@ -826,9 +722,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Height of tallest character in font [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Height of tallest character in font [Integer].</p></div></span>
   
 </li>
 
@@ -855,9 +749,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Font leading [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Font leading [Integer].</p></div></span>
   
 </li>
 
@@ -884,9 +776,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Font line spacing [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Font line spacing [Integer].</p></div></span>
   
 </li>
 
@@ -913,9 +803,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Width of widest character in font [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Width of widest character in font [Integer].</p></div></span>
   
 </li>
 
@@ -942,9 +830,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Foundry part of name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Foundry part of name [String].</p></div></span>
   
 </li>
 
@@ -971,9 +857,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Hints [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Hints [Integer].</p></div></span>
   
 </li>
 
@@ -1000,9 +884,34 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Last character glyph in font [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Last character glyph in font [Integer].</p></div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#minChar-instance_method" title="#minChar (instance method)">#<strong>minChar</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>First character glyph in font [Integer].</p></div></span>
   
 </li>
 
@@ -1029,9 +938,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Font family name [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Font family name [String].</p></div></span>
   
 </li>
 
@@ -1058,9 +965,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set width [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set width [Integer].</p></div></span>
   
 </li>
 
@@ -1087,9 +992,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Size in decipoints [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Size in decipoints [Integer].</p></div></span>
   
 </li>
 
@@ -1116,9 +1019,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Slant [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Slant [Integer].</p></div></span>
   
 </li>
 
@@ -1145,9 +1046,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Font weight [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Font weight [Integer].</p></div></span>
   
 </li>
 
@@ -1187,14 +1086,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>List all fonts matching hints.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>List all fonts matching hints.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
     <h2>
       Instance Method Summary
@@ -1220,9 +1118,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if font is monospaced.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if font is monospaced.</p></div></span>
   
 </li>
 
@@ -1244,33 +1140,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calculate width of single wide character <em>ch</em> in this font.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#getFont-instance_method" title="#getFont (instance method)">#<strong>getFont</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Return the font description as a string suitable for parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span>, see above.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calculate width of single wide character <em>ch</em> in this font.</p></div></span>
   
 </li>
 
@@ -1292,9 +1162,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the height of given <em>text</em> in this font.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the height of given <em>text</em> in this font.</p></div></span>
   
 </li>
 
@@ -1316,9 +1184,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the width of given <em>text</em> in this font.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the width of given <em>text</em> in this font.</p></div></span>
   
 </li>
 
@@ -1340,9 +1206,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if font has glyph for <em>ch</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if font has glyph for <em>ch</em>.</p></div></span>
   
 </li>
 
@@ -1350,7 +1214,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(a, string)  &#x21d2; FXFont </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXFont </a>
     
 
     
@@ -1366,9 +1230,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a font with given font description of the form:.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Note: use of the raw X11 fonts is stronly discouraged.</p></div></span>
   
 </li>
 
@@ -1390,9 +1252,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the left-side bearing (the distance from the origin to the leftmost pixel in the character) for <em>ch</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the left-side bearing (the distance from the origin to the leftmost pixel in the character) for <em>ch</em>.</p></div></span>
   
 </li>
 
@@ -1414,9 +1274,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the right-side bearing (the distance from the origin to the rightmost pixel in the character) for <em>ch</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the right-side bearing (the distance from the origin to the rightmost pixel in the character) for <em>ch</em>.</p></div></span>
   
 </li>
 
@@ -1438,17 +1296,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change the font to the specified font description string.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change the font to the specified font description string.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -1468,15 +1326,22 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(a, string)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>(a, fontDesc) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, face, size, weight = FXFont::Normal, slant = FXFont::Straight, encoding = FONTENCODING_DEFAULT, setWidth = FXFont::NonExpanded, hints = 0) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(a, string)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+    
   
 
   
@@ -1484,29 +1349,127 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a font with given font description of the form:</p>
-
-<pre class="code ruby"><code class="ruby">    fontname [ &quot;[&quot; foundry &quot;]&quot; ] [&quot;,&quot; size [&quot;,&quot; weight [&quot;,&quot; slant [&quot;,&quot; setwidth [&quot;,&quot; encoding [&quot;,&quot; hints]]]]]]
-
-For example:
-
-    &quot;helvetica [bitstream],120,bold,italic,normal,iso8859-1,0&quot;
-
-Typically, at least the font name, and size must be given for
-normal font matching.  As a special case, raw X11 fonts can also be
-passed, for example:
-
-    &quot;9x15bold&quot;
-</code></pre>
-
-<p>Note: use of the raw X11 fonts is stronly discouraged.</p>
-
+    <p>Note: use of the raw X11 fonts is stronly discouraged.
+@yield [theFont]</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, fontDesc) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an FXFont instance, initialized from a font description.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>fontDesc</code></dt>
+<dd><p>a font description <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">Fox::FXFontDesc</a></span></p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theFont</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, face, size, weight = FXFont::Normal, slant = FXFont::Straight, encoding = FONTENCODING_DEFAULT, setWidth = FXFont::NonExpanded, hints = 0) {|theFont| ... } &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an FXFont instance initialized with the given face name, size in
+points (pixels), weight, slant, character set encoding, set width, and hints.
+The font name may be comprised of a family name and optional foundry name enclosed in
+square brackets, for example, &quot;helvetica [bitstream]&quot;.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p>an application instance <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p></dd>
+<dt><code>face</code></dt>
+<dd><p>font face name [String]</p></dd>
+<dt><code>size</code></dt>
+<dd><p>requested font size, in points [Integer]</p></dd>
+<dt><code>weight</code></dt>
+<dd><p>requested font weight [Integer]</p></dd>
+<dt><code>slant</code></dt>
+<dd><p>requested font slant [Integer]</p></dd>
+<dt><code>encoding</code></dt>
+<dd><p>requested font encoding [Integer]</p></dd>
+<dt><code>setWidth</code></dt>
+<dd><p>requested font set width [Integer]</p></dd>
+<dt><code>hints</code></dt>
+<dd><p>font construction hints for font matching algorithm [Integer]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>theFont</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(a, string)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct a font with given font description of the form:</p>
+<pre class="code ruby"><code class="ruby">fontname [ &quot;[&quot; foundry &quot;]&quot; ] [&quot;,&quot; size [&quot;,&quot; weight [&quot;,&quot; slant [&quot;,&quot; setwidth [&quot;,&quot; encoding [&quot;,&quot; hints]]]]]]
+</code></pre>
+<p>For example:</p>
+<pre class="code ruby"><code class="ruby"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>helvetica [bitstream],120,bold,italic,normal,iso8859-1,0</span><span class='tstring_end'>&quot;</span></span>
+</code></pre>
+<p>Typically, at least the font name, and size must be given for
+normal font matching.  As a special case, raw X11 fonts can also be
+passed, for example:</p>
+<pre class="code ruby"><code class="ruby"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>9x15bold</span><span class='tstring_end'>&quot;</span></span></code></pre>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -1514,13 +1477,13 @@ passed, for example:
       <pre class="lines">
 
 
-260
-261</pre>
+296
+297</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 260</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 296</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_fontDesc'>fontDesc</span><span class='rparen'>)</span> <span class='comment'># :yields: theFont
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='comment'># :yields: theFont
 </span><span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1545,9 +1508,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Actual encoding [Integer]</p>
-
+    <p>Actual encoding [Integer]</p>
 
   </div>
 </div>
@@ -1588,9 +1549,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Actual font family name [String]</p>
-
+    <p>Actual font family name [String]</p>
 
   </div>
 </div>
@@ -1631,9 +1590,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Actual set width [Integer]</p>
-
+    <p>Actual set width [Integer]</p>
 
   </div>
 </div>
@@ -1674,9 +1631,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Actual size in deci-points [Integer]</p>
-
+    <p>Actual size in deci-points [Integer]</p>
 
   </div>
 </div>
@@ -1717,9 +1672,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Actual slant [Integer]</p>
-
+    <p>Actual slant [Integer]</p>
 
   </div>
 </div>
@@ -1760,9 +1713,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Actual font weight [Integer]</p>
-
+    <p>Actual font weight [Integer]</p>
 
   </div>
 </div>
@@ -1803,11 +1754,8 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Font angle [Integer]</p>
-
+    <p>Font angle [Integer]</p>
 <p>The angle, in degrees*64 relative to positive x axis</p>
-
 
   </div>
 </div>
@@ -1848,9 +1796,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Encoding [Integer]</p>
-
+    <p>Encoding [Integer]</p>
 
   </div>
 </div>
@@ -1891,9 +1837,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Family part of name [String]</p>
-
+    <p>Family part of name [String]</p>
 
   </div>
 </div>
@@ -1922,6 +1866,47 @@ passed, for example:
 </div>
     
       
+      <span id="font=-instance_method"></span>
+      <div class="method_details ">
+  <h3 class="signature " id="font-instance_method">
+  
+    #<strong>font</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Font description as a string suitable for parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span> [String]</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+226
+227
+228</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 226</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_font'>font</span>
+  <span class='ivar'>@font</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
       <span id=""></span>
       <div class="method_details ">
   <h3 class="signature " id="fontAscent-instance_method">
@@ -1934,9 +1919,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Ascent from baseline [Integer]</p>
-
+    <p>Ascent from baseline [Integer]</p>
 
   </div>
 </div>
@@ -1977,9 +1960,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Font description <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">Fox::FXFontDesc</a></span></p>
-
+    <p>Font description <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">Fox::FXFontDesc</a></span></p>
 
   </div>
 </div>
@@ -2020,9 +2001,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Descent from baseline [Integer]</p>
-
+    <p>Descent from baseline [Integer]</p>
 
   </div>
 </div>
@@ -2063,9 +2042,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Height of tallest character in font [Integer]</p>
-
+    <p>Height of tallest character in font [Integer]</p>
 
   </div>
 </div>
@@ -2106,9 +2083,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Font leading [Integer]</p>
-
+    <p>Font leading [Integer]</p>
 
   </div>
 </div>
@@ -2149,9 +2124,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Font line spacing [Integer]</p>
-
+    <p>Font line spacing [Integer]</p>
 
   </div>
 </div>
@@ -2192,9 +2165,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Width of widest character in font [Integer]</p>
-
+    <p>Width of widest character in font [Integer]</p>
 
   </div>
 </div>
@@ -2235,9 +2206,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Foundry part of name [String]</p>
-
+    <p>Foundry part of name [String]</p>
 
   </div>
 </div>
@@ -2278,9 +2247,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Hints [Integer]</p>
-
+    <p>Hints [Integer]</p>
 
   </div>
 </div>
@@ -2321,9 +2288,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Last character glyph in font [Integer]</p>
-
+    <p>Last character glyph in font [Integer]</p>
 
   </div>
 </div>
@@ -2354,6 +2319,47 @@ passed, for example:
       
       <span id=""></span>
       <div class="method_details ">
+  <h3 class="signature " id="minChar-instance_method">
+  
+    #<strong>minChar</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>First character glyph in font [Integer]</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+229
+230
+231</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 229</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_minChar'>minChar</span>
+  <span class='ivar'>@minChar</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id=""></span>
+      <div class="method_details ">
   <h3 class="signature " id="name-instance_method">
   
     #<strong>name</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
@@ -2364,9 +2370,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Font family name [String]</p>
-
+    <p>Font family name [String]</p>
 
   </div>
 </div>
@@ -2407,9 +2411,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set width [Integer]</p>
-
+    <p>Set width [Integer]</p>
 
   </div>
 </div>
@@ -2450,9 +2452,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Size in decipoints [Integer]</p>
-
+    <p>Size in decipoints [Integer]</p>
 
   </div>
 </div>
@@ -2493,9 +2493,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Slant [Integer]</p>
-
+    <p>Slant [Integer]</p>
 
   </div>
 </div>
@@ -2536,9 +2534,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Font weight [Integer]</p>
-
+    <p>Font weight [Integer]</p>
 
   </div>
 </div>
@@ -2584,9 +2580,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>List all fonts matching hints. Returns an array of FXFontDesc objects.</p>
-
+    <p>List all fonts matching hints. Returns an array of <span class='object_link'><a href="FXFontDesc.html" title="Fox::FXFontDesc (class)">Fox::FXFontDesc</a></span> objects.</p>
 
   </div>
 </div>
@@ -2599,13 +2593,13 @@ passed, for example:
       <pre class="lines">
 
 
-359
-360</pre>
+349
+350</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 359</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 349</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXFont (class)">FXFont</a></span></span><span class='period'>.</span><span class='id identifier rubyid_listFonts'>listFonts</span><span class='lparen'>(</span><span class='id identifier rubyid_face'>face</span><span class='comma'>,</span> <span class='id identifier rubyid_weight'>weight</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_slant'>slant</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_setWidth'>setWidth</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_encoding'>encoding</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_hints'>hints</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_listFonts'>listFonts</span><span class='lparen'>(</span><span class='id identifier rubyid_face'>face</span><span class='comma'>,</span> <span class='id identifier rubyid_weight'>weight</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_slant'>slant</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_setWidth'>setWidth</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_encoding'>encoding</span><span class='op'>=</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_hints'>hints</span><span class='op'>=</span><span class='int'>0</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -2629,9 +2623,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if font is monospaced.</p>
-
+    <p>Return <code>true</code> if font is monospaced.</p>
 
   </div>
 </div>
@@ -2657,10 +2649,10 @@ passed, for example:
       <pre class="lines">
 
 
-317</pre>
+307</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 317</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 307</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fontMono?'>fontMono?</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2679,9 +2671,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calculate width of single wide character <em>ch</em> in this font</p>
-
+    <p>Calculate width of single wide character <em>ch</em> in this font</p>
 
   </div>
 </div>
@@ -2694,49 +2684,12 @@ passed, for example:
       <pre class="lines">
 
 
-344</pre>
+334</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 344</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 334</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getCharWidth'>getCharWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="getFont-instance_method">
-  
-    #<strong>getFont</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Return the font description as a string suitable for parsing with <span class='object_link'><a href="#setFont-instance_method" title="Fox::FXFont#setFont (method)">#setFont</a></span>, see above.</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-312</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 312</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_getFont'>getFont</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -2753,9 +2706,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the height of given <em>text</em> in this font.</p>
-
+    <p>Returns the height of given <em>text</em> in this font.</p>
 
   </div>
 </div>
@@ -2768,10 +2719,10 @@ passed, for example:
       <pre class="lines">
 
 
-354</pre>
+344</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 354</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 344</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getTextHeight'>getTextHeight</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2790,9 +2741,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the width of given <em>text</em> in this font.</p>
-
+    <p>Returns the width of given <em>text</em> in this font.</p>
 
   </div>
 </div>
@@ -2805,10 +2754,10 @@ passed, for example:
       <pre class="lines">
 
 
-349</pre>
+339</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 349</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 339</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getTextWidth'>getTextWidth</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2827,17 +2776,12 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if font has glyph for <em>ch</em>. Here, <em>ch</em> can either be an ordinal value, e.g.</p>
-
+    <p>Return <code>true</code> if font has glyph for <em>ch</em>. Here, <em>ch</em> can either be an
+ordinal value, e.g.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_aFont'>aFont</span><span class='period'>.</span><span class='id identifier rubyid_hasChar?'>hasChar?</span><span class='lparen'>(</span><span class='CHAR'>?a</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>or a string of length one (i.e. a single character), e.g.</p>
-
-<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_aFont'>aFont</span><span class='period'>.</span><span class='id identifier rubyid_hasChar?'>hasChar?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>a</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
-</code></pre>
-
+<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_aFont'>aFont</span><span class='period'>.</span><span class='id identifier rubyid_hasChar?'>hasChar?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>a</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span></code></pre>
 
   </div>
 </div>
@@ -2863,10 +2807,10 @@ passed, for example:
       <pre class="lines">
 
 
-329</pre>
+319</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 329</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 319</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hasChar?'>hasChar?</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2885,9 +2829,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the left-side bearing (the distance from the origin to the leftmost pixel in the character) for <em>ch</em>.</p>
-
+    <p>Returns the left-side bearing (the distance from the origin to the leftmost pixel in the character) for <em>ch</em>.</p>
 
   </div>
 </div>
@@ -2900,10 +2842,10 @@ passed, for example:
       <pre class="lines">
 
 
-334</pre>
+324</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 334</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 324</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_leftBearing'>leftBearing</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2922,9 +2864,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the right-side bearing (the distance from the origin to the rightmost pixel in the character) for <em>ch</em>.</p>
-
+    <p>Returns the right-side bearing (the distance from the origin to the rightmost pixel in the character) for <em>ch</em>.</p>
 
   </div>
 </div>
@@ -2937,10 +2877,10 @@ passed, for example:
       <pre class="lines">
 
 
-339</pre>
+329</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 339</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 329</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_rightBearing'>rightBearing</span><span class='lparen'>(</span><span class='id identifier rubyid_ch'>ch</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2959,9 +2899,7 @@ passed, for example:
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change the font to the specified font description string. Returns <code>true</code> on success.</p>
-
+    <p>Change the font to the specified font description string.</p>
 
   </div>
 </div>
@@ -2974,10 +2912,10 @@ passed, for example:
       <pre class="lines">
 
 
-306</pre>
+302</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 306</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXFont.rb', line 302</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setFont'>setFont</span><span class='lparen'>(</span><span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -2990,9 +2928,9 @@ passed, for example:
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:25 2026 by
+  Generated on Fri Jan  1 21:54:15 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

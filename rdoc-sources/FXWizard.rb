@@ -6,6 +6,8 @@ module Fox
   # For example, an FXWizard may be used to install software components,
   # and ask various questions at each step in the installation.
   #
+  # ![FXWizard](../images/FXWizard.png)
+  #
   # === Message identifiers
   #
   # +ID_NEXT+::  Move to the next panel in the wizard

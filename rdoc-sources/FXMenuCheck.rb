@@ -6,6 +6,8 @@ module Fox
   # When activated, a menu check sends a +SEL_COMMAND+ message to its target;
   # the message data contains the new state (one of +TRUE+, +FALSE+ or +MAYBE+).
   #
+  # ![FXMenuCheck](../images/FXMenuCheck.png)
+  #
   # === Events
   #
   # The following messages are sent by FXMenuCheck to its target:

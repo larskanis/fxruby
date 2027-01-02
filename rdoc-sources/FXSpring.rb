@@ -4,7 +4,9 @@ module Fox
   # frame or vertical frame widget, behave like a set of connected springs
   # of various lengths.
   #
-  # The third and fourth arguments to the FXSpring.new method (+relw+ and +relh+)
+  # ![FXSpring](../images/FXSpring.png)
+  #
+  # The third and fourth arguments to the {FXSpring#initialize FXSpring.new} method (+relw+ and +relh+)
   # determine the "length" of the spring. You can also change these settings after
   # the widget is constructed using the {FXSpring#relativeWidth} and {FXSpring#relativeHeight}
   # accessor methods.
@@ -13,7 +15,7 @@ module Fox
   # spring widget to that of another, although the length does determine
   # the default size. The special value zero may be given for +relw+ (or +relh+)
   # to cause the spring to calculate its default width (height) normally,
-  # just like the FXPacker base class does.
+  # just like the {FXPacker} base class does.
   #
   # In a typical scenario, either the relative width or height is set to
   # zero, an the flag <tt>LAYOUT_FILL_X</tt> or <tt>LAYOUT_FILL_Y</tt> is passed.
@@ -24,8 +26,8 @@ module Fox
   # You also can mix normal controls and springs together in a horizontal
   # or vertical frames to provide arbitrary stretchable spacing between
   # widgets; in this case, the springs do not need to have any children.
-  # Since the spring widget is derived from the FXPacker layout manager,
-  # it provides the same layout behavior as FXPacker.
+  # Since the spring widget is derived from the {FXPacker} layout manager,
+  # it provides the same layout behavior as {FXPacker}.
   #
   class FXSpring < FXPacker
     # Relative width [Integer]

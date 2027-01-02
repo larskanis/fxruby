@@ -3,6 +3,8 @@ module Fox
   # An FXToolBarShell is a widget floating around over the main window.
   # It typically contains an undocked tool bar.
   #
+  # ![FXToolBarShell](../images/FXToolBarShell.png)
+  #
   class FXToolBarShell < FXTopWindow
 
     # Frame style [Integer]

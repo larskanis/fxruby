@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXDocument";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,25 +98,22 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXDocument.rb</dd>
+    <dd>rdoc-sources/FXDocument.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Abstract base class for documents</p>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_TITLE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FILENAME</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+    <p>Abstract base class for documents</p>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_TITLE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_FILENAME</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -148,9 +147,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Document filename.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Document filename.</p></div></span>
   
 </li>
 
@@ -177,9 +174,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Modified state for the document [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Modified state for the document [Boolean].</p></div></span>
   
 </li>
 
@@ -204,9 +199,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Document title.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Document title.</p></div></span>
   
 </li>
 
@@ -243,9 +236,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXDocument instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXDocument instance.</p></div></span>
   
 </li>
 
@@ -267,17 +258,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if document is modified.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if document is modified.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -287,7 +278,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -302,9 +293,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXDocument instance</p>
-
+    <p>Return an initialized FXDocument instance</p>
 
   </div>
 </div>
@@ -348,9 +337,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Document filename</p>
-
+    <p>Document filename</p>
 
   </div>
 </div>
@@ -391,9 +378,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Modified state for the document [Boolean]</p>
-
+    <p>Modified state for the document [Boolean]</p>
 
   </div>
 </div>
@@ -434,9 +419,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Document title</p>
-
+    <p>Document title</p>
 
   </div>
 </div>
@@ -482,9 +465,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if document is modified</p>
-
+    <p>Return <code>true</code> if document is modified</p>
 
   </div>
 </div>
@@ -526,9 +507,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:43 2026 by
+  Generated on Fri Jan  1 21:54:23 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

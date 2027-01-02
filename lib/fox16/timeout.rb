@@ -30,7 +30,7 @@ module Fox
     #
     # For this form, the method should have the standard argument list
     # for a FOX message handler. That is, the method should take three
-    # arguments, for the message _sender_ (an FXObject), the message _selector_,
+    # arguments, for the message _sender_ (an {FXObject}), the message _selector_,
     # and the message _data_ (if any).
     #
     # The last form of #addTimeout takes a block:
@@ -40,7 +40,7 @@ module Fox
     #     end
     #
     # All of these return a reference to an opaque object (actually, a hash) that
-    # can be passed to #removeTimeout if it is necessary to remove the timeout
+    # can be passed to {#removeTimeout} if it is necessary to remove the timeout
     # before it fires.
     #
     # For the last two forms, you can pass in the optional +:repeat+ parameter to
@@ -75,9 +75,9 @@ module Fox
     end
 
     #
-    # Remove timeout previously registered using #addTimeout; returns +nil+.
+    # Remove timeout previously registered using {#addTimeout}; returns +nil+.
     # For an example of how to use #removeTimeout, see the documentation for
-    # the #hasTimeout? method.
+    # the {#hasTimeout?} method.
     #
     def removeTimeout(*args)
       if args.length == 2

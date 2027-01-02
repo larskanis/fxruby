@@ -5,15 +5,17 @@ module Fox
   # When the dialog closes, the index of the selected choice is returned,
   # while a -1 is returned if the dialog was canceled,
   #
+  # ![FXChoiceBox](../images/FXChoiceBox.png)
+  #
   class FXChoiceBox < FXDialogBox
     #
     # Construct choice box with given caption, icon, message text, and with choices from array of strings.
-    # If _owner_ is another FXWindow, the dialog box is created as a child of that window. If _owner_
-    # is an FXApp instance, it's created as a free-floating dialog box.
+    # If _owner_ is another {FXWindow}, the dialog box is created as a child of that window. If _owner_
+    # is an {FXApp} instance, it's created as a free-floating dialog box.
     #
     # ==== Parameters:
     #
-    # +owner+::  Owner for this dialog box [FXWindow or FXApp]
+    # +owner+::  Owner for this dialog box [{FXWindow} or {FXApp}]
     # +caption+:: Caption for this dialog box [String]
     # +text+::  Message text for this dialog box [String]
     # +icon+::  Icon for this dialog box {FXIcon}
@@ -35,14 +37,14 @@ module Fox
     #
     # ==== Parameters:
     #
-    # +owner+::  Owner for this dialog box [FXWindow or FXApp]
+    # +owner+::  Owner for this dialog box [{FXWindow} or {FXApp}]
     # +opts+::  Dialog box options [Integer]
     # +caption+:: Caption for this dialog box [String]
     # +text+::  Message text for this dialog box [String]
     # +icon+::  Icon for this dialog box {FXIcon}
     # +choices+:: Array of strings containing choices [Array]
     #
-    def FXChoiceBox.ask(owner, opts, caption, text, icon, choices); end
+    def self.ask(owner, opts, caption, text, icon, choices); end
 
   end
 end

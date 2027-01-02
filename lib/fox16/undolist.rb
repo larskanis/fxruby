@@ -46,7 +46,7 @@ module Fox
 
   #
   # The undo list manages a list of undoable (and redoable) commands for a FOX
-  # application; it works hand-in-hand with subclasses of FXCommand and is
+  # application; it works hand-in-hand with subclasses of {FXCommand} and is
   # an application of the well-known <em>Command</em> pattern. Your application
   # code should implement any number of command classes and then add then to an
   # FXUndoList instance. For an example of how this works, see the textedit
@@ -85,11 +85,11 @@ module Fox
   #
   # [FXUndoList::ID\_UNDO\_COUNT]	Message identifier for the number of undo records. FXUndoList handles
   #				the +SEL_UPDATE+ message for this identifier, by setting the value
-  #				of the sender to #undoCount.
+  #				of the sender to {#undoCount}.
   #
   # [FXUndoList::ID\_REDO\_COUNT]	Message identifier for the number of redo records. FXUndoList handles
   #				the +SEL_UPDATE+ message for this identifier, by setting the value
-  #				of the sender to #redoCount.
+  #				of the sender to {#redoCount}.
   #
   class FXUndoList < FXObject
 
@@ -148,20 +148,20 @@ module Fox
     end
 
     #
-    # Add new _command_ (an FXCommand instance) to the list.
+    # Add new _command_ (an {FXCommand} instance) to the list.
     # If _doit_ is +true+, the command is also executed.
     #
     # The new command is merged with the previous command if _merge_ is +true+,
     # we're not at a marked position and the commands are mergeable (see
-    # FXCommand#canMerge? and FXCommand#mergeWith). Otherwise the new command
+    # {FXCommand#canMerge?} and {FXCommand#mergeWith}). Otherwise the new command
     # is appended after the last undo command in the currently active undo
-    # group (see #begin).
+    # group (see {#begin}).
     #
     # All redo commands are deleted, since it is no longer possible to redo
     # from this point.
     #
     # Raises a RuntimeError when called while an undo or redo operation is in
-    # progress. Use #busy? to check for this.
+    # progress. Use {#busy?} to check for this.
     #
     def add(command, doit=false, merge=true)
       check_not_working(:add)
@@ -196,9 +196,9 @@ module Fox
     #
     # Begin undo command sub-group. This begins a new group of commands that
     # are treated as a single command. Must eventually be followed by a
-    # matching #end (or #abort) after recording the sub-commands. The new
-    # sub-group _command_ (an FXCommandGroup instance) will be appended to its
-    # parent group's undo list when #end is called.
+    # matching {#end} (or {#abort}) after recording the sub-commands. The new
+    # sub-group _command_ (an {FXCommandGroup} instance) will be appended to its
+    # parent group's undo list when {#end} is called.
     #
     #   undoList.begin(FXCommandGroup.new)
     #   undoList.add(command1)
@@ -223,7 +223,7 @@ module Fox
     # End undo command sub-group. If the sub-group is still empty, it will be
     # dropped; otherwise, the sub-group will be added as a new command into the
     # parent group.
-    # A matching #begin must have been called previously.
+    # A matching {#begin} must have been called previously.
     #
     def end
       check_group(:end)
@@ -238,7 +238,7 @@ module Fox
     # Abort the current command sub-group being compiled. All commands
     # already added to the sub-group's undo list will be discarded, without
     # being undone. Enclosing command groups will be left intact.
-    # A matching #begin must have been called previously.
+    # A matching {#begin} must have been called previously.
     #
     def abort
       check_group(:abort)
@@ -251,7 +251,7 @@ module Fox
     #
     # Undo last command. This will move the command to the redo list.
     #
-    # Raises a RuntimeError when called between #begin and #end.
+    # Raises a RuntimeError when called between {#begin} and {#end}.
     #
     def undo
       check_no_group(:undo)
@@ -271,7 +271,7 @@ module Fox
     #
     # Redo next command. This will move the command back to the undo list.
     #
-    # Raises a RuntimeError when called between #begin and #end.
+    # Raises a RuntimeError when called between {#begin} and {#end}.
     #
     def redo
       check_no_group(:redo)
@@ -453,7 +453,7 @@ module Fox
     #
     # Return +true+ if the current state was marked, i.e. if the application
     # has returned to the previously marked state. This is never the case
-    # between #begin and #end.
+    # between {#begin} and {#end}.
     #
     def marked?
       @groups.empty? && @marker == 0
@@ -572,8 +572,8 @@ module Fox
   #
   # FXCommand is an "abstract" base class for your application's commands. At a
   # minimum, your concrete subclasses of FXCommand should implement the
-  # #undo and #redo methods. It's recommended to implement #undoName and
-  # #redoName as well.
+  # {#undo} and {#redo} methods. It's recommended to implement {#undoName} and
+  # {#redoName} as well.
   #
   class FXCommand
     #
@@ -611,7 +611,7 @@ module Fox
     #
     # Returns the size of the information in the undo record, i.e. the
     # number of bytes required to store it in memory. This is only used
-    # by the FXUndoList#trimSize method, which can be called to reduce
+    # by the {FXUndoList#trimSize} method, which can be called to reduce
     # the memory use of the undo list to a certain size.
     #
     def size
@@ -643,9 +643,9 @@ module Fox
   # actions which together undo (or redo) a larger operation. Even larger
   # operations may be built by nesting multiple undo groups.
   #
-  # Groups are filled by FXUndoList#add between the calls to FXUndoList#begin
-  # and FXUndoList#end. Subclasses can be used to provide a specific #undoName
-  # and #redoName. If they define +initialize+, they must call +super()+.
+  # Groups are filled by {FXUndoList#add} between the calls to {FXUndoList#begin}
+  # and {FXUndoList#end}. Subclasses can be used to provide a specific {#undoName}
+  # and {#redoName}. If they define +initialize+, they must call +super()+.
   #
   class FXCommandGroup < FXCommand
     attr_reader :undolist # :nodoc:

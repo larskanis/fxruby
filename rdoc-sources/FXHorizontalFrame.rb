@@ -4,6 +4,8 @@ module Fox
   # place child-windows horizontally from left-to-right, or right-to-left,
   # depending on the child windows' layout hints.
   #
+  # ![FXHorizontalFrame](../images/FXHorizontalFrame.png)
+  #
   class FXHorizontalFrame < FXPacker
     #
     # Return an initialized FXHorizontalFrame instance.

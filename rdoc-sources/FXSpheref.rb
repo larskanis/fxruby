@@ -9,20 +9,21 @@ module Fox
     # Sphere radius [Float]
     attr_accessor :radius
 
-    # Default constructor
-    def initialize; end
-
-    # Copy constructor
-    def initialize(otherSphere); end
-
-    # Initialize from center and radius
-    def initialize(cen, rad=0.0); end
-
-    # Initialize from center (_x_, _y_, _z_) and radius (_rad_).
-    def initialize(x, y, z, rad=0.0); end
-
-    # Initialize sphere to fully contain the given bounding box (an FXRangef instance).
-    def initialize(bounds); end
+    # @overload initialize()
+    #   Default constructor
+    #
+    # @overload initialize(otherSphere)
+    #   Copy constructor
+    #
+    # @overload initialize(cen, rad=0.0)
+    #   Initialize from center and radius
+    #
+    # @overload initialize(x, y, z, rad=0.0)
+    #   Initialize from center (_x_, _y_, _z_) and radius (_rad_).
+    #
+    # @overload initialize(bounds)
+    #   Initialize sphere to fully contain the given bounding box (an {FXRangef} instance).
+    def initialize(*args); end
 
     # Return the diameter of this sphere.
     def diameter; end
@@ -30,51 +31,58 @@ module Fox
     # Return +true+ if this sphere is empty (i.e. has zero radius).
     def empty?; end
 
-    # Return +true+ if this sphere contains the point at (_x_, _y_, _z_).
-    def contains?(x, y, z); end
+    # @overload contains?(x, y, z)
+    #   Return +true+ if this sphere contains the point at (_x_, _y_, _z_).
+    #
+    # @overload contains?(p)
+    #   Return +true+ if this sphere contains the point _p_ (an {FXVec3f} instance).
+    #
+    # @overload contains?(box)
+    #   Return +true+ if this sphere properly contains _box_ (an {FXRangef} instance).
+    #
+    # @overload contains?(sphere)
+    #   Return +true+ if this sphere properly contains _sphere_ (another FXSpheref instance).
+    def contains?(*args); end
 
-    # Return +true+ if this sphere contains the point _p_ (an FXVec3f instance).
-    def contains?(p); end
+    # @overload include!(x, y, z)
+    #   Include the point (_x_, _y_, _z_) and return a reference to self.
+    #
+    # @overload include!(p)
+    #   Include the point _p_ (an {FXVec3f} instance) and return a reference to self.
+    #
+    # @overload include!(box)
+    #   Include the range _box_ (an {FXRangef} instance) into this sphere and return self.
+    #
+    # @overload include!(sphere)
+    #   Include the sphere _sphere_ (an FXSpheref instance) into this sphere and return self.
+    def include!(*args); end
 
-    # Return +true+ if this sphere properly contains _box_ (an FXRangef instance).
-    def contains?(box); end
-
-    # Return +true+ if this sphere properly contains _sphere_ (another FXSpheref instance).
-    def contains?(sphere); end
-
-    # Include the point _p_ (an FXVec3f instance) and return a reference to self.
-    def include!(p); end
-
-    # Expand radius to include point and return a reference to self.
-    def includeInRadius!(x, y, z); end
-
-    # Expand radius to include point (an FXVec3f instance) and return a reference to self.
-    def includeInRadius!(p); end
-
-    # Include the range _box_ (an FXRangef instance) into this sphere and return self.
-    def include!(box); end
-
-    # Expand radius to include box (an FXRangef instance) and return a reference to self.
-    def includeInRadius!(box); end
-
-    # Include the sphere _sphere_ (an FXSpheref instance) into this sphere and return self.
-    def include!(sphere); end
-
-    # Expand radius to include sphere (an FXSpheref instance) and return self.
-    def includeInRadius!(sphere); end
+    # @overload includeInRadius!(x, y, z)
+    #   Expand radius to include point and return a reference to self.
+    #
+    # @overload includeInRadius!(p)
+    #   Expand radius to include point (an {FXVec3f} instance) and return a reference to self.
+    #
+    # @overload includeInRadius!(box)
+    #   Expand radius to include box (an {FXRangef} instance) and return a reference to self.
+    #
+    # @overload includeInRadius!(sphere)
+    #   Expand radius to include sphere (an FXSpheref instance) and return self.
+    def includeInRadius!(*args); end
 
     # Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1.
-    # Here, _plane_ is an FXVec4f instance describing the plane.
+    # Here, _plane_ is an {FXVec4f} instance describing the plane.
     def intersect(plane); end
 
     # Return +true+ if this sphere intersects the ray between points _u_ and _v_
-    # (both FXVec3f instances).
+    # (both {FXVec3f} instances).
     def intersects?(u, v); end
 
-    # Return +true+ if this sphere overlaps with _box_ (an FXRangef instance).
-    def overlaps?(box); end
-
-    # Return +true+ if this sphere overlaps with another sphere.
-    def overlaps?(sphere); end
+    # @overload overlaps?(box)
+    #   Return +true+ if this sphere overlaps with _box_ (an {FXRangef} instance).
+    #
+    # @overload overlaps?(sphere)
+    #   Return +true+ if this sphere overlaps with another sphere.
+    def overlaps?(*args); end
   end
 end

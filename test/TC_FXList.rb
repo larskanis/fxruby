@@ -34,6 +34,20 @@ class TC_FXList < Fox::TestCase
     assert_equal(3, @list.numItems)
   end
 
+  def test_deleted_items
+    item = FXListItem.new("item0")
+    @list.appendItem(item)
+    @list.appendItem("item1")
+    items = [item, @list.getItem(1)]
+    assert_equal([false, false], items.map(&:deleted?))
+    @list.removeItem(0)
+    assert_equal([true, false], items.map(&:deleted?))
+    @list.clearItems
+    assert_equal([true, true], items.map(&:deleted?))
+    assert_raise_kind_of(RuntimeError) { items[1].text }
+    assert_equal(false, @list.deleted?)
+  end
+
   def test_appendOp
     assert_equal(0, @list.numItems)
     @list << FXListItem.new("item1")
@@ -121,5 +135,12 @@ class TC_FXList < Fox::TestCase
       assert_equal(Encoding::UTF_8, @list.getItem(0).text.encoding)
       assert_equal('世界線航跡蔵', @list.getItem(0).text)
     end
+  end
+
+  def test_item_focus
+    item = FXListItem.new("item")
+    assert_false item.hasFocus?
+    item.focus = true
+    assert_true item.hasFocus?
   end
 end

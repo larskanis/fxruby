@@ -32,6 +32,7 @@
 #include "swigruby.h"
 
 #include "FXRbCommon.h"
+#include "FXComposeContext.h"
 #include "FXRbObjRegistry.h"
 #include "impl.h"
 
@@ -88,12 +89,58 @@ bool FXRbIsBorrowed(void* ptr){
   return FXRbObjRegistry::main.IsBorrowed(ptr);
 }
 
+int FXRbFreeGuard::depth = 0;
+
+/**
+ * Returns true while objects are freed by the GC, so that no Ruby code may be called.
+ *
+ * Ruby < 3.3 frees the remaining objects at process exit after the GC phase is finished,
+ * so that rb_during_gc() is false in this case. Therefore FXRbFreeGuard is checked as well.
+ */
 bool FXRbIsInGC(const void* ptr){
-  if( rb_during_gc() ){
-    return true;
-  }
-  return false;
+  return rb_during_gc() || FXRbFreeGuard::depth>0;
 }
+
+
+#ifndef WIN32
+// Give access to the protected member FXWindow::composeContext
+struct ComposeContextAccess : public FXWindow {
+  static FXComposeContext* FXWindow::* member(){ return &ComposeContextAccess::composeContext; }
+  };
+#endif
+
+
+/**
+ * On X11 FXText and FXTextField create a compose context in setFocus(), which aborts if
+ * the window isn't created yet. They don't do so if there is already a context, so provide
+ * an unrealized one. It is realized in FXRbRealizeComposeContext().
+ */
+void FXRbPrepareComposeContext(FXWindow* window){
+#ifndef WIN32
+  if(!window->id() && !window->getComposeContext() && window->getApp()->hasInputMethod() &&
+     (window->isMemberOf(FXMETACLASS(FXTextField)) || window->isMemberOf(FXMETACLASS(FXText)))){
+    window->*ComposeContextAccess::member()=new FXComposeContext(window->getApp(),window,0);
+    }
+#endif
+  }
+
+
+/**
+ * Realize the compose context of the focused descendant after the window was created.
+ * Walking the focus chain covers text fields created by libfox (like in FXComboBox) too.
+ */
+void FXRbRealizeComposeContext(FXWindow* window){
+#ifndef WIN32
+  for(; window; window=window->getFocus()){
+    FXComposeContext* context=window->getComposeContext();
+    if(window->id() && context && !context->id() && window->getApp()->hasInputMethod()){
+      FXTRACE((100,"%s::create: realize compose context of %p\n",window->getClassName(),window));
+      context->create();
+      if(window->hasFocus()) context->focusIn();
+      }
+    }
+#endif
+  }
 
 
 // Register this Ruby class instance
@@ -111,6 +158,25 @@ static void FXRbUnregisterRubyObj2(const void* foxObj, bool alsoOwned){
 void FXRbUnregisterRubyObj(const void* foxObj){
   FXRbUnregisterRubyObj2(foxObj, true);
 }
+
+
+static void unregisterBorrowedChildren(FXWindow* window){
+  for(FXWindow* child=window->getFirst(); child; child=child->getNext()){
+    unregisterBorrowedChildren(child);
+    if(FXRbIsBorrowed(child)) FXRbUnregisterRubyObj(child);
+    }
+  }
+
+
+/**
+ * Children which are created by libfox (like the text field of a FXComboBox) don't
+ * unregister themselves in the destructor. So do it here, since otherwise their Ruby
+ * objects would refer to freed memory.
+ */
+void FXRbDeleteWindow(FXWindow* window){
+  unregisterBorrowedChildren(window);
+  delete window;
+  }
 
 
 /* We now have 3 types of FXObject wrappers:
@@ -1102,8 +1168,16 @@ static ID id_assocs;
  * receiver and message (type, id) combination and return it;
  * or return zero if the designated receiver doesn't handle this
  * message.
+ *
+ * Return FXRbIgnoreMessage while objects are freed by the GC. On Windows destroying
+ * a window also destroys the windows owned by it (like menu panes), which receive
+ * SEL_DESTROY immediately. Their Ruby objects are possibly already freed and neither
+ * Ruby code nor overloaded functions may be called in GC.
+ * This is checked here and not in handle(), since the GVL is required. Otherwise
+ * messages would get lost, if another thread runs the GC at the same time.
  */
 ID FXRbLookupHandler_gvlcb(FXObject* recv,FXSelector key){
+  if(FXRbIsInGC(recv)) return FXRbIgnoreMessage;
   FXTRACE((100,"FXRbLookupHandler(recv=%p(%s),FXSEL(%d,%d))\n",recv,recv->getClassName(),FXSELTYPE(key),FXSELID(key)));
   ID id=0;
   VALUE rubyObj=to_ruby(recv);
@@ -1170,8 +1244,67 @@ static VALUE handle_rescue(VALUE args,VALUE error){
 FXbool FXRbCatchExceptions=FALSE;
 
 
+FXDEFMAP(FXRbStaticDialogGuard) FXRbStaticDialogGuardMap[]={
+  FXMAPFUNC(SEL_TIMEOUT,FXRbStaticDialogGuard::ID_STOP,FXRbStaticDialogGuard::onStop)
+  };
+
+FXIMPLEMENT(FXRbStaticDialogGuard,FXObject,FXRbStaticDialogGuardMap,ARRAYNUMBER(FXRbStaticDialogGuardMap))
+
+FXRbStaticDialogGuard* FXRbStaticDialogGuard::current=0;
+
+
+FXRbStaticDialogGuard::FXRbStaticDialogGuard():upper(current),error(Qnil),state(0){
+  current=this;
+  }
+
+
+// This is called by the event loop of the dialog, so that no other loop is stopped.
+// The dialog can run several nested loops, so repeat until the function returns.
+long FXRbStaticDialogGuard::onStop(FXObject*,FXSelector,void*){
+  FXApp* app=FXApp::instance();
+  app->stopModal();
+  app->addTimeout(this,ID_STOP,0);
+  return 1;
+  }
+
+
+VALUE FXRbStaticDialogGuard::protect(VALUE (*func)(VALUE),VALUE args){
+  // Event loops started by Ruby code in func are not guarded, so that exceptions pass them
+  current=0;
+  int st=0;
+  VALUE retval=rb_protect(func,args,&st);
+  current=this;
+  if(st){
+    state=st;
+    error=rb_errinfo();
+    FXApp::instance()->addTimeout(this,ID_STOP,0);
+    return Qnil;
+    }
+  return retval;
+  }
+
+
+int FXRbStaticDialogGuard::leave(){
+  current=upper;
+  if(state){
+    FXApp::instance()->removeTimeout(this,ID_STOP);
+    // It's an internal object in case of throw
+    if(!SPECIAL_CONST_P(error) && BUILTIN_TYPE(error)!=T_IMEMO) rb_set_errinfo(error);
+    }
+  return state;
+  }
+
+
+static VALUE handle_body_rescue(VALUE args){
+  return rb_rescue2(handle_body, args, handle_rescue, Qnil, rb_eStandardError, rb_eNameError, 0);
+  }
+
+
 // Call the designated function and return its result (which should be a long).
 long FXRbHandleMessage_gvlcb(FXObject* recv,ID func,FXObject* sender,FXSelector key,void* ptr){
+  FXRbStaticDialogGuard* guard=FXRbStaticDialogGuard::active();
+  if(guard && guard->isStopping()) return 0;
+
   FXRbHandleArgs hArgs;
   hArgs.recv=to_ruby_cb(recv);
   hArgs.sender=to_ruby_cb(sender);
@@ -1183,13 +1316,12 @@ long FXRbHandleMessage_gvlcb(FXObject* recv,ID func,FXObject* sender,FXSelector 
 
   FXTRACE((100,"FXRbHandleMessage(recv=%p(%s),FXSEL(%s,%d)\n",recv,recv->getClassName(),FXDebugTarget::messageTypeName[FXSELTYPE(key)],FXSELID(key)));
 
-  if(FXRbCatchExceptions){
-    retval=rb_rescue2(handle_body, reinterpret_cast<VALUE>(&hArgs),
-                      handle_rescue, Qnil,
-                      rb_eStandardError, rb_eNameError, 0);
+  VALUE (*body)(VALUE)=FXRbCatchExceptions ? handle_body_rescue : handle_body;
+  if(guard){
+    retval=guard->protect(body,reinterpret_cast<VALUE>(&hArgs));
     }
   else{
-    retval=handle_body(reinterpret_cast<VALUE>(&hArgs));
+    retval=body(reinterpret_cast<VALUE>(&hArgs));
     }
 
   /**

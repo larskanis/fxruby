@@ -26,7 +26,22 @@ FXRuby supportes everything of FOX, that is useful in Ruby:
 * Embedded OpenGL graphics through the [opengl-bindings2](https://github.com/vaiorabbit/ruby-opengl) gem
 * Thread support
 
+## LIMITATIONS:
+
+The FOX toolkit has no support for right-to-left and complex scripts like Arabic or Hebrew.
+On X11 (Linux and Mac) characters are always drawn separately from left to right.
+Arabic letters are therefore neither joined nor in the right order.
+
+To only display such a text, it can be converted to joined letters (Unicode presentation forms) in visual order before it's passed to the widget.
+This must be done per line and not per word, for instance with the [FriBidi](https://github.com/fribidi/fribidi) library.
+Editing the text or using automatic line wrapping doesn't work properly in this case.
+See [issue 76](https://github.com/larskanis/fxruby/issues/76) for details.
+
 ## INSTALL:
+
+FXRuby requires the stable version 1.6.x of the [FOX toolkit](http://www.fox-toolkit.org/).
+The development version 1.7.x is not yet supported.
+There is an old port to FOX-1.7 in the `master` branch, but it has been unmaintained since 2012.
 
 FXRuby runs on Linux, Windows and OS-X with Ruby-2.5 or newer. Installation on Unix requires
 FOX development headers and libraries installed:

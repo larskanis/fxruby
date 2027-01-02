@@ -6,15 +6,15 @@ module Fox
     #
     # Return the suggested file extension for this image type ("tif").
     #
-    def FXTIFIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXTIFIcon.mimeType; end
+    def self.mimeType; end
 
     # Return +true+ if TIF image file format is supported.
-    def FXTIFIcon.supported? ; end
+    def self.supported? ; end
 
     # Codec setting [Integer]
     attr_accessor :codec
@@ -54,16 +54,15 @@ module Fox
   # ==== Parameters:
   #
   # +store+:: stream to which to write the image data {FXStream}
-  # +data+:: the image pixel data [String]
-  # +transp+:: transparency color {FXColor}
+  # +data+:: the image pixel data, an array of {FXColor} values [Array]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   # +codec+:: codec setting [Integer]
   #
-  def Fox.fxsaveTIF(store, data, transp, width, height, codec); end
+  def Fox.fxsaveTIF(store, data, width, height, codec); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a TIFF image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a TIFF image.
   #
   def Fox.fxcheckTIF(store); end
 end

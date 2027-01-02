@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXObject";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,8 +96,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXObject.rb<span class="defines">,<br />
-  lib/fox16/core.rb,<br /> lib/fox16/tkcompat.rb</span>
+    <dd>rdoc-sources/FXObject.rb<span class="defines">,<br>
+  lib/fox16/core.rb,<br> lib/fox16/tkcompat.rb</span>
+
 </dd>
   </dl>
   
@@ -103,9 +106,13 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>FXObject is the base class for all objects in FOX; in order to receive messages from the user interface, your class must derive from FXObject. The FXObject class also provides serialization facilities, with which you can save and restore the object’s state.  If you’ve subclassed from FXObject, you can save your subclasses’ state by overloading the save() and load() functions and use the stream API to serialize its member data.</p>
-
+    <p>FXObject is the base class for all objects in FOX; in order to receive
+messages from the user interface, your class must derive from FXObject.
+The FXObject class also provides serialization facilities, with which
+you can save and restore the object's state.  If you've subclassed
+from FXObject, you can save your subclasses' state by overloading the
+save() and load() functions and use the stream API to serialize its
+member data.</p>
 
   </div>
 </div>
@@ -114,7 +121,7 @@
 
 </div><div id="subclasses">
   <h2>Direct Known Subclasses</h2>
-  <p class="children"><span class='object_link'><a href="FXAccelTable.html" title="Fox::FXAccelTable (class)">FXAccelTable</a></span>, <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>, <span class='object_link'><a href="FXDataTarget.html" title="Fox::FXDataTarget (class)">FXDataTarget</a></span>, <span class='object_link'><a href="FXDebugTarget.html" title="Fox::FXDebugTarget (class)">FXDebugTarget</a></span>, <span class='object_link'><a href="FXDelegator.html" title="Fox::FXDelegator (class)">FXDelegator</a></span>, <span class='object_link'><a href="FXDict.html" title="Fox::FXDict (class)">FXDict</a></span>, <span class='object_link'><a href="FXDocument.html" title="Fox::FXDocument (class)">FXDocument</a></span>, <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>, <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">FXGLObject</a></span>, <span class='object_link'><a href="FXHeaderItem.html" title="Fox::FXHeaderItem (class)">FXHeaderItem</a></span>, <span class='object_link'><a href="FXIconItem.html" title="Fox::FXIconItem (class)">FXIconItem</a></span>, <span class='object_link'><a href="FXIconSource.html" title="Fox::FXIconSource (class)">FXIconSource</a></span>, <span class='object_link'><a href="FXId.html" title="Fox::FXId (class)">FXId</a></span>, <span class='object_link'><a href="FXListItem.html" title="Fox::FXListItem (class)">FXListItem</a></span>, <span class='object_link'><a href="FXPseudoMouse.html" title="Fox::FXPseudoMouse (class)">FXPseudoMouse</a></span>, <span class='object_link'><a href="FXPseudoTarget.html" title="Fox::FXPseudoTarget (class)">FXPseudoTarget</a></span>, <span class='object_link'><a href="FXRecentFiles.html" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span>, <span class='object_link'><a href="FXTableItem.html" title="Fox::FXTableItem (class)">FXTableItem</a></span>, <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span>, <span class='object_link'><a href="FXUndoList.html" title="Fox::FXUndoList (class)">FXUndoList</a></span></p>
+  <p class="children"><span class='object_link'><a href="FXAccelTable.html" title="Fox::FXAccelTable (class)">FXAccelTable</a></span>, <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>, <span class='object_link'><a href="FXDataTarget.html" title="Fox::FXDataTarget (class)">FXDataTarget</a></span>, <span class='object_link'><a href="FXDebugTarget.html" title="Fox::FXDebugTarget (class)">FXDebugTarget</a></span>, <span class='object_link'><a href="FXDelegator.html" title="Fox::FXDelegator (class)">FXDelegator</a></span>, <span class='object_link'><a href="FXDict.html" title="Fox::FXDict (class)">FXDict</a></span>, <span class='object_link'><a href="FXDocument.html" title="Fox::FXDocument (class)">FXDocument</a></span>, <span class='object_link'><a href="FXFoldingItem.html" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>, <span class='object_link'><a href="FXGLObject.html" title="Fox::FXGLObject (class)">FXGLObject</a></span>, <span class='object_link'><a href="FXHeaderItem.html" title="Fox::FXHeaderItem (class)">FXHeaderItem</a></span>, <span class='object_link'><a href="FXIconItem.html" title="Fox::FXIconItem (class)">FXIconItem</a></span>, <span class='object_link'><a href="FXIconSource.html" title="Fox::FXIconSource (class)">FXIconSource</a></span>, <span class='object_link'><a href="FXId.html" title="Fox::FXId (class)">FXId</a></span>, <span class='object_link'><a href="FXListItem.html" title="Fox::FXListItem (class)">FXListItem</a></span>, <span class='object_link'><a href="FXPseudoMouse.html" title="Fox::FXPseudoMouse (class)">FXPseudoMouse</a></span>, <span class='object_link'><a href="FXPseudoTarget.html" title="Fox::FXPseudoTarget (class)">FXPseudoTarget</a></span>, <span class='object_link'><a href="FXRecentFiles.html" title="Fox::FXRecentFiles (class)">FXRecentFiles</a></span>, <span class='object_link'><a href="FXTableItem.html" title="Fox::FXTableItem (class)">FXTableItem</a></span>, <span class='object_link'><a href="FXTranslator.html" title="Fox::FXTranslator (class)">FXTranslator</a></span>, <span class='object_link'><a href="FXTreeItem.html" title="Fox::FXTreeItem (class)">FXTreeItem</a></span>, <span class='object_link'><a href="FXUndoList.html" title="Fox::FXUndoList (class)">FXUndoList</a></span></p>
 </div>
 
 
@@ -154,6 +161,7 @@
 
       
     </ul>
+    
   
     <h2>
       Instance Method Summary
@@ -187,6 +195,28 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#deleted%3F-instance_method" title="#deleted? (instance method)">#<strong>deleted?</strong>  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if the underlying FOX object was deleted, so that this object can not be used any longer.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#handle-instance_method" title="#handle (instance method)">#<strong>handle</strong>(sender, selector, data)  &#x21d2; Object </a>
     
 
@@ -201,9 +231,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Handle a message sent from <em>sender</em>, with given <em>selector</em> and message <em>data</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Handle a message sent from <em>sender</em>, with given <em>selector</em> and message <em>data</em>.</p></div></span>
   
 </li>
 
@@ -225,9 +253,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Load object from <em>stream</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Load object from <em>stream</em>.</p></div></span>
   
 </li>
 
@@ -249,14 +275,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Save object to stream.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Save object to stream.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -280,12 +305,12 @@
       <pre class="lines">
 
 
-591
-592
-593</pre>
+660
+661
+662</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 591</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 660</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_subclasses'>subclasses</span>
   <span class='const'>ObjectSpace</span><span class='period'>.</span><span class='id identifier rubyid_enum_for'>enum_for</span><span class='lparen'>(</span><span class='symbol'>:each_object</span><span class='comma'>,</span> <span class='kw'>class</span> <span class='op'>&lt;&lt;</span> <span class='kw'>self</span><span class='semicolon'>;</span> <span class='kw'>self</span><span class='semicolon'>;</span> <span class='kw'>end</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_a'>to_a</span>
@@ -420,6 +445,58 @@
 </div>
     
       <div class="method_details ">
+  <h3 class="signature " id="deleted?-instance_method">
+  
+    #<strong>deleted?</strong>  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if the underlying FOX object was deleted, so that this object can not be
+used any longer. Calling any other method raises an exception in this case.</p>
+<p>This happens to windows, which are deleted by <span class='object_link'><a href="FXWindow.html#delete-instance_method" title="Fox::FXWindow#delete (method)">Fox::FXWindow#delete</a></span>, by <span class='object_link'><a href="FXWindow.html#removeChild-instance_method" title="Fox::FXWindow#removeChild (method)">Fox::FXWindow#removeChild</a></span> or
+together with their parent window, and to items, which are removed from their widget,
+for instance by <span class='object_link'><a href="FXList.html#clearItems-instance_method" title="Fox::FXList#clearItems (method)">Fox::FXList#clearItems</a></span>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+36</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXObject.rb', line 36</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_deleted?'>deleted?</span><span class='lparen'>(</span><span class='rparen'>)</span> <span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
   <h3 class="signature " id="handle-instance_method">
   
     #<strong>handle</strong>(sender, selector, data)  &#x21d2; <tt>Object</tt> 
@@ -430,9 +507,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Handle a message sent from <em>sender</em>, with given <em>selector</em> and message <em>data</em>.</p>
-
+    <p>Handle a message sent from <em>sender</em>, with given <em>selector</em>
+and message <em>data</em>.</p>
 
   </div>
 </div>
@@ -467,9 +543,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Load object from <em>stream</em>.</p>
-
+    <p>Load object from <em>stream</em>.</p>
 
   </div>
 </div>
@@ -504,9 +578,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Save object to stream.</p>
-
+    <p>Save object to stream.</p>
 
   </div>
 </div>
@@ -535,9 +607,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:32 2026 by
+  Generated on Fri Jan  1 21:54:18 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

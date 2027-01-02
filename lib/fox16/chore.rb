@@ -22,7 +22,7 @@ module Fox
     #
     # For this form, the method should have the standard argument list
     # for a FOX message handler. That is, the method should take three
-    # arguments, for the message _sender_ (an FXObject), the message _selector_,
+    # arguments, for the message _sender_ (an {FXObject}), the message _selector_,
     # and the message _data_ (if any).
     #
     # The last form takes a block:
@@ -32,7 +32,7 @@ module Fox
     #     end
     #
     # All of these return a reference to an opaque FXChore instance that
-    # can be passed to #removeChore if it is necessary to remove the chore
+    # can be passed to {#removeChore} if it is necessary to remove the chore
     # before it fires.
     #
     # For the last two forms, you can pass in the optional +:repeat+ parameter to
@@ -66,7 +66,7 @@ module Fox
 
     #
     # Remove idle processing message identified by _tgt_ and _sel_.
-    # See the documentation for #hasChore? for an example of how to use
+    # See the documentation for {#hasChore?} for an example of how to use
     # the #removeChore method.
     #
     def removeChore(*args)

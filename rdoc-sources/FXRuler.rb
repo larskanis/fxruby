@@ -13,12 +13,14 @@ module Fox
   # available space, that is to say, the document will always be fitten
   # with given left and right edges substracted from the available space.
   #
+  # ![FXRuler](../images/FXRuler.png)
+  #
   # === Events
   #
   # The following messages are sent by FXRuler to its target:
   #
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_CHANGED+::  sent whenever something about the ruler changes
   #
   # === Ruler options

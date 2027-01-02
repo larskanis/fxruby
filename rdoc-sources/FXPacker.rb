@@ -12,6 +12,8 @@ module Fox
   # The last child may have both +LAYOUT_FILL_X+ and +LAYOUT_FILL_Y+, in which
   # case it will be placed to take all remaining space.
   #
+  # ![FXPacker](../images/FXPacker.png)
+  #
   class FXPacker < FXComposite
 
     # Current frame style [Integer]

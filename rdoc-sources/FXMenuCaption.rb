@@ -3,6 +3,8 @@ module Fox
   # The menu caption is a widget which can be used as a caption
   # above a number of menu commands in a menu.
   #
+  # ![FXMenuCaption](../images/FXMenuCaption.png)
+  #
   # === Menu caption options
   #
   # +MENU_AUTOGRAY+:: Automatically gray out when not updated

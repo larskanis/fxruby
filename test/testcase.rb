@@ -45,6 +45,11 @@ module Fox
         #{code}
         puts "finished"
       EOT
+      assert_script_exits_cleanly(script)
+    end
+
+    # Like assert_clean_exit, but the script has to create the app and to print "finished" by itself.
+    def assert_script_exits_cleanly(script)
       libs = $LOAD_PATH.flat_map { |path| ["-I", path] }
       out, status = Open3.capture2e(RbConfig.ruby, *libs, "-e", script)
       assert(status.success?, "process failed with #{status}:\n#{out}")

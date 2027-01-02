@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXId";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,8 +98,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXId.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXId.rb<span class="defines">,<br>
   lib/fox16/thread.rb</span>
+
 </dd>
   </dl>
   
@@ -105,9 +108,7 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>class FXApp</p>
-
+    <p>class FXApp</p>
 
   </div>
 </div>
@@ -147,9 +148,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">FXApp</a></span>.</p></div></span>
   
 </li>
 
@@ -174,9 +173,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>User data [Object].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>User data [Object].</p></div></span>
   
 </li>
 
@@ -203,9 +200,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>XID handle for the server-side resource [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>XID handle for the server-side resource [Integer].</p></div></span>
   
 </li>
 
@@ -240,9 +235,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create resource.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create resource.</p></div></span>
   
 </li>
 
@@ -264,9 +257,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns true if this resource has been created.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns true if this resource has been created.</p></div></span>
   
 </li>
 
@@ -288,9 +279,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Destroy resource.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Destroy resource.</p></div></span>
   
 </li>
 
@@ -312,9 +301,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Detach resource.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Detach resource.</p></div></span>
   
 </li>
 
@@ -336,17 +323,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Runs the specified block on the UI thread.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Runs the specified block on the UI thread.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -356,7 +343,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 
   <div id="instance_attr_details" class="attr_details">
     <h2>Instance Attribute Details</h2>
@@ -374,9 +361,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
-
+    <p>Application <span class='object_link'><a href="FXApp.html" title="Fox::FXApp (class)">Fox::FXApp</a></span></p>
 
   </div>
 </div>
@@ -417,9 +402,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>User data [Object]</p>
-
+    <p>User data [Object]</p>
 
   </div>
 </div>
@@ -460,9 +443,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>XID handle for the server-side resource [Integer]</p>
-
+    <p>XID handle for the server-side resource [Integer]</p>
 
   </div>
 </div>
@@ -508,9 +489,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create resource.</p>
-
+    <p>Create resource.</p>
 
   </div>
 </div>
@@ -545,9 +524,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns true if this resource has been created.</p>
-
+    <p>Returns true if this resource has been created.</p>
 
   </div>
 </div>
@@ -595,9 +572,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Destroy resource.</p>
-
+    <p>Destroy resource.</p>
 
   </div>
 </div>
@@ -632,9 +607,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Detach resource.</p>
-
+    <p>Detach resource.</p>
 
   </div>
 </div>
@@ -669,11 +642,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Runs the specified block on the UI thread.</p>
-
+    <p>Runs the specified block on the UI thread.</p>
 <p>The block is posted to the event queue of the UI thread.</p>
-
 
   </div>
 </div>
@@ -702,9 +672,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:24 2026 by
+  Generated on Fri Jan  1 21:54:15 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

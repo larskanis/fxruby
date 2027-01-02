@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXFoldingItem";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -101,8 +103,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXFoldingList.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXFoldingList.rb<span class="defines">,<br>
   lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -110,9 +113,7 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>An FXFoldingItem is an item in an FXFoldingList widget.</p>
-
+    <p>An FXFoldingItem is an item in an <span class='object_link'><a href="FXFoldingList.html" title="Fox::FXFoldingList (class)">FXFoldingList</a></span> widget.</p>
 
   </div>
 </div>
@@ -148,9 +149,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item logically above this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item logically above this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p></div></span>
   
 </li>
 
@@ -177,9 +176,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item logically below this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item logically below this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p></div></span>
   
 </li>
 
@@ -204,9 +201,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Closed icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Closed icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p></div></span>
   
 </li>
 
@@ -231,9 +226,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>User data [Object].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>User data [Object].</p></div></span>
   
 </li>
 
@@ -260,9 +253,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Indicates whether the item is draggable [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Indicates whether the item is draggable [Boolean].</p></div></span>
   
 </li>
 
@@ -289,9 +280,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Indicates whether the item is enabled [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Indicates whether the item is enabled [Boolean].</p></div></span>
   
 </li>
 
@@ -318,9 +307,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Indicates whether the item is expanded [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Indicates whether the item is expanded [Boolean].</p></div></span>
   
 </li>
 
@@ -347,9 +334,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>First child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>First child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p></div></span>
   
 </li>
 
@@ -376,9 +361,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Last child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Last child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p></div></span>
   
 </li>
 
@@ -405,9 +388,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Next sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Next sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p></div></span>
   
 </li>
 
@@ -434,9 +415,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Number of child items [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Number of child items [Integer].</p></div></span>
   
 </li>
 
@@ -463,9 +442,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Indicates whether the item is opened [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Indicates whether the item is opened [Boolean].</p></div></span>
   
 </li>
 
@@ -490,9 +467,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Open icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Open icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">FXIcon</a></span>.</p></div></span>
   
 </li>
 
@@ -519,9 +494,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Parent item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Parent item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p></div></span>
   
 </li>
 
@@ -548,9 +521,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Previous sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Previous sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">FXFoldingItem</a></span>.</p></div></span>
   
 </li>
 
@@ -577,9 +548,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Indicates whether the item is selected [Boolean].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Indicates whether the item is selected [Boolean].</p></div></span>
   
 </li>
 
@@ -604,9 +573,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Item text [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Item text [String].</p></div></span>
   
 </li>
 
@@ -641,9 +608,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p></div></span>
   
 </li>
 
@@ -665,9 +630,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Create this folding item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Create this folding item.</p></div></span>
   
 </li>
 
@@ -689,9 +652,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Destroy this folding item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Destroy this folding item.</p></div></span>
   
 </li>
 
@@ -713,9 +674,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Detach this folding item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Detach this folding item.</p></div></span>
   
 </li>
 
@@ -737,9 +696,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is draggable.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is draggable.</p></div></span>
   
 </li>
 
@@ -761,9 +718,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calls block once for each child of this folding list item, passing a reference to that child item as a parameter.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calls block once for each child of this folding list item, passing a reference to that child item as a parameter.</p></div></span>
   
 </li>
 
@@ -785,9 +740,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is enabled.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is enabled.</p></div></span>
   
 </li>
 
@@ -809,9 +762,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is expanded.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is expanded.</p></div></span>
   
 </li>
 
@@ -833,9 +784,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get the height of this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get the height of this item.</p></div></span>
   
 </li>
 
@@ -857,9 +806,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get the width of this item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get the width of this item.</p></div></span>
   
 </li>
 
@@ -881,9 +828,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item has the focus.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item has the focus.</p></div></span>
   
 </li>
 
@@ -905,9 +850,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change has items flag to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change has items flag to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -929,9 +872,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if subitems, real or imagined.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if subitems, real or imagined.</p></div></span>
   
 </li>
 
@@ -955,9 +896,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a new folding item.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct a new folding item.</p></div></span>
   
 </li>
 
@@ -979,9 +918,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is opened.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is opened.</p></div></span>
   
 </li>
 
@@ -1003,9 +940,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p></div></span>
   
 </li>
 
@@ -1027,9 +962,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if this item is selected.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if this item is selected.</p></div></span>
   
 </li>
 
@@ -1051,9 +984,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change closed icon to <em>icn</em>, deleting old icon if it was owned.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change closed icon to <em>icn</em>, deleting old icon if it was owned.</p></div></span>
   
 </li>
 
@@ -1075,9 +1006,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the focus on this folding item (<em>focus</em> is either <code>true</code> or <code>false</code>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the focus on this folding item (<em>focus</em> is either <code>true</code> or <code>false</code>).</p></div></span>
   
 </li>
 
@@ -1099,9 +1028,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Change open icon to <em>icn</em>, deleting old icon if it was owned.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Change open icon to <em>icn</em>, deleting old icon if it was owned.</p></div></span>
   
 </li>
 
@@ -1123,17 +1050,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the item’s text.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the item's text.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -1144,7 +1071,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -1159,9 +1086,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a new folding item</p>
-
+    <p>Construct a new folding item</p>
 
   </div>
 </div>
@@ -1205,9 +1130,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item logically above this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
-
+    <p>Item logically above this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
 
   </div>
 </div>
@@ -1248,9 +1171,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item logically below this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
-
+    <p>Item logically below this item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
 
   </div>
 </div>
@@ -1291,9 +1212,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Closed icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
-
+    <p>Closed icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
 
   </div>
 </div>
@@ -1334,9 +1253,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>User data [Object]</p>
-
+    <p>User data [Object]</p>
 
   </div>
 </div>
@@ -1377,9 +1294,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Indicates whether the item is draggable [Boolean]</p>
-
+    <p>Indicates whether the item is draggable [Boolean]</p>
 
   </div>
 </div>
@@ -1420,9 +1335,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Indicates whether the item is enabled [Boolean]</p>
-
+    <p>Indicates whether the item is enabled [Boolean]</p>
 
   </div>
 </div>
@@ -1463,9 +1376,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Indicates whether the item is expanded [Boolean]</p>
-
+    <p>Indicates whether the item is expanded [Boolean]</p>
 
   </div>
 </div>
@@ -1506,9 +1417,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>First child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
-
+    <p>First child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
 
   </div>
 </div>
@@ -1549,9 +1458,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Last child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
-
+    <p>Last child item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
 
   </div>
 </div>
@@ -1592,9 +1499,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Next sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
-
+    <p>Next sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
 
   </div>
 </div>
@@ -1635,9 +1540,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Number of child items [Integer]</p>
-
+    <p>Number of child items [Integer]</p>
 
   </div>
 </div>
@@ -1678,9 +1581,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Indicates whether the item is opened [Boolean]</p>
-
+    <p>Indicates whether the item is opened [Boolean]</p>
 
   </div>
 </div>
@@ -1721,9 +1622,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Open icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
-
+    <p>Open icon <span class='object_link'><a href="FXIcon.html" title="Fox::FXIcon (class)">Fox::FXIcon</a></span></p>
 
   </div>
 </div>
@@ -1764,9 +1663,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Parent item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
-
+    <p>Parent item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
 
   </div>
 </div>
@@ -1807,9 +1704,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Previous sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
-
+    <p>Previous sibling item <span class='object_link'><a href="" title="Fox::FXFoldingItem (class)">Fox::FXFoldingItem</a></span></p>
 
   </div>
 </div>
@@ -1850,9 +1745,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Indicates whether the item is selected [Boolean]</p>
-
+    <p>Indicates whether the item is selected [Boolean]</p>
 
   </div>
 </div>
@@ -1893,9 +1786,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Item text [String]</p>
-
+    <p>Item text [String]</p>
 
   </div>
 </div>
@@ -1941,9 +1832,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p>
-
+    <p>Return <code>true</code> if this item is a descendant of <em>item</em>.</p>
 
   </div>
 </div>
@@ -1991,9 +1880,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Create this folding item</p>
-
+    <p>Create this folding item</p>
 
   </div>
 </div>
@@ -2028,9 +1915,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Destroy this folding item</p>
-
+    <p>Destroy this folding item</p>
 
   </div>
 </div>
@@ -2065,9 +1950,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Detach this folding item</p>
-
+    <p>Detach this folding item</p>
 
   </div>
 </div>
@@ -2102,9 +1985,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is draggable</p>
-
+    <p>Returns <code>true</code> if this item is draggable</p>
 
   </div>
 </div>
@@ -2152,9 +2033,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calls block once for each child of this folding list item, passing a reference to that child item as a parameter.</p>
-
+    <p>Calls block once for each child of this folding list item, passing a
+reference to that child item as a parameter.</p>
 
   </div>
 </div>
@@ -2205,9 +2085,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is enabled</p>
-
+    <p>Returns <code>true</code> if this item is enabled</p>
 
   </div>
 </div>
@@ -2255,9 +2133,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is expanded</p>
-
+    <p>Returns <code>true</code> if this item is expanded</p>
 
   </div>
 </div>
@@ -2305,9 +2181,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get the height of this item</p>
-
+    <p>Get the height of this item</p>
 
   </div>
 </div>
@@ -2342,9 +2216,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get the width of this item</p>
-
+    <p>Get the width of this item</p>
 
   </div>
 </div>
@@ -2379,9 +2251,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item has the focus</p>
-
+    <p>Returns <code>true</code> if this item has the focus</p>
 
   </div>
 </div>
@@ -2429,9 +2299,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change has items flag to <code>true</code> or <code>false</code>.</p>
-
+    <p>Change has items flag to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -2466,9 +2334,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if subitems, real or imagined</p>
-
+    <p>Return <code>true</code> if subitems, real or imagined</p>
 
   </div>
 </div>
@@ -2516,9 +2382,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is opened</p>
-
+    <p>Returns <code>true</code> if this item is opened</p>
 
   </div>
 </div>
@@ -2566,9 +2430,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p>
-
+    <p>Return <code>true</code> if this item is an ancestor of <em>item</em>.</p>
 
   </div>
 </div>
@@ -2616,9 +2478,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if this item is selected</p>
-
+    <p>Returns <code>true</code> if this item is selected</p>
 
   </div>
 </div>
@@ -2666,9 +2526,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change closed icon to <em>icn</em>, deleting old icon if it was owned. If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this folding item.</p>
-
+    <p>Change closed icon to <em>icn</em>, deleting old icon if it was owned.
+If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this folding item.</p>
 
   </div>
 </div>
@@ -2703,9 +2562,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the focus on this folding item (<em>focus</em> is either <code>true</code> or <code>false</code>)</p>
-
+    <p>Set the focus on this folding item (<em>focus</em> is either <code>true</code> or <code>false</code>)</p>
 
   </div>
 </div>
@@ -2740,9 +2597,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Change open icon to <em>icn</em>, deleting old icon if it was owned. If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this folding item.</p>
-
+    <p>Change open icon to <em>icn</em>, deleting old icon if it was owned.
+If <em>owned</em> is <code>true</code>, mark <em>icn</em> as owned by this folding item.</p>
 
   </div>
 </div>
@@ -2777,9 +2633,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the item’s text</p>
-
+    <p>Returns the item's text</p>
 
   </div>
 </div>
@@ -2812,9 +2666,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:17 2026 by
+  Generated on Fri Jan  1 21:54:41 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

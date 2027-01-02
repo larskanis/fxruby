@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXQuatd";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,7 +98,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXQuatd.rb</dd>
+    <dd>rdoc-sources/FXQuatd.rb
+</dd>
   </dl>
   
 </div>
@@ -124,7 +127,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#*-instance_method" title="#* (instance method)">#<strong>*</strong>(vec)  &#x21d2; Object </a>
+      <a href="#*-instance_method" title="#* (instance method)">#<strong>*</strong>(other)  &#x21d2; Object </a>
     
 
     
@@ -138,9 +141,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Compute the rotation of a vector <em>vec</em> by this quaternion; returns the rotated vector (a new FXVec3d instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -162,9 +163,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Adjust quaternion length; returns a reference to self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Adjust quaternion length; returns a reference to self.</p></div></span>
   
 </li>
 
@@ -186,9 +185,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a quaternion from arc a-&gt;b on unit sphere and return a reference to self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct a quaternion from arc a-&gt;b on unit sphere and return a reference to self.</p></div></span>
   
 </li>
 
@@ -210,9 +207,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the conjugate of this quaternion (a new FXQuatd instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the conjugate of this quaternion (a new FXQuatd instance).</p></div></span>
   
 </li>
 
@@ -234,9 +229,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the exponentiation of this quaternion (a new FXQuatd instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the exponentiation of this quaternion (a new FXQuatd instance).</p></div></span>
   
 </li>
 
@@ -258,9 +251,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get quaternion axes; returns a 3-element array of FXVec3d instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get quaternion axes; returns a 3-element array of <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instances.</p></div></span>
   
 </li>
 
@@ -282,9 +273,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the rotation axis and angle for this quaternion, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the rotation axis and angle for this quaternion, i.e.</p></div></span>
   
 </li>
 
@@ -306,9 +295,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Obtain roll, pitch and yaw angles (in radians) from quaternion, e.g.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Obtain roll, pitch and yaw angles (in radians) from quaternion, e.g.</p></div></span>
   
 </li>
 
@@ -330,9 +317,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Obtain local x axis (an FXVec3d instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Obtain local x axis (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instance).</p></div></span>
   
 </li>
 
@@ -354,9 +339,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Obtain local y axis (an FXVec3d instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Obtain local y axis (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instance).</p></div></span>
   
 </li>
 
@@ -378,9 +361,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Obtain local z axis (an FXVec3d instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Obtain local z axis (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instance).</p></div></span>
   
 </li>
 
@@ -388,7 +369,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(ex, ey, ez)  &#x21d2; FXQuatd </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXQuatd </a>
     
 
     
@@ -404,9 +385,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct quaternion from axes; <em>ex</em>, <em>ey</em> and <em>ez</em> are all FXVec3d instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXQuatd.</p></div></span>
   
 </li>
 
@@ -428,9 +407,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the inverse of this quaternion (a new FXQuatd instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the inverse of this quaternion (a new FXQuatd instance).</p></div></span>
   
 </li>
 
@@ -452,9 +429,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Spherical lerp and return a reference to self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Spherical lerp and return a reference to self.</p></div></span>
   
 </li>
 
@@ -476,9 +451,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the logarithm of this quaternion (a new FXQuatd instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the logarithm of this quaternion (a new FXQuatd instance).</p></div></span>
   
 </li>
 
@@ -500,9 +473,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set quaternion from axes; <em>ex</em>, <em>ey</em> and <em>ez</em> are all FXVec3d instances.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set quaternion from axes; <em>ex</em>, <em>ey</em> and <em>ez</em> are all <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">FXVec3d</a></span> instances.</p></div></span>
   
 </li>
 
@@ -524,9 +495,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set quaternion from rotation axis and angle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set quaternion from rotation axis and angle.</p></div></span>
   
 </li>
 
@@ -548,9 +517,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set quaternion from yaw (z), pitch (y) and roll (x).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set quaternion from yaw (z), pitch (y) and roll (x).</p></div></span>
   
 </li>
 
@@ -572,17 +539,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Invert unit quaternion (returns a new FXQuatd instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Invert unit quaternion (returns a new FXQuatd instance).</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -592,14 +559,33 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXVec4d.html" title="Fox::FXVec4d (class)">FXVec4d</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXVec4d.html#%2B-instance_method" title="Fox::FXVec4d#+ (method)">#+</a></span>, <span class='object_link'><a href="FXVec4d.html#--instance_method" title="Fox::FXVec4d#- (method)">#-</a></span>, <span class='object_link'><a href="FXVec4d.html#-@-instance_method" title="Fox::FXVec4d#-@ (method)">#-@</a></span>, <span class='object_link'><a href="FXVec4d.html#%2F-instance_method" title="Fox::FXVec4d#/ (method)">#/</a></span>, <span class='object_link'><a href="FXVec4d.html#==-instance_method" title="Fox::FXVec4d#== (method)">#==</a></span>, <span class='object_link'><a href="FXVec4d.html#[]-instance_method" title="Fox::FXVec4d#[] (method)">#[]</a></span>, <span class='object_link'><a href="FXVec4d.html#[]=-instance_method" title="Fox::FXVec4d#[]= (method)">#[]=</a></span>, <span class='object_link'><a href="FXVec4d.html#clamp-instance_method" title="Fox::FXVec4d#clamp (method)">#clamp</a></span>, <span class='object_link'><a href="FXVec4d.html#cross-instance_method" title="Fox::FXVec4d#cross (method)">#cross</a></span>, <span class='object_link'><a href="FXVec4d.html#crosses%3F-instance_method" title="Fox::FXVec4d#crosses? (method)">#crosses?</a></span>, <span class='object_link'><a href="FXVec4d.html#distance-instance_method" title="Fox::FXVec4d#distance (method)">#distance</a></span>, <span class='object_link'><a href="FXVec4d.html#dot-instance_method" title="Fox::FXVec4d#dot (method)">#dot</a></span>, <span class='object_link'><a href="FXVec4d.html#hi-instance_method" title="Fox::FXVec4d#hi (method)">#hi</a></span>, <span class='object_link'><a href="FXVec4d.html#inspect-instance_method" title="Fox::FXVec4d#inspect (method)">#inspect</a></span>, <span class='object_link'><a href="FXVec4d.html#length-instance_method" title="Fox::FXVec4d#length (method)">#length</a></span>, <span class='object_link'><a href="FXVec4d.html#length2-instance_method" title="Fox::FXVec4d#length2 (method)">#length2</a></span>, <span class='object_link'><a href="FXVec4d.html#lo-instance_method" title="Fox::FXVec4d#lo (method)">#lo</a></span>, <span class='object_link'><a href="FXVec4d.html#normalize-instance_method" title="Fox::FXVec4d#normalize (method)">#normalize</a></span>, <span class='object_link'><a href="FXVec4d.html#plane-class_method" title="Fox::FXVec4d.plane (method)">plane</a></span>, <span class='object_link'><a href="FXVec4d.html#to_a-instance_method" title="Fox::FXVec4d#to_a (method)">#to_a</a></span>, <span class='object_link'><a href="FXVec4d.html#to_s-instance_method" title="Fox::FXVec4d#to_s (method)">#to_s</a></span></p>
-<div id="constructor_details" class="method_details_list">
+  <p class="inherited"><span class='object_link'><a href="FXVec4d.html#%2B-instance_method" title="Fox::FXVec4d#+ (method)">#+</a></span>, <span class='object_link'><a href="FXVec4d.html#--instance_method" title="Fox::FXVec4d#- (method)">#-</a></span>, <span class='object_link'><a href="FXVec4d.html#-@-instance_method" title="Fox::FXVec4d#-@ (method)">#-@</a></span>, <span class='object_link'><a href="FXVec4d.html#%2F-instance_method" title="Fox::FXVec4d#/ (method)">#/</a></span>, <span class='object_link'><a href="FXVec4d.html#==-instance_method" title="Fox::FXVec4d#== (method)">#==</a></span>, <span class='object_link'><a href="FXVec4d.html#[]-instance_method" title="Fox::FXVec4d#[] (method)">#[]</a></span>, <span class='object_link'><a href="FXVec4d.html#[]=-instance_method" title="Fox::FXVec4d#[]= (method)">#[]=</a></span>, <span class='object_link'><a href="FXVec4d.html#clamp-instance_method" title="Fox::FXVec4d#clamp (method)">#clamp</a></span>, <span class='object_link'><a href="FXVec4d.html#crosses%3F-instance_method" title="Fox::FXVec4d#crosses? (method)">#crosses?</a></span>, <span class='object_link'><a href="FXVec4d.html#distance-instance_method" title="Fox::FXVec4d#distance (method)">#distance</a></span>, <span class='object_link'><a href="FXVec4d.html#dot-instance_method" title="Fox::FXVec4d#dot (method)">#dot</a></span>, <span class='object_link'><a href="FXVec4d.html#hi-instance_method" title="Fox::FXVec4d#hi (method)">#hi</a></span>, <span class='object_link'><a href="FXVec4d.html#length-instance_method" title="Fox::FXVec4d#length (method)">#length</a></span>, <span class='object_link'><a href="FXVec4d.html#length2-instance_method" title="Fox::FXVec4d#length2 (method)">#length2</a></span>, <span class='object_link'><a href="FXVec4d.html#lo-instance_method" title="Fox::FXVec4d#lo (method)">#lo</a></span>, <span class='object_link'><a href="FXVec4d.html#normalize-instance_method" title="Fox::FXVec4d#normalize (method)">#normalize</a></span>, <span class='object_link'><a href="FXVec4d.html#plane-class_method" title="Fox::FXVec4d.plane (method)">plane</a></span>, <span class='object_link'><a href="FXVec4d.html#to_a-instance_method" title="Fox::FXVec4d#to_a (method)">#to_a</a></span></p>
+
+  
+  
+  
+  
+  
+  
+  <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(ex, ey, ez)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(axis, phi = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(x, y, z, w)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(floats)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(roll, pitch, yaw)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(ex, ey, ez)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+    
   
 
   
@@ -607,14 +593,135 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct quaternion from axes; <em>ex</em>, <em>ey</em> and <em>ez</em> are all FXVec3d instances.</p>
-
+    <p>Returns a new instance of FXQuatd.</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an initialized FXQuatd instance.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(axis, phi = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct an FXQuatd instance from a rotation axis and angle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>axis</code></dt>
+<dd><p>the rotation axis <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p></dd>
+<dt><code>phi</code></dt>
+<dd><p>the rotation angle (in radians) [Float]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(x, y, z, w)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct an FXQuatd from components.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>x</code></dt>
+<dd><p>x [Float]</p></dd>
+<dt><code>y</code></dt>
+<dd><p>y [Float]</p></dd>
+<dt><code>z</code></dt>
+<dd><p>z [Float]</p></dd>
+<dt><code>w</code></dt>
+<dd><p>w [Float]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(floats)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct an FXQuatd from an array of Floats.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(roll, pitch, yaw)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct from Euler angles yaw (z), pitch (y) and roll (x).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>roll</code></dt>
+<dd><p>roll angle in radians [Float]</p></dd>
+<dt><code>pitch</code></dt>
+<dd><p>pitch angle in radians [Float]</p></dd>
+<dt><code>yaw</code></dt>
+<dd><p>yaw angle in radians [Float]</p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(ex, ey, ez)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXQuatd (class)">FXQuatd</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct quaternion from axes; <em>ex</em>, <em>ey</em> and <em>ez</em> are all <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span>
+instances.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -622,12 +729,12 @@
       <pre class="lines">
 
 
-4</pre>
+39</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 4</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 39</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -643,7 +750,11 @@
       <div class="method_details first">
   <h3 class="signature first" id="*-instance_method">
   
-    #<strong>*</strong>(vec)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>*</strong>(other)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>*</strong>(vec)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -652,19 +763,52 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Compute the rotation of a vector <em>vec</em> by this quaternion; returns the rotated vector (a new FXVec3d instance).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>vec</code></dt>
-<dd>
-<p>the vector to be rotated <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
-</dd></dl>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>*</strong>(other)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return the product of this quaternion and <em>other</em> (another FXQuatd instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>*</strong>(vec)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Compute the rotation of a vector <em>vec</em> by this quaternion; returns the
+rotated vector (a new <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>vec</code></dt>
+<dd><p>the vector to be rotated <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p></dd>
+</dl>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -672,10 +816,10 @@
       <pre class="lines">
 
 
-130</pre>
+132</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 130</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 132</span>
 
 <span class='kw'>def</span> <span class='op'>*</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -694,9 +838,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Adjust quaternion length; returns a reference to self.</p>
-
+    <p>Adjust quaternion length; returns a reference to self.</p>
 
   </div>
 </div>
@@ -709,10 +851,10 @@
       <pre class="lines">
 
 
-47</pre>
+42</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 47</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 42</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_adjust!'>adjust!</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -731,18 +873,15 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a quaternion from arc a-&gt;b on unit sphere and return a reference to self.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>a</code></dt>
-<dd>
-<p><span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
-</dd><dt><code>b</code></dt>
-<dd>
-<p><span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
-</dd></dl>
-
+    <p>Construct a quaternion from arc a-&gt;b on unit sphere and return a reference
+to self.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>a</code></dt>
+<dd><p><span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p></dd>
+<dt><code>b</code></dt>
+<dd><p><span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p></dd>
+</dl>
 
   </div>
 </div>
@@ -755,10 +894,10 @@
       <pre class="lines">
 
 
-151</pre>
+143</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 151</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 143</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_arc!'>arc!</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -777,9 +916,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the conjugate of this quaternion (a new FXQuatd instance).</p>
-
+    <p>Return the conjugate of this quaternion (a new FXQuatd instance).</p>
 
   </div>
 </div>
@@ -792,10 +929,10 @@
       <pre class="lines">
 
 
-125</pre>
+120</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 125</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 120</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_conj'>conj</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -814,9 +951,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the exponentiation of this quaternion (a new FXQuatd instance).</p>
-
+    <p>Return the exponentiation of this quaternion (a new FXQuatd instance).</p>
 
   </div>
 </div>
@@ -829,10 +964,10 @@
       <pre class="lines">
 
 
-105</pre>
+100</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 105</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 100</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_exp'>exp</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -851,9 +986,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get quaternion axes; returns a 3-element array of FXVec3d instances.</p>
-
+    <p>Get quaternion axes; returns a 3-element array of <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instances.</p>
 
   </div>
 </div>
@@ -866,10 +999,10 @@
       <pre class="lines">
 
 
-91</pre>
+86</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 91</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 86</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getAxes'>getAxes</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -888,14 +1021,11 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the rotation axis and angle for this quaternion, i.e.</p>
-
+    <p>Return the rotation axis and angle for this quaternion, i.e.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_axis'>axis</span><span class='comma'>,</span> <span class='id identifier rubyid_angle'>angle</span> <span class='op'>=</span> <span class='id identifier rubyid_aQuaternion'>aQuaternion</span><span class='period'>.</span><span class='id identifier rubyid_getAxisAngle'>getAxisAngle</span><span class='lparen'>(</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>where <em>axis</em> is an FXVec3d instance and <em>angle</em> is the angle of rotation in radians.</p>
-
+<p>where <em>axis</em> is an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance and <em>angle</em> is the angle
+of rotation in radians.</p>
 
   </div>
 </div>
@@ -908,10 +1038,10 @@
       <pre class="lines">
 
 
-67</pre>
+62</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 67</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 62</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getAxisAngle'>getAxisAngle</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -930,12 +1060,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Obtain roll, pitch and yaw angles (in radians) from quaternion, e.g.</p>
-
-<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_roll'>roll</span><span class='comma'>,</span> <span class='id identifier rubyid_pitch'>pitch</span><span class='comma'>,</span> <span class='id identifier rubyid_yaw'>yaw</span> <span class='op'>=</span> <span class='id identifier rubyid_aQuaternion'>aQuaternion</span><span class='period'>.</span><span class='id identifier rubyid_getRollPitchYaw'>getRollPitchYaw</span><span class='lparen'>(</span><span class='rparen'>)</span>
-</code></pre>
-
+    <p>Obtain roll, pitch and yaw angles (in radians) from quaternion, e.g.</p>
+<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_roll'>roll</span><span class='comma'>,</span> <span class='id identifier rubyid_pitch'>pitch</span><span class='comma'>,</span> <span class='id identifier rubyid_yaw'>yaw</span> <span class='op'>=</span> <span class='id identifier rubyid_aQuaternion'>aQuaternion</span><span class='period'>.</span><span class='id identifier rubyid_getRollPitchYaw'>getRollPitchYaw</span><span class='lparen'>(</span><span class='rparen'>)</span></code></pre>
 
   </div>
 </div>
@@ -948,10 +1074,10 @@
       <pre class="lines">
 
 
-85</pre>
+80</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 85</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 80</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getRollPitchYaw'>getRollPitchYaw</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -970,9 +1096,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Obtain local x axis (an FXVec3d instance).</p>
-
+    <p>Obtain local x axis (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance).</p>
 
   </div>
 </div>
@@ -985,10 +1109,10 @@
       <pre class="lines">
 
 
-94</pre>
+89</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 94</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 89</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getXAxis'>getXAxis</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1007,9 +1131,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Obtain local y axis (an FXVec3d instance).</p>
-
+    <p>Obtain local y axis (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance).</p>
 
   </div>
 </div>
@@ -1022,10 +1144,10 @@
       <pre class="lines">
 
 
-97</pre>
+92</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 97</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 92</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getYAxis'>getYAxis</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1044,9 +1166,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Obtain local z axis (an FXVec3d instance).</p>
-
+    <p>Obtain local z axis (an <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instance).</p>
 
   </div>
 </div>
@@ -1059,10 +1179,10 @@
       <pre class="lines">
 
 
-100</pre>
+95</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 100</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 95</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getZAxis'>getZAxis</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1081,9 +1201,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the inverse of this quaternion (a new FXQuatd instance).</p>
-
+    <p>Return the inverse of this quaternion (a new FXQuatd instance).</p>
 
   </div>
 </div>
@@ -1096,10 +1214,10 @@
       <pre class="lines">
 
 
-115</pre>
+110</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 115</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 110</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_invert'>invert</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1118,21 +1236,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Spherical lerp and return a reference to self.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>u</code></dt>
-<dd>
-<p><span class='object_link'><a href="" title="Fox::FXQuatd (class)">Fox::FXQuatd</a></span></p>
-</dd><dt><code>v</code></dt>
-<dd>
-<p><span class='object_link'><a href="" title="Fox::FXQuatd (class)">Fox::FXQuatd</a></span></p>
-</dd><dt><code>f</code></dt>
-<dd><dl class="rdoc-list label-list"><dt>Float</dt>
-<dd></dd></dl>
-</dd></dl>
-
+    <p>Spherical lerp and return a reference to self.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>u</code></dt>
+<dd><p><span class='object_link'><a href="" title="Fox::FXQuatd (class)">Fox::FXQuatd</a></span></p></dd>
+<dt><code>v</code></dt>
+<dd><p><span class='object_link'><a href="" title="Fox::FXQuatd (class)">Fox::FXQuatd</a></span></p></dd>
+<dt><code>f</code></dt>
+<dd><p>[Float]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1145,10 +1258,10 @@
       <pre class="lines">
 
 
-162</pre>
+154</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 162</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 154</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lerp!'>lerp!</span><span class='lparen'>(</span><span class='id identifier rubyid_u'>u</span><span class='comma'>,</span> <span class='id identifier rubyid_v'>v</span><span class='comma'>,</span> <span class='id identifier rubyid_f'>f</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1167,9 +1280,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the logarithm of this quaternion (a new FXQuatd instance).</p>
-
+    <p>Return the logarithm of this quaternion (a new FXQuatd instance).</p>
 
   </div>
 </div>
@@ -1182,10 +1293,10 @@
       <pre class="lines">
 
 
-110</pre>
+105</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 110</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 105</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_log'>log</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1204,9 +1315,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set quaternion from axes; <em>ex</em>, <em>ey</em> and <em>ez</em> are all FXVec3d instances.</p>
-
+    <p>Set quaternion from axes; <em>ex</em>, <em>ey</em> and <em>ez</em> are all <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span> instances.</p>
 
   </div>
 </div>
@@ -1219,10 +1328,10 @@
       <pre class="lines">
 
 
-88</pre>
+83</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 88</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 83</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setAxes'>setAxes</span><span class='lparen'>(</span><span class='id identifier rubyid_ex'>ex</span><span class='comma'>,</span> <span class='id identifier rubyid_ey'>ey</span><span class='comma'>,</span> <span class='id identifier rubyid_ez'>ez</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1241,18 +1350,14 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set quaternion from rotation axis and angle.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>axis</code></dt>
-<dd>
-<p>the rotation axis <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p>
-</dd><dt><code>angle</code></dt>
-<dd>
-<p>the rotation angle (in radians) [Float]</p>
-</dd></dl>
-
+    <p>Set quaternion from rotation axis and angle.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>axis</code></dt>
+<dd><p>the rotation axis <span class='object_link'><a href="FXVec3d.html" title="Fox::FXVec3d (class)">Fox::FXVec3d</a></span></p></dd>
+<dt><code>phi</code></dt>
+<dd><p>the rotation angle (in radians) [Float]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1265,10 +1370,10 @@
       <pre class="lines">
 
 
-57</pre>
+52</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 57</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 52</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setAxisAngle'>setAxisAngle</span><span class='lparen'>(</span><span class='id identifier rubyid_axis'>axis</span><span class='comma'>,</span> <span class='id identifier rubyid_phi'>phi</span><span class='op'>=</span><span class='float'>0.0</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1287,21 +1392,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set quaternion from yaw (z), pitch (y) and roll (x).</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>roll</code></dt>
-<dd>
-<p>roll angle in radians [Float]</p>
-</dd><dt><code>pitch</code></dt>
-<dd>
-<p>pitch angle in radians [Float]</p>
-</dd><dt><code>yaw</code></dt>
-<dd>
-<p>yaw angle in radians [Float]</p>
-</dd></dl>
-
+    <p>Set quaternion from yaw (z), pitch (y) and roll (x).</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>roll</code></dt>
+<dd><p>roll angle in radians [Float]</p></dd>
+<dt><code>pitch</code></dt>
+<dd><p>pitch angle in radians [Float]</p></dd>
+<dt><code>yaw</code></dt>
+<dd><p>yaw angle in radians [Float]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1314,10 +1414,10 @@
       <pre class="lines">
 
 
-78</pre>
+73</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 78</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 73</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setRollPitchYaw'>setRollPitchYaw</span><span class='lparen'>(</span><span class='id identifier rubyid_roll'>roll</span><span class='comma'>,</span> <span class='id identifier rubyid_pitch'>pitch</span><span class='comma'>,</span> <span class='id identifier rubyid_yaw'>yaw</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1336,9 +1436,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Invert unit quaternion (returns a new FXQuatd instance).</p>
-
+    <p>Invert unit quaternion (returns a new FXQuatd instance).</p>
 
   </div>
 </div>
@@ -1351,10 +1449,10 @@
       <pre class="lines">
 
 
-120</pre>
+115</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 120</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXQuatd.rb', line 115</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_unitinvert'>unitinvert</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1367,9 +1465,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:28 2026 by
+  Generated on Fri Jan  1 21:54:16 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

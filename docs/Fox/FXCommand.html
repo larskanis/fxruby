@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXCommand";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,23 +96,29 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/undolist.rb</dd>
+    <dd>lib/fox16/undolist.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>FXCommand is an “abstract” base class for your application’s commands. At a minimum, your concrete subclasses of FXCommand should implement the #undo, #redo, #undoName, and #redoName methods.</p>
-
+    <p>FXCommand is an &quot;abstract&quot; base class for your application's commands. At a
+minimum, your concrete subclasses of FXCommand should implement the
+<span class='object_link'><a href="#undo-instance_method" title="Fox::FXCommand#undo (method)">#undo</a></span> and <span class='object_link'><a href="#redo-instance_method" title="Fox::FXCommand#redo (method)">#redo</a></span> methods. It's recommended to implement <span class='object_link'><a href="#undoName-instance_method" title="Fox::FXCommand#undoName (method)">#undoName</a></span> and
+<span class='object_link'><a href="#redoName-instance_method" title="Fox::FXCommand#redoName (method)">#redoName</a></span> as well.</p>
 
   </div>
 </div>
 <div class="tags">
   
 
+</div><div id="subclasses">
+  <h2>Direct Known Subclasses</h2>
+  <p class="children"><span class='object_link'><a href="FXCommandGroup.html" title="Fox::FXCommandGroup (class)">FXCommandGroup</a></span></p>
 </div>
+
 
 
 
@@ -124,6 +132,50 @@
     </h2>
 
     <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#canMerge%3F-instance_method" title="#canMerge? (instance method)">#<strong>canMerge?</strong>  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this command can be merged with previous undo commands.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#mergeWith-instance_method" title="#mergeWith (instance method)">#<strong>mergeWith</strong>(command)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Called by the undo system to try and merge the new incoming <em>command</em> with this command; should return <code>true</code> if merging was possible.</p></div></span>
+  
+</li>
+
       
         <li class="public ">
   <span class="summary_signature">
@@ -142,9 +194,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Redo this command; this should save enough information for a subsequent undo.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Redo this command; this should save enough information for a subsequent undo.</p></div></span>
   
 </li>
 
@@ -166,9 +216,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Name of the redo command to be shown on a button or menu command; for example, “Redo Delete”.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Name of the redo command to be shown on a button or menu command; for example, &quot;Redo Delete&quot;.</p></div></span>
   
 </li>
 
@@ -190,9 +238,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the size of the information in the undo record, i.e.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the size of the information in the undo record, i.e.</p></div></span>
   
 </li>
 
@@ -214,9 +260,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Undo this command; this should save enough information for a subsequent redo.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Undo this command; this should save enough information for a subsequent redo.</p></div></span>
   
 </li>
 
@@ -238,14 +282,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Name of the undo command to be shown on a button or menu command; for example, “Undo Delete”.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Name of the undo command to be shown on a button or menu command; for example, &quot;Undo Delete&quot;.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -255,9 +298,9 @@
 
     
       <div class="method_details first">
-  <h3 class="signature first" id="redo-instance_method">
+  <h3 class="signature first" id="canMerge?-instance_method">
   
-    #<strong>redo</strong>  &#x21d2; <tt>Object</tt> 
+    #<strong>canMerge?</strong>  &#x21d2; <tt>Boolean</tt> 
   
 
   
@@ -265,21 +308,22 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Redo this command; this should save enough information for a subsequent undo.</p>
-
+    <p>Return <code>true</code> if this command can be merged with previous undo
+commands. This is useful to combine e.g. multiple consecutive
+single-character text changes into a single block change.
+The default implementation returns <code>false</code>.</p>
 
   </div>
 </div>
 <div class="tags">
   
-<p class="tag_title">Raises:</p>
-<ul class="raise">
+<p class="tag_title">Returns:</p>
+<ul class="return">
   
     <li>
       
       
-        <span class='type'>(<tt>NotImpError</tt>)</span>
+        <span class='type'>(<tt>Boolean</tt>)</span>
       
       
       
@@ -293,15 +337,109 @@
       <pre class="lines">
 
 
-425
-426
-427</pre>
+627
+628
+629</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 425</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 627</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_canMerge?'>canMerge?</span>
+  <span class='kw'>false</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="mergeWith-instance_method">
+  
+    #<strong>mergeWith</strong>(command)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Called by the undo system to try and merge the new incoming <em>command</em>
+with this command; should return <code>true</code> if merging was possible.
+The default implementation returns <code>false</code>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+636
+637
+638</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 636</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_mergeWith'>mergeWith</span><span class='lparen'>(</span><span class='id identifier rubyid_command'>command</span><span class='rparen'>)</span>
+  <span class='kw'>false</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="redo-instance_method">
+  
+    #<strong>redo</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Redo this command; this should save enough information for a
+subsequent undo.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>NotImplementedError</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+591
+592
+593</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 591</span>
 
 <span class='kw'>def</span> <span class='kw'>redo</span>
-  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>NotImpError</span>
+  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>NotImplementedError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='embexpr_end'>}</span><span class='tstring_content'>#</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid___method__'>__method__</span><span class='embexpr_end'>}</span><span class='tstring_content'> is not implemented</span><span class='tstring_end'>&quot;</span></span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -319,27 +457,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Name of the redo command to be shown on a button or menu command; for example, “Redo Delete”.</p>
-
+    <p>Name of the redo command to be shown on a button or menu command;
+for example, &quot;Redo Delete&quot;. The default implementation returns &quot;Redo&quot;.</p>
 
   </div>
 </div>
 <div class="tags">
   
-<p class="tag_title">Raises:</p>
-<ul class="raise">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>NotImpError</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
 
 </div><table class="source_code">
   <tr>
@@ -347,15 +471,15 @@
       <pre class="lines">
 
 
-441
-442
-443</pre>
+607
+608
+609</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 441</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 607</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_redoName'>redoName</span>
-  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>NotImpError</span>
+  <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Redo</span><span class='tstring_end'>&quot;</span></span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -373,9 +497,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the size of the information in the undo record, i.e. the number of bytes required to store it in memory. This is only used by the FXUndoList#trimSize method, which can be called to reduce the memory use of the undo list to a certain size.</p>
-
+    <p>Returns the size of the information in the undo record, i.e. the
+number of bytes required to store it in memory. This is only used
+by the <span class='object_link'><a href="FXUndoList.html#trimSize-instance_method" title="Fox::FXUndoList#trimSize (method)">Fox::FXUndoList#trimSize</a></span> method, which can be called to reduce
+the memory use of the undo list to a certain size.</p>
 
   </div>
 </div>
@@ -388,12 +513,12 @@
       <pre class="lines">
 
 
-451
-452
-453</pre>
+617
+618
+619</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 451</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 617</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_size'>size</span>
   <span class='int'>0</span>
@@ -414,9 +539,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Undo this command; this should save enough information for a subsequent redo.</p>
-
+    <p>Undo this command; this should save enough information for a
+subsequent redo.</p>
 
   </div>
 </div>
@@ -428,7 +552,7 @@
     <li>
       
       
-        <span class='type'>(<tt>NotImpError</tt>)</span>
+        <span class='type'>(<tt>NotImplementedError</tt>)</span>
       
       
       
@@ -442,15 +566,15 @@
       <pre class="lines">
 
 
-417
-418
-419</pre>
+583
+584
+585</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 417</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 583</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_undo'>undo</span>
-  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>NotImpError</span>
+  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>NotImplementedError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='embexpr_end'>}</span><span class='tstring_content'>#</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid___method__'>__method__</span><span class='embexpr_end'>}</span><span class='tstring_content'> is not implemented</span><span class='tstring_end'>&quot;</span></span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -468,27 +592,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Name of the undo command to be shown on a button or menu command; for example, “Undo Delete”.</p>
-
+    <p>Name of the undo command to be shown on a button or menu command;
+for example, &quot;Undo Delete&quot;. The default implementation returns &quot;Undo&quot;.</p>
 
   </div>
 </div>
 <div class="tags">
   
-<p class="tag_title">Raises:</p>
-<ul class="raise">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>NotImpError</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
 
 </div><table class="source_code">
   <tr>
@@ -496,15 +606,15 @@
       <pre class="lines">
 
 
-433
-434
-435</pre>
+599
+600
+601</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 433</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/undolist.rb', line 599</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_undoName'>undoName</span>
-  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>NotImpError</span>
+  <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Undo</span><span class='tstring_end'>&quot;</span></span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -516,9 +626,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:33 2026 by
+  Generated on Fri Jan  1 21:54:46 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

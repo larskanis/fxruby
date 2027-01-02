@@ -2,6 +2,8 @@ module Fox
   #
   # Font selection dialog
   #
+  # ![FXFontDialog](../images/FXFontDialog.png)
+  #
   class FXFontDialog < FXDialogBox
 
     # Current font selection {FXFontDesc}

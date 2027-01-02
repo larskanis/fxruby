@@ -5,19 +5,20 @@ module Fox
   class FXRangef
 
     # Lower corner of range {FXVec3f}
-    attr_accessor :lower
+    attr_reader :lower
 
     # Upper corner of range {FXVec3f}
-    attr_accessor :upper
+    attr_reader :upper
 
-    # Default constructor
-    def initialize(xlo=0.0, xhi=0.0, ylo=0.0, yhi=0.0, zlo=0.0, zhi=0.0) ; end
-
-    # Initialize this FXRangef instance from another instance
-    def initialize(bounds); end
-
-    # Initialize box to fully contain the given sphere (an FXSpheref instance)
-    def initialize(sphere); end
+    # @overload initialize(xlo=0.0, xhi=0.0, ylo=0.0, yhi=0.0, zlo=0.0, zhi=0.0)
+    #   Default constructor
+    #
+    # @overload initialize(bounds)
+    #   Initialize this FXRangef instance from another instance
+    #
+    # @overload initialize(sphere)
+    #   Initialize box to fully contain the given sphere (an {FXSpheref} instance)
+    def initialize(*args); end
 
     # Return the width of the box
     def width; end
@@ -40,29 +41,30 @@ module Fox
     # Return the radius of the box.
     def radius; end
 
-    # Return the diagonal vector for the box (an FXVec3f instance).
+    # Return the diagonal vector for the box (an {FXVec3f} instance).
     def diagonal; end
 
-    # Return the center of the box (a point, as an FXVec3f instance).
+    # Return the center of the box (a point, as an {FXVec3f} instance).
     def center; end
 
     # Returns +true+ if this is an empty range (i.e. if any of the side
     # lengths is zero or less).
     def empty?() ; end
 
-    # Returns +true+ if this range contains the point (_x_, _y_, _z_).
-    def contains?(x, y, z) ; end
-
-    # Returns +true+ if this range contains the point _p_ (an FXVec3f instance)
-    def contains?(p) ; end
-
-    # Returns +true+ if this box properly contains _aRange_ (another FXRangef
-    # instance)
-    def contains?(aRange) ; end
-
-    # Returns +true+ if this box properly contains _aSphere_ (an FXSpheref
-    # instance)
-    def contains?(aSphere) ; end
+    # @overload contains?(x, y, z)
+    #   Returns +true+ if this range contains the point (_x_, _y_, _z_).
+    #
+    # @overload contains?(p)
+    #   Returns +true+ if this range contains the point _p_ (an {FXVec3f} instance)
+    #
+    # @overload contains?(aRange)
+    #   Returns +true+ if this box properly contains _aRange_ (another FXRangef
+    #   instance)
+    #
+    # @overload contains?(aSphere)
+    #   Returns +true+ if this box properly contains _aSphere_ (an {FXSpheref}
+    #   instance)
+    def contains?(*args); end
 
     #
     # Include the given range or point into this range and return a reference
@@ -78,14 +80,14 @@ module Fox
     # Intersect box with a plane <em>ax+by+cz+w</em>; returns -1, 0 or 1.
     def intersect(plane); end
 
-    # Return true if the ray from _u_ to _v_ (both FXVec3f instances
+    # Return true if the ray from _u_ to _v_ (both {FXVec3f} instances
     # representing the ray endpoints) intersects this box.
     def intersects?(u, v) ; end
 
     # Returns +true+ if any part of this range overlaps the _other_ range.
     def overlaps?(other) ; end
 
-    # Return the _c_th corner of this box (an FXVec3f instance).
+    # Return the _c_th corner of this box (an {FXVec3f} instance).
     # Raises IndexError if _c_ is less than zero or greater than 7.
     def corner(c); end
 

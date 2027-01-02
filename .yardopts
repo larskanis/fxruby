@@ -4,6 +4,7 @@
 --protected
 --no-private
 --charset utf-8
+--asset rdoc-sources/images:images
 rdoc-sources/*.rb
 lib/fox16/*.rb
 -

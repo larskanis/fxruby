@@ -16,6 +16,8 @@ module Fox
   # a menu button connected to the MDI client with the ID_MDI_OVER_X message will be
   # automatically grayed out if there are less than X MDI child windows.
   #
+  # ![FXMDIClient](../images/FXMDIClient.png)
+  #
   # MDI client can arrange the MDI child windows in various ways:
   # - it may maximize one of the MDI child windows {FXMDIChild#maximize},
   # - arrange them side-by-side {#horizontal}, {#vertical},

@@ -4,6 +4,8 @@ module Fox
   # indicators and timers.  Besides numbers, the seven-segment
   # display widget can also display some letters and punctuations.
   #
+  # ![FX7Segment](../images/FX7Segment.png)
+  #
   # === 7 Segment styles
   #
   # +SEVENSEGMENT_NORMAL+:: Draw segments normally

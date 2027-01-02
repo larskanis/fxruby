@@ -99,7 +99,6 @@ class BuildRecipeCMake < MiniPortileCMake
   def system_processor
     case host
     when /x86_64/ then "amd64"
-    when /i686/ then "x86"
     when /aarch64/ then "aarch64"
     else raise "unknown host #{host}"
     end
@@ -232,7 +231,7 @@ def do_rake_compiler_setup
     dir_config('libfox', "#{libfox_recipe.path}/include/fox-1.6", "#{libfox_recipe.path}/lib")
     dir_config('libfxscintilla', "#{libfxscintills_recipe.path}/include/fxscintilla", "#{libfxscintills_recipe.path}/lib")
 
-    gcc_shared_dlls = %w[libwinpthread-1.dll libgcc_s_dw2-1.dll libgcc_s_sjlj-1.dll libgcc_s_seh-1.dll libstdc++-6.dll]
+    gcc_shared_dlls = %w[libwinpthread-1.dll libgcc_s_seh-1.dll libstdc++-6.dll]
     gcc_shared_dlls.each do |dll|
       cmd = "#{CONFIG['CC']} -print-file-name=\"#{dll}\""
       res = `#{cmd}`.chomp

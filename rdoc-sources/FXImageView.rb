@@ -2,6 +2,8 @@ module Fox
   #
   # The FXImageView widget displays a scrollable view of an image.
   #
+  # ![FXImageView](../images/FXImageView.png)
+  #
   # === Image alignment styles
   #
   # +IMAGEVIEW_NORMAL+:: Normal mode is centered
@@ -14,8 +16,8 @@ module Fox
   #
   # === Events
   #
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   #
   class FXImageView < FXScrollArea
 

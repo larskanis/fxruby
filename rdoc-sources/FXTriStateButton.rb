@@ -5,6 +5,8 @@ module Fox
   # switched into the +MAYBE+ state. The +MAYBE+ state is useful to signify an
   # "unknown" or "indeterminate" state in the application data.
   #
+  # ![FXTriStateButton](../images/FXTriStateButton.png)
+  #
   class FXTriStateButton < FXToggleButton
 
     # Maybe text, shown when toggled [String]

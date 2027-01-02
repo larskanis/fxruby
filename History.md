@@ -1,10 +1,17 @@
-## 1.6.52 / unreleased
+## 1.6.53 / unreleased
+
+* Remove binary gem platform x86-mingw32, since 32 bit Windows is no longer properly supported.
+
+## 1.6.52 / 2027-01-01
 
 * Add missing functions of libfox-1.6 to the Ruby implementation of FXUndoList:
   - Add class `FXCommandGroup` and `FXUndoList#begin`, `#end` and `#abort` to undo/redo several commands as a unit.
   - Add merging of commands per `FXCommand#canMerge?`, `FXCommand#mergeWith` and the third parameter of `FXUndoList#add`.
   - Add `FXUndoList#busy?`, `#redoCount`, `#size`, `ID_UNDO_COUNT` and `ID_REDO_COUNT`.
   - Add default implementations of `FXCommand#undoName` and `#redoName`.
+* Add `FXWindow#delete` to delete a window explicitly.
+* Add `FXObject#deleted?` to check if the underlying FOX object of a window, list item etc. was deleted.
+* Fix possible segfault after `FXWindow#removeChild`, if child windows created by libfox were used in Ruby, like the text field of a FXComboBox.
 * Raise an error if `FXUndoList#add` is called while an undo or redo operation is in progress, equal to libfox.
 * Fix `FXUndoList#trimCount` leaving a `nil` command in the list and `FXUndoList#trimSize` not updating `undoSize`.
 * Print a warning if a FXDCWindow is neither ended by `FXDCWindow#end` nor by the block form of `FXDCWindow.new`.
@@ -16,6 +23,30 @@
 * Prevent drawable, font, tile and stipple from being garbage collected while they are used by a FXDCWindow.
 * Use the block form of `FXDCWindow.new` in all examples and in `Canvas::ShapeCanvas`, so that the DC is ended even if an exception is raised.
 * Document how FXDCWindow and FXDCPrint objects must be finished and make printing in `dctest.rb` exception-safe.
+* Allow calling `setFocus` of FXTextField and FXText before `create` on X11, as it is already possible on Windows.
+  So far the process was aborted with "FXComposeContext: illegal window parameter", if a X input method was active.
+* Fix many mismatches between the API documentation and the sources.
+  Class methods like `FXMessageBox.error` or `FXApp.instance` are shown in the YARD documentation again.
+  All variants of overloaded methods are listed per `@overload` tags instead of only the last one.
+* Add example images of all visible widgets to the API documentation. They can be updated per `rake docs:images`.
+* Add documented but missing or unusable methods:
+  - `FXApp#modalModality`, `FXBitmap#data`, `#options`, `#options=`, `FXCursor#hotX=`, `#hotY=`, `FXDC#fillEllipse`
+  - `FXFileDict#settings`, `#iconDict`, `#iconPath` and their setters, `FXFileSelector#matchMode`, `#matchMode=`, `#filenames`
+  - `FXFont#angle=`, `#font=`, `#fontMono?`, `FXGradientBar#gradients`, `#gradients=`, `FXHeader#position=`
+  - `FXKnob#value`, `#range`, `#range=`, `#getLimits`, `FXListItem#focus=`, `FXTableItem#focus=`
+  - `#hasFocus?` of `FXListItem`, `FXTreeItem` and `FXFoldingItem`
+  - `FXTranslator#app`, `FXTreeListBox#itemCurrent?`, `#itemLeaf?`
+  - `maybeText`, `maybeIcon`, `maybeHelpText` and `maybeTipText` of `FXTriStateButton`
+  - `supported?` of JPG, PNG and TIF icon and image classes
+  - `FXExtent[df]#contains?(x, y)`, `#include!(x, y)`, `FXRanged#contains?(x, y, z)`, `#include!`, `FXRange[df]#intersects?`
+* Fix `FXDict#marked?` raising an ArgumentError and remove the unusable 2nd parameter of `FXApp#readWindow`.
+* Fix segfault in `FXFileDict.new` without a settings database.
+* Fix `FXGLVisual#accumAlphaSize=` raising an ArgumentError.
+* Fix `FXHeader#position` which couldn't be called without arguments.
+* Fix `FXRuler` and `FXRulerView` raising an ArgumentError when they are laid out.
+* Fix process abort when a `FXColorRing` is shown.
+* Add constants `FXGradientBar::GRIP_*`.
+* Fix package requirement names in the gemspec. #101
 
 ## 1.6.51 / 2026-11-12
 

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXSpheref";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,16 +96,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXSpheref.rb</dd>
+    <dd>rdoc-sources/FXSpheref.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Spherical bounds</p>
-
+    <p>Spherical bounds</p>
 
   </div>
 </div>
@@ -137,9 +138,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p></div></span>
   
 </li>
 
@@ -164,9 +163,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Sphere radius [Float].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Sphere radius [Float].</p></div></span>
   
 </li>
 
@@ -187,7 +184,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(sphere)  &#x21d2; Boolean </a>
+      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(*args)  &#x21d2; Boolean </a>
     
 
     
@@ -201,9 +198,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere properly contains <em>sphere</em> (another FXSpheref instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -225,9 +220,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the diameter of this sphere.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the diameter of this sphere.</p></div></span>
   
 </li>
 
@@ -249,9 +242,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p></div></span>
   
 </li>
 
@@ -259,7 +250,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#include!-instance_method" title="#include! (instance method)">#<strong>include!</strong>(sphere)  &#x21d2; Object </a>
+      <a href="#include!-instance_method" title="#include! (instance method)">#<strong>include!</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -273,9 +264,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Include the sphere <em>sphere</em> (an FXSpheref instance) into this sphere and return self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -283,7 +272,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#includeInRadius!-instance_method" title="#includeInRadius! (instance method)">#<strong>includeInRadius!</strong>(sphere)  &#x21d2; Object </a>
+      <a href="#includeInRadius!-instance_method" title="#includeInRadius! (instance method)">#<strong>includeInRadius!</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -297,9 +286,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Expand radius to include sphere (an FXSpheref instance) and return self.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -307,7 +294,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(bounds)  &#x21d2; FXSpheref </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXSpheref </a>
     
 
     
@@ -323,9 +310,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Initialize sphere to fully contain the given bounding box (an FXRangef instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXSpheref.</p></div></span>
   
 </li>
 
@@ -347,9 +332,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1.</p></div></span>
   
 </li>
 
@@ -371,9 +354,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em> (both FXVec3f instances).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em> (both <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span> instances).</p></div></span>
   
 </li>
 
@@ -381,7 +362,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#overlaps%3F-instance_method" title="#overlaps? (instance method)">#<strong>overlaps?</strong>(sphere)  &#x21d2; Boolean </a>
+      <a href="#overlaps%3F-instance_method" title="#overlaps? (instance method)">#<strong>overlaps?</strong>(*args)  &#x21d2; Boolean </a>
     
 
     
@@ -395,14 +376,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this sphere overlaps with another sphere.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -411,7 +391,17 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(bounds)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(otherSphere)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(cen, rad = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(x, y, z, rad = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(bounds)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+    
   
 
   
@@ -419,14 +409,92 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Initialize sphere to fully contain the given bounding box (an FXRangef instance).</p>
-
+    <p>Returns a new instance of FXSpheref.</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Default constructor</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(otherSphere)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Copy constructor</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(cen, rad = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Initialize from center and radius</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(x, y, z, rad = 0.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Initialize from center (<em>x</em>, <em>y</em>, <em>z</em>) and radius (<em>rad</em>).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(bounds)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXSpheref (class)">FXSpheref</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Initialize sphere to fully contain the given bounding box (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -434,12 +502,12 @@
       <pre class="lines">
 
 
-13</pre>
+26</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 13</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 26</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -463,9 +531,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
-
+    <p>Sphere center <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
 
   </div>
 </div>
@@ -506,9 +572,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Sphere radius [Float]</p>
-
+    <p>Sphere radius [Float]</p>
 
   </div>
 </div>
@@ -546,7 +610,15 @@
       <div class="method_details first">
   <h3 class="signature first" id="contains?-instance_method">
   
-    #<strong>contains?</strong>(sphere)  &#x21d2; <tt>Boolean</tt> 
+    
+      <span class="overload">#<strong>contains?</strong>(x, y, z)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(p)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(box)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(sphere)  &#x21d2; <tt>Boolean</tt> </span>
+    
   
 
   
@@ -555,13 +627,76 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Return <code>true</code> if this sphere properly contains <em>sphere</em> (another FXSpheref instance).</p>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(x, y, z)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this sphere contains the point at (<em>x</em>, <em>y</em>, <em>z</em>).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(p)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this sphere contains the point <em>p</em> (an <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span> instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(box)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this sphere properly contains <em>box</em> (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(sphere)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this sphere properly contains <em>sphere</em> (another FXSpheref instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 <p class="tag_title">Returns:</p>
 <ul class="return">
   
@@ -582,12 +717,12 @@
       <pre class="lines">
 
 
-34</pre>
+45</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 34</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 45</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -604,9 +739,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the diameter of this sphere.</p>
-
+    <p>Return the diameter of this sphere.</p>
 
   </div>
 </div>
@@ -619,10 +752,10 @@
       <pre class="lines">
 
 
-28</pre>
+29</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 28</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 29</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_diameter'>diameter</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -641,9 +774,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p>
-
+    <p>Return <code>true</code> if this sphere is empty (i.e. has zero radius).</p>
 
   </div>
 </div>
@@ -669,10 +800,10 @@
       <pre class="lines">
 
 
-31</pre>
+32</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 31</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 32</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_empty?'>empty?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -683,7 +814,15 @@
       <div class="method_details ">
   <h3 class="signature " id="include!-instance_method">
   
-    #<strong>include!</strong>(sphere)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>include!</strong>(x, y, z)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>include!</strong>(p)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>include!</strong>(box)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>include!</strong>(sphere)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -692,13 +831,76 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Include the sphere <em>sphere</em> (an FXSpheref instance) into this sphere and return self.</p>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>include!</strong>(x, y, z)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Include the point (<em>x</em>, <em>y</em>, <em>z</em>) and return a reference to self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>include!</strong>(p)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Include the point <em>p</em> (an <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span> instance) and return a reference to self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>include!</strong>(box)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Include the range <em>box</em> (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance) into this sphere and return self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>include!</strong>(sphere)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Include the sphere <em>sphere</em> (an FXSpheref instance) into this sphere and return self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -706,12 +908,12 @@
       <pre class="lines">
 
 
-46</pre>
+58</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 46</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 58</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_include!'>include!</span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_include!'>include!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -720,7 +922,15 @@
       <div class="method_details ">
   <h3 class="signature " id="includeInRadius!-instance_method">
   
-    #<strong>includeInRadius!</strong>(sphere)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">#<strong>includeInRadius!</strong>(x, y, z)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>includeInRadius!</strong>(p)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>includeInRadius!</strong>(box)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">#<strong>includeInRadius!</strong>(sphere)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -729,13 +939,76 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Expand radius to include sphere (an FXSpheref instance) and return self.</p>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>includeInRadius!</strong>(x, y, z)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Expand radius to include point and return a reference to self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>includeInRadius!</strong>(p)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Expand radius to include point (an <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span> instance) and return a reference to self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>includeInRadius!</strong>(box)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Expand radius to include box (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance) and return a reference to self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>includeInRadius!</strong>(sphere)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Expand radius to include sphere (an FXSpheref instance) and return self.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -743,12 +1016,12 @@
       <pre class="lines">
 
 
-49</pre>
+71</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 49</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 71</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_includeInRadius!'>includeInRadius!</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_includeInRadius!'>includeInRadius!</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -765,9 +1038,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1. Here, <em>plane</em> is an FXVec4f instance describing the plane.</p>
-
+    <p>Intersect this sphere with the plane <em>ax+by+cz+w</em> and return -1, 0 or +1.
+Here, <em>plane</em> is an <span class='object_link'><a href="FXVec4f.html" title="Fox::FXVec4f (class)">Fox::FXVec4f</a></span> instance describing the plane.</p>
 
   </div>
 </div>
@@ -780,10 +1052,10 @@
       <pre class="lines">
 
 
-68</pre>
+75</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 68</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 75</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_intersect'>intersect</span><span class='lparen'>(</span><span class='id identifier rubyid_plane'>plane</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -802,9 +1074,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em> (both FXVec3f instances).</p>
-
+    <p>Return <code>true</code> if this sphere intersects the ray between points <em>u</em> and <em>v</em>
+(both <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span> instances).</p>
 
   </div>
 </div>
@@ -830,10 +1101,10 @@
       <pre class="lines">
 
 
-72</pre>
+79</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 72</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 79</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_intersects?'>intersects?</span><span class='lparen'>(</span><span class='id identifier rubyid_u'>u</span><span class='comma'>,</span> <span class='id identifier rubyid_v'>v</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -844,7 +1115,11 @@
       <div class="method_details ">
   <h3 class="signature " id="overlaps?-instance_method">
   
-    #<strong>overlaps?</strong>(sphere)  &#x21d2; <tt>Boolean</tt> 
+    
+      <span class="overload">#<strong>overlaps?</strong>(box)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>overlaps?</strong>(sphere)  &#x21d2; <tt>Boolean</tt> </span>
+    
   
 
   
@@ -853,13 +1128,46 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Return <code>true</code> if this sphere overlaps with another sphere.</p>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>overlaps?</strong>(box)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this sphere overlaps with <em>box</em> (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>overlaps?</strong>(sphere)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this sphere overlaps with another sphere.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 <p class="tag_title">Returns:</p>
 <ul class="return">
   
@@ -880,12 +1188,12 @@
       <pre class="lines">
 
 
-75</pre>
+86</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 75</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXSpheref.rb', line 86</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_overlaps?'>overlaps?</span><span class='lparen'>(</span><span class='id identifier rubyid_box'>box</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_overlaps?'>overlaps?</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -896,9 +1204,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:40 2026 by
+  Generated on Fri Jan  1 21:54:21 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

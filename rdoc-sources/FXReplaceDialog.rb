@@ -2,6 +2,8 @@ module Fox
   #
   # Search and replace dialog box.
   #
+  # ![FXReplaceDialog](../images/FXReplaceDialog.png)
+  #
   # === Message identifiers
   #
   # +ID_NEXT+::         x

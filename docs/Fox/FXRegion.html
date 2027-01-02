@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXRegion";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,7 +96,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXRegion.rb</dd>
+    <dd>rdoc-sources/FXRegion.rb
+</dd>
   </dl>
   
 </div>
@@ -131,9 +134,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the intersection of this region and <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the intersection of this region and <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -155,9 +156,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the union of this region and <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the union of this region and <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -179,9 +178,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the difference of this region and <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the difference of this region and <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -203,9 +200,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -227,9 +222,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXRegion which is the exclusive-or (XOR) of this region with <em>other</em> (another FXRegion instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXRegion which is the exclusive-or (XOR) of this region with <em>other</em> (another FXRegion instance).</p></div></span>
   
 </li>
 
@@ -251,9 +244,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the bounding box (an FXRectangle instance) for this region.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the bounding box (an <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">FXRectangle</a></span> instance) for this region.</p></div></span>
   
 </li>
 
@@ -261,7 +252,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(x, y, w, h)  &#x21d2; Boolean </a>
+      <a href="#contains%3F-instance_method" title="#contains? (instance method)">#<strong>contains?</strong>(*args)  &#x21d2; Boolean </a>
     
 
     
@@ -275,9 +266,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this region contains the rectangle whose upper left corner is at (<em>x</em>, <em>y</em>) and whose width and height are (<em>w</em>, <em>h</em>).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -299,9 +288,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this region is empty.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this region is empty.</p></div></span>
   
 </li>
 
@@ -309,7 +296,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(points, winding = false)  &#x21d2; FXRegion </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXRegion </a>
     
 
     
@@ -325,9 +312,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct polygon region from an array of points.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXRegion.</p></div></span>
   
 </li>
 
@@ -349,9 +334,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to this region.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to this region.</p></div></span>
   
 </li>
 
@@ -373,14 +356,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Reset this region to empty.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Reset this region to empty.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -389,7 +371,17 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(points, winding = false)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(r)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(rect)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(x, y, w, h)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(points, winding = false)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+    
   
 
   
@@ -397,14 +389,94 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct polygon region from an array of points. Here, <em>points</em> is an array of FXPoint instances.</p>
-
+    <p>Returns a new instance of FXRegion.</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct new empty region</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(r)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct new region copied from region <em>r</em> (another FXRegion instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(rect)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct new region from rectangle <em>rect</em> (an <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span> instance)</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(x, y, w, h)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct rectangle region, where (<em>x</em>, <em>y</em>) are the coordinates of the
+upper left-hand corner and (<em>w</em>, <em>h</em>) are its width and height.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(points, winding = false)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXRegion (class)">FXRegion</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Construct polygon region from an array of points. Here, <em>points</em> is
+an array of FXPoint instances.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -412,12 +484,12 @@
       <pre class="lines">
 
 
-4</pre>
+19</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 4</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 19</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -441,9 +513,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the intersection of this region and <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the intersection of this region and
+<em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -456,10 +527,10 @@
       <pre class="lines">
 
 
-47</pre>
+45</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 47</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 45</span>
 
 <span class='kw'>def</span> <span class='op'>*</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -478,9 +549,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the union of this region and <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the union of this region and <em>other</em>
+(another FXRegion instance).</p>
 
   </div>
 </div>
@@ -493,10 +563,10 @@
       <pre class="lines">
 
 
-43</pre>
+41</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 43</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 41</span>
 
 <span class='kw'>def</span> <span class='op'>+</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -515,9 +585,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the difference of this region and <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the difference of this region and
+<em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -530,10 +599,10 @@
       <pre class="lines">
 
 
-51</pre>
+49</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 51</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 49</span>
 
 <span class='kw'>def</span> <span class='op'>-</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -552,9 +621,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return <code>true</code> if this region is equal to <em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -567,10 +634,10 @@
       <pre class="lines">
 
 
-58</pre>
+56</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 58</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 56</span>
 
 <span class='kw'>def</span> <span class='op'>==</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -589,9 +656,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXRegion which is the exclusive-or (XOR) of this region with <em>other</em> (another FXRegion instance).</p>
-
+    <p>Return a new FXRegion which is the exclusive-or (XOR) of this region
+with <em>other</em> (another FXRegion instance).</p>
 
   </div>
 </div>
@@ -604,10 +670,10 @@
       <pre class="lines">
 
 
-55</pre>
+53</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 55</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 53</span>
 
 <span class='kw'>def</span> <span class='op'>^</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -626,9 +692,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the bounding box (an FXRectangle instance) for this region.</p>
-
+    <p>Return the bounding box (an <span class='object_link'><a href="FXRectangle.html" title="Fox::FXRectangle (class)">Fox::FXRectangle</a></span> instance) for this region.</p>
 
   </div>
 </div>
@@ -641,10 +705,10 @@
       <pre class="lines">
 
 
-35</pre>
+33</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 35</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 33</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_bounds'>bounds</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -655,7 +719,11 @@
       <div class="method_details ">
   <h3 class="signature " id="contains?-instance_method">
   
-    #<strong>contains?</strong>(x, y, w, h)  &#x21d2; <tt>Boolean</tt> 
+    
+      <span class="overload">#<strong>contains?</strong>(x, y)  &#x21d2; <tt>Boolean</tt> </span>
+    
+      <span class="overload">#<strong>contains?</strong>(x, y, w, h)  &#x21d2; <tt>Boolean</tt> </span>
+    
   
 
   
@@ -664,13 +732,47 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Return <code>true</code> if this region contains the rectangle whose upper left corner is at (<em>x</em>, <em>y</em>) and whose width and height are (<em>w</em>, <em>h</em>).</p>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(x, y)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this region contains the point at (<em>x</em>, <em>y</em>).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>contains?</strong>(x, y, w, h)  &#x21d2; <tt>Boolean</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return <code>true</code> if this region contains the rectangle whose upper left
+corner is at (<em>x</em>, <em>y</em>) and whose width and height are (<em>w</em>, <em>h</em>).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 <p class="tag_title">Returns:</p>
 <ul class="return">
   
@@ -691,12 +793,12 @@
       <pre class="lines">
 
 
-28</pre>
+30</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 28</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 30</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_contains?'>contains?</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -713,9 +815,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this region is empty</p>
-
+    <p>Return <code>true</code> if this region is empty</p>
 
   </div>
 </div>
@@ -741,10 +841,10 @@
       <pre class="lines">
 
 
-25</pre>
+22</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 25</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 22</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_empty?'>empty?</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -763,9 +863,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to this region.</p>
-
+    <p>Offset this region by (<em>dx</em>, <em>dy</em>) units, and return a reference to
+this region.</p>
 
   </div>
 </div>
@@ -778,10 +877,10 @@
       <pre class="lines">
 
 
-39</pre>
+37</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 39</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 37</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_offset!'>offset!</span><span class='lparen'>(</span><span class='id identifier rubyid_dx'>dx</span><span class='comma'>,</span> <span class='id identifier rubyid_dy'>dy</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -800,9 +899,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Reset this region to empty.</p>
-
+    <p>Reset this region to empty.</p>
 
   </div>
 </div>
@@ -815,10 +912,10 @@
       <pre class="lines">
 
 
-61</pre>
+59</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 61</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXRegion.rb', line 59</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_reset'>reset</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -831,9 +928,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:33 2026 by
+  Generated on Fri Jan  1 21:54:19 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

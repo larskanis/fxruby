@@ -2,6 +2,8 @@ module Fox
   #
   # Status bar
   #
+  # ![FXStatusBar](../images/FXStatusBar.png)
+  #
   # === Status bar options
   #
   # +STATUSBAR_WITH_DRAGCORNER+:: Causes the drag corner to be shown

@@ -11,10 +11,10 @@ module Fox
   #
   # The following messages are sent by FXArrowButton to its target:
   #
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_COMMAND+::
   #   sent when the button is clicked (or repeatedly while the button is held
   #   down, if the +ARROW_REPEAT+ option is in effect).
@@ -38,7 +38,8 @@ module Fox
   # +ID_REPEAT+::
   #   message identifier used by the timer (internally) that handles
   #   the auto-repeat feature (activated by the +ARROW_REPEAT+ option).
-
+  #
+  # ![FXArrowButton](../images/FXArrowButton.png)
   class FXArrowButton < FXFrame
 
     # Arrow button state, where +true+ means the button is down [Boolean]

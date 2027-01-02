@@ -5,16 +5,18 @@ module Fox
   # the SLIDER_INSIDE_BAR option and the regular look.  The latter may have optional
   # arrows on the slider thumb.
   #
+  # ![FXSlider](../images/FXSlider.png)
+  #
   # === Events
   #
   # The following messages are sent by FXSlider to its target:
   #
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_COMMAND+::
   #   sent at the end of a slider move; the message data is the new position of the slider (an Integer).
   # +SEL_CHANGED+::
@@ -38,8 +40,7 @@ module Fox
   #
   # === Message identifiers
   #
-  # +ID_AUTOINC+:: x
-  # +ID_AUTODEC+:: x
+  # +ID_AUTOSLIDE+:: x
   #
   class FXSlider < FXFrame
 

@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXStream";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,8 +96,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXStream.rb<span class="defines">,<br />
+    <dd>rdoc-sources/FXStream.rb<span class="defines">,<br>
   lib/fox16/iterators.rb</span>
+
 </dd>
   </dl>
   
@@ -103,63 +106,64 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A stream is a way to serialize data and objects into a byte stream. Each item of data that is saved or loaded from the stream may be byte-swapped, thus allowing little-endian machines to read data produced on big endian ones and vice-versa. Data is serialized exactly as-is.  There are no tags or other markers inserted into the stream; thus, the stream may be used to save or load arbitrary binary data. Objects derived from FXObjects may be serialized also; whenever a reference to an object is serialized, a table is consulted to determine if the same object has been encountered previously; if not, the object is added to the table and then its contents are serialized.  If the object has been encountered before, only a reference to the object is serialized. When loading back a serialized object, new instances are constructed using the default constructor, and subsequently the object’s contents are loaded. A special container object may be passed in which is placed in the table as if it had been encountered before; this will cause only references to this object to be saved.  The container object is typically the top-level document object which manages all objects contained by it.  Additional objects may be added using addObject(); these will not be actually saved or loaded.</p>
-
-<h3 id="stream-status-codes">Stream status codes</h3>
-<dl class="rdoc-list note-list"><dt><code>FXStreamOK</code></dt>
-<dd>
-<p>OK</p>
-</dd><dt><code>FXStreamEnd</code></dt>
-<dd>
-<p>Try read past end of stream</p>
-</dd><dt><code>FXStreamFull</code></dt>
-<dd>
-<p>Filled up stream buffer or disk full</p>
-</dd><dt><code>FXStreamNoWrite</code></dt>
-<dd>
-<p>Unable to open for write</p>
-</dd><dt><code>FXStreamNoRead</code></dt>
-<dd>
-<p>Unable to open for read</p>
-</dd><dt><code>FXStreamFormat</code></dt>
-<dd>
-<p>Stream format error</p>
-</dd><dt><code>FXStreamUnknown</code></dt>
-<dd>
-<p>Trying to read unknown class</p>
-</dd><dt><code>FXStreamAlloc</code></dt>
-<dd>
-<p>Alloc failed</p>
-</dd><dt><code>FXStreamFailure</code></dt>
-<dd>
-<p>General failure</p>
-</dd></dl>
-
-<h3 id="stream-data-flow-direction">Stream data flow direction</h3>
-<dl class="rdoc-list note-list"><dt><code>FXStreamDead</code></dt>
-<dd>
-<p>Unopened stream</p>
-</dd><dt><code>FXStreamSave</code></dt>
-<dd>
-<p>Saving stuff to stream</p>
-</dd><dt><code>FXStreamLoad</code></dt>
-<dd>
-<p>Loading stuff from stream</p>
-</dd></dl>
-
-<h3 id="stream-seeking">Stream seeking</h3>
-<dl class="rdoc-list note-list"><dt><code>FXFromStart</code></dt>
-<dd>
-<p>Seek from start position</p>
-</dd><dt><code>FXFromCurrent</code></dt>
-<dd>
-<p>Seek from current position</p>
-</dd><dt><code>FXFromEnd</code></dt>
-<dd>
-<p>Seek from end position</p>
-</dd></dl>
-
+    <p>A stream is a way to serialize data and objects into a byte stream.
+Each item of data that is saved or loaded from the stream may be byte-swapped,
+thus allowing little-endian machines to read data produced on big endian ones
+and vice-versa.
+Data is serialized exactly as-is.  There are no tags or other markers
+inserted into the stream; thus, the stream may be used to save or load arbitrary
+binary data.
+Objects derived from FXObjects may be serialized also; whenever a reference to an
+object is serialized, a table is consulted to determine if the same object has
+been encountered previously; if not, the object is added to the table and then
+its contents are serialized.  If the object has been encountered before, only a
+reference to the object is serialized.
+When loading back a serialized object, new instances are constructed using
+the default constructor, and subsequently the object's contents are loaded.
+A special container object may be passed in which is placed in the table
+as if it had been encountered before; this will cause only references to this
+object to be saved.  The container object is typically the top-level document
+object which manages all objects contained by it.  Additional objects may be
+added using addObject(); these will not be actually saved or loaded.</p>
+<h3 id="Stream_status_codes">Stream status codes</h3>
+<dl>
+<dt><code>FXStreamOK</code></dt>
+<dd><p>OK</p></dd>
+<dt><code>FXStreamEnd</code></dt>
+<dd><p>Try read past end of stream</p></dd>
+<dt><code>FXStreamFull</code></dt>
+<dd><p>Filled up stream buffer or disk full</p></dd>
+<dt><code>FXStreamNoWrite</code></dt>
+<dd><p>Unable to open for write</p></dd>
+<dt><code>FXStreamNoRead</code></dt>
+<dd><p>Unable to open for read</p></dd>
+<dt><code>FXStreamFormat</code></dt>
+<dd><p>Stream format error</p></dd>
+<dt><code>FXStreamUnknown</code></dt>
+<dd><p>Trying to read unknown class</p></dd>
+<dt><code>FXStreamAlloc</code></dt>
+<dd><p>Alloc failed</p></dd>
+<dt><code>FXStreamFailure</code></dt>
+<dd><p>General failure</p></dd>
+</dl>
+<h3 id="Stream_data_flow_direction">Stream data flow direction</h3>
+<dl>
+<dt><code>FXStreamDead</code></dt>
+<dd><p>Unopened stream</p></dd>
+<dt><code>FXStreamSave</code></dt>
+<dd><p>Saving stuff to stream</p></dd>
+<dt><code>FXStreamLoad</code></dt>
+<dd><p>Loading stuff from stream</p></dd>
+</dl>
+<h3 id="Stream_seeking">Stream seeking</h3>
+<dl>
+<dt><code>FXFromStart</code></dt>
+<dd><p>Seek from start position</p></dd>
+<dt><code>FXFromCurrent</code></dt>
+<dd><p>Seek from current position</p></dd>
+<dt><code>FXFromEnd</code></dt>
+<dd><p>Seek from end position</p></dd>
+</dl>
 
   </div>
 </div>
@@ -199,9 +203,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Parent object <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Parent object <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p></div></span>
   
 </li>
 
@@ -228,9 +230,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Stream direction, one of <code>FXStreamSave</code>, <code>FXStreamLoad</code> or <code>FXStreamDead</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Stream direction, one of <code>FXStreamSave</code>, <code>FXStreamLoad</code> or <code>FXStreamDead</code>.</p></div></span>
   
 </li>
 
@@ -255,9 +255,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Stream position (an offset from the beginning of the stream) [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Stream position (an offset from the beginning of the stream) [Integer].</p></div></span>
   
 </li>
 
@@ -282,9 +280,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Available buffer space.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Available buffer space.</p></div></span>
   
 </li>
 
@@ -311,9 +307,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Stream status [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Stream status [Integer].</p></div></span>
   
 </li>
 
@@ -348,9 +342,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set stream to big endian mode if <code>true</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set stream to big endian mode if <code>true</code>.</p></div></span>
   
 </li>
 
@@ -372,9 +364,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if big endian mode.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if big endian mode.</p></div></span>
   
 </li>
 
@@ -396,9 +386,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the byte-swapped flag to <code>true</code> or <code>false</code>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the byte-swapped flag to <code>true</code> or <code>false</code>.</p></div></span>
   
 </li>
 
@@ -420,9 +408,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns <code>true</code> if bytes are swapped for this stream.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns <code>true</code> if bytes are swapped for this stream.</p></div></span>
   
 </li>
 
@@ -444,9 +430,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Close stream; returns <code>true</code> if OK.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Close stream; returns <code>true</code> if OK.</p></div></span>
   
 </li>
 
@@ -468,9 +452,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if at end of file or error.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if at end of file or error.</p></div></span>
   
 </li>
 
@@ -492,9 +474,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set status code, where <em>err</em> is one of the stream status codes listed above.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set status code, where <em>err</em> is one of the stream status codes listed above.</p></div></span>
   
 </li>
 
@@ -516,9 +496,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Flush buffer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Flush buffer.</p></div></span>
   
 </li>
 
@@ -540,9 +518,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get available buffer space.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get available buffer space.</p></div></span>
   
 </li>
 
@@ -566,9 +542,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct stream with given container object.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct stream with given container object.</p></div></span>
   
 </li>
 
@@ -590,9 +564,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Open stream for reading or for writing.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Open stream for reading or for writing.</p></div></span>
   
 </li>
 
@@ -614,14 +586,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set available buffer space.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set available buffer space.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -638,15 +609,15 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct stream with given container object.  The container object is an object that will itself not be saved to or loaded from the stream, but which may be referenced by other objects.  These references will be properly saved and restored.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>cont</code></dt>
-<dd>
-<p>the container object, or <code>nil</code> if there is none <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span>.</p>
-</dd></dl>
-
+    <p>Construct stream with given container object.  The container object
+is an object that will itself not be saved to or loaded from the stream,
+but which may be referenced by other objects.  These references will be
+properly saved and restored.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>cont</code></dt>
+<dd><p>the container object, or <code>nil</code> if there is none <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span>.</p></dd>
+</dl>
 
   </div>
 </div>
@@ -690,9 +661,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Parent object <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-
+    <p>Parent object <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
 
   </div>
 </div>
@@ -733,9 +702,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Stream direction, one of <code>FXStreamSave</code>, <code>FXStreamLoad</code> or <code>FXStreamDead</code>.</p>
-
+    <p>Stream direction, one of <code>FXStreamSave</code>, <code>FXStreamLoad</code> or <code>FXStreamDead</code>.</p>
 
   </div>
 </div>
@@ -776,9 +743,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Stream position (an offset from the beginning of the stream) [Integer]</p>
-
+    <p>Stream position (an offset from the beginning of the stream) [Integer]</p>
 
   </div>
 </div>
@@ -819,9 +784,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Available buffer space</p>
-
+    <p>Available buffer space</p>
 
   </div>
 </div>
@@ -862,9 +825,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Stream status [Integer]</p>
-
+    <p>Stream status [Integer]</p>
 
   </div>
 </div>
@@ -910,9 +871,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set stream to big endian mode if <code>true</code>. Byte swapping will be enabled if the machine native byte order is not equal to the desired byte order.</p>
-
+    <p>Set stream to big endian mode if <code>true</code>. Byte swapping will
+be enabled if the machine native byte order is not equal to
+the desired byte order.</p>
 
   </div>
 </div>
@@ -947,9 +908,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if big endian mode.</p>
-
+    <p>Return <code>true</code> if big endian mode.</p>
 
   </div>
 </div>
@@ -997,9 +956,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the byte-swapped flag to <code>true</code> or <code>false</code>.</p>
-
+    <p>Set the byte-swapped flag to <code>true</code> or <code>false</code>.</p>
 
   </div>
 </div>
@@ -1034,9 +991,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns <code>true</code> if bytes are swapped for this stream</p>
-
+    <p>Returns <code>true</code> if bytes are swapped for this stream</p>
 
   </div>
 </div>
@@ -1084,9 +1039,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Close stream; returns <code>true</code> if OK.</p>
-
+    <p>Close stream; returns <code>true</code> if OK.</p>
 
   </div>
 </div>
@@ -1121,9 +1074,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if at end of file or error.</p>
-
+    <p>Return <code>true</code> if at end of file or error.</p>
 
   </div>
 </div>
@@ -1171,9 +1122,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set status code, where <em>err</em> is one of the stream status codes listed above.</p>
-
+    <p>Set status code, where <em>err</em> is one of the stream status
+codes listed above.</p>
 
   </div>
 </div>
@@ -1208,9 +1158,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Flush buffer</p>
-
+    <p>Flush buffer</p>
 
   </div>
 </div>
@@ -1245,9 +1193,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get available buffer space</p>
-
+    <p>Get available buffer space</p>
 
   </div>
 </div>
@@ -1282,21 +1228,20 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Open stream for reading or for writing. An initial buffer size may be given, which must be at least 16 bytes. If <em>data</em> is not <code>nil</code>, it is expected to point to an external data buffer of length <em>size</em>; otherwise the stream will use an internally managed buffer. Returns <code>true</code> on success, <code>false</code> otherwise.</p>
-
-<h4 id="parameters">Parameters:</h4>
-<dl class="rdoc-list note-list"><dt><code>save_or_load</code></dt>
-<dd>
-<p>access mode, either <code>FXStreamSave</code> or <code>FXStreamLoad</code> [Integer]</p>
-</dd><dt><code>size</code></dt>
-<dd>
-<p>initial buffer size [Integer]</p>
-</dd><dt><code>data</code></dt>
-<dd>
-<p>external data buffer (if any) [String]</p>
-</dd></dl>
-
+    <p>Open stream for reading or for writing.
+An initial buffer size may be given, which must be at least 16 bytes.
+If <em>data</em> is not <code>nil</code>, it is expected to point to an external data buffer
+of length <em>size</em>; otherwise the stream will use an internally managed buffer.
+Returns <code>true</code> on success, <code>false</code> otherwise.</p>
+<h4 id="Parameters_">Parameters:</h4>
+<dl>
+<dt><code>save_or_load</code></dt>
+<dd><p>access mode, either <code>FXStreamSave</code> or <code>FXStreamLoad</code> [Integer]</p></dd>
+<dt><code>size</code></dt>
+<dd><p>initial buffer size [Integer]</p></dd>
+<dt><code>data</code></dt>
+<dd><p>external data buffer (if any) [String]</p></dd>
+</dl>
 
   </div>
 </div>
@@ -1331,9 +1276,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set available buffer space</p>
-
+    <p>Set available buffer space</p>
 
   </div>
 </div>
@@ -1362,9 +1305,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:34 2026 by
+  Generated on Fri Jan  1 21:54:19 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

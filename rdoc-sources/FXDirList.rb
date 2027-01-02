@@ -47,12 +47,14 @@ module Fox
   # filter pattern, sorting order, case sensitivity, and hidden file display mode.
   # The Directory list widget supports drags and drops of files.
   #
+  # ![FXDirList](../images/FXDirList.png)
+  #
   # === Events
   #
   # +SEL_CLOSED+::
-  #   sent when a folder item is closed; the message data is a reference to the FXDirItem that was closed
+  #   sent when a folder item is closed; the message data is a reference to the {FXDirItem} that was closed
   # +SEL_OPENED+::
-  #   sent when a folder item is opened; the message data is a reference to the FXDirItem that was opened
+  #   sent when a folder item is opened; the message data is a reference to the {FXDirItem} that was opened
   #
   # === Directory List options
   #

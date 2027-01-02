@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("rgb").
     #
-    def FXRGBIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXRGBIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXRGBIcon instance.
@@ -48,16 +48,14 @@ module Fox
   # ==== Parameters:
   #
   # +store+:: stream to which to write the file data {FXStream}
-  # +data+:: the image pixel data [String]
-  # +transp+:: transparency color {FXColor}
-  # +opts+:: options [Integer]
+  # +data+:: the image pixel data, an array of {FXColor} values [Array]
   # +width+:: width [Integer]
   # +height+:: height [Integer]
   #
-  def Fox.fxsaveRGB(store, data, transp, width, height); end
+  def Fox.fxsaveRGB(store, data, width, height); end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a RGB image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a RGB image.
   #
   def Fox.fxcheckRGB(store); end
 end

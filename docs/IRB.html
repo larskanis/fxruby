@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "IRB";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -78,7 +80,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/irb.rb</dd>
+    <dd>lib/fox16/irb.rb
+</dd>
   </dl>
   
 </div>
@@ -90,113 +93,14 @@
 
 
 
-  
-    <h2>
-      Class Method Summary
-      <small><a href="#" class="summary_toggle">collapse</a></small>
-    </h2>
 
-    <ul class="summary">
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#start_in_fxirb-class_method" title="start_in_fxirb (class method)">.<strong>start_in_fxirb</strong>(redir)  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'></div></span>
-  
-</li>
-
-      
-    </ul>
-  
-
-
-
-  <div id="class_method_details" class="method_details_list">
-    <h2>Class Method Details</h2>
-
-    
-      <div class="method_details first">
-  <h3 class="signature first" id="start_in_fxirb-class_method">
-  
-    .<strong>start_in_fxirb</strong>(redir)  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/irb.rb', line 20</span>
-
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="IRB (module)">IRB</a></span></span><span class='period'>.</span><span class='id identifier rubyid_start_in_fxirb'>start_in_fxirb</span><span class='lparen'>(</span><span class='id identifier rubyid_redir'>redir</span><span class='rparen'>)</span>
-  <span class='const'><span class='object_link'><a href="" title="IRB (module)">IRB</a></span></span><span class='period'>.</span><span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='kw'>nil</span><span class='rparen'>)</span>
-  <span class='const'><span class='object_link'><a href="" title="IRB (module)">IRB</a></span></span><span class='period'>.</span><span class='id identifier rubyid_parse_opts'>parse_opts</span>
-  <span class='const'><span class='object_link'><a href="" title="IRB (module)">IRB</a></span></span><span class='period'>.</span><span class='id identifier rubyid_load_modules'>load_modules</span>
-
-  <span class='id identifier rubyid_irb'>irb</span> <span class='op'>=</span> <span class='const'>Irb</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_redir'>redir</span><span class='rparen'>)</span>
-
-  <span class='ivar'>@CONF</span><span class='lbracket'>[</span><span class='symbol'>:IRB_RC</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_call'>call</span><span class='lparen'>(</span><span class='id identifier rubyid_irb'>irb</span><span class='period'>.</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='ivar'>@CONF</span><span class='lbracket'>[</span><span class='symbol'>:IRB_RC</span><span class='rbracket'>]</span>
-  <span class='ivar'>@CONF</span><span class='lbracket'>[</span><span class='symbol'>:MAIN_CONTEXT</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_irb'>irb</span><span class='period'>.</span><span class='id identifier rubyid_context'>context</span>
-  <span class='id identifier rubyid_trap'>trap</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>SIGINT</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='kw'>do</span>
-    <span class='id identifier rubyid_irb'>irb</span><span class='period'>.</span><span class='id identifier rubyid_signal_handle'>signal_handle</span>
-  <span class='kw'>end</span>
-
-  <span class='id identifier rubyid_catch'>catch</span><span class='lparen'>(</span><span class='symbol'>:IRB_EXIT</span><span class='rparen'>)</span> <span class='kw'>do</span>
-    <span class='id identifier rubyid_irb'>irb</span><span class='period'>.</span><span class='id identifier rubyid_eval_input'>eval_input</span>
-  <span class='kw'>end</span>
-  <span class='id identifier rubyid_print'>print</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-  </div>
 
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:23 2026 by
+  Generated on Fri Jan  1 21:54:15 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("xbm").
     #
-    def FXXBMImage.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXXBMImage.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXXBMImage instance.

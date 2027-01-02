@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXGLLine";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -98,16 +100,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/glshapes.rb</dd>
+    <dd>lib/fox16/glshapes.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>OpenGL line object</p>
-
+    <p>OpenGL line object</p>
 
   </div>
 </div>
@@ -141,9 +142,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Starting point for line [FXGLPoint].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Starting point for line <span class='object_link'><a href="FXGLPoint.html" title="Fox::FXGLPoint (class)">FXGLPoint</a></span>.</p></div></span>
   
 </li>
 
@@ -168,9 +167,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>End point for line [FXGLPoint].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>End point for line <span class='object_link'><a href="FXGLPoint.html" title="Fox::FXGLPoint (class)">FXGLPoint</a></span>.</p></div></span>
   
 </li>
 
@@ -205,9 +202,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the bounding box (an FXRangef instance) for this line.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the bounding box (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">FXRangef</a></span> instance) for this line.</p></div></span>
   
 </li>
 
@@ -229,9 +224,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draw this line into <em>viewer</em> (an FXGLViewer instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draw this line into <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">FXGLViewer</a></span> instance).</p></div></span>
   
 </li>
 
@@ -253,9 +246,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Perform hit-test for this line in <em>viewer</em> (an FXGLViewer instance).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Perform hit-test for this line in <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">FXGLViewer</a></span> instance).</p></div></span>
   
 </li>
 
@@ -279,17 +270,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an initialized FXGLLine instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return an initialized FXGLLine instance.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -309,8 +300,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -325,19 +317,16 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an initialized FXGLLine instance.</p>
-
-<p>If no arguments are passed to #new, the initial starting and ending points for the line are (-0.5, 0.0, 0.0) and (0.5, 0.0, 0.0), respectively. You can specify different initial start and end points by passing in another FXGLLine instance from which to copy the start and end point values, e.g.</p>
-
+    <p>Return an initialized FXGLLine instance.</p>
+<p>If no arguments are passed to #new, the initial starting and ending
+points for the line are (-0.5, 0.0, 0.0) and (0.5, 0.0, 0.0), respectively.
+You can specify different initial start and end points by passing in
+another FXGLLine instance from which to copy the start and end point
+values, e.g.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_aLine'>aLine</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXGLLine (class)">FXGLLine</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_anotherLine'>anotherLine</span><span class='rparen'>)</span>
 </code></pre>
-
 <p>or by passing in the x, y and z coordinates individually:</p>
-
-<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_aLine'>aLine</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXGLLine (class)">FXGLLine</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_x0'>x0</span><span class='comma'>,</span> <span class='id identifier rubyid_y0'>y0</span><span class='comma'>,</span> <span class='id identifier rubyid_z0'>z0</span><span class='comma'>,</span> <span class='id identifier rubyid_x1'>x1</span><span class='comma'>,</span> <span class='id identifier rubyid_y1'>y1</span><span class='comma'>,</span> <span class='id identifier rubyid_z1'>z1</span><span class='rparen'>)</span>
-</code></pre>
-
+<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_aLine'>aLine</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXGLLine (class)">FXGLLine</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_x0'>x0</span><span class='comma'>,</span> <span class='id identifier rubyid_y0'>y0</span><span class='comma'>,</span> <span class='id identifier rubyid_z0'>z0</span><span class='comma'>,</span> <span class='id identifier rubyid_x1'>x1</span><span class='comma'>,</span> <span class='id identifier rubyid_y1'>y1</span><span class='comma'>,</span> <span class='id identifier rubyid_z1'>z1</span><span class='rparen'>)</span></code></pre>
 
   </div>
 </div>
@@ -403,9 +392,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Starting point for line [FXGLPoint]</p>
-
+    <p>Starting point for line <span class='object_link'><a href="FXGLPoint.html" title="Fox::FXGLPoint (class)">Fox::FXGLPoint</a></span></p>
 
   </div>
 </div>
@@ -446,9 +433,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>End point for line [FXGLPoint]</p>
-
+    <p>End point for line <span class='object_link'><a href="FXGLPoint.html" title="Fox::FXGLPoint (class)">Fox::FXGLPoint</a></span></p>
 
   </div>
 </div>
@@ -494,9 +479,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the bounding box (an FXRangef instance) for this line.</p>
-
+    <p>Return the bounding box (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance) for this line.</p>
 
   </div>
 </div>
@@ -545,9 +528,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draw this line into <em>viewer</em> (an FXGLViewer instance).</p>
-
+    <p>Draw this line into <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span> instance).</p>
 
   </div>
 </div>
@@ -596,9 +577,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Perform hit-test for this line in <em>viewer</em> (an FXGLViewer instance).</p>
-
+    <p>Perform hit-test for this line in <em>viewer</em> (an <span class='object_link'><a href="FXGLViewer.html" title="Fox::FXGLViewer (class)">Fox::FXGLViewer</a></span> instance).</p>
 
   </div>
 </div>
@@ -637,9 +616,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:33 2026 by
+  Generated on Fri Jan  1 21:54:46 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

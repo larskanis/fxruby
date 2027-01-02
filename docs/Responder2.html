@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Responder2";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -83,16 +85,18 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/fox16/responder2.rb</dd>
+    <dd>lib/fox16/responder2.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>The Responder2 module provides the #connect method, which is mixed-in to all classes that have a message target (i.e. Fox::FXDataTarget, Fox::FXRecentFiles and Fox::FXWindow).</p>
-
+    <p>The Responder2 module provides the <span class='object_link'><a href="#connect-instance_method" title="Responder2#connect (method)">#connect</a></span> method,
+which is mixed-in to all classes that have a message
+target (i.e. <span class='object_link'><a href="Fox/FXDataTarget.html" title="Fox::FXDataTarget (class)">Fox::FXDataTarget</a></span>, <span class='object_link'><a href="Fox/FXRecentFiles.html" title="Fox::FXRecentFiles (class)">Fox::FXRecentFiles</a></span>
+and <span class='object_link'><a href="Fox/FXWindow.html" title="Fox::FXWindow (class)">Fox::FXWindow</a></span>).</p>
 
   </div>
 </div>
@@ -131,14 +135,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Assign a “handler” for all FOX messages of type <em>messageType</em> sent from this widget.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Assign a &quot;handler&quot; for all FOX messages of type <em>messageType</em> sent from this widget.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -158,23 +161,23 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Assign a “handler” for all FOX messages of type <em>messageType</em> sent from this widget. When called with only one argument, a block is expected, e.g.</p>
-
+    <p>Assign a &quot;handler&quot; for all FOX messages of type <em>messageType</em>
+sent from this widget. When called with only one argument,
+a block is expected, e.g.</p>
 <pre class="code ruby"><code class="ruby">aButton.connect(SEL_COMMAND) { |sender, selector, data|
   ... code to handle this event ...
 }
 </code></pre>
-
-<p>The arguments passed into the block are the <em>sender</em> of the message (i.e. the widget), the <em>selector</em> for the message, and any message-specific <em>data</em>.</p>
-
-<p>When #connect is called with two arguments, the second argument should be some callable object such as a Method or Proc instance, e.g.</p>
-
+<p>The arguments passed into the block are the <em>sender</em> of the
+message (i.e. the widget), the <em>selector</em> for the message, and
+any message-specific <em>data</em>.</p>
+<p>When #connect is called with two arguments, the second argument
+should be some callable object such as a Method or Proc instance, e.g.</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_aButton'>aButton</span><span class='period'>.</span><span class='id identifier rubyid_connect'>connect</span><span class='lparen'>(</span><span class='const'>SEL_COMMAND</span><span class='comma'>,</span> <span class='id identifier rubyid_method'>method</span><span class='lparen'>(</span><span class='symbol'>:onCommand</span><span class='rparen'>)</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>As with the one-argument form of #connect, the callable object will be “called” with three arguments (the sender, selector and message data).</p>
-
+<p>As with the one-argument form of #connect, the callable object
+will be &quot;called&quot; with three arguments (the sender, selector and
+message data).</p>
 
   </div>
 </div>
@@ -215,9 +218,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:23 2026 by
+  Generated on Fri Jan  1 21:54:15 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -4,7 +4,7 @@ module Fox
 
     #
     # Add an accelerator to the table. The _hotKey_ is a code returned
-    # by the Fox.fxparseAccel method.
+    # by the {Fox.fxparseAccel} method.
     #
     # There are several forms for _addAccel_; the original form (from FOX)
     # takes either three or four arguments. For example, to associate the
@@ -31,17 +31,23 @@ module Fox
     # types and identifiers that different widgets respond to, and this information
     # isn't very well documented. A more straightforward way to use _addAccel_
     # from Ruby code is to instead pass one or more callable objects in as the
-    # second and third arguments. For example:
+    # second and third arguments. They are called with three arguments: the
+    # sender, the selector and the message data. A proc can omit them, whereas a
+    # lambda has to accept all three. For example:
     #
-    #   accelTable.addAccel(hotKey, lambda { window.hide })
+    #   accelTable.addAccel(hotKey, proc { window.hide })
+    #
+    # or the same with a lambda:
+    #
+    #   accelTable.addAccel(hotKey, lambda { |sender, sel, data| window.hide })
     #
     # or to trigger the event on the key release event:
     #
-    #   accelTable.addAccel(hotKey, nil, lambda { window.hide })
+    #   accelTable.addAccel(hotKey, nil, proc { window.hide })
     #
     # Or to handle both the key press and key release events:
     #
-    #   accelTable.addAccel(hotKey, lambda { window.hide }, lambda { window.show })
+    #   accelTable.addAccel(hotKey, proc { window.hide }, proc { window.show })
     #
     def addAccel(hotKey, *args)
       tgt, seldn, selup = nil, 0, 0

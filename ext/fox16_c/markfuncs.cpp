@@ -77,6 +77,7 @@ void FXRbObject::freefunc(FXObject* self){
     FXASSERT(classname!=0);
     FXASSERT(strlen(classname)>3);
     if(classname[0]=='F' && classname[1]=='X' && classname[2]=='R' && classname[3]=='b'){
+      FXRbFreeGuard guard;
       delete self;
       }
     else{
@@ -190,8 +191,19 @@ void FXRbColorDialog::markfunc(FXColorDialog* dlg){
   FXRbDialogBox::markfunc(dlg);
   }
 
+// The icon of some dialogs is shown by a label, which is created by libfox.
+// There is no Ruby object for this label, so that nobody else marks the icon.
+static void markLabelIcons(FXWindow* window){
+  for(FXWindow* child=window->getFirst(); child; child=child->getNext()){
+    if(child->isMemberOf(FXMETACLASS(FXLabel))) FXRbGcMark(static_cast<FXLabel*>(child)->FXLabel::getIcon());
+    markLabelIcons(child);
+    }
+  }
+
+
 void FXRbChoiceBox::markfunc(FXChoiceBox* box){
   FXRbDialogBox::markfunc(box);
+  if(box) markLabelIcons(box);
   }
 
 void FXRbWindow::markfunc(FXWindow* self){
@@ -1099,6 +1111,7 @@ void FXRbToolBarTab::markfunc(FXToolBarTab *self){
 void FXRbSearchDialog::markfunc(FXSearchDialog *self){
   FXTRACE((100,"FXRbSearchDialog::markfunc() %p\n",self));
   FXRbDialogBox::markfunc(self);
+  if(self) markLabelIcons(self);
   }
 
 
@@ -1272,6 +1285,7 @@ void FXRbOptionMenu::markfunc(FXOptionMenu *self){
 void FXRbMessageBox::markfunc(FXMessageBox *self){
   FXTRACE((100,"FXRbMessageBox::markfunc() %p\n",self));
   FXRbDialogBox::markfunc(self);
+  if(self) markLabelIcons(self);
   }
 
 
@@ -1342,6 +1356,7 @@ void FXRbSplashWindow::markfunc(FXSplashWindow *self){
 void FXRbInputDialog::markfunc(FXInputDialog *self){
   FXTRACE((100,"FXRbInputDialog::markfunc() %p\n",self));
   FXRbDialogBox::markfunc(self);
+  if(self) markLabelIcons(self);
   }
 
 
@@ -1433,6 +1448,7 @@ void FXRbTabBook::markfunc(FXTabBook *self){
 void FXRbReplaceDialog::markfunc(FXReplaceDialog *self){
   FXTRACE((100,"FXRbReplaceDialog::markfunc() %p\n",self));
   FXRbDialogBox::markfunc(self);
+  if(self) markLabelIcons(self);
   }
 
 

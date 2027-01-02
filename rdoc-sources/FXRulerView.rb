@@ -7,6 +7,8 @@ module Fox
   # being edited, and coordinates the movement of the ruler displays
   # as the document is being scrolled.
   #
+  # ![FXRulerView](../images/FXRulerView.png)
+  #
   class FXRulerView < FXScrollArea
 
     # Return a reference to the horizontal ruler {FXRuler}

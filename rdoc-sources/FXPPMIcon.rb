@@ -6,12 +6,12 @@ module Fox
     #
     # Return the suggested file extension for this image type ("ppm").
     #
-    def FXPPMIcon.fileExt; end
+    def self.fileExt; end
 
     #
     # Return the MIME type for this image type
     #
-    def FXPPMIcon.mimeType; end
+    def self.mimeType; end
 
     #
     # Return an initialized FXPPMIcon instance.
@@ -30,7 +30,7 @@ module Fox
   end
 
   #
-  # Return +true+ if _store_ (an FXStream instance) contains a PPM image.
+  # Return +true+ if _store_ (an {FXStream} instance) contains a PPM image.
   #
   def Fox.fxcheckPPM(store); end
 end

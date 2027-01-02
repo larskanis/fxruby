@@ -45,10 +45,10 @@ module Fox
     attr_accessor :nins
 
     # Text inserted at _pos_ [String]
-    attr_accessor :ins
+    attr_reader :ins
 
     # Text deleted at _pos_ [String]
-    attr_accessor :del
+    attr_reader :del
   end
 
   #
@@ -65,23 +65,23 @@ module Fox
   #
   # The following messages are sent by FXText to its target:
   #
-  # +SEL_KEYPRESS+::  sent when a key is pressed; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key is released; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_KEYPRESS+::  sent when a key is pressed; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key is released; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONPRESS+:: sent when the middle mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_MIDDLEBUTTONRELEASE+:: sent when the middle mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   # +SEL_INSERTED+::
   #   sent after text is inserted into the text buffer; the message data
-  #   is a reference to an FXTextChange instance.
+  #   is a reference to an {FXTextChange} instance.
   # +SEL_DELETED+::
   #   sent after text is removed from the text buffer; the message data is
-  #   a reference to an FXTextChange instance.
+  #   a reference to an {FXTextChange} instance.
   # +SEL_REPLACED+::
   #   sent after some text is replaced in the text buffer; the message data is
-  #   a reference to an FXTextChange instance.
+  #   a reference to an {FXTextChange} instance.
   # +SEL_CHANGED+::
   #   sent when the contents of the text buffer change in any way;
   #   the message data is an integer indicating the cursor position.
@@ -115,7 +115,7 @@ module Fox
   #
   # +STYLE_UNDERLINE+::  underline text
   # +STYLE_STRIKEOUT+::  strike out text
-  # +STYLE_BOLD_+::   bold text
+  # +STYLE_BOLD+::   bold text
   #
   # === Message identifiers
   #
@@ -193,7 +193,8 @@ module Fox
   # +ID_RIGHT_ANG+::
   # +ID_BLINK+::
   # +ID_FLASH+::
-
+  #
+  # ![FXText](../images/FXText.png)
   class FXText < FXScrollArea
 
     # Top margin [Integer]
@@ -304,7 +305,7 @@ module Fox
     #
     attr_accessor :hiliteMatchTime
 
-    # Array of hilite styles [an Array of FXHiliteStyle instances]
+    # Array of hilite styles [an Array of {FXHiliteStyle} instances]
     attr_accessor :hiliteStyles
 
     #
@@ -404,15 +405,16 @@ module Fox
     # +SEL_CHANGED+ message is sent after the change occurs.
     def removeText(pos, n, notify=false); end
 
-    # Change the style of _n_ characters at position _pos_ in the text
-    # buffer to _style_. Here, _style_ is  an integer index into the
-    # style table, indicating the new style for all the affected characters;
-    def changeStyle(pos, n, style); end
-
-    # Change the style of text range at position _pos_ in the text
-    # buffer to _style_. Here, _style_ an array of bytes indicating
-    # the new style.
-    def changeStyle(pos, style); end
+    # @overload changeStyle(pos, n, style)
+    #   Change the style of _n_ characters at position _pos_ in the text
+    #   buffer to _style_. Here, _style_ is  an integer index into the
+    #   style table, indicating the new style for all the affected characters;
+    #
+    # @overload changeStyle(pos, style)
+    #   Change the style of text range at position _pos_ in the text
+    #   buffer to _style_. Here, _style_ an array of bytes indicating
+    #   the new style.
+    def changeStyle(*args); end
 
     # Change the text
     # If _notify_ is +true+, +SEL_INSERTED+ and +SEL_CHANGED+ messages
@@ -535,7 +537,7 @@ module Fox
     # Set cursor column.
     # If _notify_ is +true+, a +SEL_CHANGED+ message is sent to the text
     # widget's message target after the change occurs.
-    def setCursorCol(col, notify=false); end
+    def setCursorColumn(col, notify=false); end
 
     # Set cursor position.
     # If _notify_ is +true+, a +SEL_CHANGED+ message is sent to the text

@@ -68,6 +68,13 @@ VALUE FXRbNewPointerObjCb(void *ptr, swig_type_info *typeinfo);
 bool FXRbIsBorrowed(void* ptr);
 bool FXRbIsInGC(const void* ptr);
 
+// Marks the time while the destructor of a garbage collected object runs, see FXRbIsInGC()
+struct FXRbFreeGuard {
+  static int depth;
+  FXRbFreeGuard(){ depth++; }
+  ~FXRbFreeGuard(){ depth--; }
+  };
+
 // Wrapper around SWIG_TypeQuery()
 swig_type_info *FXRbTypeQuery(const char *name);
 
@@ -80,12 +87,20 @@ FXInputHandle FXRbGetWriteFileHandle(VALUE obj,FXuint mode);
 void FXRbRemoveReadFileHandle(VALUE obj,FXuint mode);
 void FXRbRemoveWriteFileHandle(VALUE obj,FXuint mode);
 
+// Allow FXWindow::setFocus() to be called before create() on X11, like on Windows
+void FXRbPrepareComposeContext(FXWindow* window);
+void FXRbRealizeComposeContext(FXWindow* window);
+inline void FXRbRealizeComposeContext(FXId*){}
+
 // Register mapping from Ruby objects to FOX objects
 void FXRbRegisterRubyObj(VALUE rubyObj, const void* foxObj);
 
 // Remove mapping for this FOX object and zero out any pointers
 // to this (now dead) C++ object held by any Ruby object
 void FXRbUnregisterRubyObj(const void* foxObj);
+
+// Delete the window including all its children and release their Ruby objects
+void FXRbDeleteWindow(FXWindow* window);
 
 // Register an object that must be destroyed before FXApp is destroyed
 void FXRbRegisterAppSensitiveObject(FXObject* obj);
@@ -157,6 +172,51 @@ extern void* FXRbGetExpectedData(VALUE recv,FXSelector key,VALUE data);
 
 // Returns the name of the message handler function (or NULL)
 ID FXRbLookupHandler_gvlcb(FXObject* recv,FXSelector key);
+
+// Returned by FXRbLookupHandler() if the message must be ignored
+const ID FXRbIgnoreMessage=~static_cast<ID>(0);
+
+/**
+ * Guard for static functions like FXMessageBox::question(), which run a modal dialog
+ * located on the C stack.
+ *
+ * A Ruby exception raised in a message handler must not jump over these functions, since
+ * the dialog would remain in the window tree without being destructed. Therefore the
+ * exception is caught, the modal loop is terminated, so that the function returns
+ * regularly, and the exception is raised again afterwards.
+ *
+ * Limitation: If a message handler starts another event loop while the dialog is open,
+ * for instance per FXDialogBox#execute in a timeout, then an exception raised in there
+ * jumps over this inner loop. FXApp still refers to it afterwards, which can crash.
+ */
+class FXRbStaticDialogGuard : public FXObject {
+  FXDECLARE(FXRbStaticDialogGuard)
+private:
+  FXRbStaticDialogGuard *upper;       // Guard which was active before
+  VALUE                  error;       // Exception to raise after the dialog is closed
+  int                    state;       // State of rb_protect() or 0 if nothing was raised
+  static FXRbStaticDialogGuard *current;
+private:
+  FXRbStaticDialogGuard(const FXRbStaticDialogGuard&);
+  FXRbStaticDialogGuard &operator=(const FXRbStaticDialogGuard&);
+public:
+  enum { ID_STOP=1 };
+  long onStop(FXObject*,FXSelector,void*);
+public:
+  FXRbStaticDialogGuard();
+
+  // The guard of the innermost dialog or NULL, if the running event loop isn't guarded
+  static FXRbStaticDialogGuard* active(){ return current; }
+
+  // Has an exception been caught, so that the dialog is about to be closed?
+  bool isStopping() const { return state!=0; }
+
+  // Call func and catch any exceptions
+  VALUE protect(VALUE (*func)(VALUE),VALUE args);
+
+  // End of the guarded function. Returns the state to be passed to rb_jump_tag() or 0.
+  int leave();
+  };
 
 // Handle this message
 long FXRbHandleMessage_gvlcb(FXObject* recv,ID func,FXObject* sender,FXSelector key,void* data);
@@ -756,6 +816,7 @@ void FXRbCallDCDrawMethod_gvlcb(FXDC* recv, const char * func, FXint x,FXint y,c
   const FX::FXMetaClass classname::metaClass(#classname,classname::manufacture,&baseclassname::metaClass,mapping,nmappings,sizeof(classname::FXMapEntry)); \
   long classname::handle(FXObject* sender,FXSelector key,void* ptr){ \
     ID func=FXRbLookupHandler(this,key); \
+    if(func==FXRbIgnoreMessage) return 0; \
     if(func!=0){ \
       return FXRbHandleMessage(this,func,sender,key,ptr); \
       } \

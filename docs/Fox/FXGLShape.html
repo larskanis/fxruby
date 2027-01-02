@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXGLShape";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -98,88 +100,65 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXGLShape.rb</dd>
+    <dd>rdoc-sources/FXGLShape.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>OpenGL shape object.</p>
-
-<h3 id="shape-drawing-options">Shape drawing options</h3>
-<dl class="rdoc-list note-list"><dt><code>SURFACE_SINGLESIDED</code></dt>
-<dd>
-<p>Single-sided [both sides same]</p>
-</dd><dt><code>SURFACE_DUALSIDED</code></dt>
-<dd>
-<p>Dual-sided surface</p>
-</dd><dt><code>SHADING_NONE</code></dt>
-<dd>
-<p>No light source</p>
-</dd><dt><code>SHADING_SMOOTH</code></dt>
-<dd>
-<p>Smooth shaded</p>
-</dd><dt><code>SHADING_FLAT</code></dt>
-<dd>
-<p>Flag shaded</p>
-</dd><dt><code>FACECULLING_OFF</code></dt>
-<dd>
-<p>No face culling</p>
-</dd><dt><code>FACECULLING_ON</code></dt>
-<dd>
-<p>Cull backward facing surfaces</p>
-</dd><dt><code>STYLE_SURFACE</code></dt>
-<dd>
-<p>Draw filled surfaces</p>
-</dd><dt><code>STYLE_WIREFRAME</code></dt>
-<dd>
-<p>Draw wire frame</p>
-</dd><dt><code>STYLE_POINTS</code></dt>
-<dd>
-<p>Draw as points</p>
-</dd><dt><code>STYLE_BOUNDBOX</code></dt>
-<dd>
-<p>Draw bounding box</p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_SHADEOFF</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SHADEON</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_SHADESMOOTH</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TOGGLE_SIDED</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_TOGGLE_CULLING</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_STYLE_POINTS</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_STYLE_WIREFRAME</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_STYLE_SURFACE</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_STYLE_BOUNDINGBOX</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_FRONT_MATERIAL</code></dt>
-<dd>
-<p>x</p>
-</dd><dt><code>ID_BACK_MATERIAL</code></dt>
-<dd>
-<p>x</p>
-</dd></dl>
-
+    <p>OpenGL shape object.</p>
+<h3 id="Shape_drawing_options">Shape drawing options</h3>
+<dl>
+<dt><code>SURFACE_SINGLESIDED</code></dt>
+<dd><p>Single-sided [both sides same]</p></dd>
+<dt><code>SURFACE_DUALSIDED</code></dt>
+<dd><p>Dual-sided surface</p></dd>
+<dt><code>SHADING_NONE</code></dt>
+<dd><p>No light source</p></dd>
+<dt><code>SHADING_SMOOTH</code></dt>
+<dd><p>Smooth shaded</p></dd>
+<dt><code>SHADING_FLAT</code></dt>
+<dd><p>Flag shaded</p></dd>
+<dt><code>FACECULLING_OFF</code></dt>
+<dd><p>No face culling</p></dd>
+<dt><code>FACECULLING_ON</code></dt>
+<dd><p>Cull backward facing surfaces</p></dd>
+<dt><code>STYLE_SURFACE</code></dt>
+<dd><p>Draw filled surfaces</p></dd>
+<dt><code>STYLE_WIREFRAME</code></dt>
+<dd><p>Draw wire frame</p></dd>
+<dt><code>STYLE_POINTS</code></dt>
+<dd><p>Draw as points</p></dd>
+<dt><code>STYLE_BOUNDBOX</code></dt>
+<dd><p>Draw bounding box</p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_SHADEOFF</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SHADEON</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_SHADESMOOTH</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TOGGLE_SIDED</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_TOGGLE_CULLING</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_STYLE_POINTS</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_STYLE_WIREFRAME</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_STYLE_SURFACE</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_STYLE_BOUNDINGBOX</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_FRONT_MATERIAL</code></dt>
+<dd><p>x</p></dd>
+<dt><code>ID_BACK_MATERIAL</code></dt>
+<dd><p>x</p></dd>
+</dl>
 
   </div>
 </div>
@@ -217,9 +196,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">FXVec3f</a></span>.</p></div></span>
   
 </li>
 
@@ -244,9 +221,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Tool tip message for this shape [String].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Tool tip message for this shape [String].</p></div></span>
   
 </li>
 
@@ -281,9 +256,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Draws the shape in this GL viewer.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Draws the shape in this GL viewer.</p></div></span>
   
 </li>
 
@@ -305,9 +278,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Get the material for specified side (where <em>side</em> = 0 or 1).</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Get the material for specified side (where <em>side</em> = 0 or 1).</p></div></span>
   
 </li>
 
@@ -331,9 +302,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct with specified origin, options and front and back materials.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct with specified origin, options and front and back materials.</p></div></span>
   
 </li>
 
@@ -355,9 +324,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the material for specified side, where <em>side</em> = 0 or 1 and <em>mtl</em> is an FXMaterial instance.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the material for specified side, where <em>side</em> = 0 or 1 and <em>mtl</em> is an <span class='object_link'><a href="FXMaterial.html" title="Fox::FXMaterial (class)">FXMaterial</a></span> instance.</p></div></span>
   
 </li>
 
@@ -379,17 +346,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the range (an FXRangef instance) for this shape.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the range (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">FXRangef</a></span> instance) for this shape.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -409,8 +376,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -425,9 +393,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct with specified origin, options and front and back materials.</p>
-
+    <p>Construct with specified origin, options and front and back materials.</p>
 
   </div>
 </div>
@@ -471,9 +437,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
-
+    <p>Position <span class='object_link'><a href="FXVec3f.html" title="Fox::FXVec3f (class)">Fox::FXVec3f</a></span></p>
 
   </div>
 </div>
@@ -514,9 +478,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Tool tip message for this shape [String]</p>
-
+    <p>Tool tip message for this shape [String]</p>
 
   </div>
 </div>
@@ -562,9 +524,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Draws the shape in this GL viewer.</p>
-
+    <p>Draws the shape in this GL viewer.</p>
 
   </div>
 </div>
@@ -599,9 +559,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Get the material for specified side (where <em>side</em> = 0 or 1).</p>
-
+    <p>Get the material for specified side (where <em>side</em> = 0 or 1).</p>
 
   </div>
 </div>
@@ -636,9 +594,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the material for specified side, where <em>side</em> = 0 or 1 and <em>mtl</em> is an FXMaterial instance.</p>
-
+    <p>Set the material for specified side, where <em>side</em> = 0 or 1
+and <em>mtl</em> is an <span class='object_link'><a href="FXMaterial.html" title="Fox::FXMaterial (class)">Fox::FXMaterial</a></span> instance.</p>
 
   </div>
 </div>
@@ -673,9 +630,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the range (an FXRangef instance) for this shape.</p>
-
+    <p>Set the range (an <span class='object_link'><a href="FXRangef.html" title="Fox::FXRangef (class)">Fox::FXRangef</a></span> instance) for this shape.</p>
 
   </div>
 </div>
@@ -704,9 +659,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:37 2026 by
+  Generated on Fri Jan  1 21:54:20 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

@@ -2,6 +2,8 @@ module Fox
   #
   # Text search dialog
   #
+  # ![FXSearchDialog](../images/FXSearchDialog.png)
+  #
   class FXSearchDialog < FXReplaceDialog
     #
     # Return an initialized FXSearchDialog instance.

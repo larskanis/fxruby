@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXDelegator";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,21 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXDelegator.rb</dd>
+    <dd>rdoc-sources/FXDelegator.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A delegator forwards messages to a delegate object. Delegators are used when you need to multiplex messages toward any number of target objects. For example, many controls may be connected to FXDelegator, instead of directly to the document object.  Changing the delegate in FXDelegator will then reconnect the controls with their new target.</p>
-
+    <p>A delegator forwards messages to a delegate object.
+Delegators are used when you need to multiplex messages
+toward any number of target objects.
+For example, many controls may be connected to FXDelegator,
+instead of directly to the document object.  Changing the
+delegate in FXDelegator will then reconnect the controls with their
+new target.</p>
 
   </div>
 </div>
@@ -139,9 +146,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The object to which all messages are delegated <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The object to which all messages are delegated <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p></div></span>
   
 </li>
 
@@ -178,17 +183,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Construct a new delegator.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Construct a new delegator.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -198,7 +203,7 @@
   
   
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -213,9 +218,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Construct a new delegator</p>
-
+    <p>Construct a new delegator</p>
 
   </div>
 </div>
@@ -259,9 +262,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The object to which all messages are delegated <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-
+    <p>The object to which all messages are delegated <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
 
   </div>
 </div>
@@ -295,9 +296,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:51 2026 by
+  Generated on Fri Jan  1 21:54:32 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

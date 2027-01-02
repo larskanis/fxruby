@@ -5,6 +5,8 @@ module Fox
   # elsewhere.  Thus, a single bitmap image can be displayed inside multiple bitmap
   # view widgets.
   #
+  # Note: This widget is currently not part of the FXRuby binding, so that it can not be instantiated.
+  #
   # === Bitmap alignment styles
   #
   # +BITMAPVIEW_NORMAL+:: Normal mode is centered
@@ -17,8 +19,8 @@ module Fox
   #
   # === Events
   #
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an FXEvent instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the right mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the right mouse button goes up; the message data is an {FXEvent} instance.
   #
   class FXBitmapView < FXScrollArea
 

@@ -1,6 +1,6 @@
 module Fox
   #
-  # Represents a cell position in an FXTable.
+  # Represents a cell position in an {FXTable}.
   #
   class FXTablePos
     # Cell row (zero-based) [Integer]
@@ -16,7 +16,7 @@ module Fox
   end
 
   #
-  # Represents a range of cells in an FXTable.
+  # Represents a range of cells in an {FXTable}.
   #
   class FXTableRange
     # Starting position for this range of cells {FXTablePos}
@@ -32,7 +32,7 @@ module Fox
   end
 
   #
-  # Represents a particular cell in an FXTable.
+  # Represents a particular cell in an {FXTable}.
   #
   class FXTableItem < FXObject
 
@@ -135,13 +135,13 @@ module Fox
 
     #
     # Create input control for editing this item.
-    # Should return a new instance of some subclass of FXWindow.
+    # Should return a new instance of some subclass of {FXWindow}.
     #
     def getControlFor(table); end
 
     #
     # Set item value from input _control_ (an instance of some subclass
-    # of FXWindow).
+    # of {FXWindow}).
     #
     def setFromControl(control); end
 
@@ -196,22 +196,22 @@ module Fox
   #
   # The following messages are sent by FXTable to its target:
   #
-  # +SEL_COMMAND+::  sent when a new item is clicked; the message data is an FXTablePos instance indicating the current cell.
-  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an FXEvent instance.
-  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an FXEvent instance.
-  # +SEL_RIGHTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an FXEvent instance.
-  # +SEL_SELECTED+::  sent when a cell is selected; the message data is an FXTablePos instance indicating the position of the selected cell.
-  # +SEL_DESELECTED+::  sent when a cell is deselected; the message data is an FXTablePos instance indicating the position of the deselected cell.
-  # +SEL_CHANGED+::  sent when the current cell changes; the message data is an FXTablePos instance indicating the current cell.
-  # +SEL_CLICKED+::  sent when a cell is single-clicked; the message data is an FXTablePos instance indicating the current cell.
-  # +SEL_DOUBLECLICKED+:: sent when a cell is double-clicked; the message data is an FXTablePos instance indicating the current cell.
-  # +SEL_TRIPLECLICKED+:: sent when a cell is triple-clicked; the message data is an FXTablePos instance indicating the current cell.
-  # +SEL_DELETED+::  sent when a range of cells is about to be removed; the message data is an FXTableRange instance indicating the cells to be removed.
-  # +SEL_INSERTED+::  sent when a range of cells has been inserted; the message data is an FXTableRange instance indicating the cells inserted.
-  # +SEL_REPLACED+::  sent when a range of cells has been replaced; the message data is an FXTableRange instance indicating the cells replaced.
+  # +SEL_COMMAND+::  sent when a new item is clicked; the message data is an {FXTablePos} instance indicating the current cell.
+  # +SEL_KEYPRESS+::  sent when a key goes down; the message data is an {FXEvent} instance.
+  # +SEL_KEYRELEASE+::  sent when a key goes up; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_LEFTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONPRESS+:: sent when the left mouse button goes down; the message data is an {FXEvent} instance.
+  # +SEL_RIGHTBUTTONRELEASE+:: sent when the left mouse button goes up; the message data is an {FXEvent} instance.
+  # +SEL_SELECTED+::  sent when a cell is selected; the message data is an {FXTablePos} instance indicating the position of the selected cell.
+  # +SEL_DESELECTED+::  sent when a cell is deselected; the message data is an {FXTablePos} instance indicating the position of the deselected cell.
+  # +SEL_CHANGED+::  sent when the current cell changes; the message data is an {FXTablePos} instance indicating the current cell.
+  # +SEL_CLICKED+::  sent when a cell is single-clicked; the message data is an {FXTablePos} instance indicating the current cell.
+  # +SEL_DOUBLECLICKED+:: sent when a cell is double-clicked; the message data is an {FXTablePos} instance indicating the current cell.
+  # +SEL_TRIPLECLICKED+:: sent when a cell is triple-clicked; the message data is an {FXTablePos} instance indicating the current cell.
+  # +SEL_DELETED+::  sent when a range of cells is about to be removed; the message data is an {FXTableRange} instance indicating the cells to be removed.
+  # +SEL_INSERTED+::  sent when a range of cells has been inserted; the message data is an {FXTableRange} instance indicating the cells inserted.
+  # +SEL_REPLACED+::  sent when a range of cells has been replaced; the message data is an {FXTableRange} instance indicating the cells replaced.
   #
   # === Table options
   #
@@ -258,16 +258,28 @@ module Fox
   # +ID_COPY_SEL+::  x
   # +ID_PASTE_SEL+::  x
   # +ID_DELETE_SEL+:: x
-
+  #
+  # ![FXTable](../images/FXTable.png)
   class FXTable < FXScrollArea
 
     # Button in the upper left corner {FXButton}
     attr_reader :cornerButton
 
     # Column header control {FXHeader}
+    #
+    # It can be used to change the colors of the column header:
+    #
+    #   table.columnHeader.backColor = FXRGB(0, 70, 140)
+    #   table.columnHeader.textColor = FXRGB(255, 255, 255)
+    #
+    # The colors apply to the whole header, not to single columns.
+    # Use {#rowHeader} and {#cornerButton} to change the row header and the upper
+    # left corner in the same way.
     attr_reader :columnHeader
 
     # Row header control {FXHeader}
+    #
+    # See {#columnHeader} for how to change the header colors.
     attr_reader :rowHeader
 
     # Number of visible rows [Integer]
@@ -391,10 +403,10 @@ module Fox
     attr_accessor :helpText
 
     # Returns the drag type for CSV data
-    def FXTable.csvType; end
+    def self.csvType; end
 
     # Returns the drag type name for CSV data
-    def FXTable.csvTypeName; end
+    def self.csvTypeName; end
 
     #
     # Construct a new FXTable instance.
@@ -490,13 +502,15 @@ module Fox
     #
     def colAtX(x) ; end
 
-    # Return the item (a reference to an FXTableItem) at the given _row_ and _column_.
+    # Return the item (a reference to an {FXTableItem}) at the given _row_ and _column_.
     # Raises IndexError if either _row_ or _column_ is out of bounds.
     def getItem(row, column) ; end
 
     # Replace the item at the given _row_ and _column_ with a (possibly subclassed) _item_.
+    # If _notify_ is +true+, a +SEL_REPLACED+ message is sent to the table's message target
+    # before the item is replaced.
     # Raises IndexError if either _row_ or _column_ is out of bounds.
-    def setItem(row, column, item) ; end
+    def setItem(row, column, item, notify=false) ; end
 
     #
     # Resize the table content to _numRows_ rows and _numCols_ columns.
@@ -954,10 +968,10 @@ module Fox
     def createItem(text, icon, data) ; end
 
     # Draw a table cell
-    def drawCell(dc, xlo, xhi, ylo, yhi, xoff, yoff, startRow, endRow, startCol, endCol) ; end
+    def drawCell(dc, startRow, endRow, startCol, endCol) ; end
 
     # Draw a range of cells
-    def drawRange(dc, xlo, xhi, ylo, yhi, xoff, yoff, rlo, rhi, clo, chi) ; end
+    def drawRange(dc, rlo, rhi, clo, chi) ; end
 
     # Set column renumbering to +true+ or +false+.
     def columnRenumbering=(renumber); end

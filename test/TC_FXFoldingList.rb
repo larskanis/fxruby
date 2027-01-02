@@ -28,5 +28,11 @@ class TC_FXFoldingList < Fox::TestCase
     assert_equal(5, count, "count didn't match expected number of items")
   end
 
+  def test_item_focus
+    item = FXFoldingItem.new("item")
+    assert_false item.hasFocus?
+    item.setFocus(true)
+    assert_true item.hasFocus?
+  end
 end
 

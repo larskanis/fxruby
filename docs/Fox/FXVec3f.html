@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXVec3f";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,8 +96,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXVec3f.rb<span class="defines">,<br />
-  lib/fox16/core.rb</span>
+    <dd>rdoc-sources/FXVec3f.rb<span class="defines">,<br>
+  lib/fox16/core.rb,<br> lib/fox16/core.rb</span>
+
 </dd>
   </dl>
   
@@ -128,9 +131,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the value of attribute x.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute x.</p></div></span>
   
 </li>
 
@@ -155,9 +156,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the value of attribute y.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute y.</p></div></span>
   
 </li>
 
@@ -182,9 +181,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the value of attribute z.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute z.</p></div></span>
   
 </li>
 
@@ -205,7 +202,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#normal-class_method" title="normal (class method)">.<strong>normal</strong>(a, b, c, d)  &#x21d2; Object </a>
+      <a href="#normal-class_method" title="normal (class method)">.<strong>normal</strong>(*args)  &#x21d2; Object </a>
     
 
     
@@ -219,14 +216,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Compute approximate normal from four points <em>a</em>, <em>b</em>, <em>c</em> and <em>d</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
       
     </ul>
+    
   
     <h2>
       Instance Method Summary
@@ -252,9 +248,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a new FXVec3f instance obtained by memberwise multiplication of this vector’s elements by the scalar <em>n</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a new FXVec3f instance obtained by memberwise multiplication of this vector's elements by the scalar <em>n</em>.</p></div></span>
   
 </li>
 
@@ -276,9 +270,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a new FXVec3f instance obtained by memberwise addition of the <em>other</em> FXVec3f instance with this one.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a new FXVec3f instance obtained by memberwise addition of the <em>other</em> FXVec3f instance with this one.</p></div></span>
   
 </li>
 
@@ -300,9 +292,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a new FXVec3f instance obtained by memberwise subtraction of the <em>other</em> FXVec3f instance from this one.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a new FXVec3f instance obtained by memberwise subtraction of the <em>other</em> FXVec3f instance from this one.</p></div></span>
   
 </li>
 
@@ -324,9 +314,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a new FXVec3f instance which is the negation of this one.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a new FXVec3f instance which is the negation of this one.</p></div></span>
   
 </li>
 
@@ -348,9 +336,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns a new FXVec3f instance obtained by memberwise division of this vector’s elements by the scalar <em>n</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns a new FXVec3f instance obtained by memberwise division of this vector's elements by the scalar <em>n</em>.</p></div></span>
   
 </li>
 
@@ -372,9 +358,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return <code>true</code> if this vector is equal to <em>other</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return <code>true</code> if this vector is equal to <em>other</em>.</p></div></span>
   
 </li>
 
@@ -396,9 +380,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the element at <em>index</em>, where <em>index</em> is 0, 1 or 2.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the element at <em>index</em>, where <em>index</em> is 0, 1 or 2.</p></div></span>
   
 </li>
 
@@ -420,9 +402,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Set the element at <em>index</em> to <em>value</em> and return <em>value</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Set the element at <em>index</em> to <em>value</em> and return <em>value</em>.</p></div></span>
   
 </li>
 
@@ -444,9 +424,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Clamp the values of this vector between limits <em>lo</em> and <em>hi</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Clamp the values of this vector between limits <em>lo</em> and <em>hi</em>.</p></div></span>
   
 </li>
 
@@ -468,9 +446,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the cross product of this vector and <em>other</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the cross product of this vector and <em>other</em>.</p></div></span>
   
 </li>
 
@@ -492,9 +468,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the dot (scalar) product of this vector and <em>other</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the dot (scalar) product of this vector and <em>other</em>.</p></div></span>
   
 </li>
 
@@ -516,9 +490,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXVec3f instance which is the greater of this vector and <em>other</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXVec3f instance which is the greater of this vector and <em>other</em>.</p></div></span>
   
 </li>
 
@@ -526,7 +498,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; FXVec3f </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(*args)  &#x21d2; FXVec3f </a>
     
 
     
@@ -542,31 +514,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return an FXVec3f instance initialized with specified component values.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#inspect-instance_method" title="#inspect (instance method)">#<strong>inspect</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'></div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of FXVec3f.</p></div></span>
   
 </li>
 
@@ -588,9 +536,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the length (magnitude) of this vector.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the length (magnitude) of this vector.</p></div></span>
   
 </li>
 
@@ -612,9 +558,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return the square of the length of this vector.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return the square of the length of this vector.</p></div></span>
   
 </li>
 
@@ -636,9 +580,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXVec3f instance which is the lesser of this vector and <em>other</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXVec3f instance which is the lesser of this vector and <em>other</em>.</p></div></span>
   
 </li>
 
@@ -660,9 +602,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXVec3f instance which is a normalized version of this one.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXVec3f instance which is a normalized version of this one.</p></div></span>
   
 </li>
 
@@ -684,47 +624,33 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Convert to array.</p>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#to_s-instance_method" title="#to_s (instance method)">#<strong>to_s</strong>  &#x21d2; Object </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-<p>Convert to string.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Convert to array.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
-<div id="constructor_details" class="method_details_list">
+
+  
+  
+  
+  
+  
+  
+  <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3f (class)">FXVec3f</a></span></tt> 
+    
+      <span class="overload">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3f (class)">FXVec3f</a></span></tt> </span>
+    
+      <span class="overload">#<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3f (class)">FXVec3f</a></span></tt> </span>
+    
   
 
   
@@ -732,14 +658,47 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return an FXVec3f instance initialized with specified component values.</p>
-
+    <p>Returns a new instance of FXVec3f.</p>
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3f (class)">FXVec3f</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an FXVec3f instance with <em>x</em>, <em>y</em> and <em>z</em> initialized to zeroes.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">#<strong>initialize</strong>(xx, yy, zz = 1.0)  &#x21d2; <tt><span class='object_link'><a href="" title="Fox::FXVec3f (class)">FXVec3f</a></span></tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Return an FXVec3f instance initialized with specified component values.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -747,12 +706,12 @@
       <pre class="lines">
 
 
-11</pre>
+13</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 11</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 13</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -776,9 +735,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the value of attribute x.</p>
-
+    <p>Returns the value of attribute x.</p>
 
   </div>
 </div>
@@ -819,9 +776,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the value of attribute y.</p>
-
+    <p>Returns the value of attribute y.</p>
 
   </div>
 </div>
@@ -862,9 +817,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the value of attribute z.</p>
-
+    <p>Returns the value of attribute z.</p>
 
   </div>
 </div>
@@ -902,7 +855,11 @@
       <div class="method_details first">
   <h3 class="signature first" id="normal-class_method">
   
-    .<strong>normal</strong>(a, b, c, d)  &#x21d2; <tt>Object</tt> 
+    
+      <span class="overload">.<strong>normal</strong>(a, b, c)  &#x21d2; <tt>Object</tt> </span>
+    
+      <span class="overload">.<strong>normal</strong>(a, b, c, d)  &#x21d2; <tt>Object</tt> </span>
+    
   
 
   
@@ -911,13 +868,47 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Compute approximate normal from four points <em>a</em>, <em>b</em>, <em>c</em> and <em>d</em>.</p>
-
 
   </div>
 </div>
 <div class="tags">
   
+  <p class="tag_title">Overloads:</p>
+  <ul class="overload">
+    
+      
+      <li class="overload_item">
+        <span class="signature">.<strong>normal</strong>(a, b, c)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Compute normal vector from points <em>a</em>, <em>b</em> and <em>c</em> (each of which is
+an FXVec3f instance).</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+      
+      <li class="overload_item">
+        <span class="signature">.<strong>normal</strong>(a, b, c, d)  &#x21d2; <tt>Object</tt> </span>
+        <div class="docstring">
+  <div class="discussion">
+    <p>Compute approximate normal from four points <em>a</em>, <em>b</em>, <em>c</em> and <em>d</em>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+      </li>
+    
+  </ul>
+
 
 </div><table class="source_code">
   <tr>
@@ -925,12 +916,12 @@
       <pre class="lines">
 
 
-110</pre>
+109</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 110</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 109</span>
 
-<span class='kw'>def</span> <span class='const'><span class='object_link'><a href="" title="Fox::FXVec3f (class)">FXVec3f</a></span></span><span class='period'>.</span><span class='id identifier rubyid_normal'>normal</span><span class='lparen'>(</span><span class='id identifier rubyid_a'>a</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='id identifier rubyid_c'>c</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_normal'>normal</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -953,9 +944,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new FXVec3f instance obtained by memberwise multiplication of this vector’s elements by the scalar <em>n</em>.</p>
-
+    <p>Returns a new FXVec3f instance obtained by memberwise
+multiplication of this vector's elements by the scalar
+<em>n</em>.</p>
 
   </div>
 </div>
@@ -968,10 +959,10 @@
       <pre class="lines">
 
 
-52</pre>
+49</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 52</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 49</span>
 
 <span class='kw'>def</span> <span class='op'>*</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -990,9 +981,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new FXVec3f instance obtained by memberwise addition of the <em>other</em> FXVec3f instance with this one.</p>
-
+    <p>Returns a new FXVec3f instance obtained by memberwise
+addition of the <em>other</em> FXVec3f instance with this
+one.</p>
 
   </div>
 </div>
@@ -1005,10 +996,10 @@
       <pre class="lines">
 
 
-38</pre>
+35</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 38</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 35</span>
 
 <span class='kw'>def</span> <span class='op'>+</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1027,9 +1018,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new FXVec3f instance obtained by memberwise subtraction of the <em>other</em> FXVec3f instance from this one.</p>
-
+    <p>Returns a new FXVec3f instance obtained by memberwise
+subtraction of the <em>other</em> FXVec3f instance from this
+one.</p>
 
   </div>
 </div>
@@ -1042,10 +1033,10 @@
       <pre class="lines">
 
 
-45</pre>
+42</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 45</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 42</span>
 
 <span class='kw'>def</span> <span class='op'>-</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1064,9 +1055,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new FXVec3f instance which is the negation of this one.</p>
-
+    <p>Returns a new FXVec3f instance which is the negation of this one.</p>
 
   </div>
 </div>
@@ -1079,10 +1068,10 @@
       <pre class="lines">
 
 
-31</pre>
+28</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 31</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 28</span>
 
 <span class='kw'>def</span> <span class='op'>-@</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1101,9 +1090,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new FXVec3f instance obtained by memberwise division of this vector’s elements by the scalar <em>n</em>. Raises ZeroDivisionError if <em>n</em> is identically zero.</p>
-
+    <p>Returns a new FXVec3f instance obtained by memberwise
+division of this vector's elements by the scalar
+<em>n</em>.
+Raises ZeroDivisionError if <em>n</em> is identically zero.</p>
 
   </div>
 </div>
@@ -1116,10 +1106,10 @@
       <pre class="lines">
 
 
-60</pre>
+57</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 60</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 57</span>
 
 <span class='kw'>def</span> <span class='op'>/</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1138,9 +1128,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return <code>true</code> if this vector is equal to <em>other</em>.</p>
-
+    <p>Return <code>true</code> if this vector is equal to <em>other</em>.</p>
 
   </div>
 </div>
@@ -1153,10 +1141,10 @@
       <pre class="lines">
 
 
-71</pre>
+68</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 71</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 68</span>
 
 <span class='kw'>def</span> <span class='op'>==</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1175,9 +1163,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the element at <em>index</em>, where <em>index</em> is 0, 1 or 2. Raises IndexError if <em>index</em> is out of range.</p>
-
+    <p>Returns the element at <em>index</em>, where <em>index</em> is 0, 1 or 2.
+Raises IndexError if <em>index</em> is out of range.</p>
 
   </div>
 </div>
@@ -1190,10 +1177,10 @@
       <pre class="lines">
 
 
-22</pre>
+19</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 22</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 19</span>
 
 <span class='kw'>def</span> <span class='op'>[]</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1212,9 +1199,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Set the element at <em>index</em> to <em>value</em> and return <em>value</em>. Raises IndexError if <em>index</em> is out of range.</p>
-
+    <p>Set the element at <em>index</em> to <em>value</em> and return <em>value</em>.
+Raises IndexError if <em>index</em> is out of range.</p>
 
   </div>
 </div>
@@ -1227,10 +1213,10 @@
       <pre class="lines">
 
 
-28</pre>
+25</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 28</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 25</span>
 
 <span class='kw'>def</span> <span class='op'>[]=</span><span class='lparen'>(</span><span class='id identifier rubyid_index'>index</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1249,9 +1235,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Clamp the values of this vector between limits <em>lo</em> and <em>hi</em>.</p>
-
+    <p>Clamp the values of this vector between limits <em>lo</em> and <em>hi</em>.</p>
 
   </div>
 </div>
@@ -1264,10 +1248,10 @@
       <pre class="lines">
 
 
-86</pre>
+83</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 86</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 83</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clamp'>clamp</span><span class='lparen'>(</span><span class='id identifier rubyid_lo'>lo</span><span class='comma'>,</span> <span class='id identifier rubyid_hi'>hi</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1286,9 +1270,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the cross product of this vector and <em>other</em>.</p>
-
+    <p>Return the cross product of this vector and <em>other</em>.</p>
 
   </div>
 </div>
@@ -1301,10 +1283,10 @@
       <pre class="lines">
 
 
-68</pre>
+65</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 68</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 65</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cross'>cross</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1323,9 +1305,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the dot (scalar) product of this vector and <em>other</em>.</p>
-
+    <p>Returns the dot (scalar) product of this vector and <em>other</em>.</p>
 
   </div>
 </div>
@@ -1338,10 +1318,10 @@
       <pre class="lines">
 
 
-65</pre>
+62</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 65</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 62</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dot'>dot</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1360,9 +1340,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXVec3f instance which is the greater of this vector and <em>other</em>.</p>
-
+    <p>Return a new FXVec3f instance which is the greater of this
+vector and <em>other</em>.</p>
 
   </div>
 </div>
@@ -1375,38 +1354,12 @@
       <pre class="lines">
 
 
-104</pre>
+101</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 101</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hi'>hi</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="inspect-instance_method">
-  
-    #<strong>inspect</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-271</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 271</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_inspect'>inspect</span><span class='semicolon'>;</span> <span class='id identifier rubyid_to_a'>to_a</span><span class='period'>.</span><span class='id identifier rubyid_inspect'>inspect</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -1423,9 +1376,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the length (magnitude) of this vector.</p>
-
+    <p>Return the length (magnitude) of this vector.</p>
 
   </div>
 </div>
@@ -1438,10 +1389,10 @@
       <pre class="lines">
 
 
-81</pre>
+78</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 81</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 78</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_length'>length</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1460,9 +1411,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return the square of the length of this vector.</p>
-
+    <p>Return the square of the length of this vector.</p>
 
   </div>
 </div>
@@ -1475,10 +1424,10 @@
       <pre class="lines">
 
 
-76</pre>
+73</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 76</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 73</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_length2'>length2</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1497,9 +1446,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXVec3f instance which is the lesser of this vector and <em>other</em>.</p>
-
+    <p>Return a new FXVec3f instance which is the lesser of this
+vector and <em>other</em>.</p>
 
   </div>
 </div>
@@ -1512,10 +1460,10 @@
       <pre class="lines">
 
 
-98</pre>
+95</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 98</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 95</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lo'>lo</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1534,9 +1482,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXVec3f instance which is a normalized version of this one.</p>
-
+    <p>Return a new FXVec3f instance which is a normalized version
+of this one.</p>
 
   </div>
 </div>
@@ -1549,10 +1496,10 @@
       <pre class="lines">
 
 
-92</pre>
+89</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 92</span>
+      <pre class="code"><span class="info file"># File 'rdoc-sources/FXVec3f.rb', line 89</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_normalize'>normalize</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
@@ -1571,9 +1518,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Convert to array</p>
-
+    <p>Convert to array</p>
 
   </div>
 </div>
@@ -1586,49 +1531,12 @@
       <pre class="lines">
 
 
-266</pre>
+263</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 266</span>
+      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 263</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_a'>to_a</span><span class='semicolon'>;</span> <span class='lbracket'>[</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rbracket'>]</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="to_s-instance_method">
-  
-    #<strong>to_s</strong>  &#x21d2; <tt>Object</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-<p>Convert to string</p>
-
-
-  </div>
-</div>
-<div class="tags">
-  
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-269</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/fox16/core.rb', line 269</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_to_s'>to_s</span><span class='semicolon'>;</span> <span class='id identifier rubyid_to_a'>to_a</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='semicolon'>;</span> <span class='kw'>end</span></pre>
     </td>
   </tr>
 </table>
@@ -1639,9 +1547,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:48:30 2026 by
+  Generated on Fri Jan  1 21:54:17 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>

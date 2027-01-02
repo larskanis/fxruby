@@ -31,16 +31,15 @@ module Fox
   # +ID_CMY_MAGENTA_TEXT+::  x
   # +ID_CMY_YELLOW_TEXT+::  x
   # +ID_DIAL_WHEEL+::   x
-  # +ID_COLOR_BAR+::   x
   # +ID_COLOR_LIST+::   x
   # +ID_WELL_CHANGED+::   x
-  # +ID_COLOR+::   x
   # +ID_ACTIVEPANE+::   x
   # +ID_ALPHA_SLIDER+::   x
   # +ID_ALPHA_TEXT+::   x
   # +ID_ALPHA_LABEL+::   x
   # +ID_COLORPICK+::   x
-
+  #
+  # ![FXColorSelector](../images/FXColorSelector.png)
   class FXColorSelector < FXPacker
 
     # The "Accept" button {FXButton}

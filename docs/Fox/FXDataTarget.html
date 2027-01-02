@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Fox::FXDataTarget";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -101,8 +103,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>rdoc-sources/FXDataTarget.rb<span class="defines">,<br />
-  lib/fox16/core.rb,<br /> lib/fox16/responder2.rb</span>
+    <dd>rdoc-sources/FXDataTarget.rb<span class="defines">,<br>
+  lib/fox16/core.rb,<br> lib/fox16/responder2.rb</span>
+
 </dd>
   </dl>
   
@@ -110,48 +113,48 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>A data target allows a valuator widget such as an FXSlider or FXTextField to be directly connected with a variable in the program. Whenever the valuator control changes, the variable connected through the data target is automatically updated; conversely, whenever the program changes a variable, all the connected valuator widgets will be updated to reflect this new value on the display. For example:</p>
-
+    <p>A data target allows a valuator widget such as an <span class='object_link'><a href="FXSlider.html" title="Fox::FXSlider (class)">FXSlider</a></span> or <span class='object_link'><a href="FXTextField.html" title="Fox::FXTextField (class)">FXTextField</a></span>
+to be directly connected with a variable in the program.
+Whenever the valuator control changes, the variable connected through
+the data target is automatically updated; conversely, whenever the program
+changes a variable, all the connected valuator widgets will be updated
+to reflect this new value on the display. For example:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='const'>FXDataTarget</span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Fox::FXDataTarget#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Some Text</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
 <span class='id identifier rubyid_textfield'>textfield</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FXTextField.html" title="Fox::FXTextField (class)">FXTextField</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="FXTextField.html#initialize-instance_method" title="Fox::FXTextField#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='int'>12</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='const'>FXDataTarget</span><span class='op'>::</span><span class='const'>ID_VALUE</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>Data targets also allow connecting other kinds of widgets (like FXRadioButton and FXMenuCommand) to a variable. In this case, the new value of the connected variable is computed by subtracting <code>FXDataTarget::ID_OPTION</code> from the message identifier. For example, to tie a group of radio buttons to a single data target’s value (so that the buttons are mutually exclusive), use code like this:</p>
-
+<p>Data targets also allow connecting other kinds of widgets (like <span class='object_link'><a href="FXRadioButton.html" title="Fox::FXRadioButton (class)">FXRadioButton</a></span> and
+<span class='object_link'><a href="FXMenuCommand.html" title="Fox::FXMenuCommand (class)">FXMenuCommand</a></span>) to a variable. In this case, the new value of the connected variable
+is computed by subtracting <code>FXDataTarget::ID_OPTION</code> from the message
+identifier. For example, to tie a group of radio buttons to a single data target's
+value (so that the buttons are mutually exclusive), use code like this:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='const'>FXDataTarget</span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Fox::FXDataTarget#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='int'>0</span><span class='rparen'>)</span>
 <span class='id identifier rubyid_radio1'>radio1</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FXRadioButton.html" title="Fox::FXRadioButton (class)">FXRadioButton</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="FXRadioButton.html#initialize-instance_method" title="Fox::FXRadioButton#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>1st choice</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='const'>FXDataTarget</span><span class='op'>::</span><span class='const'>ID_OPTION</span><span class='rparen'>)</span>
 <span class='id identifier rubyid_radio2'>radio2</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FXRadioButton.html" title="Fox::FXRadioButton (class)">FXRadioButton</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="FXRadioButton.html#initialize-instance_method" title="Fox::FXRadioButton#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>2nd choice</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='const'>FXDataTarget</span><span class='op'>::</span><span class='const'>ID_OPTION</span> <span class='op'>+</span> <span class='int'>1</span><span class='rparen'>)</span>
 <span class='id identifier rubyid_radio3'>radio3</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FXRadioButton.html" title="Fox::FXRadioButton (class)">FXRadioButton</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="FXRadioButton.html#initialize-instance_method" title="Fox::FXRadioButton#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_p'>p</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>3rd choice</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='const'>FXDataTarget</span><span class='op'>::</span><span class='const'>ID_OPTION</span> <span class='op'>+</span> <span class='int'>2</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>Note that if you’d like the data target to “forward” its <code>SEL_COMMAND</code> or <code>SEL_CHANGED</code> to some other target object after it has updated the data target value, you can do that just as you would for any other widget. For example, continuing the previous code snippet:</p>
-
+<p>Note that if you'd like the data target to &quot;forward&quot; its <code>SEL_COMMAND</code> or
+<code>SEL_CHANGED</code> to some other target object after it has updated the data
+target value, you can do that just as you would for any other widget.
+For example, continuing the previous code snippet:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_connect'>connect</span><span class='lparen'>(</span><span class='const'>SEL_COMMAND</span><span class='rparen'>)</span> <span class='lbrace'>{</span>
   <span class='id identifier rubyid_puts'>puts</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>The new data target value is </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_value'>value</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span>
 <span class='rbrace'>}</span>
 </code></pre>
-
-<h3 id="events">Events</h3>
-
+<h3 id="Events">Events</h3>
 <p>The following messages are sent by FXDataTarget to its target:</p>
-<dl class="rdoc-list note-list"><dt><code>SEL_COMMAND</code></dt>
-<dd>
-<p>Sent after the data target processes a <code>SEL_COMMAND</code> message itself</p>
-</dd><dt><code>SEL_CHANGED</code></dt>
-<dd>
-<p>Sent after the data target processes a <code>SEL_CHANGED</code> message itself</p>
-</dd></dl>
-
-<h3 id="message-identifiers">Message identifiers</h3>
-<dl class="rdoc-list note-list"><dt><code>ID_VALUE</code></dt>
-<dd>
-<p>Causes the FXDataTarget to ask sender for value</p>
-</dd><dt><code>ID_OPTION</code></dt>
-<dd>
-<p><code>ID_OPTION+</code><em>i</em> will set the value to <em>i</em>, where -10000 &lt;= <em>i</em> &lt;= 10000</p>
-</dd></dl>
-
+<dl>
+<dt><code>SEL_COMMAND</code></dt>
+<dd><p>Sent after the data target processes a <code>SEL_COMMAND</code> message itself</p></dd>
+<dt><code>SEL_CHANGED</code></dt>
+<dd><p>Sent after the data target processes a <code>SEL_CHANGED</code> message itself</p></dd>
+</dl>
+<h3 id="Message_identifiers">Message identifiers</h3>
+<dl>
+<dt><code>ID_VALUE</code></dt>
+<dd><p>Causes the FXDataTarget to ask sender for value</p></dd>
+<dt><code>ID_OPTION</code></dt>
+<dd><p>+ID_OPTION++<em>i</em> will set the value to <em>i</em>, where -10000 &lt;= <em>i</em> &lt;= 10000</p></dd>
+</dl>
 
   </div>
 </div>
@@ -185,9 +188,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The message identifier for this data target [Integer].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The message identifier for this data target [Integer].</p></div></span>
   
 </li>
 
@@ -212,9 +213,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The message target object for this data target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The message target object for this data target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span>.</p></div></span>
   
 </li>
 
@@ -239,9 +238,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>The data target’s current value [Object].</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>The data target's current value [Object].</p></div></span>
   
 </li>
 
@@ -278,9 +275,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Return a new FXDataTarget instance, initialized with the specified <em>value</em>.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Return a new FXDataTarget instance, initialized with the specified <em>value</em>.</p></div></span>
   
 </li>
 
@@ -302,17 +297,17 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the stringified representation of this data target’s value.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the stringified representation of this data target's value.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -332,8 +327,9 @@
   
   
   
+  
   <h3 class="inherited">Methods inherited from <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">FXObject</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="FXObject.html#bind-instance_method" title="Fox::FXObject#bind (method)">#bind</a></span>, <span class='object_link'><a href="FXObject.html#deleted%3F-instance_method" title="Fox::FXObject#deleted? (method)">#deleted?</a></span>, <span class='object_link'><a href="FXObject.html#handle-instance_method" title="Fox::FXObject#handle (method)">#handle</a></span>, <span class='object_link'><a href="FXObject.html#load-instance_method" title="Fox::FXObject#load (method)">#load</a></span>, <span class='object_link'><a href="FXObject.html#save-instance_method" title="Fox::FXObject#save (method)">#save</a></span>, <span class='object_link'><a href="FXObject.html#subclasses-class_method" title="Fox::FXObject.subclasses (method)">subclasses</a></span></p>
 <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
@@ -348,9 +344,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Return a new FXDataTarget instance, initialized with the specified <em>value</em>. If the optional message target object and message identifier (<em>tgt</em> and <em>sel</em>) are specified, the data target will forward the <code>SEL_COMMAND</code> or <code>SEL_COMMAND</code> to this other target.</p>
-
+    <p>Return a new FXDataTarget instance, initialized with the specified <em>value</em>.
+If the optional message target object and message identifier (<em>tgt</em> and <em>sel</em>)
+are specified, the data target will forward the <code>SEL_COMMAND</code> or <code>SEL_COMMAND</code>
+to this other target.</p>
 
   </div>
 </div>
@@ -394,9 +391,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The message identifier for this data target [Integer]</p>
-
+    <p>The message identifier for this data target [Integer]</p>
 
   </div>
 </div>
@@ -437,9 +432,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The message target object for this data target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
-
+    <p>The message target object for this data target <span class='object_link'><a href="FXObject.html" title="Fox::FXObject (class)">Fox::FXObject</a></span></p>
 
   </div>
 </div>
@@ -480,9 +473,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>The data target’s current value [Object]</p>
-
+    <p>The data target's current value [Object]</p>
 
   </div>
 </div>
@@ -528,9 +519,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the stringified representation of this data target’s value.</p>
-
+    <p>Returns the stringified representation of this
+data target's value.</p>
 
   </div>
 </div>
@@ -563,9 +553,9 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Mar 26 09:49:08 2026 by
+  Generated on Fri Jan  1 21:54:38 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.38 (ruby-4.0.0).
+  0.9.49 (ruby-4.0.6).
 </div>
 
     </div>
