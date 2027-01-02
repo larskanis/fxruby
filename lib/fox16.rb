@@ -6,8 +6,7 @@ rescue LoadError
     major_minor = RUBY_VERSION[ /^(\d+\.\d+)/ ] or
       raise "Oops, can't extract the major/minor version from #{RUBY_VERSION.dump}"
 
-    ruby_plat = RUBY_PLATFORM.gsub("i386", "x86")
-    require_relative "../ports/#{ruby_plat}/bin/#{major_minor.gsub(".","_")}_fox16_c"
+    require_relative "../ports/#{RUBY_PLATFORM}/bin/#{major_minor.gsub(".","_")}_fox16_c"
   else
     raise
   end
