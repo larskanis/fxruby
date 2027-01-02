@@ -93,7 +93,7 @@ gem_spec = Bundler.load_gemspec('fxruby.gemspec')
 
 ext_task = Rake::ExtensionTask.new("fox16_c", gem_spec) do |ext|
   ext.cross_compile = true
-  ext.cross_platform = ['x86-mingw32', 'x64-mingw-ucrt', 'x64-mingw32', 'aarch64-mingw-ucrt']
+  ext.cross_platform = ['x64-mingw-ucrt', 'x64-mingw32', 'aarch64-mingw-ucrt']
   # Enable FXTRACE and FXASSERT for 'rake compile'
   ext.config_options << "--enable-debug"
 
@@ -109,7 +109,6 @@ ext_task = Rake::ExtensionTask.new("fox16_c", gem_spec) do |ext|
     spec.metadata.delete('msys2_mingw_dependencies')
 
     platform_host_map =  {
-      'x86-mingw32' => ['i686-w64-mingw32'],
       'x64-mingw-ucrt' => ['x86_64-w64-mingw32'],
       'x64-mingw32' => ['x86_64-w64-mingw32'],
       'aarch64-mingw-ucrt' => ['aarch64-w64-mingw32'],
@@ -118,7 +117,7 @@ ext_task = Rake::ExtensionTask.new("fox16_c", gem_spec) do |ext|
     gemplat = spec.platform.to_s
     platform_host_map[gemplat].each do |host|
 
-      gcc_shared_dlls = %w[libwinpthread-1.dll libgcc_s_dw2-1.dll libgcc_s_sjlj-1.dll libgcc_s_seh-1.dll libstdc++-6.dll]
+      gcc_shared_dlls = %w[libwinpthread-1.dll libgcc_s_seh-1.dll libstdc++-6.dll]
 
       dlls = gcc_shared_dlls.select{|dll| File.exist?("ports/#{gemplat}/bin/#{dll}") }
       dlls += [

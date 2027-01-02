@@ -1,3 +1,7 @@
+## 1.6.53 / unreleased
+
+* Remove binary gem platform x86-mingw32, since 32 bit Windows is no longer properly supported.
+
 ## 1.6.52 / 2027-01-01
 
 * Add missing functions of libfox-1.6 to the Ruby implementation of FXUndoList:
